@@ -2242,6 +2242,20 @@ a[href^="/plan/"]:hover > div:first-child {
   .ad-slot[data-placement="sidebar"] { min-height: 600px; contain-intrinsic-size: 600px; }
 }
 
+/* 実験49 の記事中の手動の枠（components/ads/InArticleAd.tsx）。
+   記事内広告（fluid）が入る前に高さを確保して CLS を出さない。content-visibility は付けない
+   （画面外で中身の幅が 0 になると AdSense が枠を埋めない）。広告が入らなかったときだけ枠ごと畳む
+   （本文の途中＝ふつうは画面外で起きるので、読んでいる位置はずれない）。 */
+.inad-exp49 {
+  display: block;
+  margin: 32px 0;
+  width: 100%;
+  min-height: 300px;
+  text-align: center;
+}
+.inad-exp49 > ins { display: block; width: 100%; min-height: 280px; }
+.inad-exp49:has(> ins[data-ad-status="unfilled"]) { display: none; }
+
 /* 「広告」「スポンサーリンク」用の小さなラベル（.ad-slot の直前に置く想定） */
 .ad-label,
 .pr-label {

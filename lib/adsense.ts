@@ -83,6 +83,14 @@ export const ADSENSE_SLOT_IN_FEED: string =
 export const ADSENSE_SLOT_MULTIPLEX: string =
   (process.env.NEXT_PUBLIC_ADSENSE_SLOT_MULTIPLEX ?? '7598900988').trim();
 
+/**
+ * 実験49（記事中の手動の広告枠1つ・docs/experiments-active.md）専用の記事内広告（in-article）ユニットのスロットID。
+ * AdSense の管理画面で「記事内広告」のユニットを1つ作り、その data-ad-slot の数字をここに入れる（社長の操作）。
+ * 空のあいだは枠を1つも出さない。環境変数では切り替えない（NEXT_PUBLIC_ADSENSE_ENABLED とは無関係）。
+ * 既存の ADSENSE_SLOT_IN_ARTICLE（1853643928）はリメギフの記事で配信中のユニットで、測定を分けるため使わない。
+ */
+export const ADSENSE_SLOT_IN_ARTICLE_EXP49: string = '';
+
 /** インフィード広告ユニットの layout-key（AdSense管理画面で発行された値）。 */
 export const ADSENSE_IN_FEED_LAYOUT_KEY: string =
   (process.env.NEXT_PUBLIC_ADSENSE_IN_FEED_LAYOUT_KEY ?? '-7b+d9+1p+m+22').trim();

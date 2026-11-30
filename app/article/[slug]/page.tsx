@@ -53,6 +53,8 @@ import { getApplyOffer } from '@/lib/apply-offers';
 import { getSupervisor } from '@/lib/supervisors';
 import { SupervisorLabel } from '@/components/article/SupervisorLabel';
 import { AdSlot } from '@/components/ads/AdSlot';
+import { InArticleAd } from '@/components/ads/InArticleAd';
+import { isInArticleAdTarget, splitBodyForInArticleAd } from '@/lib/inarticle-ad';
 import { getTagsForArticle } from '@/lib/tags';
 import { FavoriteButton } from '@/components/ui/FavoriteButton';
 import { TriedButton } from '@/components/ui/TriedButton';
@@ -853,6 +855,12 @@ function FileArticleView({ article }: { article: FileArticle }) {
   // 本判定（2026-09-15・PV比0.411%＜1.2%で収益不合格）の事前凍結どおり撤去した（2026-10-10）。
   const renderBodyHtml = checklistSplit ? checklistSplit.rest : article.body;
 
+  // 実験49 記事中の手動の広告枠: 処置の記事（lib/inarticle-ad-pilot.ts）だけ、本文の文字量で 40〜65% の H2 の直前に1枠。
+  // 本文をおうち遊びのカード・有償PR枠で分ける記事では使わない（下の描画で、その2つが無いときだけ出す）。
+  const inArticleAdSplit = isInArticleAdTarget(article.slug)
+    ? splitBodyForInArticleAd(renderBodyHtml)
+    : null;
+
   // おうち遊び記事: frontmatter homePlays の遊びを、本文の「遊び方カード」H2セクション末尾に
   // DB駆動カード(lib/home-play.ts)として差し込む。該当H2が無ければ本文末尾に出す。
   const homePlays = article.homePlays?.length ? getHomePlays(article.homePlays) : [];
@@ -1373,10 +1381,18 @@ function FileArticleView({ article }: { article: FileArticle }) {
               )}
             </>
           ) : (
-            <div
-              className="prose"
-              dangerouslySetInnerHTML={{ __html: prepareBody(renderBodyHtml) }}
-            />
+            inArticleAdSplit ? (
+              <>
+                <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(inArticleAdSplit[0]) }} />
+                <InArticleAd />
+                <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(inArticleAdSplit[1]) }} />
+              </>
+            ) : (
+              <div
+                className="prose"
+                dangerouslySetInnerHTML={{ __html: prepareBody(renderBodyHtml) }}
+              />
+            )
           )}
 
           {/* Pinterest 用の縦長Pin画像。本文内の実 <img> として描画し、
