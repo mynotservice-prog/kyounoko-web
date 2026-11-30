@@ -135,7 +135,7 @@ youtubeSearch: しゃぶ菜 子連れ
 
 **おむつ替えの場所を行く前に店単位で確かめたい0〜1歳連れなら、店舗検索で設備が見られるしゃぶ葉・ゆず庵のほうが下調べしやすい**です。しゃぶ菜は、施設側のフロアガイドを見るか、店に電話で聞く必要があります。温野菜・ゆず庵の子連れ情報は[しゃぶしゃぶ温野菜は子連れにラク？](/article/onyasai-kodzure-koryaku)と[ゆず庵の子連れ攻略](/article/yuzuan-kodzure-koryaku)、5社の比較は[しゃぶしゃぶチェーン子連れランキング5社](/article/shabushabu-chain-kodzure-ranking-2026-5sha)にあります。
 
-表に出てくるしゃぶ葉の子ども料金とキッズメニューは、[しゃぶ葉の子供料金は何歳まで無料？](/article/shabuyou-kodzure-koryaku)にまとめています。
+しゃぶ葉の子ども料金とキッズメニューは、[しゃぶ葉の子供料金は何歳まで無料？](/article/shabuyou-kodzure-koryaku)にまとめています。
 
 ## 公式に記載がない項目（行く前に店舗へ確認）
 
