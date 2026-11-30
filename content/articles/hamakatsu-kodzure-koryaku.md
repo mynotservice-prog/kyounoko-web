@@ -136,7 +136,7 @@ youtubeSearch: 濵かつ お子さまランチ
 - **駐車場の表示の割合は、5チェーンの中で濵かつがいちばん高い結果でした。**
 - 子ども用の椅子を店舗検索で確かめられるのは、この中ではとんかつ和幸だけです。濵かつでは店舗に聞くことになります。
 
-表に出てくるほかのお店は、リンガーハットを[リンガーハットは子連れにラク？](/article/ringer-hut-kodzure-koryaku)、かつやを[かつやに子連れで行ける？ご飯少なめ丼・席数・駐車場](/article/katsuya-kodzure-koryaku)、とんかつ和幸を[とんかつ和幸は子連れOK？子供椅子のある店・お子様メニュー](/article/tonkatsu-wako-kodzure-koryaku)で、それぞれ子連れの目線でまとめています。
+表に出てくるお店のうち、リンガーハットを[リンガーハットは子連れにラク？](/article/ringer-hut-kodzure-koryaku)、かつやを[かつやに子連れで行ける？ご飯少なめ丼・席数・駐車場](/article/katsuya-kodzure-koryaku)、とんかつ和幸を[とんかつ和幸は子連れOK？子供椅子のある店・お子様メニュー](/article/tonkatsu-wako-kodzure-koryaku)で、子連れの目線でまとめています。
 
 ## 公式に記載がない項目（行く前に店舗へ確認）
 

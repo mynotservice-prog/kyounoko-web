@@ -138,7 +138,7 @@ youtubeSearch: 新宿さぼてん 子連れ お子様メニュー
 - 店舗検索で子ども用の椅子の有無まで分かるのは、この4チェーンではとんかつ和幸だけです。新宿さぼてんは、椅子も駐車場も店舗ページからは分からないので、電話と施設の案内で確かめることになります。
 - 和幸の集計の詳細は[とんかつ和幸は子連れOK？](/article/tonkatsu-wako-kodzure-koryaku)にあります。
 
-表に出てくるほかのお店は、とんかつ和幸を[とんかつ和幸は子連れOK？子供椅子のある店・お子様メニュー](/article/tonkatsu-wako-kodzure-koryaku)、松のやを[松のやは子連れOK？お子様プレート・テーブル席・駐車場](/article/matsunoya-kodzure-koryaku)、かつやを[かつやに子連れで行ける？ご飯少なめ丼・席数・駐車場](/article/katsuya-kodzure-koryaku)で、それぞれ子連れの目線でまとめています。
+表に出てくるお店のうち、松のやを[松のやは子連れOK？お子様プレート・テーブル席・駐車場](/article/matsunoya-kodzure-koryaku)、かつやを[かつやに子連れで行ける？ご飯少なめ丼・席数・駐車場](/article/katsuya-kodzure-koryaku)で、子連れの目線でまとめています。
 
 ## 公式に記載がない項目（行く前に店舗へ確認）
 

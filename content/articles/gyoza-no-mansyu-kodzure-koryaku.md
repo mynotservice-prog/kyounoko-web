@@ -131,7 +131,7 @@ youtubeSearch: ぎょうざの満洲 子連れ お子様ラーメン
 - ぎょうざの満洲の駐車場の表示の割合は、餃子の王将・大阪王将より低く、日高屋に近い水準です。
 - 車で行くなら、埼玉県・群馬県の駐車場の表示がある店から選ぶと候補を絞りやすくなります。
 
-表に出てくるほかのお店は、餃子の王将を[餃子の王将は子連れOK？](/article/ohsho-kodzure-koryaku)、日高屋を[日高屋は子連れOK？](/article/hidakaya-kodzure-koryaku)で、それぞれ子連れの目線でまとめています。
+表に出てくるお店のうち、餃子の王将を[餃子の王将は子連れOK？](/article/ohsho-kodzure-koryaku)、日高屋を[日高屋は子連れOK？](/article/hidakaya-kodzure-koryaku)で、子連れの目線でまとめています。
 
 ## パーティールームのある店（家族の集まり向け）
 

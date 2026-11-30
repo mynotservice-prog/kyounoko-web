@@ -46,7 +46,7 @@ youtubeSearch: ステーキ宮 子ども料金 サラダバー 幼児 キッズ�
 | サラダバーなし | メニュー価格から300円（税込330円）引き |
 | メイン料理のみ | メニュー価格から500円（税込550円）引き |
 
-ほかのお店の子ども料金と比べるなら、[牛角の子ども料金](/article/gyukaku-kodomo-ryokin)・[かみむら牧場の子ども料金は？幼児・小学生・ドリンクバー](/article/kamimura-bokujo-kodomo-ryokin)も参考になります。
+焼肉の食べ放題の子ども料金とも比べるなら、[牛角の子ども料金](/article/gyukaku-kodomo-ryokin)・[かみむら牧場の子ども料金は？幼児・小学生・ドリンクバー](/article/kamimura-bokujo-kodomo-ryokin)も参考になります。
 
 ## 小学生がサラダバーも食べたいとき、どの頼み方がいくら？
 
