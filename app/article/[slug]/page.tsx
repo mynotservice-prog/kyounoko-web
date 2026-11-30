@@ -54,7 +54,8 @@ import { getSupervisor } from '@/lib/supervisors';
 import { SupervisorLabel } from '@/components/article/SupervisorLabel';
 import { AdSlot } from '@/components/ads/AdSlot';
 import { InArticleAd } from '@/components/ads/InArticleAd';
-import { isInArticleAdTarget, splitBodyForInArticleAd } from '@/lib/inarticle-ad';
+import { Exp49Cls } from '@/components/ads/Exp49Cls';
+import { exp49Group, isInArticleAdTarget, splitBodyForInArticleAd } from '@/lib/inarticle-ad';
 import { getTagsForArticle } from '@/lib/tags';
 import { FavoriteButton } from '@/components/ui/FavoriteButton';
 import { TriedButton } from '@/components/ui/TriedButton';
@@ -1394,6 +1395,8 @@ function FileArticleView({ article }: { article: FileArticle }) {
               />
             )
           )}
+          {/* 実験49 の止める線 G3（実ユーザーの CLS）。処置・対照の300本だけ。画面には何も出さない */}
+          {exp49Group(article.slug) && <Exp49Cls group={exp49Group(article.slug)!} />}
 
           {/* Pinterest 用の縦長Pin画像。本文内の実 <img> として描画し、
               「URLから保存」ピッカーで縦長を選べるようにする（og:imageは拾われないため）。 */}

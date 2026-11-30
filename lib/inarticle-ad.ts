@@ -7,13 +7,21 @@
  * - 位置: 本文の文字量で 40〜65% の範囲で最初に始まる H2 の直前。ただし実験48「次に読む」の位置
  *   （本文 HTML の長さの 1/3 を過ぎた最初の H2）と同じ H2 は使わない。アフィリのリンク（rel="sponsored"）から
  *   本文の文字で 250 字以内の H2 も使わない（AdSense の広告とアフィリを隣り合わせにしない・8/24 の運用）。
- * - 枠の高さは CSS で先に確保する（.av3-inad の min-height）。広告が入らなかったときだけ枠ごと畳む。
+ * - 枠の高さは CSS で先に確保する（app/globals.css の .inad-exp49 の min-height）。広告が入らなかったときは、
+ *   枠が画面の外にあるときだけ畳む（components/ads/InArticleAd.tsx）。
  */
 import { ADSENSE_SLOT_IN_ARTICLE_EXP49 } from './adsense';
 import { FROZEN_TARGET_SLUGS } from './auto-internal-links';
-import { INARTICLE_AD_TREATED } from './inarticle-ad-pilot';
+import { INARTICLE_AD_CONTROL, INARTICLE_AD_TREATED } from './inarticle-ad-pilot';
 
 const TREATED = new Set(INARTICLE_AD_TREATED);
+const CONTROL = new Set(INARTICLE_AD_CONTROL);
+
+/** 実験49 の群（CLS の計器 components/ads/Exp49Cls.tsx 用）。処置 't'・対照 'c'・それ以外 null。ユニットの ID が空なら null。 */
+export function exp49Group(slug: string): 't' | 'c' | null {
+  if (!ADSENSE_SLOT_IN_ARTICLE_EXP49 || FROZEN_TARGET_SLUGS.has(slug)) return null;
+  return TREATED.has(slug) ? 't' : CONTROL.has(slug) ? 'c' : null;
+}
 
 /** この記事に記事中の手動の枠を出すか（処置の記事で、ユニットの ID が入っていて、凍結 slug でない）。 */
 export function isInArticleAdTarget(slug: string): boolean {

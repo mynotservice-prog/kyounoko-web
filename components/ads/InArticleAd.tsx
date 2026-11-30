@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ADSENSE_CLIENT, ADSENSE_SLOT_IN_ARTICLE_EXP49 } from '@/lib/adsense';
 
 declare global {
@@ -13,29 +13,59 @@ declare global {
  * 実験49 の記事中の手動の広告枠（AdSense の記事内広告・in-article）。処置の記事の本文の途中に1つだけ出す。
  * 出す・出さないの判定はサーバー側（lib/inarticle-ad.ts）。ここは枠を描くだけ。
  *
- * - 高さは CSS（app/globals.css の .inad-exp49 の min-height）で先に確保する。.ad-slot の content-visibility は
- *   使わない（画面外で中身の幅が 0 と測られると AdSense が枠を埋めないため）。
- * - 広告が入らなかったとき（AdSense が data-ad-status="unfilled" を付ける）は CSS で枠ごと畳む。
- * - 読み込み後の push は useEffect で1回だけ。ページ内の移動（Next のリンク遷移）でも枠が埋まるようにするため、
- *   AdSlot のような本文中の <script> ではなくクライアントで呼ぶ。
+ * - 高さは CSS（app/globals.css の .inad-exp49 の min-height・画面幅ごと）で先に確保する。.ad-slot の
+ *   content-visibility は使わない（画面外で中身の幅が 0 と測られると AdSense が枠を埋めないため）。
+ * - 広告が入らなかったとき（AdSense が ins に data-ad-status="unfilled" を付ける）は、枠が画面の外にあるときだけ畳む。
+ *   画面の中で畳むと約370px が一度に消えて CLS になるので、画面の外に出るまで高さを残す。
+ * - push は useEffect で1回（ページ内の移動でも枠が埋まるように、本文中の <script> ではなくクライアントで呼ぶ）。
  */
 export function InArticleAd() {
-  const ref = useRef<HTMLModElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const insRef = useRef<HTMLModElement>(null);
+  const [collapsed, setCollapsed] = useState(false);
+
   useEffect(() => {
-    const ins = ref.current;
-    if (!ins || ins.getAttribute('data-adsbygoogle-status')) return;
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch {
-      // 広告ブロッカーなどで失敗しても本文の表示には影響させない
+    const ins = insRef.current;
+    const box = boxRef.current;
+    if (!ins || !box) return;
+    if (!ins.getAttribute('data-adsbygoogle-status')) {
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch {
+        // 広告ブロッカーなどで失敗しても本文の表示には影響させない
+      }
     }
+    let io: IntersectionObserver | null = null;
+    const watchForCollapse = () => {
+      if (io || typeof IntersectionObserver === 'undefined') return;
+      io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => !e.isIntersecting)) {
+          setCollapsed(true);
+          io?.disconnect();
+        }
+      });
+      io.observe(box);
+    };
+    const mo = new MutationObserver(() => {
+      if (ins.getAttribute('data-ad-status') === 'unfilled') {
+        mo.disconnect();
+        watchForCollapse();
+      }
+    });
+    mo.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
+    if (ins.getAttribute('data-ad-status') === 'unfilled') watchForCollapse();
+    return () => {
+      mo.disconnect();
+      io?.disconnect();
+    };
   }, []);
+
   if (!ADSENSE_SLOT_IN_ARTICLE_EXP49) return null;
   return (
-    <div className="inad-exp49">
+    <div ref={boxRef} className={collapsed ? 'inad-exp49 is-unfilled' : 'inad-exp49'}>
       <span className="ad-label" aria-label="広告">広告</span>
       <ins
-        ref={ref}
+        ref={insRef}
         className="adsbygoogle"
         style={{ display: 'block', textAlign: 'center' }}
         data-ad-client={ADSENSE_CLIENT}

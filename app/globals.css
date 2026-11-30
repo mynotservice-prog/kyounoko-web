@@ -2243,18 +2243,28 @@ a[href^="/plan/"]:hover > div:first-child {
 }
 
 /* 実験49 の記事中の手動の枠（components/ads/InArticleAd.tsx）。
-   記事内広告（fluid）が入る前に高さを確保して CLS を出さない。content-visibility は付けない
-   （画面外で中身の幅が 0 になると AdSense が枠を埋めない）。広告が入らなかったときだけ枠ごと畳む
-   （本文の途中＝ふつうは画面外で起きるので、読んでいる位置はずれない）。 */
+   記事内広告（fluid）が入る前に高さを確保して CLS を出さない（画面幅ごと。反映の翌日に本番の実際の高さを測って合わせる）。
+   content-visibility は付けない（画面外で中身の幅が 0 になると AdSense が枠を埋めない）。
+   広告が入らなかったときは、枠が画面の外にあるときだけ部品が is-unfilled を付けて畳む。 */
 .inad-exp49 {
   display: block;
   margin: 32px 0;
   width: 100%;
-  min-height: 300px;
   text-align: center;
 }
-.inad-exp49 > ins { display: block; width: 100%; min-height: 280px; }
-.inad-exp49:has(> ins[data-ad-status="unfilled"]) { display: none; }
+.inad-exp49 > ins { display: block; width: 100%; min-height: 300px; }
+.inad-exp49.is-unfilled { display: none; }
+@media (min-width: 768px) {
+  .inad-exp49 > ins { min-height: 360px; }
+}
+/* 枠で本文を2つに分けたため、直後の H2 に「本文の最初の H2」の詰めた余白が当たらないよう、ふつうの H2 に戻す */
+.article-v3 .inad-exp49 + .prose > h2:first-child { margin-top: 54px; padding-top: 22px; border-top: 1px solid var(--kk-rule-soft); }
+@media (min-width: 768px) {
+  .article-v3 .inad-exp49 + .prose > h2:first-child { margin-top: 60px; padding-top: 24px; }
+}
+@media (min-width: 1100px) {
+  .article-v3 .inad-exp49 + .prose > h2:first-child { margin-top: 76px; padding-top: 30px; }
+}
 
 /* 「広告」「スポンサーリンク」用の小さなラベル（.ad-slot の直前に置く想定） */
 .ad-label,
