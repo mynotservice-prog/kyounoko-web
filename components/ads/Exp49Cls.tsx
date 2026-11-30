@@ -22,7 +22,12 @@ let shownBefore = false;
 export function Exp49Cls({ group }: { group: 't' | 'c' }) {
   useEffect(() => {
     if (typeof PerformanceObserver === 'undefined') return;
-    const startAt = shownBefore ? performance.now() : 0;
+    // 着地したページ（読み込んだ文書の URL がこのページ）のときだけ最初から数える。実験外のページからページ内の移動で
+    // 来たとき・2回目以降の表示では、表示した時刻より前のずれ（前のページのもの）を数えない。
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    const isLanding =
+      !shownBefore && !!nav && nav.name.split('#')[0] === window.location.href.split('#')[0];
+    const startAt = isLanding ? 0 : performance.now();
     shownBefore = true;
     const pageLocation = window.location.href.split('#')[0];
     let max = 0;
