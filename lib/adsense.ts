@@ -89,7 +89,7 @@ export const ADSENSE_SLOT_MULTIPLEX: string =
  * 空のあいだは枠を1つも出さない。環境変数では切り替えない（NEXT_PUBLIC_ADSENSE_ENABLED とは無関係）。
  * 既存の ADSENSE_SLOT_IN_ARTICLE（1853643928）はリメギフの記事で配信中のユニットで、測定を分けるため使わない。
  */
-export const ADSENSE_SLOT_IN_ARTICLE_EXP49: string = '';
+export const ADSENSE_SLOT_IN_ARTICLE_EXP49: string = '7822812289';
 
 /** インフィード広告ユニットの layout-key（AdSense管理画面で発行された値）。 */
 export const ADSENSE_IN_FEED_LAYOUT_KEY: string =
