@@ -80,6 +80,9 @@ import { getArticlePr } from '@/lib/pr-placements';
 import { PrCard } from '@/components/pr/PrCard';
 import { optimizedImgAttrs } from '@/lib/img-optimize';
 
+// 記事ヒーロー（.container-article 最大760px・左右余白込み）の表示幅。先読みと <img> で同じ値を使う
+const HERO_IMG_SIZES = '(max-width: 760px) 100vw, 720px';
+
 /**
  * 本文HTML内の <table> を横スクロール用ラッパで包む（2026-09 リニューアル）。
  * テーブル自体は width:100% のまま角丸枠で描画し、狭い画面ではラッパ側がスクロールする。
@@ -1062,10 +1065,21 @@ function FileArticleView({ article }: { article: FileArticle }) {
 
   return (
     <>
-      {/* LCP 改善: hero 画像を最優先で先読み（CSS background のため Next.js Image priority が効かない） */}
-      {article.hero && (
-        <link rel="preload" as="image" href={article.hero} fetchPriority="high" />
-      )}
+      {/* LCP 改善: hero 画像を最優先で先読み。下の <img> と同じ候補（Blob 画像は /_next/image の srcset・sizes）を読む。
+          2026-11-30 まで href に Blob の原寸（約1MB）を直接入れていて、<img> を縮小版にしても原寸を取りに行っていた。 */}
+      {article.hero && (() => {
+        const hero = optimizedImgAttrs(article.hero, HERO_IMG_SIZES);
+        return (
+          <link
+            rel="preload"
+            as="image"
+            href={hero.src}
+            imageSrcSet={hero.srcSet}
+            imageSizes={hero.sizes}
+            fetchPriority="high"
+          />
+        );
+      })()}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdArticle) }}
@@ -1222,7 +1236,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
               <div className="article-hero av3-hero">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  {...optimizedImgAttrs(article.hero, '(max-width: 760px) 100vw, 720px')}
+                  {...optimizedImgAttrs(article.hero, HERO_IMG_SIZES)}
                   className="av3-hero-img"
                   alt={article.title}
                   width={1600}
