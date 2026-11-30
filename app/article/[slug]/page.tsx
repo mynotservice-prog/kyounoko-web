@@ -78,6 +78,7 @@ import { KkFooter } from '@/components/kk/KkFooter';
 import { KkFacilityInquiryLink } from '@/components/kk/KkFacilityInquiryLink';
 import { getArticlePr } from '@/lib/pr-placements';
 import { PrCard } from '@/components/pr/PrCard';
+import { optimizedImgAttrs } from '@/lib/img-optimize';
 
 /**
  * 本文HTML内の <table> を横スクロール用ラッパで包む（2026-09 リニューアル）。
@@ -1212,14 +1213,23 @@ function FileArticleView({ article }: { article: FileArticle }) {
               );
             })()}
 
-            {/* Article hero image（角丸・16:9。src は従来どおり CSS background） */}
+            {/* Article hero image（角丸・16:9）。
+                2026-11-30: CSS 背景から <img> に変更（LCP 対策）。背景画像は CSS を読むまでブラウザが見つけられず、
+                Blob の原寸（記事によって約1MBの JPEG）がそのまま届いていた。<img fetchpriority="high"> で早く見つけさせ、
+                Blob 画像は optimizedImgAttrs で /_next/image（表示幅に縮小＋AVIF/WebP）を通す。/public の画像は既に軽い webp なのでそのまま。
+                切り抜きは従来の background-size: cover / center と同じ（object-fit: cover）。 */}
             {article.hero && (
               <div className="article-hero av3-hero">
-                <div
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  {...optimizedImgAttrs(article.hero, '(max-width: 760px) 100vw, 720px')}
                   className="av3-hero-img"
-                  style={{ backgroundImage: `url(${article.hero})` }}
-                  role="img"
-                  aria-label={article.title}
+                  alt={article.title}
+                  width={1600}
+                  height={900}
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="async"
                 />
                 {/* 提供写真のクレジット（編集方針 5-5: 提供を受けた写真には提供元名を明記） */}
                 {article.heroCredit && <p className="av3-hero-credit">{article.heroCredit}</p>}
