@@ -47,6 +47,10 @@ legacyHero: /hero/food-japan-01.webp
 
 の4タイプに大きく分かれます。**ベビーカー入店のしやすさはこのタイプ次第**と言って良いほど差があります。
 
+餃子の王将を子連れで使うときの全体のポイントは、[餃子の王将は子連れOK？](/article/ohsho-kodzure-koryaku)にまとめています。
+
+ほかのお店のベビーカーと比べるなら、[デニーズのベビーカー入店](/article/dennys-stroller)・[ガストはベビーカーで入れる？](/article/gusto-stroller)も参考になります。
+
 ## 店舗による違い
 
 ### ロードサイド店

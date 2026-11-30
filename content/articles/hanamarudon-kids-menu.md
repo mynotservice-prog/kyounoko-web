@@ -47,6 +47,8 @@ legacyHero: /hero/food-japan-01.webp
 
 にこはなセットの価格は**480円（税込）**（[公式おしながき](https://www.hanamaruudon.com/menu/03_5.html)・2026年8月31日確認）。ワンコイン以下でうどん＋デザート＋おもちゃまで揃います。
 
+はなまるうどんを子連れで使うときの全体のポイントは、[はなまるうどんのお子様メニュー](/article/hanamaru-udon-kodzure-koryaku)にまとめています。
+
 ## 店舗による違い
 
 ### ロードサイド店
