@@ -15,8 +15,8 @@ declare global {
  *
  * - 高さは CSS（app/globals.css の .inad-exp49 の min-height・画面幅ごと）で先に確保する。.ad-slot の
  *   content-visibility は使わない（画面外で中身の幅が 0 と測られると AdSense が枠を埋めないため）。
- * - 広告が入らなかったとき（AdSense が ins に data-ad-status="unfilled" を付ける）は、枠が画面の外にあるときだけ畳む。
- *   画面の中で畳むと約370px が一度に消えて CLS になるので、画面の外に出るまで高さを残す。
+ * - 広告が入らなかったとき（AdSense が ins に data-ad-status="unfilled" を付ける）は、枠が画面の下に外れているときだけ畳む。
+ *   画面の中で畳むと約370px が一度に消えて CLS になり、画面の上で畳んでも記事ページでは CLS が出たので、それ以外は高さを残す。
  * - push は useEffect で1回（ページ内の移動でも枠が埋まるように、本文中の <script> ではなくクライアントで呼ぶ）。
  */
 export function InArticleAd() {
@@ -39,7 +39,11 @@ export function InArticleAd() {
     const watchForCollapse = () => {
       if (io || typeof IntersectionObserver === 'undefined') return;
       io = new IntersectionObserver((entries) => {
-        if (entries.some((e) => !e.isIntersecting)) {
+        // 画面の下に外れたときだけ畳む。画面の上（読み終えた側）で畳むと記事ページでは CLS 0.393 が出たので、高さを残す。
+        const below = entries.some(
+          (e) => !e.isIntersecting && e.boundingClientRect.top >= (e.rootBounds?.bottom ?? window.innerHeight),
+        );
+        if (below) {
           setCollapsed(true);
           io?.disconnect();
         }
