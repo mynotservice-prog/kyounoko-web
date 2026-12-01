@@ -4,9 +4,9 @@
  * きょうのこの記事・イベント・スポットの画像の多くは、生成AIで作った写真風のイメージ画像
  * （/img/scenes/ ほか。2026-06 に ChatGPT で作成）で、実在の施設・店舗・イベントを写したものではない。
  * それを施設名の alt で出したり、注記なしで大きく出したりすると、読者が実物の写真と取り違える。
- * そこで、生成画像と分かっているものは
- *   - alt を施設名ではなく「イメージ画像（生成AIで作成…）」にし、
- *   - 大きく出す場所（記事・イベント・スポットのメイン画像）には「※イメージ（生成画像）」を表示する。
+ * そこで、イメージ画像と分かっているものは
+ *   - alt を施設名ではなく「イメージ画像（…実際の施設・店舗の写真ではありません）」にし、
+ *   - 大きく出す場所（記事・イベント・スポットのメイン画像）には「※イメージ（AIで作成）」か「※イメージ」を表示する。
  *
  * 判定は2通り:
  *   1. 生成画像だけを置いている静的なフォルダ（下の GENERATED_PREFIXES）
@@ -18,17 +18,26 @@
  */
 import generatedUploads from './generated-image-uploads.json';
 
-export type ImageProvenance = 'generated';
+/**
+ * generated    = 生成AIで作ったと記録で確かめた画像
+ * illustrative = 実在の施設を写したものではない汎用のイメージ画像だが、生成かどうかは確かめていないもの（KK プール）
+ */
+export type ImageProvenance = 'generated' | 'illustrative';
 
 /** 生成画像だけを置いている静的フォルダ */
 const GENERATED_PREFIXES = [
   '/img/scenes/', // 2026-06 ChatGPT で作成した写真風のシーン画像（コミット a0e14209）
-  '/img/kk/', // 汎用の写真風イメージ（KK プール 45枚）
-  '/v2/articles/kk-', // 同じ KK プールの旧パス
   '/hero/', // 月見などの生成画像（記事本文では「生成画像・実際の商品ではありません」と注記済み）
 ];
 
 /** /v2/ の下は Pexels の実写（.jpg・public/v2/_credits.json に出典あり）と生成画像（.webp）が混在する */
+/**
+ * 施設ごとの写真ではない汎用のイメージ画像（KK プール 45枚。lib/v2-adapters.ts の「支給 KK プール」）。
+ * 多くは生成調だが、実写らしいもの（kk-43〜45 など）が混ざり、元ファイルの来歴が残っていない。
+ * 生成とは断定せず「イメージ」とだけ表示する。
+ */
+const ILLUSTRATIVE_PREFIXES = ['/img/kk/', '/v2/articles/kk-'];
+
 const GENERATED_V2_PREFIXES = ['/v2/events/', '/v2/hero/'];
 
 const BLOB_HOST_RE = /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\//;
@@ -47,16 +56,30 @@ export function imageProvenance(src?: string | null): ImageProvenance | null {
   if (GENERATED_PREFIXES.some((p) => path.startsWith(p))) return 'generated';
   if (GENERATED_V2_PREFIXES.some((p) => path.startsWith(p)) && path.endsWith('.webp')) return 'generated';
   if (BLOB_HOST_RE.test(path) && GENERATED_UPLOAD_PATHS.has(path.replace(BLOB_HOST_RE, ''))) return 'generated';
+  if (ILLUSTRATIVE_PREFIXES.some((p) => path.startsWith(p))) return 'illustrative';
   return null;
 }
 
-/** 生成画像に付ける alt（施設名・イベント名は付けない） */
-export const GENERATED_IMAGE_ALT = 'イメージ画像（生成AIで作成。実際の施設・店舗の写真ではありません）';
+/** イメージ画像に付ける alt（施設名・イベント名は付けない） */
+const IMAGE_ALT: Record<ImageProvenance, string> = {
+  generated: 'イメージ画像（AIで作成。実際の施設・店舗の写真ではありません）',
+  illustrative: 'イメージ画像（実際の施設・店舗の写真ではありません）',
+};
 
-/** メイン画像の上や下に出す短い注記 */
-export const GENERATED_IMAGE_NOTE = '※イメージ（生成画像）';
+/** メイン画像に重ねる短い注記 */
+const IMAGE_NOTE: Record<ImageProvenance, string> = {
+  generated: '※イメージ（AIで作成）',
+  illustrative: '※イメージ',
+};
 
-/** 生成画像なら決まった alt に置き換え、そうでなければ渡された alt を返す */
+/** イメージ画像なら決まった alt に置き換え、そうでなければ渡された alt を返す */
 export function altForImage(src: string | null | undefined, alt: string): string {
-  return imageProvenance(src) === 'generated' ? GENERATED_IMAGE_ALT : alt;
+  const p = imageProvenance(src);
+  return p ? IMAGE_ALT[p] : alt;
+}
+
+/** イメージ画像なら注記の文字を、そうでなければ null を返す */
+export function imageNote(src: string | null | undefined): string | null {
+  const p = imageProvenance(src);
+  return p ? IMAGE_NOTE[p] : null;
 }

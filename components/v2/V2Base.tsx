@@ -133,7 +133,7 @@ export function V2Img({ src, seed, alt = '', className, style, priority, sizes }
   return (
     <img
       {...attrs}
-      // 生成画像（lib/image-provenance.ts）は施設名・イベント名の alt にしない（実物の写真と取り違えさせない）
+      // イメージ画像（lib/image-provenance.ts）は施設名・イベント名の alt にしない（実物の写真と取り違えさせない）
       alt={actual === fallback ? alt : altForImage(src, alt)}
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : undefined}

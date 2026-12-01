@@ -28,7 +28,7 @@ import { EventDayPlanSection } from '@/components/event/EventDayPlanSection';
 import { getAreaName } from '@/lib/area';
 import { isSpotAvailableNow } from '@/lib/spot-temp-closed';
 import { INDEXABLE_ROBOTS } from '@/lib/robots-meta';
-import { GENERATED_IMAGE_NOTE, imageProvenance } from '@/lib/image-provenance';
+import { imageNote } from '@/lib/image-provenance';
 
 export const revalidate = 86400;
 
@@ -250,9 +250,9 @@ export default async function EventPage({ params }: Props) {
                 alt={ev.title}
                 priority
               />
-              {/* 生成画像は実際の会場・イベントの写真ではないので注記する（lib/image-provenance.ts） */}
-              {imageProvenance(eventHeroImage(ev)) === 'generated' && (
-                <span className="ev3-hero-credit">{GENERATED_IMAGE_NOTE}</span>
+              {/* イメージ画像は実際の会場・イベントの写真ではないので注記する（lib/image-provenance.ts） */}
+              {imageNote(eventHeroImage(ev)) && (
+                <span className="ev3-hero-credit">{imageNote(eventHeroImage(ev))}</span>
               )}
             </div>
           </div>

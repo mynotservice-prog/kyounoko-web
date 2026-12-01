@@ -83,7 +83,7 @@
   color: var(--kk-body-color);
 }
 
-/* ---------- メイン写真（文字を重ねない・軽い角丸だけ） ---------- */
+/* ---------- メイン写真（軽い角丸だけ。文字はイメージ画像の注記だけを右下に重ねる） ---------- */
 .events-v3 .ev3-hero { padding: 18px 18px 0; }
 .events-v3 .ev3-hero-img {
   position: relative; aspect-ratio: 16 / 9;

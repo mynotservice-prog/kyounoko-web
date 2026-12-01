@@ -65,7 +65,7 @@ import { getSpotHours } from '@/lib/spot-hours';
 import { INDEXABLE_ROBOTS } from '@/lib/robots-meta';
 import { getSpotSponsor } from '@/lib/pr-placements';
 import { PRBadge } from '@/components/affiliate/PRBadge';
-import { GENERATED_IMAGE_NOTE, imageProvenance } from '@/lib/image-provenance';
+import { imageNote } from '@/lib/image-provenance';
 
 export const revalidate = 86400;
 
@@ -430,7 +430,7 @@ export default async function SpotPage({ params }: Props) {
   const ugc = await getUgcImage(slug);
   const heroImg = ugc?.url ?? v2Spot.img;
   const heroNote = ugc ? { image: false, credit: ugc.credit } : heroImageNote;
-  const heroIsGenerated = imageProvenance(heroImg) === 'generated';
+  const heroImageNoteText = imageNote(heroImg);
 
   // P1-4: おすすめアイテムを楽天商品API（RAKUTEN_APP_ID）で実商品に解決。
   // env未設定なら product=null で従来の検索リンクにフォールバック（もしも変換は共通適用）。
@@ -639,12 +639,12 @@ export default async function SpotPage({ params }: Props) {
             {/* §5-1: 画像の種別/出典（実在施設のAI偽写真の誤認を防ぐ / UGC昇格時はクレジット） */}
             {(heroNote.image || heroNote.credit) && (
               <span className="sv3-hero-credit">
-                {heroNote.image ? (heroIsGenerated ? GENERATED_IMAGE_NOTE : '※イメージ') : heroNote.credit}
+                {heroNote.image ? (heroImageNoteText ?? '※イメージ') : heroNote.credit}
               </span>
             )}
-            {/* 管理画面でアップロードした画像のうち生成画像だったもの（lib/generated-image-uploads.json）にも注記する */}
-            {!heroNote.image && !heroNote.credit && heroIsGenerated && (
-              <span className="sv3-hero-credit">{GENERATED_IMAGE_NOTE}</span>
+            {/* 管理画面でアップロードした画像のうち生成AIで作ったもの（lib/generated-image-uploads.json）にも注記する */}
+            {!heroNote.image && !heroNote.credit && heroImageNoteText && (
+              <span className="sv3-hero-credit">{heroImageNoteText}</span>
             )}
             {/* 保存ボタン（右上） */}
             <V2SdHeroFav id={slug} />
@@ -787,8 +787,8 @@ export default async function SpotPage({ params }: Props) {
           <div className="v2-section">
             <div className="sv3-figure">
               <V2Img src={galleryImages[1]} seed={`${slug}-1`} alt={`${spot.name}の様子`} />
-              {imageProvenance(galleryImages[1]) === 'generated' && (
-                <span className="sv3-hero-credit">{GENERATED_IMAGE_NOTE}</span>
+              {imageNote(galleryImages[1]) && (
+                <span className="sv3-hero-credit">{imageNote(galleryImages[1])}</span>
               )}
             </div>
           </div>
@@ -1166,8 +1166,8 @@ export default async function SpotPage({ params }: Props) {
           <div className="v2-section">
             <div className="sv3-figure">
               <V2Img src={galleryImages[2]} seed={`${slug}-2`} alt={`${spot.name}の様子`} />
-              {imageProvenance(galleryImages[2]) === 'generated' && (
-                <span className="sv3-hero-credit">{GENERATED_IMAGE_NOTE}</span>
+              {imageNote(galleryImages[2]) && (
+                <span className="sv3-hero-credit">{imageNote(galleryImages[2])}</span>
               )}
             </div>
           </div>
