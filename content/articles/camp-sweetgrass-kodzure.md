@@ -97,7 +97,7 @@ Web予約は会員登録が必須で、宿泊3日前まで。代理予約はで�
 
 ## 公式情報
 
-- 公式サイト: https://sweetgrass.jp/（2026年8月23日確認）
+- 公式サイト: <https://sweetgrass.jp/>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://sweetgrass.jp/guidance/
   - https://sweetgrass.jp/guidance/rule.html

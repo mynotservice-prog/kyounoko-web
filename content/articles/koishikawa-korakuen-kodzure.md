@@ -170,7 +170,7 @@ lede: >-
 
 **出典：東京都公園協会「公園へ行こう！」（tokyo-park.or.jp）｜確認日 2026年7月27日**
 
-> 出典：東京都公園協会「小石川後楽園 よくあるご質問」（https://www.tokyo-park.or.jp/park/koishikawakorakuen/faq/index.html）。2026年7月28日に確認。公式には「東門からご入園いただくと、後楽園本来の作庭意図に沿った観賞が可能となります」と記載されています。
+> 出典：東京都公園協会「小石川後楽園 よくあるご質問」（<https://www.tokyo-park.or.jp/park/koishikawakorakuen/faq/index.html>）。2026年7月28日に確認。公式には「東門からご入園いただくと、後楽園本来の作庭意図に沿った観賞が可能となります」と記載されています。
 
 ## 関連記事
 

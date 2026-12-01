@@ -101,7 +101,7 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://arinomi.co.jp/（2026年8月23日確認）
+- 公式サイト: <https://arinomi.co.jp/>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://arinomi.co.jp/
   - https://arinomi.co.jp/rates/

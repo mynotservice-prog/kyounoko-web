@@ -102,7 +102,7 @@ BBQグリル1,500円、テーブル800円、毛布400円、ランタン500円な
 
 ## 公式情報
 
-- 公式サイト: https://www.shimizu-kouen.com/camp（2026年8月23日確認）
+- 公式サイト: <https://www.shimizu-kouen.com/camp>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://www.shimizu-kouen.com/
   - https://www.shimizu-kouen.com/camp
