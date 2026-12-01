@@ -91,6 +91,12 @@
   background: var(--kk-paper-deep);
 }
 .events-v3 .ev3-hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.events-v3 .ev3-hero-credit {
+  position: absolute; right: 7px; bottom: 7px; z-index: 2;
+  padding: 2px 7px; border-radius: 3px;
+  background: rgba(37, 32, 27, .55); color: #fff;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .02em;
+}
 .events-v3.ev3-detail .ev3-hero-img { aspect-ratio: 4 / 3; }
 
 /* ---------- リスト / カレンダー切替（操作UI＝角丸を許す） ---------- */

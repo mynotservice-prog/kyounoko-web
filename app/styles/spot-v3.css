@@ -165,6 +165,7 @@
 
 /* ---------- 追加画像（枠なし・軽い角丸だけ） ---------- */
 .spot-v3 .sv3-figure {
+  position: relative; /* 生成画像の注記（.sv3-hero-credit）を右下に重ねるため */
   margin-top: 26px; border-radius: var(--kk-r-img); overflow: hidden;
   aspect-ratio: 16 / 9; background: var(--kk-paper-deep);
 }

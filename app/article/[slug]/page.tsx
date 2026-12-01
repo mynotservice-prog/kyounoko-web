@@ -79,6 +79,7 @@ import { KkFacilityInquiryLink } from '@/components/kk/KkFacilityInquiryLink';
 import { getArticlePr } from '@/lib/pr-placements';
 import { PrCard } from '@/components/pr/PrCard';
 import { optimizedImgAttrs } from '@/lib/img-optimize';
+import { altForImage, GENERATED_IMAGE_NOTE, imageProvenance } from '@/lib/image-provenance';
 
 // 記事ヒーロー（.container-article 最大760px・左右余白込み）の表示幅。先読みと <img> で同じ値を使う
 const HERO_IMG_SIZES = '(max-width: 760px) 100vw, 720px';
@@ -1238,7 +1239,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
                 <img
                   {...optimizedImgAttrs(article.hero, HERO_IMG_SIZES)}
                   className="av3-hero-img"
-                  alt={article.title}
+                  alt={altForImage(article.hero, article.title)}
                   width={1600}
                   height={900}
                   fetchPriority="high"
@@ -1247,6 +1248,10 @@ function FileArticleView({ article }: { article: FileArticle }) {
                 />
                 {/* 提供写真のクレジット（編集方針 5-5: 提供を受けた写真には提供元名を明記） */}
                 {article.heroCredit && <p className="av3-hero-credit">{article.heroCredit}</p>}
+                {/* 生成画像は実物の写真と取り違えないよう注記する（lib/image-provenance.ts） */}
+                {!article.heroCredit && imageProvenance(article.hero) === 'generated' && (
+                  <p className="av3-hero-credit">{GENERATED_IMAGE_NOTE}</p>
+                )}
               </div>
             )}
 
