@@ -30,8 +30,8 @@ export const metadata: Metadata = {
    =========================================================== */
 
 /** このページの文面の最終更新日（媒体データの更新日 SITE_FACTS.updatedAtLabel とは別に持つ） */
-const PAGE_UPDATED_LABEL = '2026年11月14日';
-const PAGE_UPDATED_ISO = '2026-11-14';
+const PAGE_UPDATED_LABEL = '2026年12月17日';
+const PAGE_UPDATED_ISO = '2026-12-17';
 
 const CARD: React.CSSProperties = {
   background: 'var(--paper-card)',
@@ -249,8 +249,8 @@ export default function AboutPage() {
               </li>
               <li>記事の最終責任は運営者ながみー本人にあります。</li>
               <li>
-                記事の下書き・書き直しと、画像の多く（イメージ画像）の作成に<strong>生成AIを使っています</strong>。
-                何に使い、どこを公式情報や訪問の記録で確かめているかは <Link href="/editorial-policy">編集方針</Link> の「生成AIの使い方」に書いています。
+                記事の文章の作成・書き直しと、画像の多く（イメージ画像）の作成に<strong>生成AIを使っています</strong>。
+                何に使い、どこを公式情報や訪問の記録で確かめているかは <Link href="/editorial-policy#ai">編集方針</Link> の「生成AIの使い方」に書いています。
               </li>
               <li>
                 専門家による継続的な監修体制は<strong>まだ持っていません</strong>。
