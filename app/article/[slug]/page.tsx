@@ -23,6 +23,7 @@ import { NextPlanCTA } from '@/components/article/NextPlanCTA';
 import { InlineItemCTA } from '@/components/article/InlineItemCTA';
 import { getAffiliateProducts } from '@/lib/affiliate-products';
 import { pinImageUrl, pinImagePath } from '@/lib/pin-images';
+import { altForImage, GENERATED_IMAGE_NOTE, imageProvenance } from '@/lib/image-provenance';
 import {
   getRelatedItemsForArticle,
   getRestaurantBridgeOffer,
@@ -79,7 +80,6 @@ import { KkFacilityInquiryLink } from '@/components/kk/KkFacilityInquiryLink';
 import { getArticlePr } from '@/lib/pr-placements';
 import { PrCard } from '@/components/pr/PrCard';
 import { optimizedImgAttrs } from '@/lib/img-optimize';
-import { altForImage, GENERATED_IMAGE_NOTE, imageProvenance } from '@/lib/image-provenance';
 
 // 記事ヒーロー（.container-article 最大760px・左右余白込み）の表示幅。先読みと <img> で同じ値を使う
 const HERO_IMG_SIZES = '(max-width: 760px) 100vw, 720px';
