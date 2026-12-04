@@ -38,6 +38,13 @@ html { scroll-behavior: smooth; }
    デザイントークン
    ========================================================================== */
 :root {
+  /* 書体（2026-11-30）: 本文・UIは端末のゴシック。配信フォントは見出し用の Zen Kaku Gothic New 700 だけ。
+     日本語の配信フォントは字の範囲ごとに百以上の分割ファイルになり、4太さを全ページで先読みしていたため
+     最初の表示（LCP）とレイアウトのずれ（CLS）を悪くしていた。配信フォントはページの読み込み後に
+     html に wf を付けてから使う（app/layout.tsx）。--font-zen は next/font が html に付ける。 */
+  --font-gothic: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+  --font-sans: var(--font-gothic);
+  --font-head: var(--font-gothic);
   --paper: #FBF5E8;
   --paper-deep: #F1E8D3;
   --paper-card: #FFFBF3;
@@ -75,6 +82,8 @@ html { scroll-behavior: smooth; }
   --shadow-ele: 0 1px 0 rgba(28,27,25,.04), 0 1px 3px rgba(28,27,25,.06);
   --shadow-high: 0 4px 12px rgba(28,27,25,.06), 0 24px 48px rgba(28,27,25,.06);
 }
+/* 読み込み後に見出しを配信フォントへ（app/layout.tsx の wf） */
+:root.wf { --font-head: var(--font-zen), var(--font-gothic); }
 
 /* ==========================================================================
    Base
@@ -84,7 +93,9 @@ html, body { margin: 0; padding: 0; }
 
 body {
   font-family: var(--font-sans), "Noto Sans JP", "Hiragino Sans", Meiryo, sans-serif;
-  font-feature-settings: "palt", "kern";
+  /* palt は外した（2026-11-30）。配信の Zen Kaku では実質効いておらず、端末のゴシック（ヒラギノ等）では
+     句読点が詰まって本文が窮屈に見えるため。 */
+  font-feature-settings: "kern";
   color: var(--ink);
   /* 2026-09 リニューアル: グラデーションは使わない。紙色のフラットな地色のみ。 */
   background-color: var(--paper);
