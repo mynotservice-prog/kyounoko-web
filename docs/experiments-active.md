@@ -843,11 +843,15 @@ URLを知っているがクロール順を待たせている状態。したが�
 - **問い**: 「店名×キッズメニュー」の語が主だったチェーン記事で、題・説明文・冒頭の節を、公式が答えない属性（公式店舗検索の全店集計・公式に記載がない設備の明示）が先に来る形にすると、作り替えない同型の記事よりクリックが戻るか。
 - **割り付け**: 候補を基準週のクリック順に並べて上から2本ずつ対にし、対の中は `sha256("K2-2026-11-25-pair" + 対番号2桁)` の先頭バイトの偶奇で処置・対照を決めた（偶数なら上位側が処置）。
 - **処置（3本・同じ日に1回だけ）**: `ohsho-kids-menu`（対01）・`kurasushi-kids-menu`（対02）・`isomaru-suisan-kodzure-koryaku`（対03）。中身は ①題（title）と metaDescription を店の設備・可否が先に来る形に ②lede と冒頭の結論の段落・結論の箇条書きの先頭に全店集計の数と「公式に記載なし」の設備を置く ③王将・くら寿司は冒頭に全店集計の節（H2）を1つ足す（2026-11-25 に公式店舗検索を全店集計）。キッズメニューの品目・値段の節と体験の節は変えない。磯丸水産は題と metaDescription だけ（本文はもともと全店集計が先に来ている・集計は 2026-09-27 のまま）。updatedAt・内部リンク（明示の `](/`）の本数は変えない。
-- **対照（3本・判定日まで編集しない）**: `rairaitei-kodzure-koryaku`（対01）・`hamasushi-kids-menu`（対02）・`matsuya-kodzure-koryaku`（対03）。事実の訂正だけは可（行ったらこの台帳の「汚染の記録」に書き、その対を主判定から外す）。
+- **対照（3本・判定日まで編集しない）**: `rairaitei-kodzure-koryaku`（対01）・`hamasushi-kids-menu`（対02）・`tenkaippin-kodzure-koryaku`（対03・2026-12-04 に `matsuya-kodzure-koryaku` から差し替え）。事実の訂正だけは可（行ったらこの台帳の「汚染の記録」に書き、その対を主判定から外す）。
 - **外した候補**: 大戸屋（#447・実験14）、`tadokoro-shoten-kodzure-koryaku`（実験12・凍結中）、`akakara-kodzure-koryaku`（実験15・凍結中）、`misdo-kodzure-koryaku`（#461・#491 が同じ記事を触る）。
-- **凍結**: 6本を `frozenSlugs` と `FROZEN_TARGET_SLUGS` に登録した。カットオフは slug ごとに 2026-11-26（`FROZEN_CUTOFF_BY_SLUG`）。既定の 9/25 を当てると、9/25 以降に公開した記事と足したルールからの既存のリンクが登録の時点で消えるため。K3・K4・K1（家族の記述の便）・A1 の対象から外す。
+- **凍結**: 6本を `frozenSlugs` と `FROZEN_TARGET_SLUGS` に登録した。カットオフは slug ごとに 2026-11-26（`FROZEN_CUTOFF_BY_SLUG`）、差し替えた対照 `tenkaippin-kodzure-koryaku` だけ 2026-12-05（差し替えの登録日の翌日）。既定の 9/25 を当てると、9/25 以降に公開した記事と足したルールからの既存のリンクが登録の時点で消えるため。K3・K4・K1（家族の記述の便）・A1 の対象から外す。
 - **交絡**: 12月のコアアップデート（開始日は未定）と比較の窓が重なる見込み。対ごとの比で読み、対照のない前後比較はしない。年末年始は両群に共通。
 - **ほかの変更案との重なり**: 6本とも、2026-11-25 時点の open な変更案（#461・#486・#487・#491 を含む）と承認台帳の未反映の行が触らない（`git diff --name-only` で確認）。
+- **対照の差し替え（2026-12-04・この変更案の追加コミット）**: 対03の対照 `matsuya-kodzure-koryaku` は、公式のおこさまメニューに合わせる事実の訂正の変更案 #540（2026-12-07 反映・社長承認 2026-12-04）が md を直すため、判定日まで編集しない条件を満たせなくなった。この変更案はまだ反映前で比較窓も始まっていないので、対を主判定から外すのではなく対照を差し替え、`matsuya-kodzure-koryaku` は凍結から外して `released` に戻した（#540 を凍結の検査が止めないように）。
+  - **選び方（選ぶ前に固定）**: 公開中のチェーン記事（slug が `-kids-menu`・`-kodzure-koryaku`）のうち、元の割り付けの除外の条件（凍結中・他の実験の処置・対照・判定待ち、open な変更案または承認台帳の未反映の行が md を触る）に加えて、#521（実験48）の `lib/next-read-pilot.ts`（head 8a39a9a2）の処置・対照・リンク先と、ほかの変更案が足す実験の一覧（#522 実験49・#523 実験50 のリンク先・#525 実験51・#526 実験52 など）に入るものを外し、残りから基準週（元の割り付けと同じ週・同じ取り方）のクリックが処置 `isomaru-suisan-kodzure-koryaku` に最も近い1本を取る。処置側（磯丸水産）は変えない。数字は社内の設計書に置く。
+  - **結果**: `tenkaippin-kodzure-koryaku`。近い順に外れたもの: `cocos-kodzure-koryaku`（#532 が md を触る・#522 の対象）、`misdo-kodzure-koryaku`（#461・#491・#526 が md を触る）、`katsuya-kodzure-koryaku`（#523 実験50 のリンク先）、`gusto-kids-menu`（#534 が md を触る）、`bamiyan-kodzure-koryaku`（凍結中・#487）、`doutor-kodzure-koryaku`（#491・#526）、`bikkuri-donkey-kodzure-koryaku`（凍結中・#525）、`cocos-kids-menu`（凍結中）。天下一品の記事の主な語は「店名×子供メニュー・キッズメニュー」で、元の母集団の型（店名×キッズメニューの語が主のチェーン記事）に入る。実験25（R1・観察のみ・比較窓 11/04〜12/01 で終了）の対5の対照で `released` にしていたものを、この実験で凍結に戻した。
+  - 2026-12-04 時点の open な変更案42本と承認台帳の未反映の行は `tenkaippin-kodzure-koryaku` の md を触らない（`git diff --name-only origin/main...<枝>` で確認。#458 の後始末の報告ファイルに関連欄の記録として名前が出るだけ）。
 
 ## 機械可読ブロック（`scripts/check-frozen.mjs` が読む正本）
 
@@ -964,7 +968,7 @@ CIの凍結ガードは、上の各節から凍結slug・凍結URLを機械的�
     "isomaru-suisan-kodzure-koryaku",
     "rairaitei-kodzure-koryaku",
     "hamasushi-kids-menu",
-    "matsuya-kodzure-koryaku"
+    "tenkaippin-kodzure-koryaku"
   ],
   "comparisonBaselines": [
     "imohori-kanto-kodzure"
@@ -979,7 +983,6 @@ CIの凍結ガードは、上の各節から凍結slug・凍結URLを機械的�
     "sushiro-kodzure-koryaku",
     "royal-host-kodzure-koryaku",
     "tenya-kids-menu",
-    "tenkaippin-kodzure-koryaku",
     "komeda-kodzure-koryaku",
     "hanamaru-udon-kodzure-koryaku",
     "mos-burger-kodzure-koryaku",
@@ -1001,6 +1004,7 @@ CIの凍結ガードは、上の各節から凍結slug・凍結URLを機械的�
     "mos-burger-kids-menu",
     "kushikatsu-tanaka-kodzure-koryaku",
     "steak-miya-kodzure-koryaku",
+    "matsuya-kodzure-koryaku",
     "flying-garden-kodzure-koryaku",
     "yamada-udon-kodzure-koryaku",
     "nakau-kids-menu",
@@ -1207,7 +1211,7 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 
 ### 実験43の処置の実施（2026-11-25・チェーン記事の作り替えの変更案）— 汚染ではなく処置そのもの
 - 処置3本（`ohsho-kids-menu`・`kurasushi-kids-menu`・`isomaru-suisan-kodzure-koryaku`）の md を、凍結登録と同じ変更案で書き換えた（実験の開始点）。`scripts/check-frozen.mjs` の [A]（凍結記事の md の変更）と、処置記事の本文から出る自動リンクの増減（[D]）に当たる。対照3本は触っていない。
-- 処置の `kurasushi-kids-menu`・`hamasushi-kids-menu`（対照）・`matsuya-kodzure-koryaku`（対照）は実験25（R1・観察のみ）で `released` にしていたものを、この実験で凍結に戻した。
+- 処置の `kurasushi-kids-menu`・`hamasushi-kids-menu`（対照）・`tenkaippin-kodzure-koryaku`（対照・2026-12-04 に差し替え）は実験25（R1・観察のみ）で `released` にしていたものを、この実験で凍結に戻した。最初に対照にした `matsuya-kodzure-koryaku` は #540（事実の訂正）と重なるため差し替え、`released` に戻した（この変更案は反映前なので、`matsuya-kodzure-koryaku` は一度も凍結されていない）。
 - 描画層（`check-frozen.mjs --force-render`・Node 24）: 全記事の描画リンク 8021→8022。増えた1本は処置 `kurasushi-kids-menu` の新しい節の「ベビーカー」から `babycar-ranking-2026` への本文キーワード自動リンク（処置の一部）。凍結面・比較基準への被リンクの増減はなし。
 
 ### #464（実験42・群の外の中央区）から R1b 対21の処置 `tokyo-station-babyroom` へのリンク1本（作業 2026-11-20・反映予定 2026-11-25・社長の再承認待ち）— 実験26（R1b）・処置群
