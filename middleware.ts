@@ -6,7 +6,7 @@ import {
   readAdminSessionCookie,
   verifyAdminSessionValue,
 } from '@/lib/admin-session';
-import { canonicalSearchQuery, canonicalTodayQuery } from '@/lib/today-query';
+import { canonicalSearchQuery, canonicalTodayQuery, sameQueryIgnoringOrder } from '@/lib/today-query';
 import { TOKYO_STATIONS } from '@/lib/tokyo-stations';
 import { KANSAI_STATIONS } from '@/lib/kansai-stations';
 import { KANAGAWA_STATIONS } from '@/lib/kanagawa-stations';
@@ -126,7 +126,8 @@ function isKnownStation(slug: string): boolean {
 
 function canonicalRedirect(req: NextRequest, canonical: string): NextResponse | null {
   const current = req.nextUrl.search.replace(/^\?/, '');
-  if (current === canonical) return null;
+  // 並び順・エンコードだけの違いでは寄せない（本番で自分自身への 308 がループした・2026-12-04）
+  if (current === canonical || sameQueryIgnoringOrder(current, canonical)) return null;
   const url = req.nextUrl.clone();
   url.search = canonical ? `?${canonical}` : '';
   const res = NextResponse.redirect(url, 308);
