@@ -120,6 +120,26 @@ export function canonicalTodayQuery(src: ParamSource, opts: TodayCanonicalOption
   return out.join('&');
 }
 
+/**
+ * 2つのクエリ文字列が「並び順とエンコードの違いを除いて」同じかどうか。
+ * middleware の 308 はこれが false のときだけ出す。
+ *
+ * 背景（2026-12-04）: #507 の反映後、本番で並び順だけが正規形と違う URL
+ * （例 /today?area=aichi&age=0-1、/search?p=2&q=…）が自分自身へ 308 を返し続けた
+ * （curl -L で同じ URL へ5回）。ローカルの NextResponse.redirect は並べ替えた Location を作るが、
+ * 本番の応答の Location は元の並び順のままだった（原因の層は未特定）。並び順だけの違いでは
+ * 寄せないことで、ループを確実に断つ。項目・値の削除を伴う寄せ（許可外の項目・値）は今までどおり 308。
+ */
+export function sameQueryIgnoringOrder(a: string, b: string): boolean {
+  const norm = (q: string) =>
+    [...new URLSearchParams(q.replace(/^\?/, '')).entries()]
+      .map(([k, v]) => `${k}\u0000${v}`)
+      .sort();
+  const x = norm(a);
+  const y = norm(b);
+  return x.length === y.length && x.every((v, i) => v === y[i]);
+}
+
 /** 正規化した /today の URL（パスのみ）。人の導線のリンクはこれで作ると 308 を挟まない。 */
 export function todayHref(src: ParamSource, opts: TodayCanonicalOptions = {}): string {
   const qs = canonicalTodayQuery(src, opts);
