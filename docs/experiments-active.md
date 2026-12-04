@@ -729,6 +729,19 @@ URLを知っているがクロール順を待たせている状態。したが�
 | 24 | `rinyuushoku-frozen-gekkabetsu` | 58→34 | `tokyo-fuwafuwa-park-20` | 56→91 | 0.36 | 0.40 | 14 | ○ |
 | 25 | `kodomo-kamareta-taisho` | 52→21 | `junior-seat-2-3sai-hikaku-15` | 52→77 | 0.27 | 0.27 | 4 | ○ |
 
+### 凍結の解除（2026-12-04 案・社長承認待ち）— 判定の済んだ実験11・17・18・19・26 の56本
+
+- **何をするか**: 機械可読ブロックの `frozenSlugs` から56本を `released` へ移し、`lib/auto-internal-links.ts` の `FROZEN_TARGET_SLUGS` を同じに揃える。記事の本文・題・日付は1文字も変えない。外した後は、56本を事実の訂正以外の改稿（題・冒頭・節の追加）の対象に戻せる。
+- **外す56本**: 実験11（11/30 D-7 で終了）2本 `dennys-kids-menu`・`royal-host-kids-menu`／実験17（11/25 合格）の処置 `sanmarc-cafe-kodzure-koryaku`／実験18（不合格・D-7 で終了）4本 `steak-gusto-kodomo-ryokin`・`steakgusto-kids-menu`・`bigboy-kids-menu`・`bigboy-kodomo-ryokin`／実験19（不合格・D-7 で終了）3本 `hanaya-yohei-kodzure-koryaku`・`washoku-sato-kodzure-koryaku`・`nakau-kodzure-koryaku`／実験26 R1b（12/04 判定 不合格）48本のうち46本。
+- **外さないもの（理由）**:
+  - `tullys-coffee-kodzure-koryaku`（実験17の対照）: 横断台帳 `KY-GROW-NEWVSRETITLE`（計画中）の「何もしない」側の対照に入っている。
+  - `rinyuushoku-frozen-gekkabetsu`（R1b 対24）: 外すと実験27の処置 `ginza-onodera-kaitensushi-kodzure`（判定 12/28）の本文に「離乳食」の自動リンクが1本新しく張られる（描画の模擬で 8067→8100 のうち 26本がこの記事への新しいリンク）。実験27の判定の後に外す。
+  - `okashi-tezukuri-oyatsu-kodomo`（R1b 対23）: 外すと「おやつ」の自動リンクが7本新しく張られる。リンク元は実験34の処置3本（`shitsunai-asobi-sapporo`・`shitsunai-asobi-hiroshima`・`shitsunai-asobi-niigata`）と、実験49（#522）の母集団の4本（`okudoor-katsushika-kodzure`・`shibuya-hikarie-christmas-kodzure`・`shitsunai-asobi-saga`・`shitsunai-asobi-sakai`。`shitsunai-asobi-saga` は実験48〔#521〕の母集団にも入る）。実験34・49 の判定の後に外す。
+  - 実験10・13（判定日 12/01・判定を読んだ記録が無い）、モーニング12本（12/20）、実験12・15・16・20・21（12/15〜17）、22・24（12/21）、23（12/14・1/11）、27（12/28）はそのまま。
+- **影響の実測（この変更案の head・Node 24）**: `check-frozen --base origin/main --force-render` で描画リンク 8067→8067・測定面に関係するもの 1291→1291（増減0）。本文の自動リンク・回遊チップ・駅リンクは全1,495本で変わらない。関連記事欄は凍結のリストを見ないので変わらない（`updatedAt` も変えていない）。実験48（#521）の「次に読む」・実験49（#522）の記事内広告は実行時に `FROZEN_TARGET_SLUGS` を見るが、どちらの割り付け表にも56本は入っていない（リンク先・処置のどちらにも無い）。
+- **重なり**: #499（実験43・12/19 反映予定）も `FROZEN_TARGET_SLUGS` の同じ行のすぐ後に6本を足すので、後に入る方で文字の衝突を直す（中身はぶつからない）。#536（実験26 の判定の記入）の上に積んだ。
+- **効果測定**: 無し（記事・描画に変化が無いので、検索の実験には当たらない）。
+
 ### 27. 廻転鮨 銀座おのでら の子連れ記事（新規1本）— 「高級店は子連れで入れない」と思われている面の試し（2026-10-30 登録・社長承認「おのでらは試しに作ってみようか、大人だけしか入れないと思っているユーザーも多いので試す価値ある」 → 同日 社長「Release both」 / **公開日 2026-10-30**（PR #402 マージ 14:40 JST・本番 Ready 14:56 JST。Vercel別名URLと kyounoko.jp で200、title・canonical 自己参照・robots index, follow・FAQPage・本文の写真3枚・サイトマップ掲載を確認。東京駅への誤った駅リンクなし。CF 6パスをパージ）／**判定日 2026-11-30（+31日）・2026-12-28（+59日）**）
 
 根拠: 公式サイト（onodera-group.com）の廻転鮨7店の店舗ページ・お知らせに、子ども向けの記載が一つもない（2026-10-30確認）。社長が 2026-10-30 にハレザ池袋店を子連れで利用し、入店でき、注文タブレットの「お子様用食器 ¥0」が出てきた（`lib/chain-reports.ts` に登録）。上位の外部ページにも子連れの情報はほぼない。一方、Googleサジェストに子連れ系の語は出ず、需要は未知（自社の表示は0・コールドスタート）。勝ち面（チェーン×キッズメニュー）の型ではなく、**一次情報（実訪問）だけで差が付く面の試し**として登録する。
@@ -871,19 +884,6 @@ URLを知っているがクロール順を待たせている状態。したが�
 - **期限のある記載**（各記事に日付つきで書いた）: 江東の豊洲公園の0〜3歳エリア（2027年6月ごろ）、杉並の荻窪児童館の休館（11/15〜12/11）、北の渋沢史料館の臨時休館（11/30〜2027-02-19）、大田のキッズな洗足池の仮移転（2027-01-12〜）、新宿の ASOBono! の料金変更（12/1〜）。期日に直す
 - **公開前の検査（2026-11-16・この PR）**: `check-fabricated-claims`・`check-internal-links`・`check-parking-claims` は新規0。`check-frozen`（描画層まで・Node 24）は通過。旧記事の「水筒・離乳食・おやつ」を消すと凍結記事（離乳食・おやつ）への自動リンクが消えて落ちたため、旧記事にあった語だけを「雨の日の持ち物」の節に戻した。`check-cross-article-facts` は main の11件から増えるが、この8本が関わるものは別の施設の階・徒歩分を1つにまとめて照合した誤検出（他の記事の古い記述2件＝木場公園・戸山公園は範囲外）
 
-
-### 凍結の解除（2026-12-04 案・社長承認待ち）— 判定の済んだ実験11・17・18・19・26 の56本
-
-- **何をするか**: 機械可読ブロックの `frozenSlugs` から56本を `released` へ移し、`lib/auto-internal-links.ts` の `FROZEN_TARGET_SLUGS` を同じに揃える。記事の本文・題・日付は1文字も変えない。外した後は、56本を事実の訂正以外の改稿（題・冒頭・節の追加）の対象に戻せる。
-- **外す56本**: 実験11（11/30 D-7 で終了）2本 `dennys-kids-menu`・`royal-host-kids-menu`／実験17（11/25 合格）の処置 `sanmarc-cafe-kodzure-koryaku`／実験18（不合格・D-7 で終了）4本 `steak-gusto-kodomo-ryokin`・`steakgusto-kids-menu`・`bigboy-kids-menu`・`bigboy-kodomo-ryokin`／実験19（不合格・D-7 で終了）3本 `hanaya-yohei-kodzure-koryaku`・`washoku-sato-kodzure-koryaku`・`nakau-kodzure-koryaku`／実験26 R1b（12/04 判定 不合格）48本のうち46本。
-- **外さないもの（理由）**:
-  - `tullys-coffee-kodzure-koryaku`（実験17の対照）: 横断台帳 `KY-GROW-NEWVSRETITLE`（計画中）の「何もしない」側の対照に入っている。
-  - `rinyuushoku-frozen-gekkabetsu`（R1b 対24）: 外すと実験27の処置 `ginza-onodera-kaitensushi-kodzure`（判定 12/28）の本文に「離乳食」の自動リンクが1本新しく張られる（描画の模擬で 8067→8100 のうち 26本がこの記事への新しいリンク）。実験27の判定の後に外す。
-  - `okashi-tezukuri-oyatsu-kodomo`（R1b 対23）: 外すと「おやつ」の自動リンクが7本新しく張られる。リンク元は実験34の処置3本（`shitsunai-asobi-sapporo`・`shitsunai-asobi-hiroshima`・`shitsunai-asobi-niigata`）と、実験49（#522）の母集団の4本（`okudoor-katsushika-kodzure`・`shibuya-hikarie-christmas-kodzure`・`shitsunai-asobi-saga`・`shitsunai-asobi-sakai`。`shitsunai-asobi-saga` は実験48〔#521〕の母集団にも入る）。実験34・49 の判定の後に外す。
-  - 実験10・13（判定日 12/01・判定を読んだ記録が無い）、モーニング12本（12/20）、実験12・15・16・20・21（12/15〜17）、22・24（12/21）、23（12/14・1/11）、27（12/28）はそのまま。
-- **影響の実測（この変更案の head・Node 24）**: `check-frozen --base origin/main --force-render` で描画リンク 8067→8067・測定面に関係するもの 1291→1291（増減0）。本文の自動リンク・回遊チップ・駅リンクは全1,495本で変わらない。関連記事欄は凍結のリストを見ないので変わらない（`updatedAt` も変えていない）。実験48（#521）の「次に読む」・実験49（#522）の記事内広告は実行時に `FROZEN_TARGET_SLUGS` を見るが、どちらの割り付け表にも56本は入っていない（リンク先・処置のどちらにも無い）。
-- **重なり**: #499（実験43・12/19 反映予定）も `FROZEN_TARGET_SLUGS` の同じ行のすぐ後に6本を足すので、後に入る方で文字の衝突を直す（中身はぶつからない）。#536（実験26 の判定の記入）の上に積んだ。
-- **効果測定**: 無し（記事・描画に変化が無いので、検索の実験には当たらない）。
 
 ## 機械可読ブロック（`scripts/check-frozen.mjs` が読む正本）
 
