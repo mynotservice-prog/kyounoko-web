@@ -1226,6 +1226,11 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - **描画層の変化（check-frozen）**: 設備表の「絵本」「おやつ」の語を外したため、本文キーワード自動リンク2本（`ikea-smaland` → `ehon-yomikikase-kotsu`、`ikea-smaland` → `okashi-tezukuri-oyatsu-kodomo`）が消える。`okashi-tezukuri-oyatsu-kodomo` は R1b 対23の処置で判定済み、`ehon-yomikikase-kotsu` はほかの進行中の実験に登録なし。
 - **判定での扱い**: なし（判定済み）。
 
+### 定期便 #506（12/04 マージ）の公開で R1b の6本の関連記事欄が1本ずつ入れ替わった（確認 2026-12-04・Vercel デプロイURL）— 実験26（R1b）
+- **何が**: 新記事4本の公開後、関連記事欄（section.av3-related）に新記事が入った。`tokyo-station-babyroom`・`haneda-t1-babyroom` ← `nagoya-station-babyroom`／`takanawa-gateway-kodzure-lunch`・`tokyo-kichijoji-kodzure-lunch`・`tokyo-station-kodzure-lunch` ← `kahaku-ueno-kodzure-lunch`／`haneda-rinyushoku-milk` ← `tetsudo-hakubutsukan-kodzure-lunch`。#506 の本文の予測どおり。
+- **判定での扱い**: R1b の比較窓（11/02〜11/29）の後の反映なので、判定には重ならない。延長して読む場合は 12/04 以降を交絡として併記する。
+- 凍結リスト（機械可読ブロック）の他の面と 137本には、新記事4本の入り込みは見つからなかった（取得できた面のみ・関連欄の無い短いslug 9件は対象外）。
+
 ### #464（実験42・群の外の中央区）から R1b 対21の処置 `tokyo-station-babyroom` へのリンク1本（作業 2026-11-20・反映予定 2026-11-25・社長の再承認待ち）— 実験26（R1b）・処置群
 - **何を**: `shitsunai-asobi-chuo-tokyo` の関連の一覧に「[東京駅の授乳室](/article/tokyo-station-babyroom)」を足す（#464 の承認時の中身のまま）。`tokyo-station-babyroom` 自体は変えない。
 - **どの実験の・どの群に**: 実験26（R1b・判定 2026-12-02・比較窓 11/02〜11/29）の対21の処置。
