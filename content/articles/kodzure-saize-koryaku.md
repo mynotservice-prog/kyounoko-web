@@ -7,7 +7,7 @@ metaDescription: >-
 category: today-doko
 categoryName: 今日どこ行く
 publishedAt: '2026-05-04'
-updatedAt: '2026-10-02'
+updatedAt: '2026-10-29'
 lede: >-
   「子連れで困ったらサイゼ」と言われる理由を完全攻略。**ミラノ風ドリア300円と取り分け鉄板**をフル活用すれば、家族3人2,000円以下でしっかり食べられるイタリアンファミレス。0-6歳の子連れがサイゼリヤを最大限使い倒す全知識を保存版でまとめました。
 quickInfo:

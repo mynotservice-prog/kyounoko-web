@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-doko
 categoryName: 今日どこ行く？
 publishedAt: '2026-07-31T00:00:00.000Z'
-updatedAt: '2026-07-31'
+updatedAt: '2026-10-24'
 hero: /img/scenes/gaishoku-baby-03.webp
 area: all
 quickInfo:

@@ -5,7 +5,7 @@ metaDescription: 猛暑日でも子どもと安心して遊べる、全国の屋
 category: today-doko
 categoryName: 今日どこ行く？
 publishedAt: '2026-06-26'
-updatedAt: '2026-07-03'
+updatedAt: '2026-10-07'
 hero: /photos/article-indoor-cool-kodzure-2026natsu.webp
 photoProviders:
   - 花巻おもちゃ美術館

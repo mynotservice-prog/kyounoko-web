@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-09-01'
-updatedAt: '2026-09-01'
+updatedAt: '2026-11-20'
 hero: /img/scenes/meal-32.webp
 heroAlt: 百貨店のレストランフロアで、ベビーチェアに座った子どもと食事をしている家族の様子（イラスト）
 area: tokyo

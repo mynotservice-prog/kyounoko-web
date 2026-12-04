@@ -6,7 +6,7 @@ metaDescription: >-
 category: narai
 categoryName: 習いごと
 publishedAt: '2026-05-29T00:00:00.000Z'
-updatedAt: '2026-06-06'
+updatedAt: '2026-08-23'
 hero: /img/scenes/lesson-03.webp
 area: all
 quickInfo:

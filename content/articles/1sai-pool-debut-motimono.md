@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-nani
 categoryName: 今日何する？
 publishedAt: '2026-05-05'
-updatedAt: '2026-06-03'
+updatedAt: '2026-08-19'
 hero: /img/scenes/pool-water-06.webp
 quickInfo:
   ageRanges:

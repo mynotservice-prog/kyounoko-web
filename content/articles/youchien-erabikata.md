@@ -5,7 +5,7 @@ metaDescription: 幼稚園の選び方を完全ガイド。公立・私立・国
 category: today-mawasu
 categoryName: 今日どう回す？
 publishedAt: '2026-05-29T00:00:00.000Z'
-updatedAt: '2026-06-06'
+updatedAt: '2026-08-23'
 hero: /img/scenes/lesson-07.webp
 area: all
 quickInfo:

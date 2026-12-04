@@ -5,7 +5,7 @@ metaDescription: 1歳・2歳に市販のおせちを用意するときに商品�
 category: today-doko
 categoryName: 今日どこ行く
 publishedAt: '2026-05-18'
-updatedAt: '2026-06-03'
+updatedAt: '2026-11-05'
 hero: /img/scenes/meal-09.webp
 quickInfo:
   ageRanges:

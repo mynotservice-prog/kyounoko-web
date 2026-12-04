@@ -7,7 +7,7 @@ metaDescription: >-
 category: today-doko
 categoryName: 今日どこ行く？
 publishedAt: '2026-07-31'
-updatedAt: '2026-09-04'
+updatedAt: '2026-11-17'
 hero: /photos/article-torikizoku-kids-menu-hero.webp
 heroAlt: 鳥貴族の席のタッチパネルの「お子様プレート」の画面。トリキのお子様プレートA（唐揚げ・赤ウインナー・ポテト・ライス・ふりかけ）とB（焼鳥（ムネたれ）・赤ウインナー・ポテト・ライス・ふりかけ）が並び、上の段のタブに「お子様プレート」がある
 heroCredit: 写真：編集部撮影（鳥貴族の店内のタッチパネル・2026年11月）

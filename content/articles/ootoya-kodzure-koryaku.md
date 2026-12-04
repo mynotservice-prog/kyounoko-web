@@ -5,7 +5,7 @@ metaDescription: 大戸屋のお子様メニューは4品（お子様うどん�
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-05-14'
-updatedAt: '2026-10-01'
+updatedAt: '2026-10-24'
 hero: /img/scenes/teishoku-01.webp
 area: tokyo
 quickInfo:

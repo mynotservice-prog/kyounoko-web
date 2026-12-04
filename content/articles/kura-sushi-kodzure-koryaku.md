@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-05-14'
-updatedAt: '2026-08-24'
+updatedAt: '2026-10-24'
 hero: "https://nwzch5rk8bhdnraw.public.blob.vercel-storage.com/articles/kura-sushi-kodzure-koryaku-mrn39os3.jpg"
 area: tokyo
 quickInfo:

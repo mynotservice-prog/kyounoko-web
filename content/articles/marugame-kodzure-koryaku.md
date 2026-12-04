@@ -5,7 +5,7 @@ metaDescription: 丸亀製麺は子連れで使える？子供椅子・離乳食
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-05-14'
-updatedAt: '2026-10-01'
+updatedAt: '2026-10-24'
 hero: /photos/article-marugame-kodzure-koryaku-hero.webp
 heroAlt: 丸亀製麺の注文口の上に並ぶメニュー。釜揚げうどん並390円、かけうどん並440円・小340円、お子さま まんぷくセット290円などの価格が書かれている
 heroCredit: 写真：編集部撮影（丸亀製麺の店頭メニュー）

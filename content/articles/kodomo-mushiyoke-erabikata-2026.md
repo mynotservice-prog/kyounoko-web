@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-mawasu
 categoryName: 今日どう回す？
 publishedAt: '2026-05-05'
-updatedAt: '2026-06-03'
+updatedAt: '2026-08-19'
 hero: /img/scenes/park-11.webp
 quickInfo:
   ageRanges:

@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-08-28'
-updatedAt: '2026-08-28'
+updatedAt: '2026-10-24'
 hero: /img/scenes/meal-23.webp
 heroAlt: 街なかのレストランで子どもと食事をする家族の様子（イラスト）
 area: tokyo

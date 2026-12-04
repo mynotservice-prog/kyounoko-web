@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-doko
 categoryName: 今日どこ行く？
 publishedAt: '2026-05-08'
-updatedAt: '2026-09-05'
+updatedAt: '2026-10-23'
 hero: /img/scenes/home-play-08.webp
 area: tokyo
 quickInfo:

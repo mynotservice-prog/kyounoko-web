@@ -5,7 +5,7 @@ metaDescription: 夏休みは図鑑で見た「本物」に会いに行くチャ
 category: today-doko
 categoryName: 今日どこ行く？
 publishedAt: '2026-07-02'
-updatedAt: '2026-07-03'
+updatedAt: '2026-10-23'
 hero: /photos/article-hakubutsukan-jiyukenkyu-2026natsu.webp
 photoProviders:
   - 東京国立博物館

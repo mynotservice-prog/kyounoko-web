@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-doko
 categoryName: 今日どこ行く
 publishedAt: '2026-05-18'
-updatedAt: '2026-09-25'
+updatedAt: '2026-11-06'
 verifiedAt: '2026-11-06'
 hero: /img/scenes/meal-29.webp
 quickInfo:

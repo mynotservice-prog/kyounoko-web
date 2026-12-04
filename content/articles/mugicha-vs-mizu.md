@@ -5,7 +5,7 @@ metaDescription: 麦茶と水を6項目で比較。カフェイン・ミネラ�
 category: today-taberu
 categoryName: 今日たべる
 publishedAt: '2026-05-29T00:00:00.000Z'
-updatedAt: '2026-06-06'
+updatedAt: '2026-08-23'
 hero: /img/scenes/baby-food-03.webp
 area: all
 quickInfo:

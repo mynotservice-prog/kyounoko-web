@@ -7,7 +7,7 @@ metaDescription: >-
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-08-30T00:00:00.000Z'
-updatedAt: '2026-08-30'
+updatedAt: '2026-11-20'
 verifiedAt: '2026-08-30'
 hero: /hero/tsukimi-mos.webp
 area: all
