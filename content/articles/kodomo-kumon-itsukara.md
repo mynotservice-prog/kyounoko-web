@@ -6,7 +6,7 @@ metaDescription: >-
 category: narai
 categoryName: 習い事と学び
 publishedAt: 2026-05-28T00:00:00.000Z
-updatedAt: '2026-09-04'
+updatedAt: '2026-09-05'
 hero: /img/scenes/print-gakushu-01.webp
 area: all
 quickInfo:

@@ -7,7 +7,7 @@ metaDescription: >-
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-04-20'
-updatedAt: '2026-09-04'
+updatedAt: '2026-09-05'
 hero: /img/scenes/meal-27.webp
 lede: >-
   池袋駅はサンシャインシティ・西武・東武・ルミネ・Esolaと**大型館が多く子連れ動線が強い**エリア。公式サイトで飲食フロアと授乳室の階を確認した9か所をまとめました。

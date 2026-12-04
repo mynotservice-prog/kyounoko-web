@@ -5,7 +5,7 @@ metaDescription: 丸亀製麺は離乳食持ち込み可？温めお願いはで
 category: today-doko
 categoryName: 今日どこ行く？
 publishedAt: '2026-05-29T00:00:00.000Z'
-updatedAt: '2026-09-04'
+updatedAt: '2026-10-24'
 hero: /img/scenes/gaishoku-baby-01.webp
 area: all
 quickInfo:

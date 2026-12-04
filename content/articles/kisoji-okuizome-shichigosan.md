@@ -7,7 +7,7 @@ metaDescription: >-
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-09-13T00:00:00.000Z'
-updatedAt: '2026-09-13'
+updatedAt: '2026-10-29'
 verifiedAt: '2026-10-18'
 hero: /img/scenes/meal-24.webp
 heroAlt: 木曽路の個室で、家族がお食い初め膳を囲んで赤ちゃんの節目を祝っている様子（イラスト）

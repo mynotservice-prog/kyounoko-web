@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-05-22'
-updatedAt: '2026-07-22'
+updatedAt: '2026-10-24'
 hero: /img/scenes/chuka-01.webp
 heroAlt: 幸楽苑のボックス席で、家族が子ども用に中華そばの麺を短く切って取り分けている様子（イラスト）
 area: all

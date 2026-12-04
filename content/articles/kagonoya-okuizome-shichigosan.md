@@ -7,7 +7,7 @@ metaDescription: >-
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-09-13T00:00:00.000Z'
-updatedAt: '2026-09-13'
+updatedAt: '2026-10-29'
 hero: /img/scenes/meal-12.webp
 heroAlt: 座敷の個室で、家族がお祝い膳を囲んで子どもの節目を祝っている様子（イラスト）
 area: all

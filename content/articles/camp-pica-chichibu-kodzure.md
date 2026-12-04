@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-doko
 categoryName: 今日どこ行く？
 publishedAt: '2026-08-23T00:00:00.000Z'
-updatedAt: '2026-08-23'
+updatedAt: '2026-11-20'
 hero: /img/scenes/camp-01.webp
 area: saitama
 quickInfo:

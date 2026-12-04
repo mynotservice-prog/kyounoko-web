@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-06-07'
-updatedAt: '2026-06-08'
+updatedAt: '2026-07-27'
 hero: /img/scenes/baby-food-05.webp
 area: all
 quickInfo:

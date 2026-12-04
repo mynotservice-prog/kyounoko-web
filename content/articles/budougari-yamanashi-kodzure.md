@@ -7,7 +7,7 @@ metaDescription: >-
 category: today-doko
 categoryName: 今日どこ行く？
 publishedAt: '2026-09-19T00:00:00.000Z'
-updatedAt: '2026-09-19'
+updatedAt: '2026-11-20'
 hero: /img/scenes/park-01.webp
 area: yamanashi
 quickInfo:

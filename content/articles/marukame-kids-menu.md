@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-doko
 categoryName: 今日どこ行く？
 publishedAt: '2026-06-18T00:00:00.000Z'
-updatedAt: '2026-10-01'
+updatedAt: '2026-10-23'
 hero: /photos/article-marukame-kids-menu-hero.webp
 heroAlt: 丸亀製麺のお子さま まんぷくセットの小うどん（かけ）。わかめ・かまぼこ・玉子焼きがのっている
 heroCredit: 写真：編集部撮影（丸亀製麺 お子さま まんぷくセット）

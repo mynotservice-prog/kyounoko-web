@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-mawasu
 categoryName: 今日どう回す？
 publishedAt: '2026-05-29T00:00:00.000Z'
-updatedAt: '2026-07-15'
+updatedAt: '2026-07-16'
 hero: /img/scenes/meal-19.webp
 area: all
 quickInfo:

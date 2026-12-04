@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-taberu
 categoryName: 今日たべる
 publishedAt: '2026-05-29T00:00:00.000Z'
-updatedAt: '2026-05-30'
+updatedAt: '2026-08-23'
 hero: /img/scenes/meal-06.webp
 area: all
 quickInfo:

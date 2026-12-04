@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-nani
 categoryName: 今日なにする
 publishedAt: '2026-05-29T00:00:00.000Z'
-updatedAt: '2026-05-30'
+updatedAt: '2026-08-23'
 hero: /img/scenes/book-04.webp
 area: all
 quickInfo:

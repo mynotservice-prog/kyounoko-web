@@ -5,7 +5,7 @@ metaDescription: 子供にチョコレートは何歳から？月齢別の量、
 category: today-mawasu
 categoryName: 今日どう回す？
 publishedAt: 2026-05-28T00:00:00.000Z
-updatedAt: '2026-09-04'
+updatedAt: '2026-09-05'
 hero: /img/scenes/meal-13.webp
 area: all
 quickInfo:

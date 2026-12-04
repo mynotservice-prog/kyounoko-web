@@ -7,7 +7,7 @@ metaDescription: >-
 category: today-doko
 categoryName: 今日どこ行く？
 publishedAt: '2026-06-17'
-updatedAt: '2026-09-04'
+updatedAt: '2026-10-24'
 hero: /img/scenes/famires-02.webp
 area: all
 quickInfo:

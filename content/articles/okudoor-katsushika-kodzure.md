@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-doko
 categoryName: 今日どこ行く？
 publishedAt: '2026-11-25'
-updatedAt: '2026-11-25'
+updatedAt: '2026-11-29'
 hero: /photos/article-okudoor-exterior.webp
 heroAlt: 葛飾区奥戸のオクドBASE。2階にOkuDoorが入る建物の外観
 photoProviders:
