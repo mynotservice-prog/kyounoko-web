@@ -1176,6 +1176,7 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 
 - **処置（10本・対照なし）**: `aiya-okuizome-shichigosan`・`ajino-mingei-okuizome-shichigosan`・`ganko-okuizome-shichigosan`・`kagonoya-okuizome-shichigosan`・`kisoji-okuizome-shichigosan`・`kitaohji-okuizome`・`kora-honten-okuizome-shichigosan`・`shoya-okuizome-shichigosan`・`tonden-okuizome-shichigosan`・`umenohana-okuizome-shichigosan`
 - **外した面と理由**: `bandotaro-okuizome-shichigosan`（実験32の処置）・`sagami-okuizome-shichigosan`（実験32の対照）・行事の記事9本（実験40の処置）・`bandotaro-kodzure-koryaku`（実験25の処置・お祝いの専用面でない）・noindex の記事
+- **実験49との重なり（2026-12-05 追記）**: 実験49（記事中の広告枠・12/05 反映）の割り付けに10本のうち9本が入った（処置 `kagonoya-okuizome-shichigosan`・`kora-honten-okuizome-shichigosan`／対照 `aiya-okuizome-shichigosan`・`ajino-mingei-okuizome-shichigosan`・`ganko-okuizome-shichigosan`・`kisoji-okuizome-shichigosan`・`shoya-okuizome-shichigosan`・`tonden-okuizome-shichigosan`・`umenohana-okuizome-shichigosan`）。この枠は処置の記事では広告枠より先に本文を分けて広告枠を消し、対照の記事では「何も足さない」群を変えるので、`app/article/[slug]/page.tsx` で実験49の処置・対照の記事には出さない守りを入れた。守りのまま出すと枠が出るのは `kitaohji-okuizome` の1本だけ。10本で試すのは実験49の判定（2027-01-02 前後）の後
 - **計測**: GA4（533628127）のイベント `affiliate_click` のうち `placement` が `article-body-celebration-home` のもの（`item_id` は `celebration-home-oiwaizen-ranran`）。分母は処置10本の自然検索のセッション。窓は反映日の翌日から
 - **合否線は社内の資料で反映前に固定済み**（ここには書かない）
 - **凍結**: 反映日から判定日まで、10本の枠（商品・文言・位置）と題・説明文を変えない（事実訂正は可・記録する）。機械可読ブロック（`frozenSlugs`）には入れない（実験32・40 と同じ扱い。自動内部リンクの出方を動かさないため）

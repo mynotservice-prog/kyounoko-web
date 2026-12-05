@@ -56,6 +56,7 @@ import { AdSlot } from '@/components/ads/AdSlot';
 import { InArticleAd } from '@/components/ads/InArticleAd';
 import { Exp49Cls } from '@/components/ads/Exp49Cls';
 import { exp49Group, isInArticleAdTarget, splitBodyForInArticleAd } from '@/lib/inarticle-ad';
+import { INARTICLE_AD_CONTROL, INARTICLE_AD_TREATED } from '@/lib/inarticle-ad-pilot';
 import { getTagsForArticle } from '@/lib/tags';
 import { FavoriteButton } from '@/components/ui/FavoriteButton';
 import { TriedButton } from '@/components/ui/TriedButton';
@@ -83,6 +84,10 @@ import { getArticlePr } from '@/lib/pr-placements';
 import { PrCard } from '@/components/pr/PrCard';
 import { getCelebrationHomeOffer } from '@/lib/celebration-home-offer';
 import { optimizedImgAttrs } from '@/lib/img-optimize';
+
+// 実験49 の処置・対照の記事（ユニットの ID の有無・凍結に関係なく、割り付けの表そのもので判定する）。
+const EXP49_SLUGS = new Set<string>([...INARTICLE_AD_TREATED, ...INARTICLE_AD_CONTROL]);
+const isInExp49 = (slug: string): boolean => EXP49_SLUGS.has(slug);
 
 // 記事ヒーロー（.container-article 最大760px・左右余白込み）の表示幅。先読みと <img> で同じ値を使う
 const HERO_IMG_SIZES = '(max-width: 760px) 100vw, 720px';
@@ -883,8 +888,10 @@ function FileArticleView({ article }: { article: FileArticle }) {
   // お祝いの面（lib/celebration-home-offer.ts の明示の一覧）: 料金の節（「早見表」の H2）の直後に
   // 「自宅でお祝いする場合」のアフィリを1枠。おうち遊び・有償PR枠と重ねない。noindex・タイアップには出さない。
   // 見出しが見つからない記事には出さない（本文末尾へは回さない）。
+  // 実験49（記事中の広告枠・2026-12-05〜）の処置・対照の記事にも出さない。処置の記事では広告枠を押しのけ、
+  // 対照の記事では「何も足さない」群を変えてしまうため（実験49の判定が終わるまでの守り）。
   const celebrationHome =
-    homePlaySplit || prSplit || article.noindex || isTieupArticle(article.slug)
+    homePlaySplit || prSplit || article.noindex || isTieupArticle(article.slug) || isInExp49(article.slug)
       ? null
       : getCelebrationHomeOffer(article.slug);
   const celebrationSplit = celebrationHome
