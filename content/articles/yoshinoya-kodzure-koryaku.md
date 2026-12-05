@@ -224,6 +224,8 @@ legacyHero: /hero-ai/sukiya-kodzure-koryaku.webp
 
 ボックス席やベビーカーで席まで入れるかは3社とも公式に記載がない（2026年10月24日確認）ため、気になるときは店舗へ確認を。 **吉野家の牛皿＋つゆぬき** は取り分けの自由度が高く、慣れてくると使い勝手の良さが分かります。
 
+すき家を子連れで使うときの全体のポイントは、[すき家は子連れOK？ベビーカー・牛丼ミニ・離乳食・ボックス席](/article/sukiya-kodzure-koryaku)にまとめています。
+
 ## 関連記事
 
 - [外食先に授乳室はある？子連れで授乳する方法](/article/kodzure-gaishoku-junyushitsu-guide)
