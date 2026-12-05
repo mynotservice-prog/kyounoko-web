@@ -81,6 +81,10 @@ import { KkFooter } from '@/components/kk/KkFooter';
 import { KkFacilityInquiryLink } from '@/components/kk/KkFacilityInquiryLink';
 import { getArticlePr } from '@/lib/pr-placements';
 import { PrCard } from '@/components/pr/PrCard';
+import { optimizedImgAttrs } from '@/lib/img-optimize';
+
+// 記事ヒーロー（.container-article 最大760px・左右余白込み）の表示幅。先読みと <img> で同じ値を使う
+const HERO_IMG_SIZES = '(max-width: 760px) 100vw, 720px';
 
 /**
  * 本文HTML内の <table> を横スクロール用ラッパで包む（2026-09 リニューアル）。
@@ -1070,10 +1074,21 @@ function FileArticleView({ article }: { article: FileArticle }) {
 
   return (
     <>
-      {/* LCP 改善: hero 画像を最優先で先読み（CSS background のため Next.js Image priority が効かない） */}
-      {article.hero && (
-        <link rel="preload" as="image" href={article.hero} fetchPriority="high" />
-      )}
+      {/* LCP 改善: hero 画像を最優先で先読み。下の <img> と同じ候補（Blob 画像は /_next/image の srcset・sizes）を読む。
+          2026-11-30 まで href に Blob の原寸（約1MB）を直接入れていて、<img> を縮小版にしても原寸を取りに行っていた。 */}
+      {article.hero && (() => {
+        const hero = optimizedImgAttrs(article.hero, HERO_IMG_SIZES);
+        return (
+          <link
+            rel="preload"
+            as="image"
+            href={hero.src}
+            imageSrcSet={hero.srcSet}
+            imageSizes={hero.sizes}
+            fetchPriority="high"
+          />
+        );
+      })()}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdArticle) }}
@@ -1221,14 +1236,23 @@ function FileArticleView({ article }: { article: FileArticle }) {
               );
             })()}
 
-            {/* Article hero image（角丸・16:9。src は従来どおり CSS background） */}
+            {/* Article hero image（角丸・16:9）。
+                2026-11-30: CSS 背景から <img> に変更（LCP 対策）。背景画像は CSS を読むまでブラウザが見つけられず、
+                Blob の原寸（記事によって約1MBの JPEG）がそのまま届いていた。<img fetchpriority="high"> で早く見つけさせ、
+                Blob 画像は optimizedImgAttrs で /_next/image（表示幅に縮小＋AVIF/WebP）を通す。/public の画像は既に軽い webp なのでそのまま。
+                切り抜きは従来の background-size: cover / center と同じ（object-fit: cover）。 */}
             {article.hero && (
               <div className="article-hero av3-hero">
-                <div
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  {...optimizedImgAttrs(article.hero, HERO_IMG_SIZES)}
                   className="av3-hero-img"
-                  style={{ backgroundImage: `url(${article.hero})` }}
-                  role="img"
-                  aria-label={article.title}
+                  alt={article.title}
+                  width={1600}
+                  height={900}
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="async"
                 />
                 {/* 提供写真のクレジット（編集方針 5-5: 提供を受けた写真には提供元名を明記） */}
                 {article.heroCredit && <p className="av3-hero-credit">{article.heroCredit}</p>}

@@ -88,13 +88,15 @@
 /* hero は写真。角丸は軽く（6px）だけ。 */
 .article-v3 .av3-hero { margin: 0 0 20px; }
 .article-v3 .av3-hero-img {
+  /* <img>（2026-11-30 まで CSS 背景）。切り抜きは従来の cover / center と同じ */
+  display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
   border-radius: var(--kk-r-img);
   background-color: var(--kk-paper-deep);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
 }
 .article-v3 .av3-hero-credit {
   margin: 7px 0 0;
