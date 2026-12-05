@@ -38,7 +38,8 @@ type Props = {
 };
 
 export async function generateStaticParams() {
-  return TOKYO_LINES.map((l) => ({ slug: l.slug }));
+  // 掲載駅が0の路線（例 日暮里・舎人ライナー）は「全0駅」の空ページになるので作らない（2026-12-04）
+  return TOKYO_LINES.filter((l) => getStationsOnLine(l).length > 0).map((l) => ({ slug: l.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -61,6 +62,7 @@ export default async function LinePage({ params }: Props) {
   if (!line) notFound();
 
   const stations = getStationsOnLine(line);
+  if (stations.length === 0) notFound();
 
   // ターミナル駅・主要駅・一般駅でグループ
   const terminal = stations.filter((s) => s.scale === 'terminal');
@@ -391,7 +393,7 @@ export default async function LinePage({ params }: Props) {
               他の路線も見る
             </h2>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              {TOKYO_LINES.filter((l) => l.slug !== line.slug).slice(0, 12).map((l) => (
+              {TOKYO_LINES.filter((l) => l.slug !== line.slug && getStationsOnLine(l).length > 0).slice(0, 12).map((l) => (
                 <Link key={l.slug} href={`/station/line/${l.slug}`} className="chip" style={{
                   borderLeft: `3px solid ${l.color}`,
                   paddingLeft: 10,

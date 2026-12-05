@@ -83,6 +83,7 @@ export default async function RecipesIndexPage() {
     inLanguage: 'ja',
     hasPart: recipes.slice(0, 50).map((r) => ({
       '@type': 'Article',
+      headline: r.title,
       name: r.title,
       url: `https://kyounoko.jp/article/${r.slug}`,
     })),
