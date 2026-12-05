@@ -30,8 +30,8 @@ export const metadata: Metadata = {
    =========================================================== */
 
 /** このページの文面の最終更新日（媒体データの更新日 SITE_FACTS.updatedAtLabel とは別に持つ） */
-const PAGE_UPDATED_LABEL = '2026年11月14日';
-const PAGE_UPDATED_ISO = '2026-11-14';
+const PAGE_UPDATED_LABEL = '2026年12月17日';
+const PAGE_UPDATED_ISO = '2026-12-17';
 
 const CARD: React.CSSProperties = {
   background: 'var(--paper-card)',
@@ -248,6 +248,10 @@ export default function AboutPage() {
                 監修者を抱える編集部ではなく、<strong>1人で運営している個人メディア</strong>です。
               </li>
               <li>記事の最終責任は運営者ながみー本人にあります。</li>
+              <li>
+                記事の文章の作成・書き直しと、画像の多く（イメージ画像）の作成に<strong>生成AIを使っています</strong>。
+                何に使い、どこを公式情報や訪問の記録で確かめているかは <Link href="/editorial-policy#ai">編集方針</Link> の「生成AIの使い方」に書いています。
+              </li>
               <li>
                 専門家による継続的な監修体制は<strong>まだ持っていません</strong>。
                 医療・健康・お金に関わる領域は、後述の方針に沿って踏み込まない形で扱っています（
