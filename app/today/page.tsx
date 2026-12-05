@@ -2,6 +2,7 @@ import '@/app/styles/today-v3.css';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { V2Frame } from '@/components/v2/V2Frame';
+import { altForImage } from '@/lib/image-provenance';
 import {
   getTodayAnswer,
   getRelatedArticlesForQuery,
@@ -321,7 +322,7 @@ function AnswerCard({ answer, featured = false }: { answer: TodayAnswerResult; f
         {answer.hero && (
           <img
             {...optimizedImgAttrs(answer.hero)}
-            alt={answer.title}
+            alt={altForImage(answer.hero, answer.title)}
             loading="lazy"
             decoding="async"
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
