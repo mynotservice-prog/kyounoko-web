@@ -22,7 +22,7 @@ import { KANSAI_STATIONS } from '@/lib/kansai-stations';
 import { KANAGAWA_STATIONS } from '@/lib/kanagawa-stations';
 import { SAICHI_STATIONS } from '@/lib/saitama-chiba-stations';
 import { REGIONAL_STATIONS } from '@/lib/regional-stations';
-import { TOKYO_LINES } from '@/lib/tokyo-lines';
+import { TOKYO_LINES, getStationsOnLine } from '@/lib/tokyo-lines';
 import { getStationWithChains, STATION_CHAIN_DATA_UPDATED } from '@/lib/station-restaurants';
 import { getCoverageGeneratedAt } from '@/lib/chain-coverage';
 import { getRinyushokuSurveyGeneratedAt } from '@/lib/rinyushoku-survey';
@@ -321,7 +321,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: 'weekly' as const,
     priority: 0.6,
   }];
-  const linePages: MetadataRoute.Sitemap = TOKYO_LINES.map((l) => ({
+  // 掲載駅が0の路線は page.tsx が 404 を返すので載せない（2026-12-04）
+  const linePages: MetadataRoute.Sitemap = TOKYO_LINES.filter((l) => getStationsOnLine(l).length > 0).map((l) => ({
     url: `${BASE}/station/line/${l.slug}`,
     lastModified: STATION_LASTMOD,
     changeFrequency: 'monthly' as const,
