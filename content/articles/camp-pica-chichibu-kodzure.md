@@ -80,7 +80,7 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://www.pica-resort.jp/chichibu/（2026年8月23日確認）
+- 公式サイト: <https://www.pica-resort.jp/chichibu/>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://www.pica-resort.jp/chichibu/faq/index.html
   - https://www.pica-resort.jp/chichibu/access.html

@@ -84,7 +84,7 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://www.rising-field.com/rfk-main（2026年8月23日確認）
+- 公式サイト: <https://www.rising-field.com/rfk-main>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://www.rising-field.com/rfk-main
   - https://www.rising-field.com/rfk-price

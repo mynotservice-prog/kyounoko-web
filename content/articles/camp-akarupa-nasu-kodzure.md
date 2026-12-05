@@ -93,7 +93,7 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://akarupa.com/（2026年8月23日確認）
+- 公式サイト: <https://akarupa.com/>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://akarupa.com/plan/fee/
   - https://akarupa.com/plan/info/
