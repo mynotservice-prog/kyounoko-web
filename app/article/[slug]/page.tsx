@@ -41,6 +41,8 @@ import { ChainFacilitiesBox } from '@/components/article/ChainFacilitiesBox';
 import { HomePlayCards } from '@/components/article/HomePlayCards';
 import { getHomePlays } from '@/lib/home-play';
 import { ChainComparisonTable } from '@/components/article/ChainComparisonTable';
+import { ParentEasePanel } from '@/components/article/ParentEasePanel';
+import { getParentEaseForArticle } from '@/lib/parent-ease';
 import {
   getRestaurantReservationOffer,
   getCoopOffer,
@@ -1372,6 +1374,12 @@ function FileArticleView({ article }: { article: FileArticle }) {
 
           {/* 比較ハブ記事: チェーン別早見表(DB駆動)。frontmatter chainComparison 指定時のみ */}
           {comparisonKey && <ChainComparisonTable focus={comparisonKey} />}
+
+          {/* 親のラクさ早見表（lib/parent-ease.ts に載せた施設の記事だけ。公式で確かめた6項目＋行ってみた記録） */}
+          {(() => {
+            const ease = getParentEaseForArticle(article.slug);
+            return ease ? <ParentEasePanel entry={ease} /> : null;
+          })()}
 
           {/* ランキング・比較記事には景表法対応の評価基準開示。
               frontmatter の hideRankingDisclosure: true を付けた記事だけ出さない（順位を外した記事用。既定は出す） */}
