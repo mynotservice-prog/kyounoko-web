@@ -47,7 +47,7 @@ export const PARENT_EASE_ITEM_LABELS: Array<{ key: 'rest' | 'stroller' | 'arriva
   { key: 'arrival', label: '着いてから入口まで' },
   { key: 'food', label: '食べる' },
   { key: 'crowd', label: '混む時間と避け方' },
-  { key: 'age', label: '何歳から楽しめるか' },
+  { key: 'age', label: '年齢と料金' },
 ];
 
 const SHOWA = 'https://www.showakinen-koen.jp';
@@ -71,7 +71,7 @@ export const PARENT_EASE: ParentEaseEntry[] = [
     },
     stroller: {
       status: 'confirmed',
-      text: '各ゲートで無料で貸し出し（当日先着順・借りた場所へ返す）。対象年齢は公式に記載がありません。パークトレインにはベビーカーを折りたたんで乗ります。',
+      text: '立川ゲート12台・西立川ゲート15台・砂川ゲート8台を無料で貸し出し（当日先着順・借りた場所へ返す）。貸し出しの対象年齢は、公式の「お子様をお連れの方へ」「よくある質問」に記載がありません。パークトレインにはベビーカーを折りたたんで乗ります。',
       sources: [
         { url: `${SHOWA}/child/`, label: '公式「お子様をお連れの方へ」' },
         { url: `${SHOWA}/park-information/price/`, label: '公式「各種料金」' },
@@ -84,7 +84,7 @@ export const PARENT_EASE: ParentEaseEntry[] = [
     },
     food: {
       status: 'confirmed',
-      text: 'お弁当は自由に持ち込めます（レストラン・カフェへの持ち込みは不可）。たき火やガスコンロなどの火気は禁止。テントは2m以内のドーム型だけ使えます。',
+      text: 'お弁当は自由に持ち込めます（レストラン・カフェへの持ち込みは不可）。たき火やガスコンロなどの火気は禁止。テントは2m以内のドーム型だけ使えます（日本庭園・こもれびの里では使えない・地面に穴をあけて立てない）。',
       sources: [
         { url: `${SHOWA}/faq/`, label: '公式「よくある質問」' },
         { url: `${SHOWA}/park-rules/`, label: '公式「公園ルールや持込禁止品」' },
@@ -92,7 +92,7 @@ export const PARENT_EASE: ParentEaseEntry[] = [
     },
     crowd: {
       status: 'confirmed',
-      text: '公式に混雑予想はありません。公式は、春・秋の行楽シーズンなどは駐車場が満車で使えない場合があると案内し、当日の空き状況を公式トップページの「ご利用状況」で見るよう案内しています。',
+      text: '公式サイトで混雑予想の掲載は見つかりませんでした。公式は、春・秋の行楽シーズンなどは駐車場が満車で使えない場合があると案内し、当日の空き状況を公式トップページの「ご利用状況」で見るよう案内しています。',
       sources: [{ url: `${SHOWA}/access/`, label: '公式「アクセス」' }],
     },
     age: {
@@ -146,7 +146,7 @@ export const PARENT_EASE: ParentEaseEntry[] = [
     },
     crowd: {
       status: 'confirmed',
-      text: '公式に混雑予想はありません。公式は、休日は道路が大変混み、特にゴールデンウィークや秋の行楽シーズンは周辺の駐車場が混むので電車・モノレールで来るよう案内しています。',
+      text: '公式サイトで混雑予想の掲載は見つかりませんでした。公式は、休日は道路が大変混み、特にゴールデンウィークや秋の行楽シーズンは周辺の駐車場が混むので電車・モノレールで来るよう案内しています。',
       sources: [{ url: `${TAMA}/visitor-info/access/index.html`, label: '公式「交通アクセス」' }],
     },
     age: {
@@ -173,7 +173,7 @@ export const PARENT_EASE: ParentEaseEntry[] = [
     },
     stroller: {
       status: 'confirmed',
-      text: '貸し出しはありません（東京スカイツリータウン内のサービスを使う）。館内はスロープと上下階をつなぐエレベーターがあり、ベビーカー置き場は5階の水族館エントランス（館外）。入場後の順路は階段で6階へ上がる案内です。',
+      text: '貸し出しはありません（東京スカイツリータウン内のサービスを使う）。館内はスロープとエレベーターがあり、公式はベビーカーを押したままでも問題なく進めると案内しています。ベビーカー置き場は5階の水族館エントランス（館外）にもあります。',
       sources: [
         { url: `${SUMIDA}/faq/`, label: '公式「よくあるご質問」' },
         { url: `${SUMIDA}/about/support/`, label: '公式「ご利用サポート」' },
@@ -198,7 +198,7 @@ export const PARENT_EASE: ParentEaseEntry[] = [
     },
     crowd: {
       status: 'confirmed',
-      text: '公式に混雑予想はありません。公式は、休日はチケット購入に行列ができることがあるとして、Webチケットの事前購入をすすめています。混雑時は待つことや、当日券が買えないことがあります。',
+      text: '公式サイトで混雑予想の掲載は見つかりませんでした。公式は、休日はチケット購入に行列ができることがあるとして、Webチケットの事前購入をすすめています。混雑時は待つことや、当日券が買えないことがあります。',
       sources: [
         { url: `${SUMIDA}/guide/kids/`, label: '公式「子どもと一緒に楽しむ」' },
         { url: `${SUMIDA}/about/ticket/`, label: '公式「チケット購入」' },
@@ -229,7 +229,7 @@ export const PARENT_EASE: ParentEaseEntry[] = [
     },
     arrival: {
       status: 'confirmed',
-      text: '三宮からポートライナーで「計算科学センター駅」まで約14分。駐車場は普通車880台、普通車は平日700円・土日祝1,000円（24時間）で、予約はできません。',
+      text: '三宮からポートライナーで「計算科学センター駅」まで約14分。駐車場は普通車880台、普通車は平日700円・土日祝1,000円（いずれも24時間の料金）で、予約はできません。',
       sources: [
         { url: `${KOBE}/information/faq`, label: '公式「よくある質問」' },
         { url: `${KOBE}/access`, label: '公式「交通アクセス」' },
@@ -245,12 +245,12 @@ export const PARENT_EASE: ParentEaseEntry[] = [
     },
     crowd: {
       status: 'confirmed',
-      text: '公式に混雑予想はありません。公式は、週末や大型連休は駐車場が満車になるなどして入庫まで待つことがあると案内しています。',
+      text: '公式サイトで混雑予想の掲載は見つかりませんでした。公式は、週末や大型連休は駐車場が満車になるなどして入庫まで待つことがあると案内しています。',
       sources: [{ url: `${KOBE}/access`, label: '公式「交通アクセス」' }],
     },
     age: {
       status: 'confirmed',
-      text: '入園料は幼児（4歳・5歳）500円・小学生1,200円・大人2,400円。ホース＆ポニーライドは3〜6歳、ラクダライドは身長100cm以上が対象。小学生以下の子どもだけで入園しないよう求めています。',
+      text: '入園料は幼児（4歳・5歳）500円・小学生1,200円・大人2,400円。ポニーライドは3〜6歳、ホースライドは6〜12歳（各500円・各回先着20名の整理券制）、ラクダライドは身長100cm以上が対象。小学生以下の子どもだけで入園しないよう求めています。',
       sources: [
         { url: `${KOBE}/information/fees`, label: '公式「入園料金」' },
         { url: `${KOBE}/interaction/15`, label: '公式「ホース＆ポニーライド」' },
@@ -294,7 +294,7 @@ export const PARENT_EASE: ParentEaseEntry[] = [
     },
     crowd: {
       status: 'confirmed',
-      text: '公式に混雑予想はありません。公式は、土日祝日は周辺の駐車場が大変混むこと、管理事務所の授乳室は土日祝日などに待つことがあると案内しています。',
+      text: '公式サイトで混雑予想の掲載は見つかりませんでした。公式は、土日祝日は周辺の駐車場が大変混むこと、管理事務所の授乳室は土日祝日などに待つことがあると案内しています。',
       sources: [
         { url: `${INO}/visitor-info/access/index.html`, label: '公式「交通アクセス」' },
         { url: `${INO}/visitor-info/infant-care/index.html`, label: '公式「乳幼児をお連れの方へ」' },

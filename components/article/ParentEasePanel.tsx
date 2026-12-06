@@ -89,7 +89,7 @@ export function ParentEasePanel({ entry }: { entry: ParentEaseEntry }) {
                 </>
               ) : (
                 <>
-                  <td>運営者はまだこの施設に行っていないため、体験の記録はありません。</td>
+                  <td>運営者の訪問記録はまだありません。</td>
                   <td>—</td>
                 </>
               )}
