@@ -1261,7 +1261,9 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       walkMinutes: 1,
       reservation: 'none',
       crowdLevel: { weekday: 'mid', holiday: 'high' },
-      hiddenTip: '4階「すみだ水族館」とプラネタリウム、7階のベビールームが広め',
+      // 2026-12-08 公式で再確認: すみだ水族館は「東京スカイツリータウン・ソラマチ5F・6F」、プラネタリウム天空は「イーストヤード7階」、
+      // ベビールームは 1F 7番地・3F 3番地・4F 7番地・6F 9番地の4か所（7階にはない）。旧記述「4階「すみだ水族館」」「7階のベビールーム」を訂正
+      hiddenTip: 'すみだ水族館（5・6階）とプラネタリウム「天空」（イーストヤード7階）が同じ建物。ベビールームは1・3・4・6階の4か所（公式）',
       summerCool: true,
     },
     {
@@ -1353,17 +1355,19 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
     },
     {
       name: 'サンリオピューロランド', category: 'amusement', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '多摩市', note: '全天候型インドアテーマパーク', budget: 'mid',
-      pricing: { adult: '3,600〜4,900円', elementary: '2,500〜3,800円', preschool: '2,500〜3,800円（3歳以上）', infant: '無料（2歳以下）' },
+      // 2026-12-08 公式で再確認: パスポートは来場日で変動。当日窓口のデイパスポートは大人3,900〜6,900円・小人（3〜17歳・高校生）/シニア2,800〜5,800円の10区分
+      // （/passport/ の料金表と /passport/list/ の「大人 3,900円〜」）。2026年12月〜2027年2月のカレンダーで使われている大人の上限は6,600円。2歳以下無料。公式eパスポートは窓口より100円安い
+      pricing: { adult: '3,900〜6,900円（18〜64歳・日により変動）', elementary: '2,800〜5,800円（3〜17歳・日により変動）', preschool: '2,800〜5,800円（3歳以上）', infant: '無料（2歳以下）' },
       reservation: 'recommended',
       crowdLevel: { weekday: 'mid', holiday: 'high' },
-      hiddenTip: '完全屋内型、ベビーカー貸出あり。アフタヌーンパス（14時〜）が割安',
+      // 2026-12-07 公式で再確認: ベビーカー貸出の記載なし（抱っこ紐も「貸し出しはございません」）。土日祝と18時閉館の平日は1・2階でベビーカー不可
+      hiddenTip: '完全屋内型。土日祝と18時閉館の平日は1・2階でベビーカーが使えない（公式）ので抱っこ紐があると安心。アフタヌーンパスポートは14時から入場',
       popular: true,
       summerCool: true,
       facilities: {
         bathroom: 'yes',
         diaperChange: 'yes',
         nursingRoom: 'yes',
-        strollerRental: 'yes',
       },
     },
     {
@@ -1453,7 +1457,8 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
         bathroom: 'yes',
         diaperChange: 'yes',
         nursingRoom: 'yes',
-        strollerRental: 'yes',
+        // 2026-12-07 公式FAQ「貸し出し用のベビーカーはありますか？ ございません。」
+        strollerRental: 'no',
       },
     },
     {
@@ -1842,7 +1847,8 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       pricing: { adult: '1,500〜3,300円', elementary: '900〜2,200円', preschool: '700〜1,500円（4歳以上）', infant: '無料（3歳以下）' },
       reservation: 'none',
       crowdLevel: { weekday: 'mid', holiday: 'high' },
-      hiddenTip: '4階のフォレストパーク（屋内アスレチック）が雨天時に便利、隣の芝公園も無料',
+      // 2026-12-07 公式で再確認: フットタウンの階別案内は1F・2F・3F・5F・屋上・地下で、屋内アスレチックの記載なし（旧記述の「4階のフォレストパーク」を削除）
+      hiddenTip: '雨の日もフットタウン（屋内）と展望台で過ごせる。ベビーカーはフットタウン1階インフォメーションで貸出（4歳未満・予約不可）、隣の芝公園も無料',
       popular: true,
       facilities: {
         bathroom: 'yes',
