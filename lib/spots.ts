@@ -3732,17 +3732,25 @@ export function getKidFriendlyRestaurants(
  * walkMinutes 昇順、最大 limit 件。
  */
 export function getSpotsByNearestStation(stationSlug: string, opts: { maxWalkMinutes?: number; limit?: number } = {}): Spot[] {
+  return getSpotsByNearestStationWithSlug(stationSlug, opts).map((x) => x.spot);
+}
+
+/** getSpotsByNearestStation と同じ並び・件数で、施設の slug（上書きの照合に使う）も返す。 */
+export function getSpotsByNearestStationWithSlug(
+  stationSlug: string,
+  opts: { maxWalkMinutes?: number; limit?: number } = {},
+): Array<{ slug: string; spot: Spot }> {
   const max = opts.maxWalkMinutes ?? 15;
-  const result: Spot[] = [];
-  for (const list of Object.values(SPOTS)) {
+  const result: Array<{ slug: string; spot: Spot }> = [];
+  for (const [area, list] of Object.entries(SPOTS)) {
     if (!list) continue;
     for (const s of list) {
       if (s.nearestStation !== stationSlug) continue;
       if ((s.walkMinutes ?? Infinity) > max) continue;
-      result.push(s);
+      result.push({ slug: spotToSlug(s, area), spot: s });
     }
   }
-  result.sort((a, b) => (a.walkMinutes ?? 99) - (b.walkMinutes ?? 99));
+  result.sort((a, b) => (a.spot.walkMinutes ?? 99) - (b.spot.walkMinutes ?? 99));
   return result.slice(0, opts.limit ?? 8);
 }
 

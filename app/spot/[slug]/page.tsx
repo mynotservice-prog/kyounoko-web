@@ -24,6 +24,7 @@ import {
 } from '@/lib/spots';
 import type { Spot } from '@/lib/spots';
 import { getRuntimeSpotOverrides } from '@/lib/spot-overrides';
+import { spotPriceLabel } from '@/lib/spot-price-label';
 import { findStationBySlug } from '@/lib/all-stations';
 import { SPOT_CLOSED } from '@/lib/spot-closed';
 import { getSpotFreshness, freshnessLabel } from '@/lib/spot-verification';
@@ -476,11 +477,8 @@ export default async function SpotPage({ params }: Props) {
   const stationWalkLabel = nearestStationName
     ? `${nearestStationName}${spot.walkMinutes ? ` 徒歩${spot.walkMinutes}分` : ''}`
     : null;
-  const budgetLabel = spot.budgetLabel ? spot.budgetLabel :
-    spot.budget === 'free' ? '無料'
-      : spot.budget === 'low' ? '〜1,000円'
-        : spot.budget === 'mid' ? '1,000〜3,000円'
-          : spot.budget === 'high' ? '3,000円〜' : '—';
+  // 料金の目安は lib/spot-price-label.ts で全ての面と同じ規則で決める（大人の料金があれば実額）
+  const budgetLabel = spotPriceLabel(spot) ?? '—';
   const placeLabel = spot.place === 'indoor' ? '屋内' : spot.place === 'outdoor' ? '屋外' : '一部屋外';
   const rainLabel = spot.place === 'indoor' || spot.place === 'mixed' ? '◎ おすすめ' : '△';
   // 駐車場: lib/spot-parking.ts の構造化データを忠実に出す。'unknown'（公式で確認できていない）は出さない。
