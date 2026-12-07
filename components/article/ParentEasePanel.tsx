@@ -81,7 +81,8 @@ export function ParentEasePanel({ entry }: { entry: ParentEaseEntry }) {
               {visited ? (
                 <>
                   <td>
-                    運営者が子連れで行った記録があります（ベビーカーでの動き方・混み具合・授乳とおむつ替えの実際）。
+                    {visited.label ? `${visited.label}に、` : ''}運営者が子連れで行った記録があります（
+                    {visited.covers ?? 'ベビーカーでの動き方・混み具合・授乳とおむつ替えの実際'}）。
                   </td>
                   <td>
                     <Link href={`/spot/${visited.spotSlug}`}>施設ページの「運営者が子連れで行ってきました」</Link>

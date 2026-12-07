@@ -28,7 +28,14 @@ export type ParentEaseEntry = {
   /** この欄を出す記事の slug */
   articleSlugs: string[];
   /** lib/kid-reports.ts のキー（運営者の訪問記録があるときだけ）と、その記録が載っているスポットページの slug */
-  visit?: { kidReportKey: string; spotSlug: string };
+  visit?: {
+    kidReportKey: string;
+    spotSlug: string;
+    /** 駅まわりの欄のように、記録が欄の中の1施設だけのときの施設名（画面に出す） */
+    label?: string;
+    /** 記録に書いてある中身（省略時は「ベビーカーでの動き方・混み具合・授乳とおむつ替えの実際」） */
+    covers?: string;
+  };
   /** 公式で確かめた日（YYYY-MM-DD） */
   confirmedAt: string;
   rest: ParentEaseItem;
@@ -527,6 +534,220 @@ export const PARENT_EASE: ParentEaseEntry[] = [
           { url: 'https://www.karuizawa-psp.jp/time/index/202701', label: '公式「営業時間」（2027年1月）' },
           { url: 'https://www.karuizawa-psp.jp/time/index/202703', label: '公式「営業時間」（2027年3月）' },
           { url: 'https://www.karuizawa-psp.jp/kidspark/', label: '公式「キッズパーク」' },
+        ],
+      },
+    ],
+  },
+  {
+    facility: '有楽町駅まわり（子連れランチの段取り）',
+    articleSlugs: ['yurakucho-kodzure-lunch'],
+    visit: { kidReportKey: '東京ミッドタウン日比谷', spotSlug: '-o76e', label: '東京ミッドタウン日比谷', covers: '混み具合・授乳とおむつ替え' },
+    confirmedAt: '2026-12-07',
+    rest: {
+      status: 'confirmed',
+      text: '日比谷シャンテはB2Fにベビーケアルーム「mamaro（ママロ）」があり、利用時間は11:00〜22:00です。おむつ交換台は女性トイレがB2F・B1F・2F・3F、男性トイレがB2Fにあります。東京ミッドタウン日比谷は2Fにベビー休憩室（11:00〜21:00）があり、室内にシンク・授乳室・オムツ替えベッドがあります。ミルク用のお湯と男性の利用可否は、両館の公式に記載が見つかりませんでした。有楽町マルイ・ルミネ有楽町・KITTE丸の内の授乳室は、12月7日時点で公式ページから確かめられませんでした。',
+      sources: [
+        { url: 'https://www.hibiya-chanter.com/guide/', label: '日比谷シャンテ公式「施設案内」' },
+        { url: 'https://www.hibiya.tokyo-midtown.com/jp/service/baby/', label: '東京ミッドタウン日比谷公式「小さなお子様をお連れのお客様へ」' },
+      ],
+    },
+    stroller: {
+      status: 'confirmed',
+      text: '日比谷シャンテは1Fサービスカウンター（晴海通り側入口）で貸し出し、受付は19:30まで、店内での使用に限り、予約はできません（台数の記載はありません）。東京ミッドタウン日比谷は1Fインフォメーションで10台、貸出は11:00〜19:30（19:30までに返却）、館内に限り予約不可で、携帯電話の番号か身分証の提示が要ります。有楽町マルイは車いす・ベビーカー等の専用エレベーターがあり、全ての入口に段差がないと案内しています。マルイ・ルミネ有楽町の貸し出しは公式ページで確かめられませんでした。',
+      sources: [
+        { url: 'https://www.hibiya-chanter.com/guide/', label: '日比谷シャンテ公式「施設案内」' },
+        { url: 'https://www.hibiya.tokyo-midtown.com/jp/service/baby/', label: '東京ミッドタウン日比谷公式「小さなお子様をお連れのお客様へ」' },
+        { url: 'https://www.0101.co.jp/086/facility/', label: '有楽町マルイ公式「サービス・施設情報」' },
+      ],
+    },
+    arrival: {
+      status: 'confirmed',
+      text: '日比谷シャンテはJR有楽町駅 日比谷口から徒歩5分で、東京メトロ千代田線 日比谷駅のA11出口、日比谷線 日比谷駅の東京ミッドタウン日比谷連絡口に直結しています。東京ミッドタウン日比谷は千代田線・日比谷線・都営三田線の日比谷駅に直結、JR有楽町駅から徒歩5分です。有楽町マルイはJR有楽町駅の中央口改札を出て左へ進み、50mほどで1F正面入口（JR有楽町側の正面入口は自動ドア）。KITTE丸の内はJR有楽町駅から徒歩約6分です。',
+      sources: [
+        { url: 'https://www.hibiya-chanter.com/access/', label: '日比谷シャンテ公式「アクセス」' },
+        { url: 'https://www.hibiya.tokyo-midtown.com/jp/access/', label: '東京ミッドタウン日比谷公式「アクセス」' },
+        { url: 'https://www.0101.co.jp/086/access/', label: '有楽町マルイ公式「アクセス情報」' },
+        { url: 'https://www.0101.co.jp/086/facility/', label: '有楽町マルイ公式「サービス・施設情報」' },
+        { url: 'https://marunouchi.jp-kitte.jp/guide/access.jsp', label: 'KITTE丸の内公式「アクセス＆駐車場」' },
+      ],
+    },
+    food: {
+      status: 'confirmed',
+      text: '日比谷シャンテはB2Fがレストランフロアで、リンガーハット トウキョウ プレミアム・東京洋食屋 神田グリル・パスタ&ピッツァ 壁の穴・築地 寿司清・日比谷別亭 花旬庵など12店が並び、ベビーケアルームも同じB2Fです（レストランは11:00〜22:00）。東京ミッドタウン日比谷はベビー休憩室のある2FにVärmen・LUBINA・DIYAなどのレストランがあり、B1にはHIBIYA FOOD HALLの店が集まります。子ども椅子・キッズメニューは、各館の公式フロアガイドでは確かめられませんでした。',
+      sources: [
+        { url: 'https://www.hibiya-chanter.com/floorguide/index_floor-b2f.html', label: '日比谷シャンテ公式「フロアガイド B2F」' },
+        { url: 'https://www.hibiya-chanter.com/guide/', label: '日比谷シャンテ公式「施設案内」' },
+        { url: 'https://www.hibiya.tokyo-midtown.com/jp/restaurants/', label: '東京ミッドタウン日比谷公式「レストラン＆フード」' },
+        { url: 'https://www.hibiya.tokyo-midtown.com/jp/service/baby/', label: '東京ミッドタウン日比谷公式「小さなお子様をお連れのお客様へ」' },
+      ],
+    },
+    crowd: { status: 'unconfirmed', note: '日比谷シャンテ・東京ミッドタウン日比谷・有楽町マルイ・KITTE丸の内の公式ページに、混雑予想や混雑状況の掲載は見つかりませんでした（2026年12月7日確認）。ルミネ有楽町は公式サイトが緊急メンテナンス中で確かめられませんでした。' },
+    age: {
+      status: 'confirmed',
+      text: '東京ミッドタウン日比谷のベビーカー貸し出しは生後1カ月〜4歳（48ヶ月）までのお子様が対象です。日比谷シャンテの貸し出しは、対象年齢の記載が公式に見つかりませんでした。ベビーカー貸し出しとベビー休憩室の料金は、両館とも公式ページに記載が見つかりませんでした。シャンテのベビーケアルーム「mamaro」は、30分以上の利用では安全確認のため開ける場合があると案内しています。',
+      sources: [
+        { url: 'https://www.hibiya.tokyo-midtown.com/jp/service/baby/', label: '東京ミッドタウン日比谷公式「小さなお子様をお連れのお客様へ」' },
+        { url: 'https://www.hibiya-chanter.com/guide/', label: '日比谷シャンテ公式「施設案内」' },
+      ],
+    },
+    notices: [
+      {
+        text: '日比谷シャンテは2026年12月31日と2027年1月1日が休館日です。12月30日と1月2日・3日はB2Fレストランフロアが11:00〜20:00の短縮営業で、1Fサービスカウンターはショッピングフロアの営業時間と同じになります。',
+        sources: [
+          { url: 'https://www.hibiya-chanter.com/information/detail/index_cd-000060.html', label: '日比谷シャンテ公式「年末年始の営業時間に関して」' },
+        ],
+      },
+      {
+        text: 'ガスト 銀座インズ店は、12月31日は16時に閉店、1月1日は終日閉店すると公式の店舗ページに掲載しています（2026年12月7日確認）。',
+        sources: [
+          { url: 'https://store-info.skylark.co.jp/gusto/map/018966/', label: 'すかいらーく公式「ガスト 銀座インズ店」' },
+        ],
+      },
+    ],
+  },
+  {
+    facility: '北千住駅まわり（子連れランチの段取り）',
+    articleSlugs: ['kita-senju-kodzure-lunch'],
+    confirmedAt: '2026-12-07',
+    rest: {
+      status: 'confirmed',
+      text: '北千住マルイ5Fのベビー休憩室の中に授乳室があり、ベビーベッド6台・調乳専用浄水・給湯器があります（電子レンジはなしと公式に明記）。足立区の「赤ちゃん休憩室」登録施設一覧（令和8年11月現在）では、北千住マルイ5Fは全日10：00～20：00・男性の利用〇です。東武の北千住駅は、男性用・女性用・バリアフリートイレにベビーチェアとベビーシートがあると案内しています。ルミネ北千住の授乳室は、公式サイトが緊急メンテナンス中のため確かめられませんでした（2026年12月7日）。',
+      sources: [
+        { url: 'https://www.0101.co.jp/084/facility/', label: '北千住マルイ公式「サービス・施設情報」' },
+        { url: 'https://www.city.adachi.tokyo.jp/documents/2949/akachan20261101.csv', label: '足立区公式「赤ちゃん休憩室登録施設一覧」（令和8年11月現在・CSV）' },
+        { url: 'https://www.tobu.co.jp/railway/guide/station/info/1204.html', label: '東武鉄道公式「北千住駅」' },
+        { url: 'https://www.lumine.ne.jp/kitasenju/', label: 'ルミネ公式（北千住の営業時間）' },
+      ],
+    },
+    stroller: {
+      status: 'confirmed',
+      text: '北千住マルイはB1F・1F・2F・5F・9Fの駅側エレベーターホールでベビーカーを無料で貸し出しています（台数に限りあり）。館内にはベビーカー・車椅子優先のエレベーター（駅側1・2号機、川側5号機）があり、すべての入店口に段差はないと案内しています。駅では、つくばエクスプレスと東武の公式がエレベーターの設置を載せています。ルミネ北千住の貸し出しは、公式サイトのメンテナンス中で確かめられませんでした。',
+      sources: [
+        { url: 'https://www.0101.co.jp/084/facility/', label: '北千住マルイ公式「サービス・施設情報」' },
+        { url: 'https://www.0101.co.jp/084/facility/', label: '北千住マルイ公式「サービス・施設情報」' },
+        { url: 'https://www.mir.co.jp/route_map/kita-senju/', label: 'つくばエクスプレス公式「北千住駅」' },
+        { url: 'https://www.tobu.co.jp/railway/guide/station/info/1204.html', label: '東武鉄道公式「北千住駅」' },
+      ],
+    },
+    arrival: {
+      status: 'confirmed',
+      text: '北千住マルイの公式は、東京メトロ千代田線なら「千住ミルディス方面改札口」を出て目の前がマルイB1Fの入り口で、地下通路にはスロープもあると案内しています（車いすで5分）。JR常磐線・つくばエクスプレス・東武伊勢崎線・日比谷線からは西口改札を出て、西口エレベーターで2階のペデストリアンデッキへ出ると、マルイ2Fの向かって1番左側の入口が自動ドアです（車いすで10分）。つくばエクスプレスの出口案内では、西口（北改札側）が千住ミルディス（北千住マルイ）の方面です。',
+      sources: [
+        { url: 'https://www.0101.co.jp/084/access/', label: '北千住マルイ公式「アクセス情報」' },
+        { url: 'https://www.mir.co.jp/route_map/kita-senju/', label: 'つくばエクスプレス公式「北千住駅」' },
+      ],
+    },
+    food: {
+      status: 'confirmed',
+      text: '北千住マルイはB1F～8Fが10:00～20:00、9Fレストランが11:00～22:00です。授乳室のある5Fのベビー休憩室と9Fのレストランは同じ建物の中にあります。公式の施設情報には、1Fに「フードコート出入口」の記載があります。ルミネ北千住は8Fレストラン・書籍が11:00～22:00、B1/1F食品が10:00～20:30です。',
+      sources: [
+        { url: 'https://www.0101.co.jp/084/facility/', label: '北千住マルイ公式「サービス・施設情報」' },
+        { url: 'https://www.lumine.ne.jp/kitasenju/', label: 'ルミネ公式（北千住の営業時間）' },
+      ],
+    },
+    crowd: { status: 'unconfirmed', note: '北千住マルイ・ルミネ北千住（営業時間の掲載のみ）・EQUiA北千住・東武・つくばエクスプレス・足立区の公式ページに、混雑予想や空いている時間の掲載は見つかりませんでした。東京メトロとJR東日本の北千住駅のページは取得できず、確かめられませんでした（2026年12月7日）。' },
+    age: {
+      status: 'confirmed',
+      text: '北千住マルイのベビーカー貸出は、生後10ヶ月以上～2歳までのお子さま用で無料です。足立区の「赤ちゃん休憩室」は、授乳やおむつ替えの必要がある乳幼児（0歳児から概ね3歳児まで）とその保護者が対象です。区は男性が利用できない施設もあると案内しており、北千住マルイ5Fは区の一覧で男性の利用〇です。ルミネ北千住のベビーカー貸出の対象月齢は確かめられませんでした。',
+      sources: [
+        { url: 'https://www.0101.co.jp/084/facility/', label: '北千住マルイ公式「サービス・施設情報」' },
+        { url: 'https://www.city.adachi.tokyo.jp/kodomokate/k-kyoiku/kosodate/shien-akachan.html', label: '足立区公式「赤ちゃん休憩室」' },
+        { url: 'https://www.city.adachi.tokyo.jp/documents/2949/akachan20261101.csv', label: '足立区公式「赤ちゃん休憩室登録施設一覧」（令和8年11月現在・CSV）' },
+      ],
+    },
+    notices: [
+      {
+        text: '北千住マルイは、2026年12月31日（木）はB1F・1F（食遊館）のみ9:30～18:30の営業で2F～9Fは休業、2027年1月1日（金）～1月3日（日）は休業、1月4日（月）から通常営業と公式が案内しています。',
+        sources: [
+          { url: 'https://www.0101.co.jp/084/facility/', label: '北千住マルイ公式「サービス・施設情報」' },
+        ],
+      },
+      {
+        text: '北千住マルイの屋上広場（12F・11:00～16:00）は、3月初～11月末のみの開放と公式が案内しています。',
+        sources: [
+          { url: 'https://www.0101.co.jp/084/facility/', label: '北千住マルイ公式「サービス・施設情報」' },
+        ],
+      },
+    ],
+  },
+  {
+    facility: '錦糸町駅まわり（子連れランチの段取り）',
+    articleSlugs: ['kinshicho-kodzure-lunch'],
+    confirmedAt: '2026-12-07',
+    rest: {
+      status: 'confirmed',
+      text: '授乳室は、オリナス錦糸町がモール3F・コアB1F、錦糸町マルイが4Fのベビールーム（個室あり・おむつ替え台は個室の外にも設置）、テルミナが4F・5F（ベビールームは4F）、アルカキット錦糸町は5Fのアカチャンホンポの中です。アルカキットの授乳室には給湯設備があると公式に書かれています。ほかの3館のお湯の有無と、4館とも男性が入れるかどうかは、各館の公式案内に記載が見つかりませんでした。テルミナ2ラガールの授乳室は2026年3月に閉鎖しています。',
+      sources: [
+        { url: 'https://olinas.jp/service/', label: 'オリナス錦糸町 公式「サービスのご案内」' },
+        { url: 'https://www.0101.co.jp/054/facility/', label: '錦糸町マルイ 公式「サービス・施設情報」' },
+        { url: 'https://www.termina.info/service/', label: '錦糸町テルミナ 公式「サービス案内」' },
+        { url: 'https://www.mitsui-shopping-park.com/arcakit/service/service_05.html', label: 'アルカキット錦糸町 公式「授乳室」' },
+        { url: 'https://stores.akachan.jp/35', label: 'アカチャンホンポ 公式「アルカキット錦糸町店」' },
+      ],
+    },
+    stroller: {
+      status: 'confirmed',
+      text: 'ベビーカーの貸し出しは、オリナス錦糸町がモール1Fのインフォメーションカウンターで無料（貸出時間10:00〜18:30・本人確認書類の提示が必要・台数に限りあり）、錦糸町マルイが1Fのエレベーターホールで生後1ヵ月〜4才（48ヵ月）まで用です。台数は両館とも公式に書かれていません。テルミナとアルカキット錦糸町の公式サービス案内には、ベビーカー貸し出しの記載が見つかりませんでした。駅構内（JR・東京メトロ）のエレベーターの位置は、この表では確かめられていません。',
+      sources: [
+        { url: 'https://olinas.jp/service/', label: 'オリナス錦糸町 公式「サービスのご案内」' },
+        { url: 'https://www.0101.co.jp/054/facility/', label: '錦糸町マルイ 公式「サービス・施設情報」' },
+        { url: 'https://www.termina.info/service/', label: '錦糸町テルミナ 公式「サービス案内」' },
+        { url: 'https://www.mitsui-shopping-park.com/arcakit/service/', label: 'アルカキット錦糸町 公式「施設/サービス案内」' },
+      ],
+    },
+    arrival: {
+      status: 'confirmed',
+      text: 'オリナス錦糸町は東京メトロ半蔵門線 錦糸町駅の4番出口から徒歩3分、JR総武線 錦糸町駅の北口から徒歩5分（錦糸公園の北側）。錦糸町マルイはJR錦糸町駅南口と半蔵門線1番出口から徒歩1分。アルカキット錦糸町はJR錦糸町駅北口からすぐ、半蔵門線3番出口から左へ徒歩1分。テルミナは錦糸町駅直結の駅ビルです。錦糸町マルイの南側入口（亀戸餃子側）は、工事で2027年1月中旬〜3月中旬に閉鎖の予定です。',
+      sources: [
+        { url: 'https://olinas.jp/access/', label: 'オリナス錦糸町 公式「交通アクセス」' },
+        { url: 'https://www.0101.co.jp/054/facility/', label: '錦糸町マルイ 公式「サービス・施設情報」' },
+        { url: 'https://www.mitsui-shopping-park.com/arcakit/access/access_02.html', label: 'アルカキット錦糸町 公式「アクセス（電車）」' },
+        { url: 'https://stores.akachan.jp/35', label: 'アカチャンホンポ 公式「アルカキット錦糸町店」' },
+        { url: 'https://www.termina.info/', label: '錦糸町テルミナ 公式トップ' },
+      ],
+    },
+    food: {
+      status: 'confirmed',
+      text: 'オリナス錦糸町はフードコート「Food palette」がモール3F（10:00〜21:00）で、授乳室も同じモール3Fにあります（レストランはモール4F・11:00〜23:00）。テルミナはレストランが5F（11:00〜22:00）で、授乳室は4F・5F。錦糸町マルイはレストランが7F（11:00〜22:00）で、授乳室は4F。アルカキット錦糸町はレストラン街が10F（11:00〜22:30）で、授乳室は5Fのアカチャンホンポの中です。',
+      sources: [
+        { url: 'https://olinas.jp/service/', label: 'オリナス錦糸町 公式「サービスのご案内」' },
+        { url: 'https://www.termina.info/service/', label: '錦糸町テルミナ 公式「サービス案内」' },
+        { url: 'https://www.0101.co.jp/054/facility/', label: '錦糸町マルイ 公式「サービス・施設情報」' },
+        { url: 'https://www.mitsui-shopping-park.com/arcakit/service/', label: 'アルカキット錦糸町 公式「施設/サービス案内」' },
+        { url: 'https://stores.akachan.jp/35', label: 'アカチャンホンポ 公式「アルカキット錦糸町店」' },
+      ],
+    },
+    crowd: {
+      status: 'confirmed',
+      text: '4館の公式サイトで混雑予想の掲載は見つかりませんでした。アルカキット錦糸町は駐車場の案内で、土日・祝日は大変混雑するとして、なるべく公共交通機関で来るよう求めています。テルミナも駐車場（56台）は台数に限りがあるとして、公共交通機関の利用への協力を求めています。オリナス錦糸町と錦糸町マルイの公式案内には、混雑についての記載が見つかりませんでした。',
+      sources: [
+        { url: 'https://www.mitsui-shopping-park.com/arcakit/access/access_01.html', label: 'アルカキット錦糸町 公式「アクセス・駐車場（車）」' },
+        { url: 'https://www.termina.info/access/', label: '錦糸町テルミナ 公式「アクセス・駐車場」' },
+      ],
+    },
+    age: {
+      status: 'confirmed',
+      text: 'ベビーカーの貸し出しは、錦糸町マルイが生後1ヵ月〜4才（48ヵ月）まで用で、オリナス錦糸町は料金無料です（対象年齢の記載なし）。錦糸町マルイ4Fの「NICOPA & nico ground」は、運営会社の公式ページに料金と対象年齢の記載が見つかりませんでした。錦糸公園は常時開園・休園日なしで、ちびっこ広場は児童ゾーンと幼児ゾーンに分かれています。公園の水遊び施設は7月から9月まで（午前9時から午後4時まで）で、紙オムツでは利用できません。',
+      sources: [
+        { url: 'https://www.0101.co.jp/054/facility/', label: '錦糸町マルイ 公式「サービス・施設情報」' },
+        { url: 'https://olinas.jp/service/', label: 'オリナス錦糸町 公式「サービスのご案内」' },
+        { url: 'https://www.karzoc.co.jp/store/storeinfo/kinshicho/', label: '運営会社カーゾック 公式「NICOPA & nico ground 丸井錦糸町店」' },
+        { url: 'https://www.city.sumida.lg.jp/sisetu_info/kouen/kunai_park_annai/sumida_park/park14.html', label: '墨田区 公式「錦糸公園」' },
+        { url: 'https://www.city.sumida.lg.jp/sisetu_info/kouen/riyou/mizushisetsu.html', label: '墨田区 公式「水遊びができる公園」' },
+      ],
+    },
+    notices: [
+      {
+        text: '錦糸町マルイは12月31日(木)休業、2027年1月1日(金)は全館休業、1月2日(土)・3日(日)も休業（B1Fのジャパンミートは営業）で、1月4日(月)から通常営業です。アルカキット錦糸町のアカチャンホンポは12/31が10:00〜18:00、1月1日（元日）が店休日です。',
+        sources: [
+          { url: 'https://www.0101.co.jp/054/facility/', label: '錦糸町マルイ 公式「サービス・施設情報」' },
+          { url: 'https://stores.akachan.jp/35', label: 'アカチャンホンポ 公式「アルカキット錦糸町店」' },
+        ],
+      },
+      {
+        text: '錦糸町マルイの4Fみんなのトイレは故障中で、現在使えないと公式が案内しています（2026年12月7日に確認）。',
+        sources: [
+          { url: 'https://www.0101.co.jp/054/facility/', label: '錦糸町マルイ 公式「サービス・施設情報」' },
         ],
       },
     ],
