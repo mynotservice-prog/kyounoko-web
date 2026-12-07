@@ -331,7 +331,7 @@ export const PARENT_EASE: ParentEaseEntry[] = [
     },
     arrival: {
       status: 'confirmed',
-      text: 'グランスタのベビー休憩室は改札内B1（スクエア ゼロ横・八重洲地下中央口改札内）にあり、改札を出ずに行けます。大丸東京店は「JR東京駅八重洲北口改札を出てすぐ」で、ベビー休憩室は9階です。KITTE丸の内はJR東京駅の丸の内南口から徒歩約1分、丸ノ内線の東京駅からは地下道で直結です。駅構内のエレベーターの位置は、JR東日本のページを取得できず、東京ステーションシティの構内図は画像のため、文字で確かめられませんでした。',
+      text: 'グランスタのベビー休憩室は改札内B1（スクエア ゼロ横・八重洲地下中央口改札内）にあり、改札を出ずに行けます。大丸東京店は「JR東京駅八重洲北口改札を出てすぐ」で、ベビー休憩室は9階です。KITTE丸の内はJR東京駅の丸の内南口から徒歩約1分、丸ノ内線の東京駅からは地下道で直結です。駅構内のエレベーターの位置は、公式で確かめられていません。',
       sources: [
         { url: 'https://www.gransta.jp/news/info/nursing_room202011/', label: '公式「「ベビー休憩室（授乳室）」ご案内」（グランスタ）' },
         { url: 'https://www.daimaru.co.jp/tokyo/access.html', label: '公式「交通・アクセス」（大丸東京店）' },
@@ -377,85 +377,6 @@ export const PARENT_EASE: ParentEaseEntry[] = [
     ],
   },
   {
-    facility: '葛西臨海水族園',
-    articleSlugs: ['kasai-aquarium-kosodate'],
-    confirmedAt: '2026-12-07',
-    rest: {
-      status: 'confirmed',
-      text: '授乳室は本館2階で、ベビーケアルーム「mamaro」が3台あり、男性も使えます。ミルク用のお湯は案内カウンター・レストラン・チケット売り場事務所のスタッフに、離乳食を温める電子レンジはレストランのスタッフに頼みます。おむつ交換台は園内のすべてのトイレ、子ども用補助便座は本館のすべての洋式トイレにあります。正門横のレストハウス（休憩スペース・授乳室を含む）は2026年12月1日で利用が終わりました。',
-      sources: [
-        { url: 'https://www.tokyo-zoo.net/kasai/visitor-info/infant-care/index.html', label: '公式「乳幼児をお連れの方」' },
-        { url: 'https://www.tokyo-zoo.net/kasai/visitor-info/faq/index.html', label: '公式「よくある質問」' },
-        { url: 'https://www.tokyo-zoo.net/kasai/news/13716/index.html', label: '公式のお知らせ「12月3日から正門の位置が変わります。また、11月下旬から一部の施設が利用できなくなります」' },
-      ],
-    },
-    stroller: {
-      status: 'confirmed',
-      text: 'ベビーカーの貸し出しはありません。ベビーカーで入館できますが館内に置き場はなく、置き場はチケット売り場だけです。館内には階段を使う展示が3か所あります（「ペンギンの生態」エリア階段下の水槽展示部分・「東京の海」エリアの階段上の通路・「発光生物」）。車いすやベビーカーで通れるルートは公式の「車いす・ベビーカーマップ」（PDF）に載っています。',
-      sources: [
-        { url: 'https://www.tokyo-zoo.net/kasai/visitor-info/infant-care/index.html', label: '公式「乳幼児をお連れの方」' },
-        { url: 'https://www.tokyo-zoo.net/kasai/visitor-info/faq/index.html', label: '公式「よくある質問」' },
-        { url: 'https://www.tokyo-zoo.net/kasai/map/index.html', label: '公式「園内マップ」' },
-      ],
-    },
-    arrival: {
-      status: 'confirmed',
-      text: 'JR京葉線「葛西臨海公園」駅から徒歩5分。水族園に駐車場はなく、葛西臨海公園駐車場（24時間営業・182台・普通車は1時間まで400円、以後30分ごとに200円。月〜金は入庫後12時間の最大1,600円、土日祝は最大料金なし）を使います。公式は土日祝など混雑時は公共交通機関を使うよう案内しています。2026年12月3日から正門の位置が変わりました（新しい位置は公式のお知らせの図で確かめてください）。入園は16時までです。',
-      sources: [
-        { url: 'https://www.tokyo-zoo.net/kasai/visitor-info/access/index.html', label: '公式「交通アクセス」' },
-        { url: 'https://www.tokyo-park.or.jp/park/kasairinkai/', label: '東京都公園協会「葛西臨海公園」' },
-        { url: 'https://www.tokyo-zoo.net/kasai/news/13716/index.html', label: '公式のお知らせ「12月3日から正門の位置が変わります。また、11月下旬から一部の施設が利用できなくなります」' },
-        { url: 'https://www.tokyo-zoo.net/kasai/visitor-info/tickets/index.html', label: '公式「開園時間・休園日・入園料」' },
-      ],
-    },
-    food: {
-      status: 'confirmed',
-      text: '園内の飲食店はセルフサービスのレストラン「シーウィンド」1軒だけで、10:15〜16:30（ラストオーダー）、ホールは17時まで使えます。お弁当はレストランに持ち込めます（係員に申し出る・団体は控える）。雨の日にお弁当を食べられる屋根付きの場所はレストランの一区画の持ち込みスペースで、繁忙日は用意できない場合があります。アレルゲンの一覧表はレストランのスタッフに頼めます。',
-      sources: [
-        { url: 'https://www.tokyo-zoo.net/kasai/shops/foodshop/index.html', label: '公式「レストラン」' },
-        { url: 'https://www.tokyo-zoo.net/kasai/visitor-info/faq/index.html', label: '公式「よくある質問」' },
-      ],
-    },
-    crowd: {
-      status: 'confirmed',
-      text: '公式は過去の入園状況にもとづく「混雑予想カレンダー」を出しています（日ごとの予想は公式のカレンダーで見てください）。同じページで、団体入園は午前中に集中する傾向があると案内しています。土日祝など混雑時は公共交通機関を使うよう公式は案内し、東京都公園協会は行楽シーズンの休日は駐車場が大変混み、長時間待つ場合があるとしています。',
-      sources: [
-        { url: 'https://www.tokyo-zoo.net/kasai/crowd-forecast-calendar/index.html', label: '公式「混雑予想カレンダー」' },
-        { url: 'https://www.tokyo-zoo.net/kasai/visitor-info/access/index.html', label: '公式「交通アクセス」' },
-        { url: 'https://www.tokyo-park.or.jp/park/kasairinkai/', label: '東京都公園協会「葛西臨海公園」' },
-      ],
-    },
-    age: {
-      status: 'confirmed',
-      text: '入園料は一般700円、中学生250円（都内在住・在学の中学生は無料・学生証など証明できるものが要る）、65歳以上350円、小学6年生までは無料です。年間パスポートは一般2,800円・65歳以上1,400円。みどりの日（5月4日）・都民の日（10月1日）・開園記念日（10月10日）は無料開園日です。何歳から楽しめるかの案内は、公式に記載が見つかりませんでした。',
-      sources: [
-        { url: 'https://www.tokyo-zoo.net/kasai/visitor-info/tickets/index.html', label: '公式「開園時間・休園日・入園料」' },
-      ],
-    },
-    notices: [
-      {
-        text: 'リニューアル工事にともない、2026年12月3日から正門の位置が変わりました。正門横のレストハウス（休憩スペース・授乳室を含む）は2026年12月1日まで、正門横のギフトショップ「アクアスケープ」は11月30日までで利用が終わっています。',
-        sources: [
-          { url: 'https://www.tokyo-zoo.net/kasai/news/13716/index.html', label: '公式のお知らせ「12月3日から正門の位置が変わります。また、11月下旬から一部の施設が利用できなくなります」' },
-        ],
-      },
-      {
-        text: '年末年始は2026年12月29日〜2027年1月1日が休園で、2027年1月2日9時30分から開園します。',
-        sources: [
-          { url: 'https://www.tokyo-zoo.net/kasai/news/14387/index.html', label: '公式のお知らせ「年末年始の動物園・水族園の開園状況」' },
-          { url: 'https://www.tokyo-zoo.net/kasai/visitor-info/tickets/index.html', label: '公式「開園時間・休園日・入園料」' },
-        ],
-      },
-      {
-        text: '2028年のリニューアルに向けて展示生物の種類・数を順次変えています。クロマグロは新たな導入を控えているため群れの数が徐々に減っており、「世界の海」エリアでも一部の展示を中止・変更しています（2026年11月3日更新の公式のお知らせ）。',
-        sources: [
-          { url: 'https://www.tokyo-zoo.net/kasai/news/4184/index.html', label: '公式のお知らせ「展示休止やイベント中止などのお知らせ」' },
-          { url: 'https://www.tokyo-zoo.net/kasai/news/13576/index.html', label: '公式のお知らせ「水族園リニューアル準備にともなうクロマグロの状況のお知らせ」' },
-        ],
-      },
-    ],
-  },
-  {
     facility: '軽井沢・プリンスショッピングプラザ',
     articleSlugs: ['karuizawa-shopping-mall'],
     confirmedAt: '2026-12-07',
@@ -487,7 +408,7 @@ export const PARENT_EASE: ParentEaseEntry[] = [
     },
     food: {
       status: 'confirmed',
-      text: 'フードコートの8店（アトリエ カフェ&デリ・軽井沢フラットブレッズなど）は、2026年12月の通常時は10:00〜19:00、12月31日は18:00まで（L.O.は閉店の15分前）。「軽井沢 味の街」の店は12月の通常時11:00〜21:00、31日は19:00までです。飲食店の営業時間は店により異なります。キッズパークの場内には水分補給の飲み物は持ち込めますが、食べ物は場内で売っているもの以外は持ち込めません。芝生ひろばでのお弁当の持ち込みについては公式に記載が見つかりませんでした。',
+      text: 'フードコートの8店（アトリエ カフェ&デリ・軽井沢フラットブレッズなど）は、2026年12月の通常時は10:00〜19:00、12月31日は18:00まで（L.O.は閉店の15分前）。「軽井沢 味の街」の店は12月の通常時11:00〜21:00、31日は19:00までです。飲食店の営業時間は店により異なります。キッズパークの場内には水分補給の飲み物は持ち込めますが、食べ物は場内で売っているもの以外は持ち込めません。キッズパークの外の芝生ひろばでお弁当を食べてよいかは、公式に記載が見つかりませんでした。',
       sources: [
         { url: 'https://www.karuizawa-psp.jp/time/index/202612', label: '公式「営業時間」（2026年12月）' },
         { url: 'https://www.karuizawa-psp.jp/faq/', label: '公式「よくある質問」' },
@@ -525,6 +446,7 @@ export const PARENT_EASE: ParentEaseEntry[] = [
         sources: [
           { url: 'https://www.karuizawa-psp.jp/time/index/202612', label: '公式「営業時間」（2026年12月）' },
           { url: 'https://www.karuizawa-psp.jp/time/index/202701', label: '公式「営業時間」（2027年1月）' },
+          { url: 'https://www.karuizawa-psp.jp/time/index/202702', label: '公式「営業時間」（2027年2月）' },
           { url: 'https://www.karuizawa-psp.jp/time/index/202703', label: '公式「営業時間」（2027年3月）' },
           { url: 'https://www.karuizawa-psp.jp/kidspark/', label: '公式「キッズパーク」' },
         ],
