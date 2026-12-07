@@ -17,7 +17,10 @@ import {
  * （本番で1ページ開くと /today・/search へ _rsc 付きの要求が飛ぶのを確認）。
  * 押したときに読み込むだけなので、人の操作は壊れない（表示が少し遅れるだけ）。
  */
-const DYNAMIC_NAV = new Set(['/today', '/search']);
+// /favorites も先読みしない（2026-11-30）。全ページのヘッダの「保存」リンクが毎回 /favorites を先読みしており、
+// その中身は全記事・全スポット・全プランの一覧（約377KB）で、どのページでも LCP より前に読まれていた。
+// サイト内リンクは HardNavLinks で画面ごと読み直すので、この先読みは使われずに捨てられる。
+const DYNAMIC_NAV = new Set(['/today', '/search', '/favorites']);
 
 /* ===========================================================
    Mobile Menu Drawer
@@ -292,7 +295,7 @@ function V2Header({
               <V2Icon name="search" size={22} color="var(--v2-ink)" />
               <span>検索</span>
             </Link>
-            <Link href="/favorites" className="v2-header-act" aria-label="保存したもの">
+            <Link href="/favorites" prefetch={false} className="v2-header-act" aria-label="保存したもの">
               <V2Icon name="bookmark" size={22} color="var(--v2-ink)" />
               <span>保存</span>
             </Link>
@@ -349,7 +352,7 @@ function V2Header({
         <span>シェア</span>
       </button>
     ) : (
-      <Link href="/favorites" className="v2-header-act" aria-label="保存したもの">
+      <Link href="/favorites" prefetch={false} className="v2-header-act" aria-label="保存したもの">
         <V2Icon name="bookmark" size={20} color="var(--v2-ink)" />
         <span>保存</span>
       </Link>
@@ -440,7 +443,7 @@ function V2DesktopHeader({ active }: { active?: V2NavActive }) {
         <V2Icon name="search" size={17} />
         スポット・駅を検索
       </Link>
-      <Link href="/favorites" className="v2-dt-save">
+      <Link href="/favorites" prefetch={false} className="v2-dt-save">
         <V2Icon name="bookmark" size={17} color="#fff" />
         保存
       </Link>
