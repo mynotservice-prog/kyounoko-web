@@ -265,7 +265,8 @@
     "geoSource": "official",
     "officialUrl": "https://www.city.sumida.lg.jp/sisetu_info/kouen/kunai_park_annai/sumida_park/park61.html",
     "sourceUrls": [
-      "https://www.city.sumida.lg.jp/sisetu_info/kouen/kunai_park_annai/sumida_park/park61.html"
+      "https://www.city.sumida.lg.jp/sisetu_info/kouen/kunai_park_annai/sumida_park/park61.html",
+      "https://www.city.sumida.lg.jp/sisetu_info/kouen/riyou/kouensisetukyuushi.html"
     ],
     "fee": {
       "free": null,
@@ -273,14 +274,14 @@
     },
     "ages": null,
     "hours": "常時開園（幼児コーナー等は利用時間あり）",
-    "closed": "なし（一部施設は12月29日〜1月3日休み）",
+    "closed": "なし（一部施設は12月29日〜1月3日休み。壁当てコーナーは工事のため2026年12月14日〜12月18日使用不可）",
     "nursingRoom": null,
     "diaperChange": null,
     "strollerOk": null,
     "directFromStation": null,
     "accessOfficial": "JR総武線、東京メトロ半蔵門線「錦糸町駅」",
     "notes": "面積約11,962㎡。主な施設: 複合遊具、ぶらんこ、すべり台、ボール遊び広場、壁当てコーナー、テニスコート、グランドゴルフ場、バリアフリートイレなど。幼児コーナーは9:30〜17:00（12月29日〜1月3日は休み）。ボール遊び広場・壁当てコーナーは9:00〜19:00。テニスコート等は公園管理事務所で当日先着受付。",
-    "verifiedAt": "2026-11-27"
+    "verifiedAt": "2026-12-08"
   },
   {
     "name": "日進公園",

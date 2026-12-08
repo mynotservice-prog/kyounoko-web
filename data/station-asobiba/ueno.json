@@ -42,7 +42,9 @@
     "sourceUrls": [
       "https://www.tokyo-zoo.net/ueno/visitor-info/tickets/index.html",
       "https://www.tokyo-zoo.net/ueno/visitor-info/infant-care/index.html",
-      "https://www.tokyo-zoo.net/ueno/visitor-info/access/index.html"
+      "https://www.tokyo-zoo.net/ueno/visitor-info/access/index.html",
+      "https://www.tokyo-zoo.net/ueno/news/11996/index.html",
+      "https://www.tokyo-zoo.net/ueno/news/12725/index.html"
     ],
     "fee": {
       "free": false,
@@ -56,8 +58,8 @@
     "strollerOk": true,
     "directFromStation": null,
     "accessOfficial": "正門はJR上野駅公園口から徒歩5分、東京メトロ銀座線・日比谷線上野駅から徒歩8分",
-    "notes": "授乳室は園内3か所（東園さるやまキッチン、西園弁天門、西園休憩所内）＋東園総合案内所前に屋外型簡易授乳室。ベビーカー貸出は1台1日500円（現金のみ・正門前ほか。池之端門脇は土日祝のみ）。子ども用トイレは西園の子ども動物園すてっぷ内。",
-    "verifiedAt": "2026-11-27"
+    "notes": "授乳室は園内3か所（東園さるやまキッチン、西園弁天門、西園休憩所内）＋東園総合案内所前に屋外型簡易授乳室。ベビーカー貸出は1台1日500円（現金のみ・正門前ほか。池之端門脇は土日祝のみ）。子ども用トイレは西園の子ども動物園すてっぷ内。工事のため、五重塔付近は2026年7月7日から当面のあいだ立入制限。東園ツル舎などの網の張替え工事（2026年8月31日〜2027年1月中旬・終了日未定）で一部の動物の展示を中止・変更。",
+    "verifiedAt": "2026-12-08"
   },
   {
     "name": "国立科学博物館",
@@ -141,14 +143,14 @@
     },
     "ages": null,
     "hours": "9:30〜17:00（金・土曜などは20:00まで。入館は閉館30分前まで）",
-    "closed": "月曜（祝休日の場合は開館し翌平日休館）、年末休館（2026年は12/26〜12/31）",
+    "closed": "月曜（祝休日の場合は開館し翌平日休館）、2026年12月15日（設備保守点検）、年末休館（2026年は12/26〜12/31）。12/22〜12/25は法隆寺宝物館と黒田記念館だけ開館。2027年1月1日は12:00〜20:00",
     "nursingRoom": true,
     "diaperChange": null,
     "strollerOk": null,
     "directFromStation": null,
     "accessOfficial": "JR上野駅公園口または鶯谷駅南口から徒歩10分、東京メトロ銀座線・日比谷線上野駅から徒歩15分",
     "notes": "正門プラザに授乳室と託児室。託児サービスは0歳から・有料（0〜1歳2,000円、2歳以上1,000円）・事前予約制（空きがあれば当日可）。混雑時はベビーカーの使用を断る場合あり。",
-    "verifiedAt": "2026-11-27"
+    "verifiedAt": "2026-12-08"
   },
   {
     "name": "台東区立したまちミュージアム",
@@ -275,7 +277,8 @@
     "sourceUrls": [
       "https://www.taito-shakyo.com/pool-tk/pool-guide/",
       "http://www.taito-shakyo.com/pool_faq/",
-      "https://www.city.taito.lg.jp/gakushu/sports/sportssisetsuichiran/kiyoshimapool/oshirase.html"
+      "https://www.city.taito.lg.jp/gakushu/sports/sportssisetsuichiran/kiyoshimapool/oshirase.html",
+      "https://www.taito-shakyo.com/pool-tk/pool-schedule/"
     ],
     "fee": {
       "free": false,
@@ -283,14 +286,14 @@
     },
     "ages": "満3歳から（3歳未満は利用不可）",
     "hours": "9:00〜21:00（最終入場20:15）",
-    "closed": "第1・3・5週の月曜（祝日は開館）、年末年始（12/29〜1/3）、保守点検日",
+    "closed": "第1・3・5週の月曜（祝日は開館）、年末年始、保守点検日。2026年12月21日〜2027年1月7日は定期メンテナンスと年末年始で休館",
     "nursingRoom": null,
     "diaperChange": null,
     "strollerOk": null,
     "directFromStation": null,
     "accessOfficial": "JR上野駅から徒歩約10分、東京メトロ銀座線稲荷町駅から徒歩約4〜5分",
     "notes": "25m×15m・水深最大1.3m（底昇降装置付き）。幼児と保護者枠と個人利用枠で入場条件が異なる。団体利用の時間帯があるため、個人利用できる時間は月間スケジュールで確認。水着等のレンタル各200円。",
-    "verifiedAt": "2026-11-27"
+    "verifiedAt": "2026-12-08"
   },
   {
     "name": "西町公園",

@@ -131,22 +131,23 @@
     "sourceUrls": [
       "https://www.city.adachi.tokyo.jp/toshokan/shisetsu/toshokan/010.html",
       "https://www.city.adachi.tokyo.jp/toshokan/chuo_ohanashikai.html",
-      "https://www.city.adachi.tokyo.jp/documents/51913/01chuo.pdf"
+      "https://www.city.adachi.tokyo.jp/documents/51913/01chuo.pdf",
+      "https://www.city.adachi.tokyo.jp/toshokan/kyuukan_new.html"
     ],
     "fee": {
       "free": null,
       "text": "入館料の記載なし（おはなし会は無料・当日受付）"
     },
     "ages": null,
-    "hours": "午前9時〜午後8時（12月28日・1月4日は午後5時まで）",
-    "closed": "毎月最終日（土日祝の場合は直前の金曜）・第2月曜（祝日の場合は第3月曜）・年末年始（12月29日〜1月3日）・特別整理期間（年1回）",
+    "hours": "午前9時〜午後8時",
+    "closed": "毎月最終日（土日祝の場合は直前の金曜）・第2月曜（祝日の場合は第3月曜）・年末年始（今年度は2026年12月26日〜2027年1月4日。区の図書館休館日一覧）・特別整理期間（年1回）",
     "nursingRoom": true,
     "diaperChange": null,
     "strollerOk": null,
     "directFromStation": null,
     "accessOfficial": "北千住駅西口から徒歩15分（はるかぜ「学びピア前」下車徒歩0分）",
     "notes": "2階に児童コーナー・おはなしのへや・子ども用トイレ・授乳室（館内図）。おはなし会は毎週水・金曜（0〜1歳、2〜3歳、3歳から、小学生向けに時間を分けて開催）。駐車場は有料",
-    "verifiedAt": "2026-11-27"
+    "verifiedAt": "2026-12-08"
   },
   {
     "name": "千住温水プール（スイミー）",

@@ -628,7 +628,8 @@
     "sourceUrls": [
       "https://www.postalmuseum.jp/guide/open.html",
       "https://www.postalmuseum.jp/guide/access.html",
-      "https://www.postalmuseum.jp/news/"
+      "https://www.postalmuseum.jp/news/",
+      "https://www.postalmuseum.jp/news/important/20261120272.html"
     ],
     "fee": {
       "free": false,
@@ -636,14 +637,14 @@
     },
     "ages": null,
     "hours": "10:00〜17:30（入館は17:00まで）",
-    "closed": "不定休",
+    "closed": "不定休。2026年12月〜2027年2月の休館日は12/14・12/28〜12/31・1/12・1/18・1/19・1/25・2/1・2/8・2/15・2/24（公式の重要なお知らせ）",
     "nursingRoom": null,
     "diaperChange": null,
     "strollerOk": null,
     "directFromStation": null,
     "accessOfficial": "押上（スカイツリー前）駅 地下3階B3出口よりすぐ",
-    "notes": "イーストヤード12番地のエレベーター等で8階へ上がり、8〜10F用エレベーターに乗り換えて9階へ。2026年11月〜2027年2月の休館日を公式の重要なお知らせで告知中。",
-    "verifiedAt": "2026-11-27"
+    "notes": "イーストヤード12番地のエレベーター等で8階へ上がり、8〜10F用エレベーターに乗り換えて9階へ。",
+    "verifiedAt": "2026-12-08"
   },
   {
     "name": "東京スカイツリー",
