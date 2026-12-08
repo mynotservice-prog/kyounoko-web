@@ -42,8 +42,8 @@ legacyHero: /hero-ai/kodzure-morning-cafe-10.webp
 | はなまるうどん | モバイルオーダーはテイクアウト専用（一部の店舗・時間帯は使えない） | 公式に記載なし | https://www.hanamaruudon.com/mobileorder/ |
 | ほっともっと | 公式アプリのネット注文。支払いはクレジットカード・PayPay・auPAY・楽天ペイ・d払い・ほっともっと電子マネー・店頭支払い。当日から6日先まで予約できる | オードブル・パーティプレート・特注弁当は原則3日前までの要予約。3〜6日後の受け取りはネット注文、7日後以降はネットかフリーコールで相談 | https://www.hottomotto.com/netorder/ ・ https://www.hottomotto.com/event/ |
 | サブウェイ | アプリかWEBで注文し、受け取る店舗を選ぶ（WEBのゲスト注文はPayPay払い） | キッズセット（キッズてりチキ・キッズハムたま・キッズたまご・キッズてりたま）。パーティートレイA は税込3,500円。レジャー施設内など一部店舗は取り扱いなし | https://subway.co.jp/mobile_order/ ・ https://subway.co.jp/menu/category/kids/ ・ https://subway.co.jp/menu/partytray_a/ |
-| モスバーガー | 公式サイト・アプリのネット注文で、お持ち帰りもお届けも選べる | 公式に記載なし | https://www.mos.jp/ |
-| ケンタッキー | KFCモバイルオーダーで「店舗で受け取り」を選ぶ | 公式に記載なし | https://www.kfc.co.jp/ |
+| モスバーガー | 公式サイト・アプリのネット注文で、お持ち帰りもお届けも選べる | お子さま向けの「モスワイワイセット」（公式メニューの分類） | https://www.mos.jp/ ・ https://www.mos.jp/menu/ |
+| ケンタッキー | KFCモバイルオーダーで「店舗で受け取り」を選ぶ | メニューに「キッズ」の分類（キッズオリジナルチキンセットなど）と、大人数向けのバーレル（ドゥーム バーレル・10ピースバーレルなど） | https://www.kfc.co.jp/ ・ https://www.kfc.co.jp/menu/ |
 | スターバックス | Mobile Order & Payで注文し、受け取り番号かニックネームで受け取る。店の営業時間と注文受付時間は別 | 公式に記載なし | https://www.starbucks.co.jp/mobileorder/guide/ |
 | ドミノ・ピザ | 公式のネット注文で、宅配もお持ち帰りも頼める | 公式に記載なし | https://www.dominos.jp/ |
 
