@@ -138,4 +138,3 @@ lede: >-
 - [関東の動物園の年末年始（2026-27）](/article/doubutsuen-nenmatsu-nenshi-kanto)
 - [ファミレス・チェーン店の年末年始営業](/article/nenmatsu-nenshi-chain-eigyou)
 - [旭山動物園の子連れガイド](/article/asahiyama-zoo-kosodate)
-- [東山動植物園の子連れガイド](/article/higashiyama-zoo-kosodate)

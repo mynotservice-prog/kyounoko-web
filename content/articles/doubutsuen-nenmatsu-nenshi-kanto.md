@@ -216,6 +216,4 @@ lede: >-
 
 - [ファミレス・チェーン店の年末年始営業](/article/nenmatsu-nenshi-chain-eigyou)
 - [全国の動物園の年末年始（関東以外の13園）](/article/doubutsuen-nenmatsu-nenshi-zenkoku)
-- [野毛山動物園の子連れガイド](/article/nogeyama-zoo-kosodate)
-- [金沢動物園の子連れガイド](/article/kanazawa-zoo-kosodate)
 - [那須どうぶつ王国の子連れガイド](/article/nasu-doubutsu-oukoku-kosodate)
