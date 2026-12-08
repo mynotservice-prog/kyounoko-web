@@ -1275,6 +1275,12 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - **描画層の変化（check-frozen）**: 設備表の「絵本」「おやつ」の語を外したため、本文キーワード自動リンク2本（`ikea-smaland` → `ehon-yomikikase-kotsu`、`ikea-smaland` → `okashi-tezukuri-oyatsu-kodomo`）が消える。`okashi-tezukuri-oyatsu-kodomo` は R1b 対23の処置で判定済み、`ehon-yomikikase-kotsu` はほかの進行中の実験に登録なし。
 - **判定での扱い**: なし（判定済み）。
 
+### `bamiyan-yoji-drinkbar` の記録のない体験の節を外す（作業 2026-12-08・反映日は社長承認後に記入）— 実験2（判定済み）の処置 `bamiyan-kodzure-koryaku` へのリンクの周辺文
+- **何を**: `bamiyan-yoji-drinkbar` の節「体験メモ｜2歳児と4歳児で行く場合」（見出しと、書き手の家族の人数・注文・金額の目安の段落）を外した。その段落にあった `bamiyan-kodzure-koryaku` へのリンクは、残した案内の1文（前の節の末尾）に移した。`bamiyan-kodzure-koryaku` 自体は変えない。
+- **どの実験の・どの群に**: 実験2（判定 2026-10-21・判定済み）の処置群。凍結の登録は外していない。
+- **描画層の変化（check-frozen）**: なし（描画リンク・測定面に関係するものとも増減0）。md の行の比較の [B]（凍結記事へのリンクを含む行の削除と追加）に当たる。リンクの本数（1本）とリンク先は変わらない。
+- **判定での扱い**: なし（判定済み）。
+
 ### #464（実験42・群の外の中央区）から R1b 対21の処置 `tokyo-station-babyroom` へのリンク1本（作業 2026-11-20・反映予定 2026-11-25・社長の再承認待ち）— 実験26（R1b）・処置群
 - **何を**: `shitsunai-asobi-chuo-tokyo` の関連の一覧に「[東京駅の授乳室](/article/tokyo-station-babyroom)」を足す（#464 の承認時の中身のまま）。`tokyo-station-babyroom` 自体は変えない。
 - **どの実験の・どの群に**: 実験26（R1b・判定 2026-12-02・比較窓 11/02〜11/29）の対21の処置。
