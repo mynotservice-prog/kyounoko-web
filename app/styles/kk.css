@@ -36,8 +36,9 @@
   --kk-h1-pc: 32px;
 
   /* 2026-09-08: 書体は1種に統一（社長指示）。細字の Klee One / Yomogi は廃止。 */
-  --kk-body: var(--font-sans), 'Zen Kaku Gothic New', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
-  --kk-display: var(--kk-body);
+  /* 2026-11-30: 本文は端末のゴシック、見出しだけ配信フォント（--font-head は globals.css :root で定義） */
+  --kk-body: var(--font-gothic);
+  --kk-display: var(--font-head);
   /* 見出しスケール: H1 28-32 / H2 24 / H3 20 / 本文 16 */
   /* 文字の階層（2026-09-08 社長指示: タイトルは大きく、本文より小さいタイトルを作らない）
      H1 30 / H2 24 / H3 21 / 本文（長文）19 / UIテキスト 16 / 補助 13。PCは下の 920px で拡大。 */
