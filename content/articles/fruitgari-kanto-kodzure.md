@@ -156,17 +156,17 @@ A. **必要です。**中込農園は予約フォームから、小松沢レジ�
 
 | エリア | 品目 | 時期 | 特徴 |
 |---|---|---|---|
-| **武蔵村山市** | **みかん8園**・梨2園 | みかん11月上旬〜／梨8月中旬〜9月下旬 | **入園料が市内共通**（小学生以上700円・幼児400円）で**園内食べ放題**。持ち帰りは1kg500円 |
+| **武蔵村山市** | **みかん6園**（2026年）・梨狩り1園 | みかん11月上旬〜／梨8月中旬〜9月上旬 | **入園料が市内共通**（小学生以上700円・幼児400円）で**園内食べ放題**。持ち帰りは1kg500円 |
 | **練馬区** | ミカン3園・カキ1園 | ミカン10〜12月／カキ11月 | 23区内。**開園曜日が園ごとに違う**。カキの荘埜園だけ毎日・午後開園 |
 | **世田谷区** | ブドウ10園・リンゴ/ナシ・みかん狩り | 8月中旬〜12月上旬 | 区の**ふれあい農園**制度。多くが**現地先着順**で予約不要 |
 
-詳細はそれぞれ[武蔵村山のみかん狩り8園を子連れで比較](/article/mikangari-musashimurayama-kodzure)、[練馬区で秋にもぎ取りできる果樹園](/article/mogitori-nerima-aki-kodzure)、[世田谷区ふれあい農園の秋](/article/fureai-nouen-setagaya-aki-kodzure)にまとめました。
+詳細はそれぞれ[武蔵村山のみかん狩り6園を子連れで比較](/article/mikangari-musashimurayama-kodzure)、[練馬区で秋にもぎ取りできる果樹園](/article/mogitori-nerima-aki-kodzure)、[世田谷区ふれあい農園の秋](/article/fureai-nouen-setagaya-aki-kodzure)にまとめました。
 
 **都内の農園は駐車場がない園が多く、トイレも「ありません」と明記されている園があります。** 半日がかりで食べ放題を楽しむなら都外の観光農園、1時間で済ませて近所の公園と組むなら都内、という使い分けになります。
 
 ## 関連記事
 
-- [武蔵村山のみかん狩り8園を子連れで比較](/article/mikangari-musashimurayama-kodzure)
+- [武蔵村山のみかん狩り6園を子連れで比較](/article/mikangari-musashimurayama-kodzure)
 - [練馬区で秋にもぎ取りできる果樹園](/article/mogitori-nerima-aki-kodzure)
 - [世田谷区ふれあい農園の秋](/article/fureai-nouen-setagaya-aki-kodzure)
 - [東京の芋掘り子連れガイド](/article/imohori-kanto-kodzure)
