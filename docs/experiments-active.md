@@ -10,6 +10,21 @@
 
 ## 進行中の実験
 
+### 47. 駅×子供の遊び場を施設台帳で作り直す（5駅）（2026-11-27 登録・社長指示 11/27「駅名、子供、遊び場で検索を取れるようにしたい。いこーよより良い情報を提供できるので勝ちに行こう」→ 同日「この段取りで進めて」／**公開予定 2026-12-09**（変更案のマージは社長承認のあと fn-release。公開日はマージした日に確定）／**判定日 = 2027-01-27**）対照は弱い（下記）
+
+`/station/<駅>/asobiba` は 2026-06-30 から常に noindex・配信停止だった（同じ区の施設を並べるだけで駅ごとの差がない）。駅から直線1.2km以内の施設を区・都・施設の公式で1件ずつ確かめた台帳（`data/station-asobiba/*.json`・検査 `node scripts/check-station-asobiba.mjs`）を作り、台帳が12件以上の駅だけを index にする。
+
+- **処置（5駅）**: 錦糸町 `kinshicho`・押上 `oshiage`・北千住 `kita-senju`・池袋 `ikebukuro`・上野 `ueno`。実験42の処置・対照の区（新宿・杉並・大田・江東・目黒・北・さいたま／渋谷・世田谷・練馬・江戸川・中野・板橋・港）と品川区（12/02 公開・1/20 判定）の駅は入れない。
+- **変わるもの**: 5駅の `/station/<駅>/asobiba`（新しく index・sitemap に入る。`oshiage`・`ueno` は駅トップへの301が外れる）、5駅の駅トップの「条件で絞る」に遊び場の1行。遊び場の条件の表示名を「子連れ遊び場」→「子供の遊び場」。**記事は1本も編集しない。** 施設ページ（/spot）は増やさない（台帳は駅ページの中だけ）。
+- **計る語**: 駅名（上の5つ）を含み、遊び場・あそびば・遊ぶ・遊べる・キッズスペース・プレイルーム・室内遊び のいずれかを含む検索語（サイト全体・ページを問わない）。
+- **基準（参考・2026-10-27〜11-23 の28日・GSC final）**: 錦糸町 11語・276表示・28クリック・6.4位／押上 4語・84表示・5クリック・8.1位／北千住 3語・37表示・2クリック・11.0位／池袋 26語・304表示・13クリック・10.2位／上野 0語。5駅計 701表示・48クリック。公開日の前日までの28日で取り直して正式な基準にする。
+- **Google の観測**: 公開日（day 0）と判定日に、ブラウザで「<駅> 子供 遊び場」（5語）の順位を記録する（15秒間隔）。11/27 の参考: 錦糸町はいこーよが1位と7位、きょうのこは墨田区の記事が8位。
+- **合格線（事前固定）**: ①5駅中3駅以上で、判定日の Google の観測でいこーよ以外の1番目（いこーよのすぐ下）に出る、かつ ②計る語のクリックが、判定日の前28日（2026-12-30〜2027-01-26）で基準の1.5倍以上。
+- **食い合いの線**: 同じ窓で、計る語のうち区の記事（`shitsunai-asobi-sumida-tokyo`・`-adachi-`・`-toshima-tokyo`・`-taito-`）が受けたクリックが基準の8割を下回り、かつ駅ページの増分で埋まっていなければ、食い合いとみて設計を見直す。
+- **不合格なら**: 5駅は残し（台帳の中身は正しいので）、広げない。
+- **合格なら**: 実験42の最終判定（1/20）の後、需要の大きい駅（荻窪・二子玉川・光が丘・赤羽・蒲田・中野・大井町）へ1回10駅ずつ。
+- **読み方の注意**: 対照に使える駅（両国・浅草・秋葉原・後楽園・有楽町）は基準の28日で計111表示・7クリックしかなく、クリックの比較には小さすぎる。冬は屋内の遊び場の検索が増えるうえ、12月のコアアップデート（12/15 前後開始の見込み）が窓に入る。因果は主張しない。主な判断は①の Google の観測で行う。
+
 ### 1. 年齢修飾クエリの直答昇格（2026-08-08 / commit c23e108 / PR #155）→ **判定済み: 不発（2026-09-02）**
 「1歳・赤ちゃん」等の年齢修飾クエリがpos5-6・CTR3-5%に取り残される穴を、
 冒頭直答への昇格で拾えるかを見た。**結論: CTRは上がらない。横展開しない。**
@@ -606,7 +621,7 @@ URLを知っているがクロール順を待たせている状態。したが�
 - **判定日**: 本番反映日 **+45日**。
 - 一蘭（実験10）・デニーズ（実験11）・先行2本（実験12）とは別日に反映する。CoCo壱の統合元へのリンクは新設コホートの `hinoya-curry-kodzure-koryaku`・`gogo-curry-kodzure-koryaku` にも残るが、コホート記事は触らない（301で到達する）。
 
-### 26. R1b 事実だけの更新便・作り直し（24対・対ごとに処置と対照）（2026-10-24 登録・社長指示 10/24「R1b：対象48記事の選定、ペアリング、無作為割り付け、公式照合、事前データ確保を優先」「実験の精度を損なわない最短の公開日を再計算」「11/11に固定する必要はありません」「K3・K4など他施策との重複を避けてください」 / **本番反映日 2026-10-24**（PR #374 マージ 15:27 JST・本番 Ready 約15:37 JST。Vercel別名URLで変更した55本すべて200・題が md と一致・robots index, follow・保留した体験の文がHTMLに無いことを確認。CF 55パスをパージ）／**判定日 2026-12-02**・基準窓 09/25〜10/22・比較窓 11/02〜11/29）★対照群あり
+### 26. R1b 事実だけの更新便・作り直し（24対・対ごとに処置と対照）（2026-10-24 登録・社長指示 10/24「R1b：対象48記事の選定、ペアリング、無作為割り付け、公式照合、事前データ確保を優先」「実験の精度を損なわない最短の公開日を再計算」「11/11に固定する必要はありません」「K3・K4など他施策との重複を避けてください」 / **本番反映日 2026-10-24**（PR #374 マージ 15:27 JST・本番 Ready 約15:37 JST。Vercel別名URLで変更した55本すべて200・題が md と一致・robots index, follow・保留した体験の文がHTMLに無いことを確認。CF 55パスをパージ）／**判定日 2026-12-02**・基準窓 09/25〜10/22・比較窓 11/02〜11/29）★対照群あり → **判定済み: 不合格（2026-12-02 判定・2026-12-04 実行）**
 
 設計の正本：`reports/r1b-design-2026-10-24.md`（母集団の条件・割り付けの方法）。この節は確定した内容。
 
@@ -692,6 +707,55 @@ URLを知っているがクロール順を待たせている状態。したが�
 
 処置の大きさは対ごとに差がある（1行〜57行）。判定時は、処置の行数と r の関係も参考として示す（主判定には使わない）。
 
+
+#### 判定（2026-12-02 分・2026-12-04 実行）: **不合格**
+
+- **データ**: GSC API・page equals（`https://kyounoko.jp/article/<slug>`）・dataState final。final の最終日は 2026-12-01 で、比較窓 11/02〜11/29 は確定値。基準窓は `reports/r1b-baseline-2026-10-24.json`（日別の合計と一致）。
+- **外した対**: 2・12（処置が空）、17（対照 `ikea-smaland` の訂正）、23（対照 `showa-kinen-koen-kodzure` の訂正。PR #467 が 2026-11-23 にマージされ反映が確定）。2026-10-25 以降に48本の md を変えたコミットは #467 の1件だけ（`git log --since=2026-10-25 origin/main -- content/articles`）。対21の処置への外からのリンク1本（#464）は記録どおり主判定に残した。KV 上書きは接続情報が無く確認できていない。
+- **主判定20対**: r の中央値 **0.91**、r>1 は **20対中8対**。合格線（中央値 1.25 以上かつ 20対×71.4%＝15対以上）に届かず、不合格の線（中央値 1.10 未満、または10対以下）に両方とも当たる。対23を残した21対でも中央値 0.90・8対、24対すべてでも中央値 0.94・11対で、どの読み方でも不合格。
+- **安全の線（反映15〜28日目＝11/08〜11/21）**: 処置の記事が「基準窓×対の相手の比×0.7」を下回ったのは6本 — 対7 `karuizawa-shopping-mall`（0.46）・対9 `pampers-vs-merries`（0.47）・対13 `fuji-safari-park-kosodate`（0.28）・対22 `tokyo-kichijoji-kodzure-lunch`（0.48）・対24 `rinyuushoku-frozen-gekkabetsu`（0.40）・対25 `kodomo-kamareta-taisho`（0.28）。期間中に戻す作業は行われていない。処置は事実の訂正なので、戻すと誤りを戻すことになる。**社長判断（2026-12-04）: 戻さない。**
+- **参考（主判定に使わない）**: 処置の行数と r の順位相関は −0.27（主判定20対。行数が多い対ほど r が高いという形は無い）。対24の処置への被リンク1本増（底上げ便）があっても r は 0.36。対21の r 5.7 は、対照（電子レンジ蒸しパン）が 65→11 に落ちたことによるもの。順位は処置・対照とも多くの対で 0.2〜1.5 下がっており、処置だけの改善は見えない。
+- **読み**: 事実だけを公式に合わせて直す更新（題・説明文・内部リンク・updatedAt を変えない）は、28日の比較窓でクリックを増やさなかった。R1（実験25・観察のみ）と合わせて、「事実の更新だけ」を検索流入の施策として横展開する根拠は無い。正確さのための訂正は、流入の施策とは別に続ける。
+
+| 対 | 処置 | 基準→比較 clk | 対照 | 基準→比較 clk | r | 安全の線の比（11/08〜11/21） | 処置の行数（＋と−の計） | 主判定 |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `reitou-shokuhin-ranking` | 587→374 | `kodomo-grape-itsukara` | 350→68 | 3.28 | 4.11 | 22 | ○ |
+| 2 | `gyuuniku-ryouri-kodomo-okiniiri` | 347→330 | `babyfuku-tatami` | 292→218 | 1.27 | 1.40 | 0 | 処置が空 |
+| 3 | `kodzure-deli-takeout-10` | 292→228 | `tokyo-kodomo-mushiyoke-spot` | 237→63 | 2.94 | 4.19 | 24 | ○ |
+| 4 | `jiyugaoka-muse-square-kodzure` | 215→138 | `kurasushi-stroller` | 221→188 | 0.75 | 0.96 | 30 | ○ |
+| 5 | `kodomo-nuts-itsukara` | 202→254 | `puroland-kosodate-guide` | 183→112 | 2.05 | 1.30 | 26 | ○ |
+| 6 | `haneda-t1-babyroom` | 182→156 | `takaosan-kodzure-route` | 167→160 | 0.89 | 0.97 | 51 | ○ |
+| 7 | `karuizawa-shopping-mall` | 152→37 | `kasai-aquarium-kosodate` | 162→82 | 0.48 | 0.46 | 40 | ○ |
+| 8 | `hamasushi-rinyushoku-mochikomi` | 146→121 | `moony-vs-goon` | 151→134 | 0.93 | 0.99 | 38 | ○ |
+| 9 | `pampers-vs-merries` | 132→100 | `tokyo-babycar-kodzure-gaishoku-50` | 140→205 | 0.52 | 0.47 | 70 | ○ |
+| 10 | `sakana-kodomo-tabete-kureru` | 117→58 | `shinjuku-gyoen-kodzure` | 121→63 | 0.95 | 0.86 | 8 | ○ |
+| 11 | `yurakucho-kodzure-lunch` | 115→157 | `costco-kodzure-koryaku` | 113→102 | 1.51 | 1.61 | 10 | ○ |
+| 12 | `dessert-kodomo-tezukuri-5` | 110→59 | `yayoiken-kids-menu` | 109→53 | 1.10 | 1.37 | 0 | 処置が空 |
+| 13 | `fuji-safari-park-kosodate` | 107→59 | `shabuyo-koshitsu` | 106→146 | 0.40 | 0.28 | 66 | ○ |
+| 14 | `tokyo-station-kodzure-lunch` | 98→84 | `kodomo-lemon-itsukara` | 94→73 | 1.10 | 1.13 | 58 | ○ |
+| 15 | `kodomo-tkg-itsukara` | 91→134 | `takanawa-gateway-kodzure-lunch` | 88→88 | 1.47 | 2.10 | 18 | ○ |
+| 17 | `chichinohi-3sai-dekiru-tedukuri-10` | 79→74 | `ikea-smaland` | 79→65 | 1.14 | 1.29 | 2 | 対照を訂正(IKEA) |
+| 18 | `tobu-zoo-kodzure` | 79→43 | `kodomo-ramen-itsukara` | 79→55 | 0.78 | 0.83 | 6 | ○ |
+| 19 | `haneda-rinyushoku-milk` | 76→72 | `yoshinoya-kids-menu` | 79→72 | 1.04 | 1.54 | 40 | ○ |
+| 20 | `fujiq-thomas-land-kosodate` | 74→45 | `ergo-vs-aprica-dakkohimo` | 75→62 | 0.74 | 1.01 | 96 | ○ |
+| 21 | `tokyo-station-babyroom` | 68→66 | `kodomo-renji-mushipan-5min-asa` | 65→11 | 5.74 | 10.20 | 4 | ○ |
+| 22 | `tokyo-kichijoji-kodzure-lunch` | 64→35 | `kodomo-shokuji-tachiaruki-taisho` | 62→39 | 0.87 | 0.48 | 110 | ○ |
+| 23 | `okashi-tezukuri-oyatsu-kodomo` | 58→90 | `showa-kinen-koen-kodzure` | 60→152 | 0.61 | 0.83 | 2 | 対照を訂正(昭和記念公園 #467 11/23反映) |
+| 24 | `rinyuushoku-frozen-gekkabetsu` | 58→34 | `tokyo-fuwafuwa-park-20` | 56→91 | 0.36 | 0.40 | 14 | ○ |
+| 25 | `kodomo-kamareta-taisho` | 52→21 | `junior-seat-2-3sai-hikaku-15` | 52→77 | 0.27 | 0.27 | 4 | ○ |
+
+### 凍結の解除（2026-12-04 案・社長承認待ち）— 判定の済んだ実験11・17・18・19・26 の56本
+
+- **何をするか**: 機械可読ブロックの `frozenSlugs` から56本を `released` へ移し、`lib/auto-internal-links.ts` の `FROZEN_TARGET_SLUGS` を同じに揃える。記事の本文・題・日付は1文字も変えない。外した後は、56本を事実の訂正以外の改稿（題・冒頭・節の追加）の対象に戻せる。
+- **外す56本**: 実験11（11/30 D-7 で終了）2本 `dennys-kids-menu`・`royal-host-kids-menu`／実験17（11/25 合格）の処置 `sanmarc-cafe-kodzure-koryaku`／実験18（不合格・D-7 で終了）4本 `steak-gusto-kodomo-ryokin`・`steakgusto-kids-menu`・`bigboy-kids-menu`・`bigboy-kodomo-ryokin`／実験19（不合格・D-7 で終了）3本 `hanaya-yohei-kodzure-koryaku`・`washoku-sato-kodzure-koryaku`・`nakau-kodzure-koryaku`／実験26 R1b（12/04 判定 不合格）48本のうち46本。
+- **外さないもの（理由）**:
+  - `tullys-coffee-kodzure-koryaku`（実験17の対照）: 横断台帳 `KY-GROW-NEWVSRETITLE`（計画中）の「何もしない」側の対照に入っている。
+  - `rinyuushoku-frozen-gekkabetsu`（R1b 対24）: 外すと実験27の処置 `ginza-onodera-kaitensushi-kodzure`（判定 12/28）の本文に「離乳食」の自動リンクが1本新しく張られる（描画の模擬で 8067→8100 のうち 26本がこの記事への新しいリンク）。実験27の判定の後に外す。
+  - `okashi-tezukuri-oyatsu-kodomo`（R1b 対23）: 外すと「おやつ」の自動リンクが7本新しく張られる。リンク元は実験34の処置3本（`shitsunai-asobi-sapporo`・`shitsunai-asobi-hiroshima`・`shitsunai-asobi-niigata`）と、実験49（#522）の母集団の4本（`okudoor-katsushika-kodzure`・`shibuya-hikarie-christmas-kodzure`・`shitsunai-asobi-saga`・`shitsunai-asobi-sakai`。`shitsunai-asobi-saga` は実験48〔#521〕の母集団にも入る）。実験34・49 の判定の後に外す。
+  - 実験10・13（判定日 12/01・判定を読んだ記録が無い）、モーニング12本（12/20）、実験12・15・16・20・21（12/15〜17）、22・24（12/21）、23（12/14・1/11）、27（12/28）はそのまま。
+- **影響の実測（この変更案の head・Node 24）**: `check-frozen --base origin/main --force-render` で描画リンク 8067→8067・測定面に関係するもの 1291→1291（増減0）。本文の自動リンク・回遊チップ・駅リンクは全1,495本で変わらない。関連記事欄は凍結のリストを見ないので変わらない（`updatedAt` も変えていない）。実験48（#521）の「次に読む」・実験49（#522）の記事内広告は実行時に `FROZEN_TARGET_SLUGS` を見るが、どちらの割り付け表にも56本は入っていない（リンク先・処置のどちらにも無い）。
+- **重なり**: #499（実験43・12/19 反映予定）も `FROZEN_TARGET_SLUGS` の同じ行のすぐ後に6本を足すので、後に入る方で文字の衝突を直す（中身はぶつからない）。#536（実験26 の判定の記入）の上に積んだ。
+- **効果測定**: 無し（記事・描画に変化が無いので、検索の実験には当たらない）。
 
 ### 27. 廻転鮨 銀座おのでら の子連れ記事（新規1本）— 「高級店は子連れで入れない」と思われている面の試し（2026-10-30 登録・社長承認「おのでらは試しに作ってみようか、大人だけしか入れないと思っているユーザーも多いので試す価値ある」 → 同日 社長「Release both」 / **公開日 2026-10-30**（PR #402 マージ 14:40 JST・本番 Ready 14:56 JST。Vercel別名URLと kyounoko.jp で200、title・canonical 自己参照・robots index, follow・FAQPage・本文の写真3枚・サイトマップ掲載を確認。東京駅への誤った駅リンクなし。CF 6パスをパージ）／**判定日 2026-11-30（+31日）・2026-12-28（+59日）**）
 
@@ -811,6 +875,15 @@ URLを知っているがクロール順を待たせている状態。したが�
 - **交絡**: 実験33（施設の運営者向けリンク・テンプレート）は `shitsunai-asobi-*` 全件に一様に載っている（処置・対照とも同じ）。実験34・38（室内遊び場×市の新規）が公開されると、関連記事欄と自動内部リンクで既存の市の記事への被リンクが動く（処置・対照とも受ける）。実験34・38 が「比較の物差し」にしている既存64市の平均には、この4本が含まれる（判定は公開前の実測値を使っているので影響しない）
 - 凍結: 反映日から判定日まで、処置4本と対照4本の題・説明文・見出しを変えない（事実訂正は可・記録する）。機械可読ブロック（`frozenSlugs`）には入れない（実験32と同じ理由）
 
+### 44. 魚民攻略のキッズルームの節の前出しと全店の集計（既存の総合記事への追記・1本）（2026-11-25 登録・社長承認 11/25「始めて」で下書きの変更案まで／**反映日は未定（社長承認待ち）**／**判定日は反映日+38日**）★対照群あり
+
+コアアップデートの後の取り戻しの計画（K3: 設備・可否の専用記事がないチェーン）の1本。候補10チェーンをゲートに通し、専用記事を新しく作る側は1本も通らなかった（検索結果の AI 回答・公式が答えている・一次情報が無い）。通ったのは既存の総合記事に節を足す側のこの1本だけ。設計の正本は社内の `reports/core-update-recovery-2026-11/k3-design.md`（リポジトリが公開のため、数字と判定の線はここに置かない）。
+
+- **処置**: `uotami-kodzure-koryaku` — 題・説明文・冒頭をキッズルームに寄せ、キッズルームとキッズスペースの節を本文の先頭へ移した。公式店舗検索の設備の絞り込みで数えた都道府県別の店舗数（2026-11-25 集計）、公式ページのご利用ルール、子育て支援パスポートの条件を足した。公式で確かめられない価格の目安を外した。`lib/chain-facilities.ts` の魚民の補足を同じ日の集計に更新した。updatedAt は据え置き（関連記事欄の入れ替わりを起こさないため）。
+- **対照**: ほかのチェーンの店名×設備・可否の語（測る語と、外す記事の決まりは社内の設計書）。対照の記事の編集はこの実験のために止めない。判定の窓に K1（家族の記述の直し）・K2（チェーン攻略の作り替え）などで変わった記事は、判定のときに外す。
+- **凍結**: 反映日から判定日まで、処置の題・説明文・見出し・本文を変えない（事実の訂正と期限つきの記載の更新は可。この台帳の「汚染の記録」に書く）。機械可読ブロック（`frozenSlugs`）には入れない（実験42と同じ扱い。凍結は人の確認で守る）。
+- **交絡**: 12月のコアアップデート（早くて 12/15 前後に始まる見込み）と年末の宴会の時期が判定の窓に重なる。対照との比で読む。
+
 ### 42. 23区の室内遊び場で「いこーよの次」に出られるか（処置7本・対照7本＋群の外1本・セット型の深掘り）（2026-11-16 登録・社長指示 11/15「いこーよの次になれるように戦略考えて年内に結果を出そう」→ 11/16 社長決定「AL の7対7に合わせる」（10/10 承認の領域2の検証 AL の割り付けを使う）・「OK」で変更案まで / **公開日 未定**（11/18 の法人E1 で相手に見せるページのため 11/19 以降。目標 2026-11-25。本番反映は社長承認のあと fn-release）／**一次判定 = 公開日 +28日**（11/25 公開なら 12/23 の Google 観測と 12/26 に読む GSC）・**最終判定 = 公開日 +56日**（同 2027-01-20））★対照群あり
 
 - **番号の付け替え（2026-11-20・COO）**: 11/16 の登録時は「40」だったが、main の台帳で「40」は申込型アフィリ 第1便（#443）に使われていたため、#464 を main に追従させるときに「42」へ付け替えた（41 は11/19 登録の seoTitle の実験）。11/16〜11/20 の社内の記録で「実験40（区）」と書いたものは、この実験42を指す。
@@ -860,8 +933,6 @@ CIの凍結ガードは、上の各節から凍結slug・凍結URLを機械的�
     "mos-burger-morning-kosodate",
     "ootoya-morning-kosodate",
     "bamiyan-morning-kosodate",
-    "dennys-kids-menu",
-    "royal-host-kids-menu",
     "ichiran-kodzure-koryaku",
     "yakiniku-king-kids-menu",
     "yakiniku-king-kodomo-ryokin",
@@ -870,15 +941,7 @@ CIの凍結ガードは、上の各節から凍結slug・凍結URLを機械的�
     "akakara-kodzure-koryaku",
     "kamukura-kodzure-koryaku",
     "toraji-kodzure-koryaku",
-    "sanmarc-cafe-kodzure-koryaku",
     "tullys-coffee-kodzure-koryaku",
-    "hanaya-yohei-kodzure-koryaku",
-    "washoku-sato-kodzure-koryaku",
-    "nakau-kodzure-koryaku",
-    "steak-gusto-kodomo-ryokin",
-    "steakgusto-kids-menu",
-    "bigboy-kids-menu",
-    "bigboy-kodomo-ryokin",
     "yamanakaya-kodzure-koryaku",
     "yokozuna-ramen-kodzure-koryaku",
     "ginza-onodera-kaitensushi-kodzure",
@@ -898,54 +961,8 @@ CIの凍結ガードは、上の各節から凍結slug・凍結URLを機械的�
     "4sai-odekake-tokyo",
     "akachan-odekake-3months-1year",
     "kosodate-muryou-spots-tokyo",
-    "reitou-shokuhin-ranking",
-    "kodomo-grape-itsukara",
-    "gyuuniku-ryouri-kodomo-okiniiri",
-    "babyfuku-tatami",
-    "kodzure-deli-takeout-10",
-    "tokyo-kodomo-mushiyoke-spot",
-    "jiyugaoka-muse-square-kodzure",
-    "kurasushi-stroller",
-    "kodomo-nuts-itsukara",
-    "puroland-kosodate-guide",
-    "haneda-t1-babyroom",
-    "takaosan-kodzure-route",
-    "karuizawa-shopping-mall",
-    "kasai-aquarium-kosodate",
-    "hamasushi-rinyushoku-mochikomi",
-    "moony-vs-goon",
-    "pampers-vs-merries",
-    "tokyo-babycar-kodzure-gaishoku-50",
-    "sakana-kodomo-tabete-kureru",
-    "shinjuku-gyoen-kodzure",
-    "yurakucho-kodzure-lunch",
-    "costco-kodzure-koryaku",
-    "dessert-kodomo-tezukuri-5",
-    "yayoiken-kids-menu",
-    "fuji-safari-park-kosodate",
-    "shabuyo-koshitsu",
-    "tokyo-station-kodzure-lunch",
-    "kodomo-lemon-itsukara",
-    "kodomo-tkg-itsukara",
-    "takanawa-gateway-kodzure-lunch",
-    "chichinohi-3sai-dekiru-tedukuri-10",
-    "ikea-smaland",
-    "tobu-zoo-kodzure",
-    "kodomo-ramen-itsukara",
-    "haneda-rinyushoku-milk",
-    "yoshinoya-kids-menu",
-    "fujiq-thomas-land-kosodate",
-    "ergo-vs-aprica-dakkohimo",
-    "tokyo-station-babyroom",
-    "kodomo-renji-mushipan-5min-asa",
-    "tokyo-kichijoji-kodzure-lunch",
-    "kodomo-shokuji-tachiaruki-taisho",
-    "okashi-tezukuri-oyatsu-kodomo",
-    "showa-kinen-koen-kodzure",
     "rinyuushoku-frozen-gekkabetsu",
-    "tokyo-fuwafuwa-park-20",
-    "kodomo-kamareta-taisho",
-    "junior-seat-2-3sai-hikaku-15"
+    "okashi-tezukuri-oyatsu-kodomo"
   ],
   "comparisonBaselines": [
     "imohori-kanto-kodzure"
@@ -1000,13 +1017,69 @@ CIの凍結ガードは、上の各節から凍結slug・凍結URLを機械的�
     "hanamarudon-kids-menu",
     "ski-karuizawa-prince-kodzure",
     "ski-naeba-kodzure",
-    "ski-gala-yuzawa-kodzure"
+    "ski-gala-yuzawa-kodzure",
+    "dennys-kids-menu",
+    "royal-host-kids-menu",
+    "sanmarc-cafe-kodzure-koryaku",
+    "steak-gusto-kodomo-ryokin",
+    "steakgusto-kids-menu",
+    "bigboy-kids-menu",
+    "bigboy-kodomo-ryokin",
+    "hanaya-yohei-kodzure-koryaku",
+    "washoku-sato-kodzure-koryaku",
+    "nakau-kodzure-koryaku",
+    "reitou-shokuhin-ranking",
+    "kodomo-grape-itsukara",
+    "gyuuniku-ryouri-kodomo-okiniiri",
+    "babyfuku-tatami",
+    "kodzure-deli-takeout-10",
+    "tokyo-kodomo-mushiyoke-spot",
+    "jiyugaoka-muse-square-kodzure",
+    "kurasushi-stroller",
+    "kodomo-nuts-itsukara",
+    "puroland-kosodate-guide",
+    "haneda-t1-babyroom",
+    "takaosan-kodzure-route",
+    "karuizawa-shopping-mall",
+    "kasai-aquarium-kosodate",
+    "hamasushi-rinyushoku-mochikomi",
+    "moony-vs-goon",
+    "pampers-vs-merries",
+    "tokyo-babycar-kodzure-gaishoku-50",
+    "sakana-kodomo-tabete-kureru",
+    "shinjuku-gyoen-kodzure",
+    "yurakucho-kodzure-lunch",
+    "costco-kodzure-koryaku",
+    "dessert-kodomo-tezukuri-5",
+    "yayoiken-kids-menu",
+    "fuji-safari-park-kosodate",
+    "shabuyo-koshitsu",
+    "tokyo-station-kodzure-lunch",
+    "kodomo-lemon-itsukara",
+    "kodomo-tkg-itsukara",
+    "takanawa-gateway-kodzure-lunch",
+    "chichinohi-3sai-dekiru-tedukuri-10",
+    "ikea-smaland",
+    "tobu-zoo-kodzure",
+    "kodomo-ramen-itsukara",
+    "haneda-rinyushoku-milk",
+    "yoshinoya-kids-menu",
+    "fujiq-thomas-land-kosodate",
+    "ergo-vs-aprica-dakkohimo",
+    "tokyo-station-babyroom",
+    "kodomo-renji-mushipan-5min-asa",
+    "tokyo-kichijoji-kodzure-lunch",
+    "kodomo-shokuji-tachiaruki-taisho",
+    "showa-kinen-koen-kodzure",
+    "tokyo-fuwafuwa-park-20",
+    "kodomo-kamareta-taisho",
+    "junior-seat-2-3sai-hikaku-15"
   ],
   "releasedUrls": [
     "/spot/-m64q",
     "/spot/-xj0s"
   ],
-  "_memo": "実験23（2026-10-23登録・公開予定11/13）: kouen-yugu-funabashi（処置・新規面）と shitsunai-asobi-funabashi・mizuasobi-funabashi（ガードレール・不変）。／実験24（2026-10-23登録）: 1sai/1sai-han/2sai/3sai/4sai-odekake-tokyo（処置・新規面5本・公開後は事実修正のみ）と akachan-odekake-3months-1year・kosodate-muryou-spots-tokyo（ガードレール・不変）。／実験22（2026-10-23）: youjishoku-1sai-kondate-1week（処置・新規面・公開後は事実修正のみ）と youjishoku-kanryouki-1week-rota（ガードレール・不変）。／実験21（2026-10-19）: yokozuna-ramen-kodzure-koryaku（五右衛門型 第5陣・公開後は事実修正のみ）。／実験19（2026-10-18）: hanaya-yohei-kodzure-koryaku（処置・seoTitle）、対照 washoku-sato-kodzure-koryaku（実験14と共用）・nakau-kodzure-koryaku。／実験18（2026-10-18）: steak-gusto-kodomo-ryokin（処置・seoTitle）と steakgusto-kids-menu（主力・不変だが測定対象）、対照 bigboy-kids-menu・bigboy-kodomo-ryokin。／実験20（2026-10-18）: yamanakaya-kodzure-koryaku（五右衛門型 第4陣・公開後は事実修正のみ）。／実験17（2026-10-18）: sanmarc-cafe-kodzure-koryaku（処置・店舗別キッズセット節の追加）と tullys-coffee-kodzure-koryaku（対照）。／実験16（2026-10-18）: toraji-kodzure-koryaku（五右衛門型 第3陣・公開後は事実修正のみ）。／実験13（2026-10-17）: gyukaku-kodzure-koryaku・cocoichi-kids-menu（処置）と kfc-kids-menu・kfc-kodzure-koryaku（対照）を追加。cocoichi-kids-menu は released から外した（実験6で解除後に再凍結）。／released から ichiran-kodzure-koryaku を外した（実験6で解除後、実験10で再凍結・2026-10-17）。frozenSlugs 末尾3本 = 実験10（一蘭301・2026-10-17）の処置 ichiran-kodzure-koryaku と対照ペア 焼肉きんぐ2本。／frozenSlugs = モーニング4本（2026-08-27〜29に完答撤回で改修済み・測定中）＋実験8のチェーン系モーニング新規面7本＋バーミヤン1本（判定 2026-11-20 / 2026-12-20。新規面なので対照群は無く、判定は「立ち上がったか」だけ）。いずれも lib/auto-internal-links.ts の EXPERIMENT_FROZEN_SLUGS に載っていないが docs 上は凍結中。comparisonBaselines = 実験4の比較基準（2026-08-01公開）。released / releasedUrls = 2026-10-01 に判定が終わった実験5（はなまる1本）・実験6（6本）・実験7（処置21面・対照21面。frozenUrls にあった2面はここへ）。2026-10-10 に移した。 ／ frozenSlugs の machida-shoten / tadokoro-shoten = 実験12（五右衛門型の先行2本・2026-10-17・公開後は事実修正のみ）"
+  "_memo": "実験23（2026-10-23登録・公開予定11/13）: kouen-yugu-funabashi（処置・新規面）と shitsunai-asobi-funabashi・mizuasobi-funabashi（ガードレール・不変）。／実験24（2026-10-23登録）: 1sai/1sai-han/2sai/3sai/4sai-odekake-tokyo（処置・新規面5本・公開後は事実修正のみ）と akachan-odekake-3months-1year・kosodate-muryou-spots-tokyo（ガードレール・不変）。／実験22（2026-10-23）: youjishoku-1sai-kondate-1week（処置・新規面・公開後は事実修正のみ）と youjishoku-kanryouki-1week-rota（ガードレール・不変）。／実験21（2026-10-19）: yokozuna-ramen-kodzure-koryaku（五右衛門型 第5陣・公開後は事実修正のみ）。／実験19（2026-10-18）: hanaya-yohei-kodzure-koryaku（処置・seoTitle）、対照 washoku-sato-kodzure-koryaku（実験14と共用）・nakau-kodzure-koryaku。／実験18（2026-10-18）: steak-gusto-kodomo-ryokin（処置・seoTitle）と steakgusto-kids-menu（主力・不変だが測定対象）、対照 bigboy-kids-menu・bigboy-kodomo-ryokin。／実験20（2026-10-18）: yamanakaya-kodzure-koryaku（五右衛門型 第4陣・公開後は事実修正のみ）。／実験17（2026-10-18）: sanmarc-cafe-kodzure-koryaku（処置・店舗別キッズセット節の追加）と tullys-coffee-kodzure-koryaku（対照）。／実験16（2026-10-18）: toraji-kodzure-koryaku（五右衛門型 第3陣・公開後は事実修正のみ）。／実験13（2026-10-17）: gyukaku-kodzure-koryaku・cocoichi-kids-menu（処置）と kfc-kids-menu・kfc-kodzure-koryaku（対照）を追加。cocoichi-kids-menu は released から外した（実験6で解除後に再凍結）。／released から ichiran-kodzure-koryaku を外した（実験6で解除後、実験10で再凍結・2026-10-17）。frozenSlugs 末尾3本 = 実験10（一蘭301・2026-10-17）の処置 ichiran-kodzure-koryaku と対照ペア 焼肉きんぐ2本。／frozenSlugs = モーニング4本（2026-08-27〜29に完答撤回で改修済み・測定中）＋実験8のチェーン系モーニング新規面7本＋バーミヤン1本（判定 2026-11-20 / 2026-12-20。新規面なので対照群は無く、判定は「立ち上がったか」だけ）。いずれも lib/auto-internal-links.ts の EXPERIMENT_FROZEN_SLUGS に載っていないが docs 上は凍結中。comparisonBaselines = 実験4の比較基準（2026-08-01公開）。released / releasedUrls = 2026-10-01 に判定が終わった実験5（はなまる1本）・実験6（6本）・実験7（処置21面・対照21面。frozenUrls にあった2面はここへ）。2026-10-10 に移した。 ／ frozenSlugs の machida-shoten / tadokoro-shoten = 実験12（五右衛門型の先行2本・2026-10-17・公開後は事実修正のみ） ／2026-12-04（案・#536 の上・社長承認待ち）: 判定の済んだ実験11（dennys-kids-menu・royal-host-kids-menu）・17（sanmarc-cafe-kodzure-koryaku。対照 tullys-coffee-kodzure-koryaku は横断台帳 KY-GROW-NEWVSRETITLE〔計画中〕の対照なので残す）・18（4本）・19（3本）・26 R1b（48本のうち46本。rinyuushoku-frozen-gekkabetsu は外すと実験27の処置 ginza-onodera-kaitensushi-kodzure から「離乳食」の自動リンク、okashi-tezukuri-oyatsu-kodomo は外すと実験34の処置3本と実験48・49の母集団の記事4本から「おやつ」の自動リンクが新しく張られるので、どちらも残す）の計56本を frozenSlugs から released へ移した。lib/auto-internal-links.ts の FROZEN_TARGET_SLUGS も同期。"
 }
 ```
 
@@ -1238,6 +1311,17 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - 対照なし。季節と全体の伸びを分離できないので、因果は主張しない
 
 ## 汚染の記録
+
+### 葛西臨海水族園の授乳室・昭和記念公園の開園時間の事実訂正（作業 2026-12-06・社長「訂正を先に作って」2026-12-06・反映日は社長承認後に記入）— 実験26（R1b・判定済み）対7の対照・対23の対照
+- **何を**: `kasai-aquarium-kosodate`（対7の対照）の授乳室の記述を、公式（「乳幼児をお連れの方」「よくある質問」「12月3日から正門の位置が変わります」のお知らせ・2026年12月6日取得）に合わせて直した。正門横レストハウス（授乳室を含む）は2026年12月1日で利用終了、授乳室は本館2階の mamaro 3台（男性も利用可）、雨天時の持ち込みスペースはレストランの一区画、コインロッカーの一部は2026年11月19日からチケット売り場付近へ移設。題の「授乳室2か所」を「授乳室は本館2階」に、説明文・結論・設備の節・FAQ 2問・出典を直し、お知らせを出典に1行足した。`showa-kinen-koen-kodzure`（対23の対照）は、2027年2月1日からの開園時間・休園日の変更（公式お知らせ news/77191・2026年11月25日掲載）を開園時間の節と駐車場の FAQ に足し、期限の過ぎた記述（秋の夜散歩2026 を過去形に、虹のハンモックの点検日を次回 2027年1月13日に、開園時間ページから消えた昭和天皇記念館の工事の注記の説明を外して2027年2月の変更の注記の説明に、「利用制限」の見出しの説明を削除、2026年の無料入園日を過去形に）を直した。2本とも updatedAt は変えていない。同じ授乳室の事実を書いている `kasai-aquarium-stroller`（実験49の対照）は、実験49の判定まで触らない（社長 2026-12-06「外して12/09」。実験49の判定後に別の変更案で直す）。
+- **どの実験の・どの群に**: 実験26（R1b）は 2026-12-02 判定済みで、判定には影響しない（対23は 2026-11-17 の訂正で既に主判定から外している）。本文の文を直しただけで、見出しの構成・内部リンクは変えていない。実験49の記事には触れていない。
+- **描画層の変化（check-frozen）**: なし（描画リンク 8065→8065）。
+- **判定での扱い**: 実験26はなし（判定済み）。実験49は対象外（触れていない）。
+
+### 神戸どうぶつ王国の休園日・多摩動物公園のモルモットのふれあいの事実訂正（作業 2026-12-06・社長「訂正を先に作って」2026-12-06・反映日は社長承認後に記入）— 凍結・実験の対象外（記録のため）
+- **何を**: `kobe-animal-kingdom-kosodate` の「2026年10〜12月は毎週木曜が休園日（12月31日は営業）」を、公式の営業カレンダー（2026年12月6日取得）の2026年12月〜2027年2月の休園日に直した（12月24日・31日は営業、2027年1月1日は休園、2月11日は営業）。キングダムパスの販売方法の「変わる」という古い時制も直した。`tama-zoo-kosodate` の「モルモットのふれあいは休止中（2026年7月2日〜10月1日）」を、公式の体験プログラムのページ（参加券方式・各回6組・対象3歳以上・天候で中止あり）に直した。updatedAt は変えていない（frontmatter に無い）。
+- **どの実験の・どの群に**: 凍結・進行中の実験に登録なし。
+- **判定での扱い**: なし。
 
 ### R1b の判定後に保留分を直す（作業 2026-12-04・反映日は社長承認後に記入）— 実験26（R1b・判定済み）対17の対照・対20の処置
 - **何を**: `ikea-smaland`（対17の対照）の凍結中に保留した6件を、IKEA 公式（スモーランドの案内ページ・福岡新宮／長久手／立川／船橋／新三郷のストアページ・2026年12月4日）で照合して直した。題・説明文・lede の「福岡新宮のみ予約制」を長久手の事前時間受付も含む書き方に、店舗表に新三郷・立川・長久手を追加、関連記事のアンカーの「離乳食無料」を現行の題に合わせて変更（リンク先と本数は不変）、出典 URL を現行の案内ページに更新、公式に記載のない設備の断定（設備表・呼び出し機・ベビーカー置き場・服の色の申告など）を外した。updatedAt を 2026-12-04 に。`fujiq-thomas-land-kosodate`（対20の処置）は「我が家のリアル」直下の保留の注記1文を削除（社長決定：体験の2段落は削除のまま）。
