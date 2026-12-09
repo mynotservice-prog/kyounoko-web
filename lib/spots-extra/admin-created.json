@@ -334,6 +334,7 @@
       "nearestStation": "kachidoki",
       "walkMinutes": 2,
       "budget": "mid",
+      "budgetLabel": "子どもの1Dayパス 平日1,500円・土日祝2,000円（保護者は子ども1人につき2名まで無料）",
       "reservation": "none",
       "officialUrl": "https://www.growthlink-k.com/",
       "pricing": {
