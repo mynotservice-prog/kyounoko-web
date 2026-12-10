@@ -40,6 +40,7 @@ import {
 } from '@/lib/station-conditions';
 import { getSpotsForStation, filterSpotsByCondition } from '@/lib/station-spots';
 import { isStationConditionIndexable } from '@/lib/station-cond-index';
+import { isStationAsobibaLive, getStationAsobiba } from '@/lib/station-asobiba';
 import { getConditionStores, getFarVerifiedStores } from '@/lib/station-cond-stores';
 import { getAreaArticleLinks } from '@/lib/area-articles';
 import { buildRestaurantFaq, faqToJsonLd } from '@/lib/station-faq';
@@ -259,7 +260,7 @@ export default async function StationPage({ params }: Props) {
             </div>
 
             {/* 地域ブラウズ → メイン機能「今日の流れ」への接続（おでかけ1日プラン） */}
-            <Link href={`/today?station=${station.slug}`} className="kk-btn stv3-cta">
+            <Link href={`/today?station=${station.slug}`} prefetch={false} className="kk-btn stv3-cta">
               <KkIcon name="today" size={17} color="#fff" />
               この駅で「今日の流れ」を作る（午前あそぶ→お昼→午後）
               <KkIcon name="arrow-right" size={16} color="#fff" />
@@ -779,7 +780,9 @@ export default async function StationPage({ params }: Props) {
                 k === 'restaurant'
                   ? filterChainsByCondition(chains, c.slug).length +
                     filterIndiesByCondition(indies, c.slug).length
-                  : filterSpotsByCondition(spotsAll, c.slug).length;
+                  : c.slug === 'asobiba' && isStationAsobibaLive(slug)
+                    ? getStationAsobiba(slug)!.counts.total
+                    : filterSpotsByCondition(spotsAll, c.slug).length;
               // 表示する件数: 設備の条件は根拠のある店の数（業態の条件は従来どおり）。リンクの有無は配信の判定のまま
               const shown =
                 k === 'restaurant'

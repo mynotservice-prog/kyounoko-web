@@ -468,9 +468,9 @@ export const ANNOUNCE_WATCH: AnnounceWatch[] = [
     category: 'seasonal',
     typicalPeriod: '12月（クリスマス前後）',
     checkFromMonth: 12,
-    lastChecked: '2026-11-30',
+    lastChecked: '2026-12-07',
     lastCheckedState:
-      '2026-11-30確認: /topics-list/ に2026年のクリスマス企画なし（前年は12/18掲載）。観覧車のWinter Holiday演出は11/29で終了。新春子ども絵画コンテスト2027（展示1/2〜2/11）は応募型のため未投入。',
+      '2026-12-07確認: /topics/ のクリスマス・カウントダウンの記事は2025年分（12/18・12/31掲載）のみで、2026年分は未掲載。12/01掲載はぐるり森のウィンターカードのみ。前年の掲載時期（12月中旬）にもう一度見る。',
     status: 'waiting',
   },
   {
@@ -565,9 +565,9 @@ export const ANNOUNCE_WATCH: AnnounceWatch[] = [
     category: 'seasonal',
     typicalPeriod: '不定（10月・12月）',
     checkFromMonth: 10,
-    lastChecked: '2026-11-30',
+    lastChecked: '2026-12-07',
     lastCheckedState:
-      '2026-11-30確認: お知らせ11月分（11/28・18・14・1）とイベント一覧にクリスマス・お正月・冬休みの企画なし。夜間特別開園・冬のホタル観賞会（11/28〜12/20の土日）は投入済み。',
+      '2026-12-07確認: /cn1/index.html に「クリスマス」「お正月」「冬休み」の語は0件。夜間特別開園・冬のホタル観賞会（11/28〜12/20の土日）は投入済み。',
     status: 'waiting',
   },
   {
@@ -578,9 +578,9 @@ export const ANNOUNCE_WATCH: AnnounceWatch[] = [
     category: 'illumination',
     typicalPeriod: '冬（会期は公式発表待ち）',
     checkFromMonth: 11,
-    lastChecked: '2026-11-30',
+    lastChecked: '2026-12-07',
     lastCheckedState:
-      '2026-11-30確認: /event/ の1・2ページ・/news/・トップ・サイト内検索に「イルミ」「ウインター」「ビスタ」は0件。12月はクラフト教室・リース作り・Sippo Festaのみ。',
+      '2026-12-07確認: /event/ に「イルミ」「ウインター」は0件。冬は正月飾り（こもれびの里・12/26〜1/7・/event/77016/）を showa-kinen-shogatsu-kazari-2026 として投入、ほかはリース作り（12/12）・お正月かざりのクラフト教室・まゆ玉飾り（1/9〜15）のみ。冬のイルミは今冬は開催告知なし。',
     status: 'waiting',
   },
   {
@@ -591,9 +591,9 @@ export const ANNOUNCE_WATCH: AnnounceWatch[] = [
     category: 'illumination',
     typicalPeriod: '冬（会期は公式発表待ち）',
     checkFromMonth: 11,
-    lastChecked: '2026-11-30',
+    lastChecked: '2026-12-07',
     lastCheckedState:
-      '2026-11-30確認: www.caretta.jp は引き続き503のメンテナンス画面（期間「2026年10月22日（木）8:00 ～ 未定」）。会期を確認できず未投入。',
+      '2026-12-07確認: www.caretta.jp は引き続き HTTP 503。報道（運営元のPR TIMES配信の転載）では「Caretta Christmas 2026」12/1〜12/25とされるが、公式ページで確認できないため未投入。',
     status: 'waiting',
   },
   {
