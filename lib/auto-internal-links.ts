@@ -85,8 +85,6 @@ export const FROZEN_TARGET_SLUGS = new Set([
   'royalhost-morning-kosodate', 'saizeriya-kids-menu',
   'sukiya-morning-kosodate', 'yayoiken-kodzure-koryaku',
   'yayoiken-morning-kosodate',
-  // 実験11（デニーズ title 語彙併記・2026-10-17）: 処置1本＋対照1本
-  'dennys-kids-menu', 'royal-host-kids-menu',
   // 実験10（一蘭301・2026-10-17）: 処置1本＋対照ペア2本
   'ichiran-kodzure-koryaku', 'yakiniku-king-kids-menu', 'yakiniku-king-kodomo-ryokin',
   // 実験12（五右衛門型の先行2本・2026-10-17）
@@ -95,12 +93,8 @@ export const FROZEN_TARGET_SLUGS = new Set([
   'akakara-kodzure-koryaku', 'kamukura-kodzure-koryaku',
   // 実験16（五右衛門型 第3陣・焼肉トラジ・2026-10-18）
   'toraji-kodzure-koryaku',
-  // 実験17（サンマルクカフェ 店舗別キッズセット・2026-10-18）: 処置1本＋対照1本
-  'sanmarc-cafe-kodzure-koryaku', 'tullys-coffee-kodzure-koryaku',
-  // 実験19（華屋与兵衛 title 語彙併記・2026-10-18）: 処置1本＋対照2本
-  'hanaya-yohei-kodzure-koryaku', 'washoku-sato-kodzure-koryaku', 'nakau-kodzure-koryaku',
-  // 実験18（ステーキガスト料金記事の title・2026-10-18）: 処置1本＋測定対象1本＋対照2本
-  'steak-gusto-kodomo-ryokin', 'steakgusto-kids-menu', 'bigboy-kids-menu', 'bigboy-kodomo-ryokin',
+  // 実験17（サンマルクカフェ・11/25 合格）: 処置は外した。対照のタリーズは横断台帳 KY-GROW-NEWVSRETITLE（計画中）の対照なので残す
+  'tullys-coffee-kodzure-koryaku',
   // 実験20（五右衛門型 第4陣・やまなか家・2026-10-18）
   'yamanakaya-kodzure-koryaku',
   // 実験21（五右衛門型 第5陣・ラーメン横綱・2026-10-19）
@@ -116,21 +110,11 @@ export const FROZEN_TARGET_SLUGS = new Set([
   'akachan-odekake-3months-1year', 'kosodate-muryou-spots-tokyo',
   // 実験13（牛角・CoCo壱の301・2026-10-17）: 処置2本＋対照ペア2本
   'gyukaku-kodzure-koryaku', 'cocoichi-kids-menu', 'kfc-kids-menu', 'kfc-kodzure-koryaku',
-  // R1b（事実だけの更新便・作り直し・24対・2026-10-24 登録）: 処置24本＋対照24本
-  'reitou-shokuhin-ranking', 'kodomo-grape-itsukara', 'gyuuniku-ryouri-kodomo-okiniiri', 'babyfuku-tatami',
-  'kodzure-deli-takeout-10', 'tokyo-kodomo-mushiyoke-spot', 'jiyugaoka-muse-square-kodzure',
-  'kurasushi-stroller', 'kodomo-nuts-itsukara', 'puroland-kosodate-guide', 'haneda-t1-babyroom',
-  'takaosan-kodzure-route', 'karuizawa-shopping-mall', 'kasai-aquarium-kosodate',
-  'hamasushi-rinyushoku-mochikomi', 'moony-vs-goon', 'pampers-vs-merries',
-  'tokyo-babycar-kodzure-gaishoku-50', 'sakana-kodomo-tabete-kureru', 'shinjuku-gyoen-kodzure',
-  'yurakucho-kodzure-lunch', 'costco-kodzure-koryaku', 'dessert-kodomo-tezukuri-5', 'yayoiken-kids-menu',
-  'fuji-safari-park-kosodate', 'shabuyo-koshitsu', 'tokyo-station-kodzure-lunch', 'kodomo-lemon-itsukara',
-  'kodomo-tkg-itsukara', 'takanawa-gateway-kodzure-lunch', 'kodomo-kamareta-taisho', 'junior-seat-2-3sai-hikaku-15',
-  'chichinohi-3sai-dekiru-tedukuri-10', 'ikea-smaland', 'tobu-zoo-kodzure', 'kodomo-ramen-itsukara',
-  'haneda-rinyushoku-milk', 'yoshinoya-kids-menu', 'fujiq-thomas-land-kosodate', 'ergo-vs-aprica-dakkohimo',
-  'tokyo-station-babyroom', 'kodomo-renji-mushipan-5min-asa', 'tokyo-kichijoji-kodzure-lunch',
-  'kodomo-shokuji-tachiaruki-taisho', 'okashi-tezukuri-oyatsu-kodomo', 'showa-kinen-koen-kodzure',
-  'rinyuushoku-frozen-gekkabetsu', 'tokyo-fuwafuwa-park-20',
+  // R1b（実験26・12/04 判定 不合格）の残り2本: 外すと進行中の実験の記事から自動リンクが新しく張られるため残す
+  //   rinyuushoku-frozen-gekkabetsu ← 実験27の処置（おのでら・12/28 判定）の「離乳食」
+  //   okashi-tezukuri-oyatsu-kodomo ← 実験34の処置3本・実験48/49の母集団4本の「おやつ」
+  'rinyuushoku-frozen-gekkabetsu', 'okashi-tezukuri-oyatsu-kodomo',
+  // 2026-12-04 案: 判定の済んだ実験11・17（対照のタリーズは KY-GROW-NEWVSRETITLE の対照なので残す）・18・19・26（R1b・2本を除く）の56本を外した（docs/experiments-active.md「凍結の解除（2026-12-04 案）」）
 ]);
 
 /**
@@ -439,13 +423,15 @@ export function injectInternalLinks(
     const escapedKeyword = escapeRegExp(rule.keyword);
     // マッチ: そのキーワードが既に<a>タグ内でない、見出し内でない、コードブロック内でない場所
     // セグメント単位の分解アプローチで実装（正規表現だけでHTMLをパースしない）
-    const segmentRegex = /(<(?:a\b[^>]*?>[\s\S]*?<\/a>|h[1-6]\b[^>]*?>[\s\S]*?<\/h[1-6]>|pre\b[^>]*?>[\s\S]*?<\/pre>|code\b[^>]*?>[\s\S]*?<\/code>|blockquote\b[^>]*?>[\s\S]*?<\/blockquote>))/gi;
+    // 末尾の `[^>]*>` は残りすべてのタグ（<img alt="…"> 等）を除外ゾーンにし、テキストノードにだけ注入する。
+    // これが無いと、キーワードが最初に出るのが alt 属性内のとき <img alt="<a href=…>"> を生成して画像が壊れる。
+    const segmentRegex = /(<(?:a\b[^>]*?>[\s\S]*?<\/a>|h[1-6]\b[^>]*?>[\s\S]*?<\/h[1-6]>|pre\b[^>]*?>[\s\S]*?<\/pre>|code\b[^>]*?>[\s\S]*?<\/code>|blockquote\b[^>]*?>[\s\S]*?<\/blockquote>|[^>]*>))/gi;
     const parts = result.split(segmentRegex);
 
     let replaced = false;
     const kwRegex = new RegExp(escapedKeyword, '');
     const processedParts = parts.map((part, idx) => {
-      // 奇数index = skip zones (a/h1-6/pre/code/blockquote tags)
+      // 奇数index = skip zones (a/h1-6/pre/code/blockquote 要素と、その他すべてのタグ)
       if (idx % 2 === 1 || replaced) return part;
       const m = part.match(kwRegex);
       if (!m) return part;
