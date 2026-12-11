@@ -161,7 +161,7 @@ lede: >-
 
 ### Q. 東京23区でみかん狩りができるのは練馬区だけですか
 
-いいえ。**世田谷区**のふれあい農園でも11月中旬〜12月上旬にみかん狩りが行われます（現地先着順）。詳細は[世田谷区ふれあい農園の秋](/article/fureai-nouen-setagaya-aki-kodzure)にまとめました。園数で選ぶなら市部の**武蔵村山市（8園）**が最多です（[武蔵村山のみかん狩り8園を子連れで比較](/article/mikangari-musashimurayama-kodzure)）。
+いいえ。**世田谷区**のふれあい農園でも11月中旬〜12月上旬にみかん狩りが行われます（現地先着順）。詳細は[世田谷区ふれあい農園の秋](/article/fureai-nouen-setagaya-aki-kodzure)にまとめました。園数で選ぶなら市部の**武蔵村山市（2026年は6園）**が最多です（[武蔵村山のみかん狩り6園を子連れで比較](/article/mikangari-musashimurayama-kodzure)）。
 
 ### Q. 栗ひろいはできますか
 
@@ -183,7 +183,7 @@ lede: >-
 
 - [東京の芋掘り子連れガイド](/article/imohori-kanto-kodzure) — 練馬区のふれあい事業（団体対象）と、個人で行ける白石農園の切り分け
 - [東京から行くフルーツ狩り子連れガイド](/article/fruitgari-kanto-kodzure) — 山梨・埼玉まで足を伸ばす場合
-- [武蔵村山のみかん狩り8園を子連れで比較](/article/mikangari-musashimurayama-kodzure) — 入園料が市内共通・食べ放題。園数で選ぶならこちら
+- [武蔵村山のみかん狩り6園を子連れで比較](/article/mikangari-musashimurayama-kodzure) — 入園料が市内共通・食べ放題。園数で選ぶならこちら
 - [世田谷区ふれあい農園の秋](/article/fureai-nouen-setagaya-aki-kodzure) — 9月から12月まで品目が切り替わる区の制度
 
 ---
