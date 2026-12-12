@@ -31,7 +31,9 @@ import {
 } from '@/lib/indie-restaurants';
 import { getStationOverride } from '@/lib/station-overrides';
 import { getVerifiedStores, STORE_FACILITY_CHECKED_RANGE } from '@/lib/station-verified-stores';
-import { getSpotsByNearestStation, SPOT_CATEGORY_LABEL } from '@/lib/spots';
+import { getSpotsByNearestStationWithSlug, SPOT_CATEGORY_LABEL } from '@/lib/spots';
+import { getRuntimeSpotOverrides, mergeSpot } from '@/lib/spot-overrides';
+import { spotPriceLabel } from '@/lib/spot-price-label';
 import {
   STATION_CONDITIONS,
   filterChainsByCondition,
@@ -40,6 +42,7 @@ import {
 } from '@/lib/station-conditions';
 import { getSpotsForStation, filterSpotsByCondition } from '@/lib/station-spots';
 import { isStationConditionIndexable } from '@/lib/station-cond-index';
+import { isStationAsobibaLive, getStationAsobiba } from '@/lib/station-asobiba';
 import { getConditionStores, getFarVerifiedStores } from '@/lib/station-cond-stores';
 import { getAreaArticleLinks } from '@/lib/area-articles';
 import { buildRestaurantFaq, faqToJsonLd } from '@/lib/station-faq';
@@ -130,7 +133,14 @@ export default async function StationPage({ params }: Props) {
   // 駅ごとの例外的な上書き（見出し文言・一次情報メモ）。未登録の駅は undefined。
   const override = getStationOverride(slug);
   // 駅から徒歩15分以内のおでかけスポット（公園・水族館・屋内遊び場等）
-  const nearbySpots = getSpotsByNearestStation(slug, { maxWalkMinutes: 15, limit: 8 });
+  // 料金の目安だけは管理画面（KV）の上書きを反映した値で決める（lib/spot-price-label.ts）。
+  // 名前・説明などは従来どおり spots.ts の値を出す。
+  const nearbyEntries = getSpotsByNearestStationWithSlug(slug, { maxWalkMinutes: 15, limit: 8 });
+  const nearbySpots = nearbyEntries.map((x) => x.spot);
+  const spotOverrides = nearbyEntries.length > 0 ? await getRuntimeSpotOverrides() : {};
+  const nearbyPriceLabel = new Map(
+    nearbyEntries.map((x) => [x.spot, spotPriceLabel(mergeSpot(x.spot, x.slug, spotOverrides))] as const),
+  );
 
   // 駅情報も個人店もない場合のみ 404（不正 slug 防止）。
   if (!data && indies.length === 0) notFound();
@@ -259,7 +269,7 @@ export default async function StationPage({ params }: Props) {
             </div>
 
             {/* 地域ブラウズ → メイン機能「今日の流れ」への接続（おでかけ1日プラン） */}
-            <Link href={`/today?station=${station.slug}`} className="kk-btn stv3-cta">
+            <Link href={`/today?station=${station.slug}`} prefetch={false} className="kk-btn stv3-cta">
               <KkIcon name="today" size={17} color="#fff" />
               この駅で「今日の流れ」を作る（午前あそぶ→お昼→午後）
               <KkIcon name="arrow-right" size={16} color="#fff" />
@@ -779,7 +789,9 @@ export default async function StationPage({ params }: Props) {
                 k === 'restaurant'
                   ? filterChainsByCondition(chains, c.slug).length +
                     filterIndiesByCondition(indies, c.slug).length
-                  : filterSpotsByCondition(spotsAll, c.slug).length;
+                  : c.slug === 'asobiba' && isStationAsobibaLive(slug)
+                    ? getStationAsobiba(slug)!.counts.total
+                    : filterSpotsByCondition(spotsAll, c.slug).length;
               // 表示する件数: 設備の条件は根拠のある店の数（業態の条件は従来どおり）。リンクの有無は配信の判定のまま
               const shown =
                 k === 'restaurant'
@@ -844,7 +856,7 @@ export default async function StationPage({ params }: Props) {
                       <strong className="stv3-row-title" dangerouslySetInnerHTML={{ __html: s.name }} />
                       <div className="stv3-row-sub">
                         {SPOT_CATEGORY_LABEL[s.category]}
-                        {s.budget && ` · ${s.budget === 'free' ? '無料' : s.budget === 'low' ? '〜500円' : s.budget === 'mid' ? '〜2,000円' : '2,000円〜'}`}
+                        {nearbyPriceLabel.get(s) && ` · ${nearbyPriceLabel.get(s)}`}
                         {s.waterPlay && ' · 水遊びOK'}
                         {s.summerCool && ' · 涼しい屋内'}
                       </div>
