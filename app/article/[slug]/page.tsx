@@ -36,6 +36,8 @@ import {
 } from '@/lib/article-product-hints';
 import { getClusterNav } from '@/lib/article-cluster-links';
 import { ClusterNav } from '@/components/article/ClusterNav';
+import { NextRead } from '@/components/article/NextRead';
+import { getNextRead, splitBodyForNextRead } from '@/lib/next-read';
 import { getChainFacilitiesForArticle, FACILITY_LABELS, type FacilityKey } from '@/lib/chain-facilities';
 import { ChainFacilitiesBox } from '@/components/article/ChainFacilitiesBox';
 import { HomePlayCards } from '@/components/article/HomePlayCards';
@@ -881,6 +883,11 @@ function FileArticleView({ article }: { article: FileArticle }) {
     ? splitBodyAtSection(renderBodyHtml, articlePr.afterHeading) ?? [renderBodyHtml, '']
     : null;
 
+  // 実験48「次に読む」: 処置の記事（lib/next-read-pilot.ts）だけ、本文の 1/3 を過ぎた最初の H2 の直前に1枠。
+  // おうち遊びのカード・有償PR枠で本文を分けている記事には出さない（差し込みを重ねない）。
+  const nextReadItems = homePlaySplit || prSplit ? null : getNextRead(article.slug, getAllFileArticles());
+  const nextReadSplit = nextReadItems ? splitBodyForNextRead(renderBodyHtml) : null;
+
   // 末尾CTA用の関連商品（3点）。
   const endRelatedItems = getRelatedItemsForArticle(
     article.slug,
@@ -1412,6 +1419,12 @@ function FileArticleView({ article }: { article: FileArticle }) {
               {prSplit[1] && (
                 <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(prSplit[1]) }} />
               )}
+            </>
+          ) : nextReadSplit && nextReadItems ? (
+            <>
+              <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(nextReadSplit[0]) }} />
+              <NextRead items={nextReadItems} />
+              <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(nextReadSplit[1]) }} />
             </>
           ) : (
             inArticleAdSplit ? (

@@ -234,6 +234,30 @@
   border-color: var(--kk-orange); background: transparent; color: var(--kk-orange-deep);
 }
 
+/* 本文の途中の「次に読む」（実験48）。文字のリンクだけ・上下の細い罫線で挟む */
+.article-v3 .next-read {
+  margin: 28px 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--kk-rule-soft);
+  border-bottom: 1px solid var(--kk-rule-soft);
+}
+.article-v3 .next-read-heading {
+  display: block;
+  font-family: var(--kk-body);
+  color: var(--kk-ink-mute);
+  font-size: 12px; font-weight: 700; letter-spacing: .03em;
+  margin-bottom: 8px;
+}
+.article-v3 .next-read-list { list-style: none; margin: 0; padding: 0; }
+.article-v3 .next-read-list li + li { margin-top: 6px; }
+.article-v3 .next-read-link {
+  color: var(--kk-ink);
+  font-size: 15px; font-weight: 700; line-height: 1.5;
+  text-decoration: underline; text-decoration-color: var(--kk-rule); text-underline-offset: 3px;
+}
+.article-v3 .next-read-link:hover,
+.article-v3 .next-read-link:active { color: var(--kk-orange-deep); text-decoration-color: var(--kk-orange); }
+
 /* ===========================================================
    クイック情報 — 箱をやめ、上下の細い罫線で挟んだ一行の項目列
    =========================================================== */
