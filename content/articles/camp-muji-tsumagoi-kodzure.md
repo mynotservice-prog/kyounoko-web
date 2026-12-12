@@ -92,7 +92,7 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://camp.muji.com/tsumagoi/（2026年8月23日確認）
+- 公式サイト: <https://camp.muji.com/tsumagoi/>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://camp.muji.com/tsumagoi/about/
   - https://camp.muji.com/tsumagoi/rental/
