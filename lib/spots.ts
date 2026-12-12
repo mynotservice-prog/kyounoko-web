@@ -1356,14 +1356,14 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       pricing: { adult: '3,600〜4,900円', elementary: '2,500〜3,800円', preschool: '2,500〜3,800円（3歳以上）', infant: '無料（2歳以下）' },
       reservation: 'recommended',
       crowdLevel: { weekday: 'mid', holiday: 'high' },
-      hiddenTip: '完全屋内型、ベビーカー貸出あり。アフタヌーンパス（14時〜）が割安',
+      // 2026-12-07 公式で再確認: ベビーカー貸出の記載なし（抱っこ紐も「貸し出しはございません」）。土日祝と18時閉館の平日は1・2階でベビーカー不可
+      hiddenTip: '完全屋内型。土日祝と18時閉館の平日は1・2階でベビーカーが使えない（公式）ので抱っこ紐があると安心。アフタヌーンパスポートは14時から入場',
       popular: true,
       summerCool: true,
       facilities: {
         bathroom: 'yes',
         diaperChange: 'yes',
         nursingRoom: 'yes',
-        strollerRental: 'yes',
       },
     },
     {
@@ -1453,7 +1453,8 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
         bathroom: 'yes',
         diaperChange: 'yes',
         nursingRoom: 'yes',
-        strollerRental: 'yes',
+        // 2026-12-07 公式FAQ「貸し出し用のベビーカーはありますか？ ございません。」
+        strollerRental: 'no',
       },
     },
     {
@@ -1842,7 +1843,8 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       pricing: { adult: '1,500〜3,300円', elementary: '900〜2,200円', preschool: '700〜1,500円（4歳以上）', infant: '無料（3歳以下）' },
       reservation: 'none',
       crowdLevel: { weekday: 'mid', holiday: 'high' },
-      hiddenTip: '4階のフォレストパーク（屋内アスレチック）が雨天時に便利、隣の芝公園も無料',
+      // 2026-12-07 公式で再確認: フットタウンの階別案内は1F・2F・3F・5F・屋上・地下で、屋内アスレチックの記載なし（旧記述の「4階のフォレストパーク」を削除）
+      hiddenTip: '雨の日もフットタウン（屋内）と展望台で過ごせる。ベビーカーはフットタウン1階インフォメーションで貸出（4歳未満・予約不可）、隣の芝公園も無料',
       popular: true,
       facilities: {
         bathroom: 'yes',
@@ -3732,17 +3734,25 @@ export function getKidFriendlyRestaurants(
  * walkMinutes 昇順、最大 limit 件。
  */
 export function getSpotsByNearestStation(stationSlug: string, opts: { maxWalkMinutes?: number; limit?: number } = {}): Spot[] {
+  return getSpotsByNearestStationWithSlug(stationSlug, opts).map((x) => x.spot);
+}
+
+/** getSpotsByNearestStation と同じ並び・件数で、施設の slug（上書きの照合に使う）も返す。 */
+export function getSpotsByNearestStationWithSlug(
+  stationSlug: string,
+  opts: { maxWalkMinutes?: number; limit?: number } = {},
+): Array<{ slug: string; spot: Spot }> {
   const max = opts.maxWalkMinutes ?? 15;
-  const result: Spot[] = [];
-  for (const list of Object.values(SPOTS)) {
+  const result: Array<{ slug: string; spot: Spot }> = [];
+  for (const [area, list] of Object.entries(SPOTS)) {
     if (!list) continue;
     for (const s of list) {
       if (s.nearestStation !== stationSlug) continue;
       if ((s.walkMinutes ?? Infinity) > max) continue;
-      result.push(s);
+      result.push({ slug: spotToSlug(s, area), spot: s });
     }
   }
-  result.sort((a, b) => (a.walkMinutes ?? 99) - (b.walkMinutes ?? 99));
+  result.sort((a, b) => (a.spot.walkMinutes ?? 99) - (b.spot.walkMinutes ?? 99));
   return result.slice(0, opts.limit ?? 8);
 }
 
