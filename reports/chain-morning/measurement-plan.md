@@ -129,10 +129,10 @@ node scripts/gsc-report.mjs --days=90
 
 （判定日までに7本へ加えた変更を、日付・対象・理由つきでここに書く）
 
-- 2026-09-21：公開。以降の変更なし。
-- 2026-12-12：`yayoiken-morning-kosodate` のサバの塩焼朝食の価格を公式の640円（税抜582円）に直した（事実誤りの修正）。90日の判定（12/20）はこの記事を除いた6本の合計も併記する。詳細は `docs/experiments-active.md` の汚染の記録。
+- 2026-09-21：公開。
 - 2026-10-21（予定）：実験2の凍結解除後に `bamiyan-kids-menu` / `bamiyan-kodzure-koryaku` から
   `bamiyan-morning-kosodate` へ相互リンクを張る。張ったら実施日をここに記録する。
+- 2026-12-12：`yayoiken-morning-kosodate` のサバの塩焼朝食の価格を公式の640円（税抜582円）に直した（公式の価格への追従）。90日の判定（12/20）はこの記事を除いた6本の合計も併記する。詳細は `docs/experiments-active.md` の汚染の記録。
 
 ## 7. 判定後にやること
 
