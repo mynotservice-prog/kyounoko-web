@@ -23,6 +23,7 @@ import { NextPlanCTA } from '@/components/article/NextPlanCTA';
 import { InlineItemCTA } from '@/components/article/InlineItemCTA';
 import { getAffiliateProducts } from '@/lib/affiliate-products';
 import { pinImageUrl, pinImagePath } from '@/lib/pin-images';
+import { altForImage, imageNote } from '@/lib/image-provenance';
 import {
   getRelatedItemsForArticle,
   getRestaurantBridgeOffer,
@@ -1249,7 +1250,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
                 <img
                   {...optimizedImgAttrs(article.hero, HERO_IMG_SIZES)}
                   className="av3-hero-img"
-                  alt={article.title}
+                  alt={altForImage(article.hero, article.title)}
                   width={1600}
                   height={900}
                   fetchPriority="high"
@@ -1258,6 +1259,10 @@ function FileArticleView({ article }: { article: FileArticle }) {
                 />
                 {/* 提供写真のクレジット（編集方針 5-5: 提供を受けた写真には提供元名を明記） */}
                 {article.heroCredit && <p className="av3-hero-credit">{article.heroCredit}</p>}
+                {/* イメージ画像は実物の写真と取り違えないよう注記する（lib/image-provenance.ts） */}
+                {!article.heroCredit && imageNote(article.hero) && (
+                  <p className="av3-hero-credit">{imageNote(article.hero)}</p>
+                )}
               </div>
             )}
 

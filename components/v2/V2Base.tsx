@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import React from 'react';
 import { optimizedImgAttrs } from '@/lib/img-optimize';
+import { altForImage } from '@/lib/image-provenance';
 import Link from 'next/link';
 import { V2Icon, V2_ACCENT } from './V2Icon';
 
@@ -132,7 +133,8 @@ export function V2Img({ src, seed, alt = '', className, style, priority, sizes }
   return (
     <img
       {...attrs}
-      alt={alt}
+      // イメージ画像（lib/image-provenance.ts）は施設名・イベント名の alt にしない（実物の写真と取り違えさせない）
+      alt={actual === fallback ? alt : altForImage(src, alt)}
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : undefined}
       decoding={priority ? 'sync' : 'async'}
