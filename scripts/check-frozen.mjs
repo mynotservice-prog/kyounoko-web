@@ -201,7 +201,9 @@ function recordedContamination(base, lines) {
  * ------------------------------------------------------------------ */
 
 const REPO_ROOT = resolvePath(git('rev-parse', '--show-toplevel').trim());
-const RENDER_PATHS = ['lib', 'content/articles'];
+// lib が data/ の JSON を import する（例: lib/station-asobiba-ledger.ts → data/station-asobiba/）。
+// 一部だけ足すと新しい import のたびに検査が止まるので、data/ を丸ごと展開する（約8MB）。
+const RENDER_PATHS = ['lib', 'content/articles', 'data'];
 
 /** lib/auto-internal-links.ts の FROZEN_TARGET_SLUGS（作業ツリー版）を静的に読む */
 function readFrozenTargetSlugs() {
@@ -215,7 +217,7 @@ function readFrozenTargetSlugs() {
   }
 }
 
-/** base（と --head 指定時の head）を一時ディレクトリに展開する。lib と記事だけで足りる。 */
+/** base（と --head 指定時の head）を一時ディレクトリに展開する。lib・記事・data で足りる。 */
 function extractTree(ref) {
   const dir = mkdtempSync(join(tmpdir(), 'frozen-check-'));
   const want = [...RENDER_PATHS, 'package.json'].filter((p) => {
