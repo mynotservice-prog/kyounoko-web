@@ -173,7 +173,7 @@ A. **都外に足を伸ばすと予約制の農園が選べます。**川越の[
 
 秋の収穫体験は、市区ごとに制度と園が違います。芋掘り以外の品目は次の3本にまとめています。
 
-- [武蔵村山のみかん狩り8園を子連れで比較](/article/mikangari-musashimurayama-kodzure) — 入園料が市内共通（小学生以上700円・幼児400円・食べ放題）。駐車場と定休日が園ごとに違う
+- [武蔵村山のみかん狩り6園を子連れで比較](/article/mikangari-musashimurayama-kodzure) — 入園料が市内共通（小学生以上700円・幼児400円・食べ放題）。駐車場と定休日が園ごとに違う
 - [練馬区で秋にもぎ取りできる果樹園](/article/mogitori-nerima-aki-kodzure) — 23区内でミカン・カキ。開園曜日が園ごとに違う
 - [世田谷区ふれあい農園の秋](/article/fureai-nouen-setagaya-aki-kodzure) — 9月から12月まで品目が入れ替わる。情報が公開される日も品目ごとに違う
 - [東京から行くフルーツ狩り子連れガイド](/article/fruitgari-kanto-kodzure) — 都外まで足を伸ばす場合

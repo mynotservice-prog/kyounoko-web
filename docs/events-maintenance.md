@@ -1,6 +1,6 @@
 # イベント メンテナンス・レビュー
 
-> 基準日: 2026-11-29 ／ 全342件（開催予定172 / 終了170）
+> 基準日: 2026-12-06 ／ 全363件（開催予定183 / 終了180）
 
 ## 0. 存命カーブ（在庫が尽きる日）
 
@@ -9,17 +9,17 @@
 
 | 基準日 | 開催中 | 東京 | うち11月以降まで持つもの |
 |---|---|---|---|
-| 2026-11-29（今日） | **131件** | 29件 | 131件 |
-| 2026-12-13（+14日） | **129件** | 29件 | 129件 |
-| 2026-12-29（+30日） | **96件** | 18件 | 96件 |
-| 2027-01-13（+45日） | **68件** | 15件 | 68件 |
-| 2027-01-28（+60日） | **65件** | 15件 | 65件 |
-| 2027-02-27（+90日） | **38件** | 10件 | 38件 |
-| 2027-03-29（+120日） | **15件** | 2件 | 15件 |
+| 2026-12-06（今日） | **142件** | 31件 | 142件 |
+| 2026-12-20（+14日） | **145件** | 31件 | 145件 |
+| 2027-01-05（+30日） | **106件** | 17件 | 106件 |
+| 2027-01-20（+45日） | **74件** | 15件 | 74件 |
+| 2027-02-04（+60日） | **67件** | 15件 | 67件 |
+| 2027-03-06（+90日） | **26件** | 3件 | 26件 |
+| 2027-04-05（+120日） | **5件** | 0件 | 5件 |
 
-→ **2027-03-29（+120日）に開催中が20件を切る。それまでに補填が必要。**
+→ **2027-04-05（+120日）に開催中が20件を切る。それまでに補填が必要。**
 
-## 1. 終了した年次イベント — 翌年へ繰り上げ候補（169件）
+## 1. 終了した年次イベント — 翌年へ繰り上げ候補（179件）
 
 > 下記の新日付は「同月同日+1年」の機械計算。**必ず公式サイトで翌年の実際の日程を確認**してから反映してください。
 
@@ -110,10 +110,12 @@
 | `aquapark-shinagawa-momiji-2026` | マクセル アクアパーク品川 MOMIJI AQUARIUM by NAKED | 2026-09-12〜2026-11-08 | 2027-09-12〜2027-11-08 | https://www.aqua-park.jp/aqua/momijiaquarium2026/ |
 | `tama-zoo-naku-mushi-2026` | 多摩動物公園 秋の鳴く虫展 | 2026-09-10〜2026-09-23 | 2027-09-10〜2027-09-23 | https://www.tokyo-zoo.net/tama/news/12747/index.html |
 | `kodomonokuni-aki-wakuwaku-2026` | こどもの国 秋のちびっこわくわくイベント | 2026-09-05〜2026-11-23 | 2027-09-05〜2027-11-23 | https://www.kodomonokuni.org/event_topics/detail.html?id=267 |
+| `kodomonokuni-field-game-aki-2026` | こどもの国 フィールドゲーム＜秋バージョン＞ | 2026-09-05〜2026-11-29 | 2027-09-05〜2027-11-29 | https://www.kodomonokuni.org/event_topics/detail.html?id=61 |
 | `yokohama-anpanman-halloween-2026` | 横浜アンパンマンこどもミュージアム ハロウィーンシールラリー | 2026-09-14〜2026-10-31 | 2027-09-14〜2027-10-31 | https://www.yokohama-anpanman.jp/news/article/92wo6bhzkvmxwvxp.html |
 | `zoorasia-fes-2026` | よこはま動物園ズーラシア ズーラシアフェス！〜アジアの動物たち〜 | 2026-10-01〜2026-10-31 | 2027-10-01〜2027-10-31 | https://www.hama-midorinokyokai.or.jp/zoo/zoorasia/details/2026/post-558906.php |
 | `nogeyama-kanazawa-halloween-2026` | 野毛山動物園・金沢動物園 ハロウィン装飾 | 2026-09-29〜2026-11-01 | 2027-09-29〜2027-11-01 | https://www.hama-midorinokyokai.or.jp/zoo/nogeyama/ |
 | `funabashi-andersen-cosmos-2026` | ふなばしアンデルセン公園 コスモスまつり | 2026-10-01〜2026-10-31 | 2027-10-01〜2027-10-31 | https://www.park-funabashi.or.jp/and/aevents/event_cosmosmaturi.html |
+| `motherfarm-shasei-2026` | マザー牧場 第25回 秋のこども写生大会 | 2026-09-01〜2026-11-30 | 2027-09-01〜2027-11-30 | https://www.motherfarm.co.jp/information/news/detail.php?CN=432094 |
 | `narita-yumebokujo-dream-dungeon-2026` | 成田ゆめ牧場 ドリームダンジョン〜ハロウィンともぐらとゆめこ〜 | 2026-10-10〜2026-11-01 | 2027-10-10〜2027-11-01 | https://www.yumebokujo.com/?p=59951 |
 | `chiba-zoo-festa-2026` | 千葉市動物公園 ちばZOOフェスタ・2026 | 2026-11-07〜2026-11-08 | 2027-11-07〜2027-11-08 | https://www.city.chiba.jp/zoo/event/2026chiazoofesta.html |
 | `hitachi-kochia-lightup-2026` | 国営ひたち海浜公園 コキアライトアップ2026 | 2026-09-18〜2026-09-27 | 2027-09-18〜2027-09-27 | https://www.hitachikaihin.jp/event/kochialightup/kochialightup2026.html |
@@ -122,7 +124,9 @@
 | `saitama-kodomo-zoo-nightzoo-2026` | 埼玉県こども動物自然公園 ナイトズー2026 | 2026-09-12〜2026-09-27 | 2027-09-12〜2027-09-27 | https://www.parks.or.jp/sczoo/event/009/009070.html |
 | `musashinomura-halloween-2026` | むさしの村deハロウィン | 2026-10-01〜2026-11-03 | 2027-10-01〜2027-11-03 | https://www.musashinomura.co.jp/news/2026autumnevent/ |
 | `tonami-yumenotaira-cosmos-2026` | となみ夢の平コスモスウォッチング | 2026-10-09〜2026-10-18 | 2027-10-09〜2027-10-18 | https://www.city.tonami.lg.jp/kanko/event/564p/ |
+| `yokokan-teien-autumn-lightup-2026` | 名勝 養浩館庭園 秋のライトアップ | 2026-11-01〜2026-11-29 | 2027-11-01〜2027-11-29 | https://www.city.fukui.lg.jp/kankou/kankou/sisetu/p026228.html |
 | `suzaka-zoo-aki-matsuri-2026` | 須坂市動物園 秋の動物園まつり | 2026-10-31〜2026-11-01 | 2027-10-31〜2027-11-01 | https://www.city.suzaka.nagano.jp/suzaka_zoo/info/699.html |
+| `rokko-meets-art-2026` | 神戸六甲ミーツ・アート2026 beyond | 2026-08-29〜2026-11-29 | 2027-08-29〜2027-11-29 | https://rokkomeetsart.jp/about/ |
 | `port-island-science-festival-2026` | 第8回ポートアイランドサイエンスフェスティバル | 2026-10-31〜2026-11-01 | 2027-10-31〜2027-11-01 | https://www.kobe-kagakukan.jp/topics/archives/522 |
 | `shikoku-aquarium-tasokare-2026` | 四国水族館 秋の延長営業「誰そ彼時（たそかれどき）」 | 2026-08-31〜2026-09-30 | 2027-08-31〜2027-09-30 | https://shikoku-aquarium.jp/news/archive/1519/ |
 | `hiroshima-castle-otsukimi-night-2026` | お月見ナイト in 広島城 | 2026-09-25〜2026-09-26 | 2027-09-25〜2027-09-26 | https://hiroshimacastle.jp/2910 |
@@ -133,6 +137,7 @@
 | `kagoshima-ohara-matsuri-2026` | おはら祭 | 2026-11-02〜2026-11-03 | 2027-11-02〜2027-11-03 | https://www.kagoshima-yokanavi.jp/event/10001 |
 | `naha-otsunahiki-2026` | 第56回那覇大綱挽まつり | 2026-10-10〜2026-10-12 | 2027-10-10〜2027-10-12 | https://www.naha-navi.or.jp/magazine/2026/07/49306/ |
 | `musashi-kyuryo-halloween-night-2026` | 国営武蔵丘陵森林公園 森のハロウィンナイト（光と森のStory 第1章） | 2026-10-11〜2026-10-31 | 2027-10-11〜2027-10-31 | https://www.shinrinkoen.jp/?p=we-page-event-entry&event=591768&cat=26085&type=event |
+| `musashi-kyuryo-momijimi-night-2026` | 国営武蔵丘陵森林公園 紅葉見ナイト（光と森のStory 第2章） | 2026-11-14〜2026-11-29 | 2027-11-14〜2027-11-29 | https://www.shinrinkoen.jp/?p=we-page-event-entry&event=591778&cat=26085&type=event |
 | `suma-seaworld-night-aqualive-2026` | 神戸須磨シーワールド ナイトアクアライブ＆ドルフィンナイトパフォーマンス | 2026-09-20〜2026-09-23 | 2027-09-20〜2027-09-23 | https://www.kobesuma-seaworld.jp/guide/event/10225/ |
 | `misawa-halloween-night-museum-2026` | 三沢航空科学館 ハロウィンナイトミュージアム | 2026-10-24〜2026-10-24 | 2027-10-24〜2027-10-24 | https://kokukagaku.jp/event/11148/ |
 | `misawa-sora-no-hi-2026` | 三沢空港 空の日まつり（三沢航空科学館） | 2026-09-26〜2026-09-27 | 2027-09-26〜2027-09-27 | https://kokukagaku.jp/event/11182/ |
@@ -176,9 +181,11 @@
 | `echigo-park-doboku-festival-2026` | 国営越後丘陵公園 土木フェスティバル | 2026-10-04〜2026-10-04 | 2027-10-04〜2027-10-04 | https://echigo-park.jp/イベント/7535/ |
 | `sci-pia-starry-halloween-2026` | 人と科学の未来館サイピア プラネタリウム「スターリーハロウィン」 | 2026-10-11〜2026-10-31 | 2027-10-11〜2027-10-31 | https://www.sci-pia.pref.okayama.jp/planetarium/detail.aspx?servno=19373 |
 | `ikeda-zoo-halloween-2026` | 池田動物園 ハロウィンフォトスポット | 2026-09-01〜2026-10-31 | 2027-09-01〜2027-10-31 | https://ikedazoo.jp/event/2026harowinikedazoo/ |
+| `okayama-korakuen-gensou-teien-autumn-2026` | 岡山後楽園 秋の幻想庭園 | 2026-11-20〜2026-11-29 | 2027-11-20〜2027-11-29 | https://okayama-korakuen.jp/ibento/1303.html |
 | `shobara-kodomo-matsuri-2026` | 第23回 庄原市こどもまつり | 2026-10-04〜2026-10-04 | 2027-10-04〜2027-10-04 | https://www.bihokupark.jp/special/act/event/other-event/3226 |
 | `phoenix-zoo-twilight-watcher-2026` | 宮崎市フェニックス自然動物園 トワイライトZOOウォッチャー | 2026-10-03〜2026-10-17 | 2027-10-03〜2027-10-17 | https://www.miyazaki-city-zoo.jp/news_t/twilightinfo/ |
 | `miyazaki-jingu-taisai-2026` | 宮﨑神宮大祭（神武さま） | 2026-10-31〜2026-11-01 | 2027-10-31〜2027-11-01 | https://www.miyazaki-cci.or.jp/miyazaki/2026/09/15/r8jimmu-festival/ |
+| `showa-kinen-aki-no-yosanpo-2026` | 国営昭和記念公園 秋の夜散歩2026 | 2026-10-29〜2026-11-29 | 2027-10-29〜2027-11-29 | https://www.showakinen-koen.jp/autumn-night-walk/ |
 | `tobu-zoo-halloween-yuenchi-2026` | 東武動物公園 ハロウィンゆうえんち2026 | 2026-10-01〜2026-10-31 | 2027-10-01〜2027-10-31 | https://www.tobuzoo.com/event/13752.html |
 | `skytree-town-halloween-2026` | 東京スカイツリータウン ハロウィンイベント 2026 | 2026-10-01〜2026-10-31 | 2027-10-01〜2027-10-31 | https://www.tokyo-solamachi.jp/event/2819/ |
 | `seibuen-haikara-halloween-2026` | 西武園ゆうえんち ハイカラ・ハロウィン 2026 | 2026-10-03〜2026-10-31 | 2027-10-03〜2027-10-31 | https://www.seibuen-amusement-park.jp/event/halloween_2026/index.html |
@@ -186,12 +193,15 @@
 | `maruyama-zoo-doubutsuga-exhibition-2026` | 札幌市円山動物園 全道幼児・児童動物画コンクール入賞作品展示 | 2026-10-24〜2026-11-23 | 2027-10-24〜2027-11-23 | https://www.city.sapporo.jp/zoo/04event/r8/081025doubutugatennji.html |
 | `takino-kouyou-matsuri-2026` | 国営滝野すずらん丘陵公園 たきの紅葉まつり2026 | 2026-10-03〜2026-11-10 | 2027-10-03〜2027-11-10 | https://takinopark.com/event/kouyoumatsuri/ |
 | `ishikawa-zoo-night-zoo-october-2026` | いしかわ動物園 ナイトZOO 2026（10月開催） | 2026-10-10〜2026-10-11 | 2027-10-10〜2027-10-11 | https://www.ishikawazoo.jp/box/ichiran/nightzoo2/index.html |
+| `kanazawajo-kenrokuen-aki-no-dan-2026` | 金沢城・兼六園四季物語 秋の段（ライトアップ） | 2026-11-07〜2026-11-29 | 2027-11-07〜2027-11-29 | https://www.hot-ishikawa.jp/event/detail_22163.html |
 | `reoma-happy-halloween-2026` | NEWレオマワールド レオマでハッピーハロウィン2026 | 2026-10-01〜2026-11-01 | 2027-10-01〜2027-11-01 | https://www.newreomaworld.com/event/2026-4/ |
+| `ritsurin-garden-autumn-lightup-2026` | 栗林公園 秋のライトアップ | 2026-11-20〜2026-11-29 | 2027-11-20〜2027-11-29 | https://www.my-kagawa.jp/ritsuringarden/news/2417 |
 | `oga-aquarium-gao-night-halloween-2026` | 男鹿水族館GAO 夜の水族館（ハロウィン） | 2026-10-24〜2026-10-31 | 2027-10-24〜2027-10-31 | https://www.gao-aqua.jp/event/52490.html |
 | `seibuen-awaodori-2026` | 阿波おどり in 西武園ゆうえんち 〜2026秋〜 | 2026-11-08〜2026-11-08 | 2027-11-08〜2027-11-08 | https://www.seibuen-amusement-park.jp/news/awaodori20261108/index.html |
 | `kyoto-aquarium-chinanago-day-2026` | 京都水族館「チンアナゴの日2026」 | 2026-11-01〜2026-11-15 | 2027-11-01〜2027-11-15 | https://www.kyoto-aquarium.com/news/k_20261021/ |
 | `sahimel-susuki-meiro-2026` | ススキの迷路2026（三瓶山 北の原） | 2026-10-10〜2026-11-03 | 2027-10-10〜2027-11-03 | https://www.nature-sanbe.jp/sahimel/event/7330 |
 | `kaikyokan-halloween-2026` | 海響館 de ハロウィン 2026 | 2026-10-01〜2026-10-31 | 2027-10-01〜2027-10-31 | https://www.kaikyokan.com/cms/cp_event/https-www-kaikyokan-com-cms-cp_event-halloween2026/ |
+| `okinawa-kodomonokuni-aki-kanshasai-2026` | 沖縄こどもの国 秋の感謝祭2026 | 2026-11-01〜2026-11-30 | 2027-11-01〜2027-11-30 | https://www.okzm.jp/event/5373/ |
 | `hakkeijima-hanabi-symphonia-november-2026` | 横浜・八景島シーパラダイス 花火シンフォニア（11月） | 2026-11-21〜2026-11-22 | 2027-11-21〜2027-11-22 | https://www.seaparadise.co.jp/hanabisymphonia2026/index.html |
 | `hirosaki-castle-kiku-momiji-2026` | 弘前城菊と紅葉まつり2026 | 2026-10-30〜2026-11-08 | 2027-10-30〜2027-11-08 | https://www.hirosaki-kanko.or.jp/edit.html?id=cat02_autumn_momiji |
 
@@ -206,13 +216,12 @@
 | 2026-04 | 2 |
 | 2026-05 | 1 |
 | 2026-06 | 3 |
-| 2026-07 | 7 |
-| 2026-08 | 1 |
-| 2026-09 | 7 |
-| 2026-10 | 38 |
-| 2026-11 | 73 |
-| 2026-12 | 28 |
-| 2027-01 | 8 |
+| 2026-07 | 5 |
+| 2026-09 | 4 |
+| 2026-10 | 37 |
+| 2026-11 | 67 |
+| 2026-12 | 47 |
+| 2027-01 | 13 |
 | 2027-02 | 1 |
 | 2027-06 | 1 |
 | 2027-10 | 1 |
@@ -228,9 +237,9 @@
 
 | 期待されるカテゴリ | 想定月 | 今後開催の在庫 |
 |---|---|---|
-| 紅葉ライトアップ・冬イルミの立ち上がり（`illumination`） | 10・11月 | 66件 |
-| 冬イルミネーション（`illumination`） | 11・12・1月 | 66件 |
-| クリスマスマーケット（`market`） | 11・12月 | 8件 |
+| 花見・春の行事（`seasonal`） | 3・4月 | 44件 |
+| 冬イルミネーション（`illumination`） | 11・12・1月 | 61件 |
+| クリスマスマーケット（`market`） | 11・12月 | 7件 |
 
 → 穴なし。
 
@@ -239,19 +248,19 @@
 > 秋冬イベントは公式発表そのものが9〜11月まで出ない。探しても無いものは無いので、
 > **発表される月に取りに行く**。公式に載っていない日付は絶対に書かない（去年+1年の推測を入れない）。
 
-### 今すぐ公式を見に行くもの（3件）
+### 今すぐ公式を見に行くもの（4件）
 
 | 会場 | イベント | 例年の会期 | 前回確認（状態） | 公式 |
 |---|---|---|---|---|
-| 足立区生物園 | ハロウィン・クリスマスの企画 | 不定（10月・12月） | 2026-11-30: 2026-11-30確認: お知らせ11月分（11/28・18・14・1）とイベント一覧にクリスマス・お正月・冬休みの企画なし。夜間特別開園・冬のホタル観賞会（11/28〜12/20の土日）は投入済み。 | https://seibutuen.jp/cn1/index.html |
-| 国営昭和記念公園 | ウインタービスタイルミネーション（冬のイルミネーション） | 冬（会期は公式発表待ち） | 2026-11-30: 2026-11-30確認: /event/ の1・2ページ・/news/・トップ・サイト内検索に「イルミ」「ウインター」「ビスタ」は0件。12月はクラフト教室・リース作り・Sippo Festaのみ。 | https://www.showakinen-koen.jp/event/ |
-| カレッタ汐留 | 冬のイルミネーション | 冬（会期は公式発表待ち） | 2026-11-30: 2026-11-30確認: www.caretta.jp は引き続き503のメンテナンス画面（期間「2026年10月22日（木）8:00 ～ 未定」）。会期を確認できず未投入。 | https://www.caretta.jp/ |
+| よこはまコスモワールド | 冬・クリスマスの企画 | 12月（クリスマス前後） | 2026-12-07: 2026-12-07確認: /topics/ のクリスマス・カウントダウンの記事は2025年分（12/18・12/31掲載）のみで、2026年分は未掲載。12/01掲載はぐるり森のウィンターカードのみ。前年の掲載時期（12月中旬）にもう一度見る。 | https://cosmoworld.jp/topics/ |
+| 足立区生物園 | ハロウィン・クリスマスの企画 | 不定（10月・12月） | 2026-12-07: 2026-12-07確認: /cn1/index.html に「クリスマス」「お正月」「冬休み」の語は0件。夜間特別開園・冬のホタル観賞会（11/28〜12/20の土日）は投入済み。 | https://seibutuen.jp/cn1/index.html |
+| 国営昭和記念公園 | ウインタービスタイルミネーション（冬のイルミネーション） | 冬（会期は公式発表待ち） | 2026-12-07: 2026-12-07確認: /event/ に「イルミ」「ウインター」は0件。冬は正月飾り（こもれびの里・12/26〜1/7・/event/77016/）を showa-kinen-shogatsu-kazari-2026 として投入、ほかはリース作り（12/12）・お正月かざりのクラフト教室・まゆ玉飾り（1/9〜15）のみ。冬のイルミは今冬は開催告知なし。 | https://www.showakinen-koen.jp/event/ |
+| カレッタ汐留 | 冬のイルミネーション | 冬（会期は公式発表待ち） | 2026-12-07: 2026-12-07確認: www.caretta.jp は引き続き HTTP 503。報道（運営元のPR TIMES配信の転載）では「Caretta Christmas 2026」12/1〜12/25とされるが、公式ページで確認できないため未投入。 | https://www.caretta.jp/ |
 
-### 来月以降（2件）
+### 来月以降（1件）
 
 | 会場 | イベント | チェック開始月 | 例年の会期 |
 |---|---|---|---|
-| よこはまコスモワールド | 冬・クリスマスの企画 | 12月 | 12月（クリスマス前後） |
 | 湯島天満宮（湯島天神） | 梅まつり | 1月 | 2〜3月（会期は公式発表待ち） |
 
 ### 投入済み（35件）

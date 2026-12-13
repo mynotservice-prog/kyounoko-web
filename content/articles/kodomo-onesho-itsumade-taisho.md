@@ -25,7 +25,7 @@ seoRelated: toire-training-2-3sai
 legacyHero: /hero/baby-02.webp
 ---
 
-[著者: ながみー（4歳娘・2歳息子の父／編集長）](/authors/nagamy)・最終更新 2026年5月
+[著者: ながみー（編集長）](/authors/nagamy)・最終更新 2026年5月
 
 ## 結論
 
@@ -170,18 +170,6 @@ legacyHero: /hero/baby-02.webp
 
 - [楽天で「防水シーツ ベビー シングル」を探す](https://search.rakuten.co.jp/search/mall/防水シーツ ベビー シングル/)
 - [楽天で「おむつ おねしょ 5歳」を探す](https://search.rakuten.co.jp/search/mall/おむつ おねしょ 5歳/)
-
-## 我が家のリアル
-
-娘は **6歳になってもたまにおねしょ** がある時期がありました。
-
-**やったこと**：
-- 防水シーツ常備
-- 夜は念のため水分控えめ
-- 朝は何も言わず静かに洗濯
-- 成功した日にシール
-
-7歳前後で完全に卒業。**6歳健診で「個人差の範囲」**と言われ安心しました。
 
 ## まとめ
 
