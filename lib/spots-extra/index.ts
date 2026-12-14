@@ -22,6 +22,7 @@ import { SPOTS_EXTRA_8 } from './batch-8';
 import { SPOTS_EXTRA_ICHIGO_2026 } from './batch-11-ichigo';
 import { SPOTS_EXTRA_OUTREACH_2026_12_A } from './outreach-2026-12-a';
 import { SPOTS_EXTRA_OUTREACH_2026_12_C } from './outreach-2026-12-c';
+import { SPOTS_EXTRA_OUTREACH_2026_12_E } from './outreach-2026-12-e';
 // 管理画面「新規スポット」で作成したスポット（/api/admin/spot-create が GitHub commit で追記）。
 // エリア(都道府県slug) → Spot[] の形。デプロイで本番反映される。
 import ADMIN_CREATED from './admin-created.json';
@@ -38,6 +39,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_ICHIGO_2026,
   SPOTS_EXTRA_OUTREACH_2026_12_A,
   SPOTS_EXTRA_OUTREACH_2026_12_C,
+  SPOTS_EXTRA_OUTREACH_2026_12_E,
   ADMIN_CREATED as Partial<Record<AreaSlug, Spot[]>>,
 ];
 
