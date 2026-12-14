@@ -4,7 +4,7 @@ import type { AreaSlug } from '../area';
 /** スポット拡充バッチ5（中国・四国・福岡）。SPOTS に name 単位でマージされる。 */
 export const SPOTS_EXTRA_5: Partial<Record<AreaSlug, Spot[]>> = {
   hiroshima: [
-    { name: 'みやじマリン 宮島水族館', category: 'aquarium', place: 'mixed', ages: ['0-1', '2-3', '4-6'], city: '廿日市市', note: '宮島にある体験型水族館。380種以上を展示する中国地方有数の規模', budget: 'low',
+    { name: 'みやじマリン 宮島水族館', category: 'aquarium', place: 'mixed', ages: ['0-1', '2-3', '4-6'], city: '廿日市市', note: '宮島にある体験型水族館。380種・15,000点以上の生きものを展示する中国地方有数の規模', budget: 'low',
       summerCool: true,
       waterPlay: true, },
     { name: 'みろくの里', category: 'amusement', place: 'outdoor', ages: ['2-3', '4-6'], city: '福山市', note: '20種以上の遊具や恐竜パーク、昭和の町並み再現エリアがある総合レジャー施設', budget: 'mid' },

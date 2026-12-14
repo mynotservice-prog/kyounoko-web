@@ -402,7 +402,6 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "城山動物園": { nearestStation: "善光寺下駅", walkMinutes: 20, accessNote: "長野電鉄善光寺下駅から徒歩約20分。長野駅からバス「動物園下」下車徒歩3分。" },
   "城島高原パーク": { nearestStation: "別府駅", accessNote: "JR別府駅西口から亀の井バス約35分、城島高原パーク前下車。徒歩圏外でバス利用。" },
   "城南島海浜公園": { nearestStation: "大森駅", accessNote: "JR大森駅から京急バス約30分（城南島四丁目下車）。鉄道駅から徒歩圏外。" },
-  "新潟県立自然科学館": { nearestStation: "上所駅", accessNote: "上所駅から徒歩約26分。新潟駅南口からバス約20分が便利" },
   "新潟市水族館 マリンピア日本海": { nearestStation: "新潟駅", accessNote: "JR新潟駅からバス約20分「水族館前」下車すぐ、徒歩圏外" },
   "新江ノ島水族館": { nearestStation: "片瀬江ノ島駅", walkMinutes: 3, accessNote: "小田急江ノ島線片瀬江ノ島駅から徒歩約3分。江ノ電江ノ島駅からは徒歩約10分。" },
   "新青森県総合運動公園": { nearestStation: "野内駅", accessNote: "青い森鉄道野内駅から市民バス「滝沢」行きで約10分、新総合運動公園前下車すぐ。徒歩は約40分で非現実的。" },

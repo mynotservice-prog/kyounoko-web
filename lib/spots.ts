@@ -2506,14 +2506,6 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
   // ===== 中部 =====
   niigata: [
     {
-      name: '新潟県立自然科学館', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '新潟市', note: '恐竜ロボット・プラネタリウム', budget: 'low',
-      pricing: { adult: '580円', elementary: '100円', preschool: '無料（未就学児）', infant: '無料' },
-      reservation: 'none',
-      crowdLevel: { weekday: 'low', holiday: 'mid' },
-      hiddenTip: '屋内5フロアと屋外遊具で1日遊べる、雨天の鉄板',
-      summerCool: true,
-    },
-    {
       name: 'マリンピア日本海', category: 'aquarium', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '新潟市', note: '日本海側最大級、イルカショー', budget: 'low',
       // 2026-10-02 公式で確認: 大人（高校生以上）1,500円・小人（小中学生）600円・幼児（4歳から）200円・乳児（3歳まで）無料
       pricing: { adult: '1,500円', elementary: '600円', preschool: '200円（4歳以上）', infant: '無料（3歳以下）' },
