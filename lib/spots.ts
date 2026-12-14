@@ -1261,7 +1261,9 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       walkMinutes: 1,
       reservation: 'none',
       crowdLevel: { weekday: 'mid', holiday: 'high' },
-      hiddenTip: '4階「すみだ水族館」とプラネタリウム、7階のベビールームが広め',
+      // 2026-12-08 公式で再確認: すみだ水族館は「東京スカイツリータウン・ソラマチ5F・6F」、プラネタリウム天空は「イーストヤード7階」、
+      // ベビールームは 1F 7番地・3F 3番地・4F 7番地・6F 9番地の4か所（7階にはない）。旧記述「4階「すみだ水族館」」「7階のベビールーム」を訂正
+      hiddenTip: 'すみだ水族館（5・6階）とプラネタリウム「天空」（イーストヤード7階）が同じ建物。ベビールームは1・3・4・6階の4か所（公式）',
       summerCool: true,
     },
     {
@@ -1353,7 +1355,9 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
     },
     {
       name: 'サンリオピューロランド', category: 'amusement', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '多摩市', note: '全天候型インドアテーマパーク', budget: 'mid',
-      pricing: { adult: '3,600〜4,900円', elementary: '2,500〜3,800円', preschool: '2,500〜3,800円（3歳以上）', infant: '無料（2歳以下）' },
+      // 2026-12-08 公式で再確認: パスポートは来場日で変動。当日窓口のデイパスポートは大人3,900〜6,900円・小人（3〜17歳・高校生）/シニア2,800〜5,800円の10区分
+      // （/passport/ の料金表と /passport/list/ の「大人 3,900円〜」）。2026年12月〜2027年2月のカレンダーで使われている大人の上限は6,600円。2歳以下無料。公式eパスポートは窓口より100円安い
+      pricing: { adult: '3,900〜6,900円（18〜64歳・日により変動）', elementary: '2,800〜5,800円（3〜17歳・日により変動）', preschool: '2,800〜5,800円（3歳以上）', infant: '無料（2歳以下）' },
       reservation: 'recommended',
       crowdLevel: { weekday: 'mid', holiday: 'high' },
       // 2026-12-07 公式で再確認: ベビーカー貸出の記載なし（抱っこ紐も「貸し出しはございません」）。土日祝と18時閉館の平日は1・2階でベビーカー不可
@@ -1736,7 +1740,10 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       name: '夢の島公園', category: 'park', place: 'outdoor', ages: ['2-3', '4-6'], city: '江東区', ward: '江東区', note: '熱帯植物館と広い芝生、BBQ可', budget: 'low',
       nearestStation: 'shin-kiba',
       walkMinutes: 5,
-      pricing: { adult: '250円（熱帯植物館）', elementary: '無料（中学生以下）', preschool: '無料', infant: '無料' },
+      // 2026-12-08 公式で確認: 公園は入園無料（一部有料施設あり）https://www.tokyo-park.or.jp/park/yumenoshima/ ／
+      // 夢の島熱帯植物館は一般250円・65歳以上120円・中学生（都外）100円・都内在住在学の中学生と小学生以下は無料 https://www.yumenoshima.jp/botanicalhall/access
+      budgetLabel: '入園無料（夢の島熱帯植物館は一般250円）',
+      pricing: { adult: '250円（熱帯植物館）', elementary: '無料（小学生以下・都内在住/在学の中学生。都外の中学生は100円・熱帯植物館）', preschool: '無料', infant: '無料' },
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'mid' },
       hiddenTip: '熱帯植物館は雨天時の屋内避難に便利、冬も暖かい',
@@ -1747,6 +1754,7 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       nearestStation: 'kiyosumi-shirakawa',
       walkMinutes: 3,
       // 2026-10-02 公式で確認: 一般150円・65歳以上70円（小学生以下及び都内在住・在学の中学生は無料）。鯉の餌の記載は公式に無し
+      // 2026-12-08 公式で再確認（料金は同じ）: https://www.tokyo-park.or.jp/park/kiyosumi/
       pricing: { adult: '150円', elementary: '無料（小学生以下・都内在住/在学の中学生）', preschool: '無料', infant: '無料' },
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'mid' },
@@ -1857,7 +1865,9 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       name: '東京スカイツリー展望デッキ', category: 'amusement', place: 'indoor', ages: ['2-3', '4-6'], city: '墨田区', ward: '墨田区', note: '世界最高クラスの自立式電波塔', budget: 'mid',
       nearestStation: 'tokyo-skytree',
       walkMinutes: 1,
-      pricing: { adult: '2,100〜3,100円', elementary: '950〜1,400円', preschool: '550〜850円（4歳以上）', infant: '無料（3歳以下）' },
+      // 2026-12-08 公式で確認: 天望デッキは大人（15歳以上）1,800円〜・こども（6〜14歳）900円〜（来場日で変動・WEB価格。4Fの窓口・券売機は1枚500円の発券料が加算）。
+      // 5歳以下の幼児と6歳以下の未就学児は無料。天望デッキ＆天望回廊は大人3,000円〜 https://www.tokyo-skytree.jp/ticket/individual/
+      pricing: { adult: '1,800円〜（天望デッキ・来場日で変動・15歳以上）', elementary: '900円〜（天望デッキ・来場日で変動・6〜14歳）', preschool: '無料（5歳以下・6歳の未就学児）', infant: '無料' },
       reservation: 'recommended',
       crowdLevel: { weekday: 'mid', holiday: 'high' },
       hiddenTip: 'ベビーカーOK、ガラス床は2歳以降に大ヒット。日時指定券で並ばずに済む',
@@ -1971,6 +1981,9 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
     {
       name: '東京競馬場（パドックひろば）', category: 'park', place: 'mixed', ages: ['2-3', '4-6'], city: '府中市', note: '入場200円で家族で楽しめる', budget: 'low',
       // 2026-10-02 公式で確認: 東京競馬開催日は原則200円（15歳未満無料）、平日・場外発売日は無料
+      // 2026-12-08 公式で再確認: 競馬開催時 原則200円（15歳未満無料）・パークウインズ時（場外発売時）無料・日吉が丘公園（馬場内）は平日・場外発売日 無料
+      // https://www.jra.go.jp/facilities/race/tokyo/access/hours.html （特別料金の開催日あり）
+      budgetLabel: '競馬開催日は原則200円（15歳未満無料）・平日の馬場内開放日と場外発売日は無料',
       pricing: { adult: '200円（競馬開催日。平日・場外発売日は無料）', elementary: '無料（15歳未満）', preschool: '無料', infant: '無料' },
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'mid' },
@@ -2409,6 +2422,9 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       nearestStation: 'noborito',
       walkMinutes: 12,
       // 2026-10-02 公式で確認: 日本民家園 一般550円・高校大学生330円・中学生以下無料
+      // 2026-12-08 公式で再確認: 日本民家園 一般550円 https://www.nihonminkaen.jp/information ／かわさき宙と緑の科学館は入場無料（プラネタリウムは一般400円）https://www.nature-kawasaki.jp/
+      // 緑地そのものの入園料は公式に書かれていないので「施設ごと」と書く
+      budgetLabel: '施設ごとに異なる（日本民家園は一般550円・科学館の展示は無料）',
       pricing: { adult: '550円（日本民家園）', elementary: '無料（中学生以下）', preschool: '無料', infant: '無料' },
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'mid' },
@@ -3209,6 +3225,8 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
     },
     {
       name: 'ニジゲンノモリ（淡路島）', category: 'amusement', place: 'outdoor', ages: ['4-6'], city: '淡路市', note: 'クレヨンしんちゃんアドベンチャーパーク等', budget: 'mid',
+      // 2026-12-08 公式で再確認: 「入園料無料」・アトラクションごとにチケットが必要（時期で変動）https://nijigennomori.com/price/
+      budgetLabel: '入園無料（アトラクションごとに別料金）',
       // 2026-10-02 公式で確認: 入園料無料、アトラクションごとに有料。主要4エリアの基本チケットは時期で変動 大人（中学生以上）2,800〜4,500円・小人（5〜11歳）1,800〜2,500円
       pricing: { adult: '入園無料・アトラクション別2,800〜4,500円', elementary: '1,800〜2,500円（小人5〜11歳）', preschool: '5歳以上は小人料金' },
       reservation: 'none',
@@ -3612,7 +3630,8 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
     {
       name: 'DMMかりゆし水族館', category: 'aquarium', place: 'indoor', ages: ['2-3', '4-6'], city: '豊見城市', note: '2020年開業、プロジェクションマッピング演出', budget: 'mid',
       // 2026-10-02 公式で確認: 個人料金は日により バリュー/レギュラー/ピーク の3段階。大人（18歳以上）2,800/2,950/3,200円・中人（13〜17歳）2,200/2,350/2,600円・小人（4〜12歳）1,700/1,850/2,100円・3歳以下無料。2026-10-15から大人3,100/3,250/3,500円・中人2,500/2,650/2,900円・小人2,000/2,150/2,400円に改定
-      pricing: { adult: '2,800〜3,200円（18歳以上・日により変動。2026/10/15〜3,100〜3,500円）', elementary: '1,700〜2,100円（4〜12歳。2026/10/15〜2,000〜2,400円）', preschool: '1,700〜2,100円（4歳以上。2026/10/15〜2,000〜2,400円）', infant: '無料（3歳以下）' },
+      // 2026-12-08 公式で確認（改定後）: 大人（18歳以上）3,100/3,250/3,500円・中人（13〜17歳）2,500/2,650/2,900円・小人（4〜12歳）2,000/2,150/2,400円・3歳以下無料 https://kariyushi-aquarium.com/fee-ticket/
+      pricing: { adult: '3,100〜3,500円（18歳以上・日により変動）', elementary: '2,000〜2,400円（4〜12歳・日により変動）', preschool: '2,000〜2,400円（4歳以上・日により変動）', infant: '無料（3歳以下）' },
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'high' },
       hiddenTip: '那覇空港から車で20分、イーアス沖縄豊崎内で買い物とセット。雨天時の強い味方',
