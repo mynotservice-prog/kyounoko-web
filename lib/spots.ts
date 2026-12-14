@@ -224,6 +224,8 @@ export type Spot = {
   };
   popular?: boolean;     // エディターが「ママに人気」として推すスポット（トップページ表示用）
   ward?: string;         // 東京23区の区名（例: '中野区'）、その他市区町村
+  /** TOKYO_RESTAURANTS にあるが東京ではない店の都道府県（URL の slug は 'tokyo' のまま。ページの地域表示・近隣イベント用）。 */
+  areaSlug?: AreaSlug;
   // レストラン向けフラグ
   strollerAccess?: boolean;  // ベビーカー入店可
   babyChair?: boolean;       // ベビーチェア完備
@@ -3849,7 +3851,7 @@ export function getAllSpotsWithSlug(
     const slug = spotToSlug(s, 'tokyo');
     if (seen.has(slug)) continue;
     seen.add(slug);
-    all.push({ slug, area: 'tokyo', spot: mergeSpot(s, slug, ovMap) });
+    all.push({ slug, area: s.areaSlug ?? 'tokyo', spot: mergeSpot(s, slug, ovMap) });
   }
   return all;
 }
@@ -4728,11 +4730,11 @@ export const TOKYO_RESTAURANTS: Spot[] = [
   },
   {
     name: '姫路駅前 ピオレ姫路 レストランフロア', category: 'restaurant', place: 'indoor', ages: ['0-1', '2-3', '4-6'],
-    city: '姫路市',
+    city: '姫路市', areaSlug: 'hyogo',
     note: '姫路駅直結、ベビーカー入店OK・キッズメニュー店多数',
     pricing: { adult: 'ランチ1,300円〜' },
     strollerAccess: true,
-    hiddenTip: 'JR姫路駅直結、姫路城観光帰りに。滞在1〜1.5時間',
+    hiddenTip: 'JR姫路駅直結、姫路城観光帰りに。滞在1〜1.5時間。ピオレ姫路は、子ども向けのワークショップやセミナーを定期的に開く「ぴおれっこくらぶ」を運営している（公式。開催日は公式のぴおれっこくらぶのページで確認）。ピオレ1の6階には、姫路市が運営する「駅前すくすくひろば」（0歳から就学前の子と保護者が遊べる場所）がある。当日受付の先着順で、各時間帯は親子15組、利用は1日1回。年末年始（12月29日〜1月3日）とピオレ姫路の休館日は休み（姫路市の公式ページ）。',
       summerCool: true,
   },
   // ===== その他37県（残り33店舗、1〜2店舗ずつ）=====
