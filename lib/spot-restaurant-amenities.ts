@@ -220,13 +220,6 @@ export const RESTAURANT_AMENITY_EVIDENCE: Record<string, AmenityEvidenceMap> = {
       checkedAt: '2026-12-14',
       quote: 'お子様メニュー：ナポリタンかチキンライスを選ぶセット',
     },
-    babyChair: {
-      kind: 'owner-reply',
-      ref: 'お店からの案内 2026-12-15（ベビーチェア・バウンサー）',
-      checkedAt: '2026-12-15',
-      quote: 'ベビーチェア、バウンサー（個室用）あり',
-      displayText: '個室用のベビーチェア・バウンサーあり',
-    },
   },
   '子育てカフェeatoco（イイトコ）': {
     kidsSpace: {
