@@ -224,7 +224,7 @@ export const SPOT_FACILITIES: Record<string, Facilities> = {
   // 徳島県
   'とくしまファミリーランド': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', kidsSpace: 'yes', note: '公式施設案内にお手洗い・おむつ交換台・キッズステーション（休憩所・授乳室）の記載。' },
   'とくしま動物園': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', strollerRental: 'yes', note: '徳島県UDマップ・公式設備ページに多機能トイレ（車いす対応・ベビーシート）、授乳室、貸出用ベビーカーの記載。' },
-  '鳴門市ドイツ館': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', note: '公式館内施設ページに1階の車イス用トイレ、インフォメーションのベビーベッド・授乳室の記載。' },
+  '鳴門市ドイツ館': { bathroom: 'yes', nursingRoom: 'no', strollerRental: 'no', note: '公式利用案内に1階の車イス用トイレの記載。ベビーカー貸出と授乳室はない（施設への確認・2026年12月）。' },
   '徳島県立あすたむらんど': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', kidsSpace: 'yes', strollerRental: 'yes', note: '公式利用案内・徳島県UDマップに多機能トイレ（オストメイト対応）・ベビーシート・授乳室・キッズタウン・ベビーカー貸出の記載。' },
   '月見ヶ丘海浜公園': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', note: '公式ビジターセンターページにトイレ・手洗い完備、赤ちゃんのお世話スペース（おむつ替えシート・授乳室）の記載。' },
   '鳴門ウチノ海総合公園': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', kidsSpace: 'yes', note: '徳島県UDマップに車いす使用者用トイレ（オストメイト対応）・ベビーシート・授乳室、公式サイトに海底の船をテーマにした遊具の記載。' },
