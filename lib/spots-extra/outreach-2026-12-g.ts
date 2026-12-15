@@ -21,7 +21,7 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_G: Partial<Record<AreaSlug, Spot[]>> =
       officialUrl: 'https://mie-mori.jp/',
       reservation: 'none',
       pricing: {
-        adult: '無料（園内施設の利用はすべて無料。公式）',
+        adult: '無料（園内施設の利用はすべて無料・公式）',
         child: '無料（同上）',
       },
       facilities: {
@@ -53,7 +53,7 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_G: Partial<Record<AreaSlug, Spot[]>> =
       budgetLabel: '常設展は無料（主催の企画展は別料金）',
       officialUrl: 'https://saga-museum.jp/museum/',
       pricing: {
-        adult: '常設展は無料（当館主催の企画展は展覧会ごとに料金を定めている。公式）',
+        adult: '常設展は無料（当館主催の企画展は展覧会ごとに料金を定めている・公式）',
         child: '常設展は無料（企画展の子ども料金は展覧会ごとに公式で確認）',
       },
       facilities: {
@@ -90,7 +90,7 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_G: Partial<Record<AreaSlug, Spot[]>> =
       budgetLabel: '大人600円（子どもの料金は公式記載なし）',
       officialUrl: 'https://hottayu.com/',
       pricing: {
-        adult: '600円（入浴料。新設エリア・サウナは別料金で、金額は後日発表とされている）',
+        adult: '600円（入浴料・新設エリア・サウナは別料金で、金額は後日発表とされている）',
         child: '公式記載なし（開業前・2026-12-15時点。開業後に公式で確認）',
       },
       facilities: {
