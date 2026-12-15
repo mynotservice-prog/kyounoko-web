@@ -28,6 +28,12 @@ export type TempClosure = {
 };
 
 export const SPOT_TEMP_CLOSED: Record<string, TempClosure> = {
+  群馬県立自然史博物館: {
+    from: '2026-12-14',
+    to: '2027-01-08',
+    note: '2026年12月14日〜2027年1月1日と、1月4日〜1月8日は休館します（1月2日・3日は開館）。ご来館前に公式の開館カレンダーでご確認ください。',
+    source: 'https://www.gmnh.pref.gunma.jp/calendar/',
+  },
   ヤンマーミュージアム: {
     from: '2026-12-07',
     to: '2027-01-02',
