@@ -28,6 +28,12 @@ export type TempClosure = {
 };
 
 export const SPOT_TEMP_CLOSED: Record<string, TempClosure> = {
+  '堀田湯 上目黒（ほったゆ かみめぐろ）': {
+    from: '2026-12-15',
+    to: '2027-02-13',
+    note: '開業前です（2027年2月14日（日）にグランドオープン予定と運営の堀田湯が発表）。開業日・営業時間・子どもの料金は、開業後に公式サイトでご確認ください。',
+    source: 'https://prtimes.jp/main/html/rd/p/000000014.000181347.html',
+  },
   ヤンマーミュージアム: {
     from: '2026-12-07',
     to: '2027-01-02',
