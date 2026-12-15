@@ -181,7 +181,27 @@ export const SPOTS_EXTRA_8: Partial<Record<AreaSlug, Spot[]>> = {
     { name: '山口県立山口博物館', category: 'museum', place: 'indoor', ages: ['4-6'], city: '山口市', budget: 'low', note: '恐竜骨格やプラネタリウム、屋外のSL展示まで盛りだくさん。理科好きの芽を育てる老舗の総合博物館。' },
   ],
   tokushima: [
-    { name: '鳴門市ドイツ館', category: 'museum', place: 'indoor', ages: ['4-6'], city: '鳴門市', budget: 'low', note: '第九初演の地で楽器演奏やドイツ文化を体験できる館。ロボット劇など子ども向け展示も用意。' },
+    {
+      name: '鳴門市ドイツ館',
+      category: 'museum',
+      place: 'indoor',
+      ages: [],
+      agesLabel: '小学生以上（歴史に興味のある子向け）',
+      city: '鳴門市',
+      budget: 'low',
+      note: '第一次世界大戦のドイツ兵捕虜と地域の人々の交流を伝える史料館で、ベートーヴェンの第九がアジアで初めて全楽章演奏された地の歴史を学べる。映像とロボットで初演の逸話を紹介する「第九シアター」（1日13回）がある（公式）。展示は歴史史料が中心で、館内で静かにしてもらう場面があり、小さな子どもには楽しめない可能性がある（施設への確認・2026年12月）。小学生以上で歴史に興味がある子向け。',
+      officialUrl: 'https://doitsukan.com/',
+      facilities: {
+        nursingRoom: 'no',
+        strollerRental: 'no',
+        note: 'ベビーカーの貸出と授乳室はない（施設への確認・2026年12月）。申し出れば会議室を使える場合があるが、来客や会議で使用中なら断ることもある（施設への確認・2026年12月）。公式サイトには「ベビーベッド・授乳室はインフォメーションに声をかけて」との案内がある。トイレは1階と2階にあり、洋式と車イス用は1階のみ（公式）。',
+      },
+      verification: {
+        verifiedAt: '2026-12-15',
+        method: 'official',
+        note: '公式サイト doitsukan.com の「ドイツ館とは」「利用案内」を2026-12-15に確認。ベビーカー貸出なし・授乳室なし・会議室を貸す場合があること・静かにしてもらう場面があり小さな子には楽しめない可能性があることは施設への確認（2026年12月）。',
+      },
+    },
     { name: '鳴門ウチノ海総合公園', category: 'park', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: '鳴門市', budget: 'free', note: '穏やかな内海に面した県立公園。カラフルな大型遊具と芝生広場が広がり潮風の中で遊べる。' },
     { name: '大谷焼 窯元 体験工房', category: 'museum', place: 'indoor', ages: ['4-6'], city: '鳴門市', budget: 'mid', note: '二百年続く大谷焼の里でろくろや手びねり体験。世界に一つの器づくりに親子でじっくり挑戦できる。' },
   ],
