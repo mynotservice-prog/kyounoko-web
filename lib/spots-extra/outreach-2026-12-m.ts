@@ -37,8 +37,6 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_M: Partial<Record<AreaSlug, Spot[]>> =
         '2-3': 'ベビーカーを無料で借りられる（正門）。石段はベビーカーが通れないため、バリアフリーマップで通れる道を確認する。高校生以下は入園無料。',
         '4-6': '「岡山後楽園冒険マップ」（子ども向け・公式PDF）がある。タンチョウの園内散策は9〜2月に月2回（公式）。園内は走るのも大声も禁止なので、ゆっくり歩く散策になる。',
       },
-      imageKind: '提供',
-      imageCredit: '写真提供：岡山後楽園',
       verification: {
         verifiedAt: '2026-12-15',
         method: 'official',
@@ -78,8 +76,6 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_M: Partial<Record<AreaSlug, Spot[]>> =
         '2-3': '貸出ベビーカーは1台だけなので、使いたいときは来館時に1階受付で声をかける。おむつ替えシートは本館1階のトイレにある。',
         '4-6': '高校生以下は総合展示が無料。2階の総合展示室「京の歴史」は、開館日に見られる（公式）。',
       },
-      imageKind: '提供',
-      imageCredit: '写真提供：京都文化博物館',
       verification: {
         verifiedAt: '2026-12-15',
         method: 'official',
