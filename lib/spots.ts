@@ -1985,7 +1985,7 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       hiddenTip: '200円で大型遊具・芝生・噴水・ポニー（土日のみ）が楽しめる穴場',
     },
     {
-      name: '上野恩賜公園', category: 'park', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: '台東区', ward: '台東区', note: '動物園・博物館の集合スポット', budget: 'free',
+      name: '上野恩賜公園', category: 'park', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: '台東区', ward: '台東区', note: '動物園・博物館の集合スポット', budget: 'free', budgetLabel: '無料（ただし、ボート場、各文化施設は有料）', // 2026-12-16 管理者（東京都東部公園緑地事務所）の訂正
       nearestStation: 'ueno',
       walkMinutes: 1,
       pricing: { adult: '無料', elementary: '無料', preschool: '無料', infant: '無料' },
