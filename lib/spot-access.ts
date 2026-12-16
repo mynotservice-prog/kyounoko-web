@@ -20,6 +20,8 @@
 export type SpotAccess = {
   nearestStation: string;
   walkMinutes?: number;
+  /** 公式が「徒歩約N分」と書いているとき true（表示を「徒歩約N分」にする） */
+  walkApprox?: boolean;
   accessNote?: string;
 };
 
@@ -180,7 +182,7 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "ピュアハートキッズランド大垣": { nearestStation: "美濃青柳駅", walkMinutes: 23, accessNote: "養老鉄道「美濃青柳駅」から徒歩約23分。JR大垣駅からは名阪近鉄バスで約17分が便利" },
   "ピュアハートキッズランド尼崎つかしん": { nearestStation: "稲野駅", walkMinutes: 5, accessNote: "阪急伊丹線稲野駅から約300m、JR宝塚線猪名寺駅から約400m。" },
   "ピュアハートキッズランド伏見桃山": { nearestStation: "六地蔵駅", walkMinutes: 8, accessNote: "JR奈良線・地下鉄東西線六地蔵駅から徒歩約8分（京阪宇治線六地蔵駅からは徒歩約10分）。" },
-  "ひらかたパーク": { nearestStation: "枚方公園駅", walkMinutes: 3, accessNote: "京阪電車「枚方公園駅」下車徒歩約3分" },
+  "ひらかたパーク": { nearestStation: "枚方公園駅", walkMinutes: 3, walkApprox: true, accessNote: "京阪電車「枚方公園駅」下車徒歩約3分" },
   "ヒルゼン高原センター ジョイフルパーク": { nearestStation: "中国勝山駅", accessNote: "JR中国勝山駅から蒜山高原行きバス約80分、「蒜山高原センター前」下車すぐ" },
   "ファンタジーキッズリゾート新さっぽろ": { nearestStation: "新さっぽろ駅", walkMinutes: 3, accessNote: "地下鉄東西線新さっぽろ駅・JR新札幌駅から専用通路で徒歩約3分" },
   "ふくふくこども館": { nearestStation: "下関駅", walkMinutes: 3, accessNote: "JR山陽本線下関駅東口から徒歩約1〜3分（リピエ下関3F）" },
