@@ -133,7 +133,7 @@ export const SPOT_FACILITIES: Record<string, Facilities> = {
   'ポルトヨーロッパ': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', strollerRental: 'yes', note: '公式FAQ・設備一覧に授乳室、男女トイレ内のおむつ替えベッド、東西インフォメーションでのベビーカー有料貸出、車椅子用トイレの記載。' },
   'アドベンチャーワールド': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', strollerRental: 'yes', note: '公式サービス施設案内に授乳室（ベビーケアルーム）、女子トイレのおむつ交換台、ベビーカー貸出（900〜1,200円）、主なトイレの車イス用ブースの記載。' },
   '串本海中公園': { bathroom: 'yes', note: '公式営業案内に水族館入口側とレストラン店内の車椅子用トイレ（多目的トイレ）の記載。' },
-  '和歌山県立自然博物館': { bathroom: 'yes', note: '公式ご利用案内（バリアフリー）に多目的トイレ／車椅子トイレの記載。' },
+  '和歌山県立自然博物館': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', strollerRental: 'yes', note: '公式ご利用案内に多目的トイレ／車椅子トイレ、授乳室（事務所に申し出）、ベビーカー・車いすの無料貸出（数に限りあり）の記載。おむつ替え台は多目的トイレ内にあると施設から回答（2026年12月）。' },
   '太地町立くじらの博物館': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', strollerRental: 'yes', note: '公式バリアフリー情報に本館1階の授乳室、本館・マリナリュウムのおむつ交換台、受付でのベビーカー無料貸出、多目的トイレの記載。' },
   'さぎのせ公園': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', note: '岩出市公式に管理事務所内の授乳室、多目的トイレ（オストメイト・ベビーチェア・ベビーシート完備）の記載。' },
 
