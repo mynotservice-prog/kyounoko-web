@@ -775,7 +775,7 @@ export default async function SpotPage({ params }: Props) {
         {/* 追加画像（中段） */}
         {galleryImages[1] && (
           <div className="v2-section">
-            <div className="sv3-figure">
+            <div className={spot.imageNoCrop?.includes(1) ? 'sv3-figure sv3-figure--nocrop' : 'sv3-figure'}>
               <V2Img src={galleryImages[1]} seed={`${slug}-1`} alt={`${spot.name}の様子`} />
             </div>
           </div>
@@ -1151,7 +1151,7 @@ export default async function SpotPage({ params }: Props) {
         {/* 追加画像（下段） */}
         {galleryImages[2] && (
           <div className="v2-section">
-            <div className="sv3-figure">
+            <div className={spot.imageNoCrop?.includes(2) ? 'sv3-figure sv3-figure--nocrop' : 'sv3-figure'}>
               <V2Img src={galleryImages[2]} seed={`${slug}-2`} alt={`${spot.name}の様子`} />
             </div>
           </div>
