@@ -1585,7 +1585,7 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
       boxSeat: V('partial', '店舗により異なる（公式「カウンターはもちろん、ボックス席、座敷席もある広々した店内」。店舗によりサービス内容が異なる場合ありと注記）', { sourceUrl: 'https://www.syodai-marugen.jp/about', verifiedAt: '2026-09-11' }),
       kidsChair: V('partial', '店舗により異なる（公式「お子さま用の椅子をご用意しております」。店舗によりサービス内容が異なる場合ありと注記）', { sourceUrl: 'https://www.syodai-marugen.jp/menu/kids', verifiedAt: '2026-09-11' }),
       kidsMenu: V(true, 'お子さまメニューは小学生まで', { sourceUrl: 'https://www.syodai-marugen.jp/menu/kids', verifiedAt: '2026-09-11' }),
-      babyFoodBringIn: V('partial', '公式に持ち込みの記載があるのは食物アレルギーのお客様の食事のみ（離乳食一般の持ち込みは公式に記載を確認できず）。ミルクのお湯の用意と離乳食（7ヶ月〜）の販売は明記', { sourceUrl: 'https://www.syodai-marugen.jp/menu/kids', verifiedAt: '2026-09-25' }),
+      babyFoodBringIn: V('partial', '公式に持ち込みの記載があるのは食物アレルギーのお客様の食事のみ（離乳食一般の持ち込みは公式に記載を確認できず）。離乳食（7ヶ月〜）の販売は明記。ミルクのお湯の用意は、2026年9月25日の照合時は明記されていたが、2026年12月7日の公式ページには記載なし', { sourceUrl: 'https://www.syodai-marugen.jp/menu/kids', verifiedAt: '2026-12-07' }),
       allergenInfo: V(true, '特定原材料8品目', { sourceUrl: 'https://www.monogatari.co.jp/allergy/brand/marugen.php', verifiedAt: '2026-09-11' }),
     },
   },

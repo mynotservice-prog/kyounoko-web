@@ -135,9 +135,7 @@ lede: >-
 
 **エスパル仙台 東館5Fの SKY GARDEN** は屋上庭園です。人工芝のエリアとウッドデッキのエリアがあります。公式Q&Aには「お子さまの遊び場はございません」とあり、開放的なスペースという案内です。
 
-**仙台アンパンマンこどもミュージアム&モール**は、仙台駅東口から徒歩9分です。ショッピングモールは入場無料で、ミュージアムは1歳以上2,000〜2,200円（日により異なる）です。モール内に不二家の仙台アンパンマン&ペコズキッチンがあります（10:00〜17:00、L.O.16:00）。11月5日は施設メンテナンスで休業です。11〜1月は休業日と営業時間の変更が告知されているので、行く前に確認してください。
-
-> 出典：[エスパル仙台 遊びスポット](https://www.s-pal.jp/sendai/kidsbaby/facility/facility9/)／[アンパンマンこどもミュージアム チケット](https://www.sendai-anpanman.jp/guide/)／[アクセス](https://www.sendai-anpanman.jp/access/)／[休業日のお知らせ](https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html)／[不二家 公式](https://shop.fujiya-peko.co.jp/b/fujiya/info/84545/)
+> 出典：[エスパル仙台 遊びスポット](https://www.s-pal.jp/sendai/kidsbaby/facility/facility9/)
 
 ## よくある質問
 
