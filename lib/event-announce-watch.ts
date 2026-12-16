@@ -468,9 +468,9 @@ export const ANNOUNCE_WATCH: AnnounceWatch[] = [
     category: 'seasonal',
     typicalPeriod: '12月（クリスマス前後）',
     checkFromMonth: 12,
-    lastChecked: '2026-12-14',
+    lastChecked: '2026-12-17',
     lastCheckedState:
-      '2026-12-14確認: /topics/ に「12月24日・25日 大観覧車乗車優先券の販売について」（2026.12.12掲載）が出たが、優先券の販売案内でイベントではない。ほかは新春子ども絵画コンテスト2027の作品募集・ぐるり森のウィンターカード。子連れ向けのクリスマス企画は未掲載のため投入なし。',
+      '2026-12-17確認: /topics/ に『原神』スタンプラリー（12/16〜1/16）、ぐるり森のウィンターカード、Winter Holiday 2026 の特別演出イルミ、大観覧車の優先券、新春子ども絵画コンテスト2027の作品募集。ゲームとの協業と販売案内が中心で、小さい子連れ向けの冬の催しとして会期を書ける企画は無く投入なし。',
     status: 'waiting',
   },
   {
@@ -565,9 +565,9 @@ export const ANNOUNCE_WATCH: AnnounceWatch[] = [
     category: 'seasonal',
     typicalPeriod: '不定（10月・12月）',
     checkFromMonth: 10,
-    lastChecked: '2026-12-14',
+    lastChecked: '2026-12-17',
     lastCheckedState:
-      '2026-12-14確認: /cn1/index.html に「クリスマス」「お正月」「冬休み」の語は引き続き0件。夜間特別開園・冬のホタル観賞会（11/28〜12/20の土日）は投入済み。今冬の追加企画なし。',
+      '2026-12-17確認: /cn1/index.html はお知らせ欄がテンプレートの変数名のまま表示され判定できず。冬のホタル観賞会（〜12/20の土日）は投入済み。次回は /event/event.html を見る。',
     status: 'waiting',
   },
   {
@@ -578,9 +578,9 @@ export const ANNOUNCE_WATCH: AnnounceWatch[] = [
     category: 'illumination',
     typicalPeriod: '冬（会期は公式発表待ち）',
     checkFromMonth: 11,
-    lastChecked: '2026-12-14',
+    lastChecked: '2026-12-17',
     lastCheckedState:
-      '2026-12-14確認: /event/ に「イルミ」「ウインター」は引き続き0件。冬のイルミは今冬は開催告知なし（正月飾りは showa-kinen-shogatsu-kazari-2026 で投入済み）。',
+      '2026-12-17確認: /event/ の1ページ目に「イルミ」「ウインター」を含む企画なし。冬はこもれびの里の正月飾り（投入済み）・まゆ玉飾り・お花炭焼き体験があるが、まゆ玉飾りとお花炭焼きは公式ページに年の記載がなく見送り。',
     status: 'waiting',
   },
   {
@@ -618,9 +618,9 @@ export const ANNOUNCE_WATCH: AnnounceWatch[] = [
     category: 'matsuri',
     typicalPeriod: '2〜3月（会期は公式発表待ち）',
     checkFromMonth: 1,
-    lastChecked: '2026-11-30',
+    lastChecked: '2026-12-17',
     lastCheckedState:
-      '2026-11-30確認: トップと /news/（10件）に2027年梅まつりの告知なし（新年昇殿参拝と奉納書道展〈令和9年3月11〜14日〉のみ）。',
+      '2026-12-17確認: トップとお知らせ一覧に2027年の梅まつりの記載なし（令和9年の項目は年末年始・新年昇殿参拝・書道展のみ）。1月に再確認。',
     status: 'waiting',
   },
 ];
