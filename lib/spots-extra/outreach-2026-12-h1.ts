@@ -43,7 +43,6 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_H1: Partial<Record<AreaSlug, Spot[]>> 
         '4-6': '「MOMASのとびら」のフリープログラムは、事前申込なしで参加できる（日程は公式で確認）。小中学生向けの「みる＋つくる」は事前申込制。',
       },
       crowdTips: '混み具合は公式に記載なし。2026年10月20日には、未就学児連れの家族を優先する「ファミリー鑑賞会」が開かれた（公式。次回は公式で確認）。',
-      relatedArticleSlugs: ['shitsunai-asobi-saitama'],
       faq: [
         {
           q: '小さな子ども連れで、ベビーカーのまま見学できますか？',
