@@ -298,6 +298,8 @@ export type Spot = {
   nearestStation?: string;
   /** 最寄り駅からの徒歩分数（公式情報・取材記事ベース） */
   walkMinutes?: number;
+  /** 徒歩分数を「約N分」と表示する（公式が「徒歩約N分」と書いている場合。SPOT_ACCESS の walkApprox から入る） */
+  walkApprox?: boolean;
   // ---- 公園遊具タグ ----
   /**
    * 公園内に設置されている遊具タイプ。park カテゴリで使うフラグ。
@@ -3126,7 +3128,9 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
     {
       name: 'ひらかたパーク', category: 'amusement', place: 'outdoor', ages: ['2-3', '4-6'], city: '枚方市', note: '0-3歳向けエリアもある老舗遊園地', budget: 'mid',
       // 2026-10-02 公式で確認: 入園券は日により おとな（中学生以上）1,900〜2,000円・小学生1,100〜1,200円・キッズ（2歳以上の未就学児）1,100〜1,200円（2歳未満の料金記載なし）
-      pricing: { adult: '1,900〜2,000円（入園）', elementary: '1,100〜1,200円', preschool: '1,100〜1,200円（2歳以上）' },
+      pricing: { adult: '2,000円（入園料）', elementary: '1,200円（入園料）', preschool: '1,200円（2歳以上の入園料）' },
+      // 2026-12-16 施設の校正: 入園料は日により異なる金額を下限まで書かず、現行の入園料で表記する。
+      budgetLabel: '入園料：おとな2,000円、2歳〜小学生：1,200円',
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'high' },
       hiddenTip: '身長90cm以下でも乗れる0-3歳向けアトラクション「ちーたのゆうえんち」が充実。平日なら乗り放題パスなしでも十分',
@@ -5113,6 +5117,7 @@ for (const { spot, slug } of allSpotsForMerge()) {
       }
       if (spot.walkMinutes == null && access.walkMinutes != null) {
         spot.walkMinutes = access.walkMinutes;
+        if (access.walkApprox) spot.walkApprox = true;
       }
     }
   }
