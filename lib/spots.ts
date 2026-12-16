@@ -483,15 +483,6 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       hiddenTip: '地下鉄東西線八木山動物公園駅直結、駅からスムーズ。園内は坂多めベビーカー必須',
     },
     {
-      name: '仙台アンパンマンこどもミュージアム', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3'], city: '仙台市', note: '0〜3歳に最適、雨天OK', budget: 'mid',
-      // 2026-10-02 公式で確認: ミュージアムチケット こども（1歳以上）・おとな（中学生以上）とも2,000〜2,200円（税込）
-      pricing: { adult: '2,000〜2,200円', elementary: '2,000〜2,200円', preschool: '2,000〜2,200円（1歳以上全員）', infant: '無料（1歳未満）' },
-      reservation: 'recommended',
-      crowdLevel: { weekday: 'mid', holiday: 'high' },
-      hiddenTip: '日時指定入館券制、休日は事前購入必須。1階のショッピングモール部分は無料で入れる',
-      summerCool: true,
-    },
-    {
       name: '仙台市科学館', category: 'museum', place: 'indoor', ages: ['4-6'], city: '仙台市', note: '体験型展示で4歳以上が楽しめる', budget: 'low',
       // 2026-10-02 公式で確認: 一般550円・高校生320円・小中学生210円。公式の入館料ページにプラネタリウムの記載なし、最寄りは南北線旭ヶ丘駅
       pricing: { adult: '550円', elementary: '210円', preschool: '無料（未就学児）', infant: '無料' },
