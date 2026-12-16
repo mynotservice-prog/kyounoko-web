@@ -24,6 +24,7 @@ import {
 } from '@/lib/spots';
 import type { Spot } from '@/lib/spots';
 import { getRuntimeSpotOverrides } from '@/lib/spot-overrides';
+import { spotPriceLabel } from '@/lib/spot-price-label';
 import { findStationBySlug } from '@/lib/all-stations';
 import { SPOT_CLOSED } from '@/lib/spot-closed';
 import { getSpotFreshness, freshnessLabel } from '@/lib/spot-verification';
@@ -57,7 +58,7 @@ import { getRuntimeEventOverrides } from '@/lib/event-overrides';
 import { UpcomingEventsNearby } from '@/components/event/UpcomingEventsNearby';
 import { getVenueAnnualEvents } from '@/lib/annual-events';
 import { VenueAnnualEvents } from '@/components/event/VenueAnnualEvents';
-import { buildSpotDayPlan, resolveSpotStationSlug } from '@/lib/spot-day-plan';
+import { buildSpotDayPlan, DAY_PLAN_OVERRIDE_BY_SLUG, resolveSpotStationSlug } from '@/lib/spot-day-plan';
 import { EventDayPlanSection } from '@/components/event/EventDayPlanSection';
 import { getAreaName } from '@/lib/area';
 import { getTempClosure } from '@/lib/spot-temp-closed';
@@ -474,13 +475,10 @@ export default async function SpotPage({ params }: Props) {
       ]
     : [];
   const stationWalkLabel = nearestStationName
-    ? `${nearestStationName}${spot.walkMinutes ? ` 徒歩${spot.walkMinutes}分` : ''}`
+    ? `${nearestStationName}${spot.walkMinutes ? ` 徒歩${spot.walkApprox ? '約' : ''}${spot.walkMinutes}分` : ''}`
     : null;
-  const budgetLabel = spot.budgetLabel ? spot.budgetLabel :
-    spot.budget === 'free' ? '無料'
-      : spot.budget === 'low' ? '〜1,000円'
-        : spot.budget === 'mid' ? '1,000〜3,000円'
-          : spot.budget === 'high' ? '3,000円〜' : '—';
+  // 料金の目安は lib/spot-price-label.ts で全ての面と同じ規則で決める（大人の料金があれば実額）
+  const budgetLabel = spotPriceLabel(spot) ?? '—';
   const placeLabel = spot.place === 'indoor' ? '屋内' : spot.place === 'outdoor' ? '屋外' : '一部屋外';
   const rainLabel = spot.place === 'indoor' || spot.place === 'mixed' ? '◎ おすすめ' : '△';
   // 駐車場: lib/spot-parking.ts の構造化データを忠実に出す。'unknown'（公式で確認できていない）は出さない。
@@ -541,10 +539,18 @@ export default async function SpotPage({ params }: Props) {
                 ) : null}
                 {spotHours.hoursText && <div>時間: {spotHours.hoursText}</div>}
                 <div className="sv3-parking-src">
-                  {spotHours.checkedAt}確認・公式サイトの記載（臨時の休みは公式でご確認ください）・
-                  <a href={spotHours.source} target="_blank" rel="noopener noreferrer">
-                    出典
-                  </a>
+                  {spotHours.sourceLinkLabel ? (
+                    <a href={spotHours.source} target="_blank" rel="noopener noreferrer">
+                      {spotHours.sourceLinkLabel}
+                    </a>
+                  ) : (
+                    <>
+                      {spotHours.checkedAt}確認・公式サイトの記載（臨時の休みは公式でご確認ください）・
+                      <a href={spotHours.source} target="_blank" rel="noopener noreferrer">
+                        出典
+                      </a>
+                    </>
+                  )}
                 </div>
               </div>
             ),
@@ -1013,7 +1019,7 @@ export default async function SpotPage({ params }: Props) {
           area={spot.ward ?? spot.city}
           stationLabel={
             nearestStationName
-              ? `${nearestStationName}${spot.walkMinutes ? ` 徒歩${spot.walkMinutes}分` : ''}`
+              ? `${nearestStationName}${spot.walkMinutes ? ` 徒歩${spot.walkApprox ? '約' : ''}${spot.walkMinutes}分` : ''}`
               : undefined
           }
         />
@@ -1079,7 +1085,7 @@ export default async function SpotPage({ params }: Props) {
               cityLabel={spot.ward ?? spot.city ?? getAreaName(entry.area)}
               heading={`${spot.name}を軸にした1日の流れ`}
               intro={
-                spot.dayPlanOverride?.intro ??
+                (spot.dayPlanOverride ?? DAY_PLAN_OVERRIDE_BY_SLUG[slug])?.intro ??
                 `編集部が設備・料金を確認した実在スポットだけで組んでいます。時間は目安です。混雑や子どものお昼寝にあわせて前後を入れ替えてください。`
               }
               footer={

@@ -468,9 +468,9 @@ export const ANNOUNCE_WATCH: AnnounceWatch[] = [
     category: 'seasonal',
     typicalPeriod: '12月（クリスマス前後）',
     checkFromMonth: 12,
-    lastChecked: '2026-12-07',
+    lastChecked: '2026-12-14',
     lastCheckedState:
-      '2026-12-07確認: /topics/ のクリスマス・カウントダウンの記事は2025年分（12/18・12/31掲載）のみで、2026年分は未掲載。12/01掲載はぐるり森のウィンターカードのみ。前年の掲載時期（12月中旬）にもう一度見る。',
+      '2026-12-14確認: /topics/ に「12月24日・25日 大観覧車乗車優先券の販売について」（2026.12.12掲載）が出たが、優先券の販売案内でイベントではない。ほかは新春子ども絵画コンテスト2027の作品募集・ぐるり森のウィンターカード。子連れ向けのクリスマス企画は未掲載のため投入なし。',
     status: 'waiting',
   },
   {
@@ -565,9 +565,9 @@ export const ANNOUNCE_WATCH: AnnounceWatch[] = [
     category: 'seasonal',
     typicalPeriod: '不定（10月・12月）',
     checkFromMonth: 10,
-    lastChecked: '2026-12-07',
+    lastChecked: '2026-12-14',
     lastCheckedState:
-      '2026-12-07確認: /cn1/index.html に「クリスマス」「お正月」「冬休み」の語は0件。夜間特別開園・冬のホタル観賞会（11/28〜12/20の土日）は投入済み。',
+      '2026-12-14確認: /cn1/index.html に「クリスマス」「お正月」「冬休み」の語は引き続き0件。夜間特別開園・冬のホタル観賞会（11/28〜12/20の土日）は投入済み。今冬の追加企画なし。',
     status: 'waiting',
   },
   {
@@ -578,9 +578,9 @@ export const ANNOUNCE_WATCH: AnnounceWatch[] = [
     category: 'illumination',
     typicalPeriod: '冬（会期は公式発表待ち）',
     checkFromMonth: 11,
-    lastChecked: '2026-12-07',
+    lastChecked: '2026-12-14',
     lastCheckedState:
-      '2026-12-07確認: /event/ に「イルミ」「ウインター」は0件。冬は正月飾り（こもれびの里・12/26〜1/7・/event/77016/）を showa-kinen-shogatsu-kazari-2026 として投入、ほかはリース作り（12/12）・お正月かざりのクラフト教室・まゆ玉飾り（1/9〜15）のみ。冬のイルミは今冬は開催告知なし。',
+      '2026-12-14確認: /event/ に「イルミ」「ウインター」は引き続き0件。冬のイルミは今冬は開催告知なし（正月飾りは showa-kinen-shogatsu-kazari-2026 で投入済み）。',
     status: 'waiting',
   },
   {
@@ -591,9 +591,9 @@ export const ANNOUNCE_WATCH: AnnounceWatch[] = [
     category: 'illumination',
     typicalPeriod: '冬（会期は公式発表待ち）',
     checkFromMonth: 11,
-    lastChecked: '2026-12-07',
+    lastChecked: '2026-12-14',
     lastCheckedState:
-      '2026-12-07確認: www.caretta.jp は引き続き HTTP 503。報道（運営元のPR TIMES配信の転載）では「Caretta Christmas 2026」12/1〜12/25とされるが、公式ページで確認できないため未投入。',
+      '2026-12-14確認: www.caretta.jp は引き続き HTTP 503。報道では「Caretta Christmas 2026」12/1〜12/25とされるが、公式ページで確認できないため未投入。会期が12/25で終わるので今冬はこのまま見送り。',
     status: 'waiting',
   },
   {

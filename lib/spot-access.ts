@@ -20,6 +20,8 @@
 export type SpotAccess = {
   nearestStation: string;
   walkMinutes?: number;
+  /** 公式が「徒歩約N分」と書いているとき true（表示を「徒歩約N分」にする） */
+  walkApprox?: boolean;
   accessNote?: string;
 };
 
@@ -180,7 +182,7 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "ピュアハートキッズランド大垣": { nearestStation: "美濃青柳駅", walkMinutes: 23, accessNote: "養老鉄道「美濃青柳駅」から徒歩約23分。JR大垣駅からは名阪近鉄バスで約17分が便利" },
   "ピュアハートキッズランド尼崎つかしん": { nearestStation: "稲野駅", walkMinutes: 5, accessNote: "阪急伊丹線稲野駅から約300m、JR宝塚線猪名寺駅から約400m。" },
   "ピュアハートキッズランド伏見桃山": { nearestStation: "六地蔵駅", walkMinutes: 8, accessNote: "JR奈良線・地下鉄東西線六地蔵駅から徒歩約8分（京阪宇治線六地蔵駅からは徒歩約10分）。" },
-  "ひらかたパーク": { nearestStation: "枚方公園駅", walkMinutes: 3, accessNote: "京阪電車「枚方公園駅」下車徒歩約3分" },
+  "ひらかたパーク": { nearestStation: "枚方公園駅", walkMinutes: 3, walkApprox: true, accessNote: "京阪電車「枚方公園駅」下車徒歩約3分" },
   "ヒルゼン高原センター ジョイフルパーク": { nearestStation: "中国勝山駅", accessNote: "JR中国勝山駅から蒜山高原行きバス約80分、「蒜山高原センター前」下車すぐ" },
   "ファンタジーキッズリゾート新さっぽろ": { nearestStation: "新さっぽろ駅", walkMinutes: 3, accessNote: "地下鉄東西線新さっぽろ駅・JR新札幌駅から専用通路で徒歩約3分" },
   "ふくふくこども館": { nearestStation: "下関駅", walkMinutes: 3, accessNote: "JR山陽本線下関駅東口から徒歩約1〜3分（リピエ下関3F）" },
@@ -402,7 +404,6 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "城山動物園": { nearestStation: "善光寺下駅", walkMinutes: 20, accessNote: "長野電鉄善光寺下駅から徒歩約20分。長野駅からバス「動物園下」下車徒歩3分。" },
   "城島高原パーク": { nearestStation: "別府駅", accessNote: "JR別府駅西口から亀の井バス約35分、城島高原パーク前下車。徒歩圏外でバス利用。" },
   "城南島海浜公園": { nearestStation: "大森駅", accessNote: "JR大森駅から京急バス約30分（城南島四丁目下車）。鉄道駅から徒歩圏外。" },
-  "新潟県立自然科学館": { nearestStation: "上所駅", accessNote: "上所駅から徒歩約26分。新潟駅南口からバス約20分が便利" },
   "新潟市水族館 マリンピア日本海": { nearestStation: "新潟駅", accessNote: "JR新潟駅からバス約20分「水族館前」下車すぐ、徒歩圏外" },
   "新江ノ島水族館": { nearestStation: "片瀬江ノ島駅", walkMinutes: 3, accessNote: "小田急江ノ島線片瀬江ノ島駅から徒歩約3分。江ノ電江ノ島駅からは徒歩約10分。" },
   "新青森県総合運動公園": { nearestStation: "野内駅", accessNote: "青い森鉄道野内駅から市民バス「滝沢」行きで約10分、新総合運動公園前下車すぐ。徒歩は約40分で非現実的。" },
@@ -443,7 +444,6 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "石川県ふれあい昆虫館": { nearestStation: "鶴来駅", walkMinutes: 20, accessNote: "北陸鉄道石川線鶴来駅から徒歩約20分。市営バスめぐーる利用なら約5分＋徒歩2分。" },
   "石川県西田幾多郎記念哲学館": { nearestStation: "宇野気駅", walkMinutes: 20, accessNote: "JR七尾線 宇野気駅から徒歩約20分" },
   "石川県立航空プラザ": { nearestStation: "小松駅", accessNote: "JR小松駅から小松空港行きバス約12分、小松空港下車徒歩3分" },
-  "仙台アンパンマンこどもミュージアム": { nearestStation: "宮城野通駅", walkMinutes: 7, accessNote: "地下鉄東西線宮城野通駅から徒歩7分、JR仙台駅東口から徒歩9分" },
   "仙台うみの杜水族館": { nearestStation: "中野栄駅", walkMinutes: 15, accessNote: "JR仙石線中野栄駅から徒歩約15分。無料シャトルバスも運行。" },
   "仙台市天文台": { nearestStation: "愛子駅", accessNote: "JR仙山線 愛子駅からバス約10分「錦ケ丘七丁目北・天文台入口」下車徒歩約5分" },
   "千葉市動物公園": { nearestStation: "動物公園駅", walkMinutes: 1, accessNote: "千葉都市モノレール 動物公園駅から徒歩約1分" },

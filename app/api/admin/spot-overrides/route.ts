@@ -9,6 +9,7 @@ import {
   SPOT_AGE_GUIDE_FIELDS,
   SPOT_CATEGORY_VALUES,
   SPOT_PLACE_VALUES,
+  SPOT_IMAGE_KIND_VALUES,
   SPOT_AGE_VALUES,
   readSpotOverridesForWrite,
   saveSpotOverrideToKv,
@@ -80,6 +81,10 @@ function sanitizePatch(input: unknown): { patch: SpotOverride; clear: Set<string
       if (k === 'image' && !/^(https?:\/\/|\/)/.test(v)) {
         return { error: 'image は https:// で始まるURLか / で始まるパスを指定してください' };
       }
+      if (k === 'imageKind' && !(SPOT_IMAGE_KIND_VALUES as readonly string[]).includes(v)) {
+        return { error: `invalid imageKind: ${v}` };
+      }
+      if (k === 'imageCredit' && v.length > 100) return { error: 'imageCredit は100字以内' };
       // 混雑/アクセスのコツは編集部の解説文（複数文）のため長めに許容。
       const maxLen = k === 'crowdTips' || k === 'accessTips' ? 1000 : 500;
       if (v.length > maxLen) return { error: `field ${k} too long` };
