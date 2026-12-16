@@ -442,7 +442,6 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "石川県ふれあい昆虫館": { nearestStation: "鶴来駅", walkMinutes: 20, accessNote: "北陸鉄道石川線鶴来駅から徒歩約20分。市営バスめぐーる利用なら約5分＋徒歩2分。" },
   "石川県西田幾多郎記念哲学館": { nearestStation: "宇野気駅", walkMinutes: 20, accessNote: "JR七尾線 宇野気駅から徒歩約20分" },
   "石川県立航空プラザ": { nearestStation: "小松駅", accessNote: "JR小松駅から小松空港行きバス約12分、小松空港下車徒歩3分" },
-  "仙台アンパンマンこどもミュージアム": { nearestStation: "宮城野通駅", walkMinutes: 7, accessNote: "地下鉄東西線宮城野通駅から徒歩7分、JR仙台駅東口から徒歩9分" },
   "仙台うみの杜水族館": { nearestStation: "中野栄駅", walkMinutes: 15, accessNote: "JR仙石線中野栄駅から徒歩約15分。無料シャトルバスも運行。" },
   "仙台市天文台": { nearestStation: "愛子駅", accessNote: "JR仙山線 愛子駅からバス約10分「錦ケ丘七丁目北・天文台入口」下車徒歩約5分" },
   "千葉市動物公園": { nearestStation: "動物公園駅", walkMinutes: 1, accessNote: "千葉都市モノレール 動物公園駅から徒歩約1分" },
