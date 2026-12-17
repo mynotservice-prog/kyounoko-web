@@ -56,6 +56,7 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_D: Partial<Record<AreaSlug, Spot[]>> =
   toyama: [
     {
       name: '黒部峡谷トロッコ電車',
+      slug: '-s424', // 改名前の名前から決まった slug。名前を変えても URL を変えないため固定
       category: 'seasonal',
       place: 'outdoor',
       ages: ['2-3', '4-6'],
