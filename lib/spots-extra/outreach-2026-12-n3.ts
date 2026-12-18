@@ -26,8 +26,7 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_N3: Partial<Record<AreaSlug, Spot[]>> 
       },
       facilities: {
         bathroom: 'yes',
-        nursingRoom: 'no',
-        diaperChange: 'no',
+        // 授乳室・おむつ替えは施設の案内で「まだ設置していない」。no を付けると自動文が「隣接施設の授乳室を」などと書くため、未指定にして note と FAQ で書く
         kidsSpace: 'yes',
         note: '施設の案内（2026-12-18）では、授乳室とおむつ替えのスペースは現在まだ設置されていない。公式には、車いすの貸し出し（無料）と多目的トイレ（オストメイト対応）、AEDの設置の記載がある。ベビーカーの貸出は公式記載なし。屋内のキッズランドは無料（公式）。',
       },
