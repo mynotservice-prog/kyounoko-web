@@ -221,13 +221,11 @@ export const SPOTS_EXTRA_8: Partial<Record<AreaSlug, Spot[]>> = {
   kochi: [
     { name: '高知みらい科学館', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '高知市', budget: 'free', note: '図書館オーテピア内の入館無料の科学館。触れて学ぶ展示とプラネタリウムで雨の日も知的に楽しめる。' },
     { name: '高知県立牧野植物園', category: 'park', place: 'mixed', ages: ['2-3', '4-6'], city: '高知市', budget: 'low', note: '五台山に広がる植物学者ゆかりの庭園。三千種の植物に囲まれ高校生以下無料で散策できる癒しの空間。' },
-    { name: '香美市立やなせたかし記念館 アンパンマンミュージアム', category: 'museum', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '香美市', budget: 'mid', note: 'アンパンマン誕生の地にある記念館。原画やアンパンマンワールドに小さな子が目を輝かせる人気スポット。' },
     { name: '月見山こどもの森', category: 'park', place: 'outdoor', ages: ['2-3', '4-6'], city: '香南市', budget: 'free', note: '太平洋を望む丘に広がる森の公園。ローラーすべり台や木の遊具があり海風の中でのびのび遊べる。' },
   ],
 
   // ===== 九州・沖縄 =====
   fukuoka: [
-    { name: '福岡アンパンマンこどもミュージアムinモール', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '福岡市', budget: 'mid', note: '中洲川端駅直結。ガラス屋根の館内でショーやふれあいを毎日開催、雨でも安心の屋内型。' },
     { name: '大牟田市動物園', category: 'zoo', place: 'mixed', ages: ['2-3', '4-6'], city: '大牟田市', budget: 'low', note: '「動物福祉を伝える動物園」を掲げ、動物が自然な行動を見せる工夫が随所にある小さな名園。' },
     { name: '諏訪公園', category: 'park', place: 'outdoor', ages: ['2-3', '4-6'], city: '大牟田市', budget: 'free', note: '市内最大の総合公園。リニューアルしたローラー滑り台やアスレチック、せせらぎで一日中遊べる。' },
     { name: 'モーリーファンタジー イオンモール大牟田', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '大牟田市', budget: 'low', note: '12歳以下向けの屋内遊園地。雨でも体を動かせるネット遊具やゲームが揃い買い物ついでに寄れる。' },
