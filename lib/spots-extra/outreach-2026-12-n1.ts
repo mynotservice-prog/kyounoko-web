@@ -182,6 +182,7 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_N1: Partial<Record<AreaSlug, Spot[]>> 
       place: 'indoor',
       ages: ['4-6'],
       city: '山形市',
+      image: '/img/scenes/outing-general-03.webp', // 汎用画像の自動選択が定食の写真になったため固定
       note: '山形市旅篭町にある山形県郷土館「文翔館」。国の重要文化財の山形県旧県庁舎及び県会議事堂を使った施設で、入館料は無料（公式）。館内では時計塔や正庁、議場ホールなどを見学できる。館内は飲食禁止で、前庭（県政史緑地）では昼食がとれる。館内に喫茶室がある。開館は9:00〜16:30で、休館日は第1・第3月曜日（祝祭日の場合は翌日）と年末年始（12月29日〜1月3日）。',
       budget: 'free',
       budgetLabel: '入館無料',
