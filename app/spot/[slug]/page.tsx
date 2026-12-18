@@ -480,7 +480,9 @@ export default async function SpotPage({ params }: Props) {
   // 料金の目安は lib/spot-price-label.ts で全ての面と同じ規則で決める（大人の料金があれば実額）
   const budgetLabel = spotPriceLabel(spot) ?? '—';
   const placeLabel = spot.place === 'indoor' ? '屋内' : spot.place === 'outdoor' ? '屋外' : '一部屋外';
-  const rainLabel = spot.place === 'indoor' || spot.place === 'mixed' ? '◎ おすすめ' : '△';
+  const rainLabel = spot.rainyOverride
+    ? `${spot.rainyOverride.label}${spot.rainyOverride.note ? `（${spot.rainyOverride.note}）` : ''}`
+    : spot.place === 'indoor' || spot.place === 'mixed' ? '◎ おすすめ' : '△';
   // 駐車場: lib/spot-parking.ts の構造化データを忠実に出す。'unknown'（公式で確認できていない）は出さない。
   const parking = spot.parking && spot.parking.exists !== 'unknown' ? spot.parking : null;
   const officialHost = (() => {
