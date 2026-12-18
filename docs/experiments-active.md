@@ -1104,7 +1104,7 @@ CIの凍結ガードは、上の各節から凍結slug・凍結URLを機械的�
   - 型A・型B・型E: 12/07〜08 の便の記録のとおり（設備の専用記事は総合記事が10位以内／室内遊び場の次の群は見込みが線20に届かない／駅ランチは需要の線25を超える駅が #549 の2駅のみ）。
 - **ゲートの記録（通したもの）**: 倉庫（GSC 9/01〜12/07）で「今半」を含む語の自社の表示は0（受け皿なし）、`lib/article-redirects.ts` に該当なし。Yahoo「人形町今半 お食い初め」は AI 回答なし、1位が公式のお食い初めプランのページ（人形町本店）、その下に地図・note・公式・ケータリング・予約サイト・食べログ・ブログ。公式は店ごとに12ページに分かれ、全店を並べた表は上位に無い。
 - 一次情報: 公式の「お食い初め膳」の一覧と12店のお食い初めのページ、レストラン全19店の店舗ページとメニューページを、curl の生の HTML で読んだ（2026-12-09）。
-- **関連記事欄（公開前の計算・`~/biz/kyounoko/tools/relsim.cjs` で 12/11・12/18・12/25・2027-01-05・02-05 を計算）**: 既存ページの関連欄は**1つも変わらない**。新記事自身の関連欄は初稿で藍屋・庄屋（実験49 の対照）に入ったため、`title` の「予約期限」「注文」を言い換え（検索向けの題は `seoTitle`）、`quickInfo.budget` を外した。直した後の行き先は `kahaku-ueno-kodzure-lunch`・`tei-allergen-menu-chain-hikaku`・`tetsudo-hakubutsukan-kodzure-lunch`（12/04 の便・凍結なし）だけ。
+- **関連記事欄（公開前の計算・`~/biz/kyounoko/tools/relsim.cjs` で 12/11・12/18・12/25・2027-01-05・02-05 を計算）**: 既存ページの関連欄は 12/09 の main での計算では1つも変わらなかった。**12/18 に main が進んだ状態で品質の門（fn-quality）が計算し直すと、`nadaman-okuizome-shichigosan`・`minokichi-okuizome-shichigosan`（12/08 の定期便・凍結なし・実験49の一覧になし）の関連欄の2枠目に新記事が入る（2027-01-15 以降は変化なし）。新記事自身の欄は美濃吉・なだ万・`nagoya-kagakukan-kodzure-lunch`（どれも凍結なし）。** 以下は 12/09 時点の記録: 新記事自身の関連欄は初稿で藍屋・庄屋（実験49 の対照）に入ったため、`title` の「予約期限」「注文」を言い換え（検索向けの題は `seoTitle`）、`quickInfo.budget` を外した。直した後の行き先は `kahaku-ueno-kodzure-lunch`・`tei-allergen-menu-chain-hikaku`・`tetsudo-hakubutsukan-kodzure-lunch`（12/04 の便・凍結なし）だけ。
 - **本文の自動リンク（`getFileArticle` で描画して確認）**: 初稿は「七五三」で実験40 の `shichigosan-nenrei-junbi`、「きょうだい」で `shitanoko-junyu-uenoko-asobi` に付いたため言い回しを直し、0本にした。本文に手で書いた内部リンクも無い。
 - 対照なし。季節と全体の伸びを分離できないので、因果は主張しない
 
