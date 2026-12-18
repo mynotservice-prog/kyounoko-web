@@ -1086,7 +1086,9 @@ export default async function SpotPage({ params }: Props) {
               heading={`${spot.name}を軸にした1日の流れ`}
               intro={
                 (spot.dayPlanOverride ?? DAY_PLAN_OVERRIDE_BY_SLUG[slug])?.intro ??
-                `編集部が設備・料金を確認した実在スポットだけで組んでいます。時間は目安です。混雑や子どものお昼寝にあわせて前後を入れ替えてください。`
+                // 2026-12-18: 「編集部が設備・料金を確認した」と書いていたが、立ち寄り先は自動で選んでおり
+                // 確認日の無い施設も入るため、自動で組んだ例であることを書く。
+                `近くのきょうのこ掲載の施設・お店から自動で組んだ一例です。立ち寄り先の営業時間・設備は、それぞれのページと公式サイトで確かめてから出かけてください。時間は目安です。`
               }
               footer={
                 stationSlug ? (
