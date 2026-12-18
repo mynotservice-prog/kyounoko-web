@@ -147,6 +147,11 @@ export type Spot = {
   agesLabel?: string;
   /** 「料金の目安」の表示をスポット単位で差し替える（例: '〜1,500円'）。絞り込みは budget のまま */
   budgetLabel?: string;
+  /**
+   * 切り取り（16:9 の枠への cover）をしない画像の位置（images の添字・0始まり）。
+   * 作品画像など、施設が「トリミング不可」と指定したものに使う。元の縦横比のまま全体を見せる。
+   */
+  imageNoCrop?: number[];
   /** 「持ち物のおすすめ」から外す商品のラベル（施設のルールに合わないもの。例: 靴下必須の施設で室内シューズ） */
   excludeRecommendedItems?: string[];
   // ---- Instagram人気アカウントから学んだ情報密度UP項目 ----
@@ -224,6 +229,8 @@ export type Spot = {
   };
   popular?: boolean;     // エディターが「ママに人気」として推すスポット（トップページ表示用）
   ward?: string;         // 東京23区の区名（例: '中野区'）、その他市区町村
+  /** TOKYO_RESTAURANTS にあるが東京ではない店の都道府県（URL の slug は 'tokyo' のまま。ページの地域表示・近隣イベント用）。 */
+  areaSlug?: AreaSlug;
   // レストラン向けフラグ
   strollerAccess?: boolean;  // ベビーカー入店可
   babyChair?: boolean;       // ベビーチェア完備
@@ -296,6 +303,8 @@ export type Spot = {
   nearestStation?: string;
   /** 最寄り駅からの徒歩分数（公式情報・取材記事ベース） */
   walkMinutes?: number;
+  /** 徒歩分数を「約N分」と表示する（公式が「徒歩約N分」と書いている場合。SPOT_ACCESS の walkApprox から入る） */
+  walkApprox?: boolean;
   // ---- 公園遊具タグ ----
   /**
    * 公園内に設置されている遊具タイプ。park カテゴリで使うフラグ。
@@ -479,15 +488,6 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'mid' },
       hiddenTip: '地下鉄東西線八木山動物公園駅直結、駅からスムーズ。園内は坂多めベビーカー必須',
-    },
-    {
-      name: '仙台アンパンマンこどもミュージアム', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3'], city: '仙台市', note: '0〜3歳に最適、雨天OK', budget: 'mid',
-      // 2026-10-02 公式で確認: ミュージアムチケット こども（1歳以上）・おとな（中学生以上）とも2,000〜2,200円（税込）
-      pricing: { adult: '2,000〜2,200円', elementary: '2,000〜2,200円', preschool: '2,000〜2,200円（1歳以上全員）', infant: '無料（1歳未満）' },
-      reservation: 'recommended',
-      crowdLevel: { weekday: 'mid', holiday: 'high' },
-      hiddenTip: '日時指定入館券制、休日は事前購入必須。1階のショッピングモール部分は無料で入れる',
-      summerCool: true,
     },
     {
       name: '仙台市科学館', category: 'museum', place: 'indoor', ages: ['4-6'], city: '仙台市', note: '体験型展示で4歳以上が楽しめる', budget: 'low',
@@ -1990,7 +1990,7 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       hiddenTip: '200円で大型遊具・芝生・噴水・ポニー（土日のみ）が楽しめる穴場',
     },
     {
-      name: '上野恩賜公園', category: 'park', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: '台東区', ward: '台東区', note: '動物園・博物館の集合スポット', budget: 'free',
+      name: '上野恩賜公園', category: 'park', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: '台東区', ward: '台東区', note: '動物園・博物館の集合スポット', budget: 'free', budgetLabel: '無料（ただし、ボート場、各文化施設は有料）', // 2026-12-16 管理者（東京都東部公園緑地事務所）の訂正
       nearestStation: 'ueno',
       walkMinutes: 1,
       pricing: { adult: '無料', elementary: '無料', preschool: '無料', infant: '無料' },
@@ -2505,14 +2505,6 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
 
   // ===== 中部 =====
   niigata: [
-    {
-      name: '新潟県立自然科学館', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '新潟市', note: '恐竜ロボット・プラネタリウム', budget: 'low',
-      pricing: { adult: '580円', elementary: '100円', preschool: '無料（未就学児）', infant: '無料' },
-      reservation: 'none',
-      crowdLevel: { weekday: 'low', holiday: 'mid' },
-      hiddenTip: '屋内5フロアと屋外遊具で1日遊べる、雨天の鉄板',
-      summerCool: true,
-    },
     {
       name: 'マリンピア日本海', category: 'aquarium', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '新潟市', note: '日本海側最大級、イルカショー', budget: 'low',
       // 2026-10-02 公式で確認: 大人（高校生以上）1,500円・小人（小中学生）600円・幼児（4歳から）200円・乳児（3歳まで）無料
@@ -3132,7 +3124,9 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
     {
       name: 'ひらかたパーク', category: 'amusement', place: 'outdoor', ages: ['2-3', '4-6'], city: '枚方市', note: '0-3歳向けエリアもある老舗遊園地', budget: 'mid',
       // 2026-10-02 公式で確認: 入園券は日により おとな（中学生以上）1,900〜2,000円・小学生1,100〜1,200円・キッズ（2歳以上の未就学児）1,100〜1,200円（2歳未満の料金記載なし）
-      pricing: { adult: '1,900〜2,000円（入園）', elementary: '1,100〜1,200円', preschool: '1,100〜1,200円（2歳以上）' },
+      pricing: { adult: '2,000円（入園料）', elementary: '1,200円（入園料）', preschool: '1,200円（2歳以上の入園料）' },
+      // 2026-12-16 施設の校正: 入園料は日により異なる金額を下限まで書かず、現行の入園料で表記する。
+      budgetLabel: '入園料：おとな2,000円、2歳〜小学生：1,200円',
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'high' },
       hiddenTip: '身長90cm以下でも乗れる0-3歳向けアトラクション「ちーたのゆうえんち」が充実。平日なら乗り放題パスなしでも十分',
@@ -3857,7 +3851,7 @@ export function getAllSpotsWithSlug(
     const slug = spotToSlug(s, 'tokyo');
     if (seen.has(slug)) continue;
     seen.add(slug);
-    all.push({ slug, area: 'tokyo', spot: mergeSpot(s, slug, ovMap) });
+    all.push({ slug, area: s.areaSlug ?? 'tokyo', spot: mergeSpot(s, slug, ovMap) });
   }
   return all;
 }
@@ -4736,11 +4730,11 @@ export const TOKYO_RESTAURANTS: Spot[] = [
   },
   {
     name: '姫路駅前 ピオレ姫路 レストランフロア', category: 'restaurant', place: 'indoor', ages: ['0-1', '2-3', '4-6'],
-    city: '姫路市',
+    city: '姫路市', areaSlug: 'hyogo',
     note: '姫路駅直結、ベビーカー入店OK・キッズメニュー店多数',
     pricing: { adult: 'ランチ1,300円〜' },
     strollerAccess: true,
-    hiddenTip: 'JR姫路駅直結、姫路城観光帰りに。滞在1〜1.5時間',
+    hiddenTip: 'JR姫路駅直結、姫路城観光帰りに。滞在1〜1.5時間。ピオレ姫路は、子ども向けのワークショップやセミナーを定期的に開く「ぴおれっこくらぶ」を運営している（公式。開催日は公式のぴおれっこくらぶのページで確認）。ピオレ1の6階には、姫路市が運営する「駅前すくすくひろば」（0歳から就学前の子と保護者が遊べる場所）がある。当日受付の先着順で、各時間帯は親子15組、利用は1日1回。年末年始（12月29日〜1月3日）とピオレ姫路の休館日は休み（姫路市の公式ページ）。',
       summerCool: true,
   },
   // ===== その他37県（残り33店舗、1〜2店舗ずつ）=====
@@ -5119,6 +5113,7 @@ for (const { spot, slug } of allSpotsForMerge()) {
       }
       if (spot.walkMinutes == null && access.walkMinutes != null) {
         spot.walkMinutes = access.walkMinutes;
+        if (access.walkApprox) spot.walkApprox = true;
       }
     }
   }

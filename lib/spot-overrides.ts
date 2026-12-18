@@ -65,6 +65,8 @@ export const SPOT_TEXT_FIELDS = [
   'nearby',
   'waterDepth',
   'image',
+  'imageKind',
+  'imageCredit',
 ] as const;
 export type SpotTextField = (typeof SPOT_TEXT_FIELDS)[number];
 
@@ -91,6 +93,9 @@ export const SPOT_CATEGORY_VALUES = [
   'zoo', 'aquarium', 'park', 'museum', 'amusement', 'indoor', 'farm', 'harvest', 'seasonal', 'restaurant',
 ] as const;
 
+/** 上書き可能な画像の種別（Spot['imageKind'] と一致させる）。 */
+export const SPOT_IMAGE_KIND_VALUES = ['実写', '提供', 'streetview', 'UGC', 'イメージ'] as const satisfies readonly NonNullable<Spot['imageKind']>[];
+
 /** 上書き可能な屋内/屋外区分（SpotPlace と一致）。 */
 export const SPOT_PLACE_VALUES = ['indoor', 'outdoor', 'mixed'] as const;
 
@@ -99,7 +104,7 @@ export const SPOT_AGE_VALUES = ['0-1', '2-3', '4-6'] as const;
 
 /** 上書きとして保存できる Spot の部分形。 */
 export type SpotOverride = Partial<
-  Pick<Spot, 'name' | 'city' | 'ward' | 'note' | 'budget' | 'reservation' | 'hiddenTip' | 'crowdTips' | 'accessTips' | 'nearby' | 'waterDepth' | 'image' | 'images' | 'pricing' | 'facilities' | 'ageGuide' | 'category' | 'place' | 'ages' | 'faq' | 'faqComplete' | 'nearbySlugs'>
+  Pick<Spot, 'name' | 'city' | 'ward' | 'note' | 'budget' | 'reservation' | 'hiddenTip' | 'crowdTips' | 'accessTips' | 'nearby' | 'waterDepth' | 'image' | 'imageKind' | 'imageCredit' | 'images' | 'pricing' | 'facilities' | 'ageGuide' | 'category' | 'place' | 'ages' | 'faq' | 'faqComplete' | 'nearbySlugs'>
 >;
 
 export type SpotOverridesMap = Record<string, SpotOverride>;
