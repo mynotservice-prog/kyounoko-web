@@ -175,6 +175,8 @@ export type Spot = {
     holiday?: 'low' | 'mid' | 'high';
   };
   hiddenTip?: string;    // 穴場ポイント「予約制で混雑回避」「平日午前が狙い目」等
+  /** hiddenTip を1段落あたり何文で区切るか（未指定は2文。大きい値で1段落にまとめる） */
+  hiddenTipPer?: number;
   nearby?: string;       // 近隣セット提案「徒歩10分の海の中道海浜公園と1日セット」等
   /**
    * 「近くのスポット」に表示する slug を運営者が手動指定する上書き。

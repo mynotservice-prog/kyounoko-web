@@ -31,6 +31,8 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_M } from './outreach-2026-12-m';
 // 管理画面「新規スポット」で作成したスポット（/api/admin/spot-create が GitHub commit で追記）。
 // エリア(都道府県slug) → Spot[] の形。デプロイで本番反映される。
 import ADMIN_CREATED from './admin-created.json';
+// 2026-12 掲載依頼に応じた施設のスポット（係D）
+import { SPOTS_EXTRA_OUTREACH_2026_12_D } from './outreach-2026-12-d';
 
 const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_1,
@@ -51,6 +53,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_OUTREACH_2026_12_K,
   SPOTS_EXTRA_OUTREACH_2026_12_M,
   ADMIN_CREATED as Partial<Record<AreaSlug, Spot[]>>,
+  SPOTS_EXTRA_OUTREACH_2026_12_D,
 ];
 
 /** 都道府県 slug → 追加スポット配列。全バッチを結合したもの。 */
