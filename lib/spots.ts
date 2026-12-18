@@ -158,6 +158,8 @@ export type Spot = {
     preschool?: string;  // '400円（3歳以上）'
     infant?: string;     // '無料（3歳未満）'
   };
+  /** 「料金詳細」の表の下に出す注記（別料金・ほかの区間の案内など。値があるときだけ） */
+  pricingNote?: string;
   reservation?: 'required' | 'recommended' | 'none';  // 予約制の有無
   /**
    * 公式サイトURL（§P1-4）。詳細ページに「公式サイトで最新情報・料金を確認」の

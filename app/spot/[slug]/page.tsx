@@ -740,6 +740,9 @@ export default async function SpotPage({ params }: Props) {
             <KkSectionTitle as="h2" title="料金詳細" />
             <div className="sv3-measure">
               <KkInfoTable rows={pricingRows} className="sv3-pricing" />
+              {spot.pricingNote && (
+                <p style={{ fontSize: 13.5, margin: '8px 2px 0', color: 'var(--kk-ink-mute)' }}>{spot.pricingNote}</p>
+              )}
             </div>
           </div>
         )}

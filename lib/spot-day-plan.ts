@@ -101,6 +101,8 @@ export function buildSpotDayPlan(entry: {
   if (axis.category === 'restaurant') return null;
   if (!isSpotAvailableNow(axis.name)) return null;
   if (axis.dayPlanOverride) {
+    // steps が空の上書き＝このスポットでは1日の流れを出さない
+    if (axis.dayPlanOverride.steps.length === 0) return null;
     return {
       steps: axis.dayPlanOverride.steps.map((s) => ({ ...s, kind: 'spot' as const })),
       usedSlugs: [],
