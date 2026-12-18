@@ -221,6 +221,7 @@ export const SPOTS_EXTRA_8: Partial<Record<AreaSlug, Spot[]>> = {
   kochi: [
     { name: '高知みらい科学館', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '高知市', budget: 'free', note: '図書館オーテピア内の入館無料の科学館。触れて学ぶ展示とプラネタリウムで雨の日も知的に楽しめる。' },
     { name: '高知県立牧野植物園', category: 'park', place: 'mixed', ages: ['2-3', '4-6'], city: '高知市', budget: 'low', note: '五台山に広がる植物学者ゆかりの庭園。三千種の植物に囲まれ高校生以下無料で散策できる癒しの空間。' },
+    { name: '香美市立やなせたかし記念館 アンパンマンミュージアム', category: 'museum', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '香美市', budget: 'mid', note: 'アンパンマン誕生の地にある記念館。原画やアンパンマンワールドに小さな子が目を輝かせる人気スポット。' },
     { name: '月見山こどもの森', category: 'park', place: 'outdoor', ages: ['2-3', '4-6'], city: '香南市', budget: 'free', note: '太平洋を望む丘に広がる森の公園。ローラーすべり台や木の遊具があり海風の中でのびのび遊べる。' },
   ],
 

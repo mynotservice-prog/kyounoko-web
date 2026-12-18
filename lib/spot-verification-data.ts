@@ -165,6 +165,7 @@ export const SPOT_VERIFICATION: Record<string, SpotVerification> = {
   "県立青葉の森公園 水の広場": { verifiedAt: '2026-06-14', method: 'official' },
   "航空科学博物館": { verifiedAt: '2026-06-14', method: 'official' },
   "香川県立ミュージアム": { verifiedAt: '2026-06-14', method: 'official' },
+  "香美市立やなせたかし記念館 アンパンマンミュージアム": { verifiedAt: '2026-06-14', method: 'official' },
   "高崎山自然動物園": { verifiedAt: '2026-06-14', method: 'official' },
   "高松市こども未来館": { verifiedAt: '2026-06-14', method: 'official' },
   "高知みらい科学館": { verifiedAt: '2026-06-14', method: 'official' },

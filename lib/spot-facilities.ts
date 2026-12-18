@@ -248,6 +248,7 @@ export const SPOT_FACILITIES: Record<string, Facilities> = {
   '桂浜水族館': { diaperChange: 'yes', nursingRoom: 'yes', note: '高知県公式観光バリアフリーサイトに授乳室、車いす対応トイレのベビーシート（おむつ替え）の記載。' },
   '高知みらい科学館': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', kidsSpace: 'yes', strollerRental: 'yes', note: '公式施設案内に多機能トイレ、おむつ交換台・授乳室・調乳用給湯器を備えたベビールーム、3歳未満向けの遊び場、ベビーカート貸出の記載。' },
   '高知県立牧野植物園': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', strollerRental: 'yes', note: '公式ご利用案内に本館・展示館等の多目的トイレ、おむつ換えベッド、授乳室、車いす・ベビーカー無料貸出の記載。' },
+  '香美市立やなせたかし記念館 アンパンマンミュージアム': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', strollerRental: 'no', note: '公式FAQに地下1階の多機能トイレ（オストメイト対応）、1階授乳室、おむつ交換台の記載。通路が狭く階段が多いためベビーカー利用不可・入口で預かり。' },
   '創造広場アクトランド': { nursingRoom: 'yes', note: '公式FAQに授乳室（ベビーベッド・ポット・除菌シート）の記載。' },
   '佐川おもちゃ美術館': { bathroom: 'no', diaperChange: 'yes', nursingRoom: 'yes', kidsSpace: 'yes', note: '公式FAQ・館内ガイドに「館内にトイレなし（隣接の道の駅を利用）」、受付前の授乳室・おむつ替室、0〜2歳専用の赤ちゃん木育ひろばの記載。' },
   // 福岡県

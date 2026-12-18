@@ -336,6 +336,7 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "皇子原公園": { nearestStation: "高原駅", accessNote: "JR吉都線「高原駅」から車で約10分。徒歩は非現実的" },
   "航空科学博物館": { nearestStation: "空港第2ビル駅", accessNote: "空港第2ビル駅・成田駅から路線バスでバス停下車後徒歩。徒歩圏になく、バス利用。" },
   "香川県立ミュージアム": { nearestStation: "高松築港駅", walkMinutes: 4, accessNote: "ことでん高松築港駅から徒歩約4分" },
+  "香美市立やなせたかし記念館 アンパンマンミュージアム": { nearestStation: "土佐山田駅", accessNote: "JR土讃線 土佐山田駅からJRバス約25分「美良布」下車徒歩約5分。徒歩圏外（バス利用）" },
   "高岡おとぎの森公園": { nearestStation: "新高岡駅", walkMinutes: 15, accessNote: "JR新高岡駅から約1.3km、徒歩約15分。" },
   "高崎山自然動物園": { nearestStation: "大分駅", accessNote: "JR大分駅から別府方面行きバスで約20分、高崎山自然動物園前下車。" },
   "高松市こども未来館": { nearestStation: "今橋駅", walkMinutes: 5, accessNote: "ことでん志度線今橋駅から徒歩約5分。" },
