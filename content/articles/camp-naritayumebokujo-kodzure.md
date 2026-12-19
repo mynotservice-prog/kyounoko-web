@@ -100,7 +100,7 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://www.yumebokujo.com/camp.html（2026年8月23日確認）
+- 公式サイト: <https://www.yumebokujo.com/camp.html>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://www.yumebokujo.com/
   - https://www.yumebokujo.com/camp.html

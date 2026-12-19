@@ -80,7 +80,7 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://bub-resort.com/（2026年8月23日確認）
+- 公式サイト: <https://bub-resort.com/>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://bub-resort.com/faq/
   - https://bub-resort.com/access/

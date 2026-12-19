@@ -117,8 +117,8 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://www.motherfarm.co.jp/thefarm/（2026年8月23日確認）
-- 牧場の公式サイト: https://www.motherfarm.co.jp/（2026年8月23日確認）
+- 公式サイト: <https://www.motherfarm.co.jp/thefarm/>（2026年8月23日確認）
+- 牧場の公式サイト: <https://www.motherfarm.co.jp/>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://www.motherfarm.co.jp/stay/
   - https://www.motherfarm.co.jp/glamping/

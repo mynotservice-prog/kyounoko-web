@@ -94,6 +94,6 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://www.yomiuriland.com/（2026年8月23日確認）
+- 公式サイト: <https://www.yomiuriland.com/>（2026年8月23日確認）
 - 取得した公式ページ:
-  - https://www.yomiuriland.com/page/stay/（近隣宿泊施設のご案内）
+  - <https://www.yomiuriland.com/page/stay/>（近隣宿泊施設のご案内）
