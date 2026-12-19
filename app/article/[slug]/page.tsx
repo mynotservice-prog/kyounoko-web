@@ -56,6 +56,8 @@ import { getSupervisor } from '@/lib/supervisors';
 import { SupervisorLabel } from '@/components/article/SupervisorLabel';
 import { AdSlot } from '@/components/ads/AdSlot';
 import { InArticleAd } from '@/components/ads/InArticleAd';
+import { StoreAnswerBox } from '@/components/article/StoreAnswerBox';
+import { getStoreAnswerEntry } from '@/lib/store-answer-pilot';
 import { Exp49Cls } from '@/components/ads/Exp49Cls';
 import { exp49Group, isInArticleAdTarget, splitBodyForInArticleAd } from '@/lib/inarticle-ad';
 import { getTagsForArticle } from '@/lib/tags';
@@ -1314,6 +1316,12 @@ function FileArticleView({ article }: { article: FileArticle }) {
               )}
             </aside>
           )}
+
+          {/* 実験59: 読者の1タップ回答（入口の記事だけ。lib/store-answer-pilot.ts）。結論のすぐ下に置く */}
+          {(() => {
+            const entry = getStoreAnswerEntry(article.slug);
+            return entry ? <StoreAnswerBox slug={entry.slug} chainName={entry.chainName} /> : null;
+          })()}
 
           {/* 同じお店／同じ区の姉妹記事チップ（結論を読み終えた直後の回遊。lib/article-cluster-links.ts） */}
           {(() => {
