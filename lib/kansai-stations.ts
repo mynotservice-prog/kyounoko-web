@@ -215,7 +215,7 @@ export const KANSAI_STATIONS: KansaiStation[] = [
     lines: ['JR神戸線（神戸駅）', '神戸市営地下鉄海岸線（ハーバーランド）'],
     scale: 'major',
     familyFriendly: true,
-    description: 'モザイク・umie・アンパンマンこどもミュージアムがある子連れの定番スポット。海沿いの開放感で散歩に最適。',
+    description: 'モザイク・umieがある子連れの定番スポット。海沿いの開放感で散歩に最適。',
   },
   {
     slug: 'kobe-rokko',
@@ -425,7 +425,7 @@ export const KANSAI_STATIONS: KansaiStation[] = [
     lines: ['JR神戸線'],
     scale: 'major',
     familyFriendly: true,
-    description: '神戸アンパンマンこどもミュージアム&モール・ハーバーランドへ徒歩圏のJRターミナル。',
+    description: 'ハーバーランドへ徒歩圏のJRターミナル。',
   },
   {
     slug: 'higobashi',
