@@ -479,7 +479,7 @@ export default async function SpotPage({ params }: Props) {
     : null;
   // 料金の目安は lib/spot-price-label.ts で全ての面と同じ規則で決める（大人の料金があれば実額）
   const budgetLabel = spotPriceLabel(spot) ?? '—';
-  const placeLabel = spot.place === 'indoor' ? '屋内' : spot.place === 'outdoor' ? '屋外' : '一部屋外';
+  const placeLabel = spot.placeLabelOverride ?? (spot.place === 'indoor' ? '屋内' : spot.place === 'outdoor' ? '屋外' : '一部屋外');
   const rainLabel = spot.rainyOverride
     ? `${spot.rainyOverride.label}${spot.rainyOverride.note ? `（${spot.rainyOverride.note}）` : ''}`
     : spot.place === 'indoor' || spot.place === 'mixed' ? '◎ おすすめ' : '△';
