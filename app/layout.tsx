@@ -22,33 +22,20 @@ export const viewport: Viewport = {
   themeColor: '#FBF5E8',
 };
 
-// フォント定義
-// SEO対応: preload は main body font（Noto Sans JP）のみに絞り込み、
-// 他のフォントは `preload: false` でHTML頭のバイト量を激減させる。
-// これによりGooglebotのクロール効率とLCPが大幅改善。
-//
-// 構成（3 フォント体制）:
-//   - Noto Sans JP: 本文 sans
-//   - Shippori Mincho: 見出し・大きな display 数字（旧 DM Serif Display の用途も統合）
-//   - Inter: eyebrow / category / 小さな英字
-// 旧 Zen Maru Gothic / DM Serif Display は廃止。--font-display は --font-mincho にフォールバック。
-//
-// CWV メモ（フォントウェイト削減候補・優先度低）:
-//   - Shippori_Mincho: 600 は数か所のみ → 500/700 だけにすると CSS バイト減
-//   - Inter: 500 は数か所のみ → 400/600 だけにできる
-// ただし font-display: swap + preload: false なので LCP への悪影響は小さく、
-// 削減は次フェーズ（実測 + Lighthouse 指摘ベース）で対応する方針。
-const notoSans = Zen_Kaku_Gothic_New({
-  weight: ['400', '500', '700', '900'],
+// フォント定義（2026-11-30）
+// 配信フォントは見出し用の Zen Kaku Gothic New 700 だけ。本文・UIは端末のゴシック（globals.css の --font-gothic）。
+// 日本語の配信フォントは字の範囲ごとに百以上の分割ファイルになる。以前は4太さを preload していて、
+// 本番トップの HTML に <link as="font"> が303本並び、実ユーザーの LCP 3.5秒・CLS 0.16（CrUX）の主な原因とみている。
+// そこで1書体1太さ・先読みなしにし、ページの読み込みが終わってから html に wf を付けて使い始める
+// （それまで見出しは端末のゴシックの太字）。一度読み込んだあとは同じタブの次のページから最初に使う（sessionStorage の印）。
+// こよみ図鑑で 2026-11-09 に同じ型で直している。
+const zenKaku = Zen_Kaku_Gothic_New({
+  weight: '700',
   subsets: ['latin'],
-  variable: '--font-sans',
+  variable: '--font-zen',
   display: 'swap',
-  // 本文・見出しとも唯一の書体なのでプリロードする（LCP）
+  preload: false,
 });
-// Shippori_Mincho: H1（ヒーロー）に使われるため、PSIで LCP=7.3s の主因になっていた。
-// 700 ウェイトだけ preload:true にして、H1 のフォントスワップを早期解消する。
-// 残りウェイト（500/600）は本文中の小箇所のみ → preload なしで OK。
-// adjustFontFallback で メトリクスを最適化（CLS抑制）。
 
 // サイト共通メタデータ
 export const metadata: Metadata = {
@@ -139,9 +126,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="ja"
-      className={notoSans.variable}
+      className={zenKaku.variable}
+      suppressHydrationWarning
     >
       <head>
+        {/* 同じタブで配信フォントを読み込み済みなら最初から使う（下の wf の Script と対） */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("wf"))document.documentElement.classList.add("wf")}catch(e){}`,
+          }}
+        />
         {/* Core Web Vitals: 主要サードパーティドメインへの早期接続。
             dns-prefetch + preconnect を併記しておく（preconnect 非対応ブラウザ向けに dns-prefetch がフォールバック）。
             AdSense / GA / Clarity は async でロードされるが、TLS handshake を並行化することで TBT/INP を軽減。 */}
@@ -354,6 +348,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             data-overlays="bottom"
           />
         )}
+
+        {/* 見出しの配信フォントはページの読み込み後に使い始める（LCP・CLS 対策。上のフォント定義を参照） */}
+        <Script id="wf" strategy="lazyOnload">
+          {`document.documentElement.classList.add("wf");try{sessionStorage.setItem("wf","1")}catch(e){}`}
+        </Script>
 
         {/* PWA: Service Worker 登録（本番のみ）と、2回目以降の訪問者向けインストール促進 */}
         <PWARegister />

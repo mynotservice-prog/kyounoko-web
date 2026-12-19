@@ -88,6 +88,25 @@ function popularFirst(a: Spot, b: Spot): number {
 }
 
 /**
+ * slug 単位の「1日の流れ」の差し替え。管理画面（KV）で作ったスポットは Spot.dayPlanOverride を書けないため、
+ * 施設から「ほかの立ち寄り先は未確認なので外してほしい」と依頼があったものだけここに置く。
+ */
+export const DAY_PLAN_OVERRIDE_BY_SLUG: Record<string, NonNullable<Spot['dayPlanOverride']>> = {
+  // 東京都現代美術館（2026-12-16 施設の校正: カフェ・清澄庭園の2件は未確認のため外す）
+  '-5dg2': {
+    intro: '東京都現代美術館を午前に回る流れです。時間は目安です。混雑や子どものお昼寝にあわせて調整してください。',
+    steps: [
+      {
+        slot: '午前',
+        icon: 'toy',
+        title: '東京都現代美術館',
+        note: '営業時間・休業日はこのページの基本情報と公式サイトで確認してから出発を。',
+      },
+    ],
+  },
+};
+
+/**
  * スポット起点の1日の流れを組む。
  * - 軸スポットがレストラン・休止中のときは出さない（null）。
  * - お昼／午後とも一次データで埋まるスロットだけを返し、1件も埋まらなければ null。
@@ -100,9 +119,10 @@ export function buildSpotDayPlan(entry: {
   const axis = entry.spot;
   if (axis.category === 'restaurant') return null;
   if (!isSpotAvailableNow(axis.name)) return null;
-  if (axis.dayPlanOverride) {
+  const override = axis.dayPlanOverride ?? DAY_PLAN_OVERRIDE_BY_SLUG[entry.slug];
+  if (override) {
     return {
-      steps: axis.dayPlanOverride.steps.map((s) => ({ ...s, kind: 'spot' as const })),
+      steps: override.steps.map((s) => ({ ...s, kind: 'spot' as const })),
       usedSlugs: [],
     };
   }
