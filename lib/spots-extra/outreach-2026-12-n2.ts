@@ -248,7 +248,7 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_N2: Partial<Record<AreaSlug, Spot[]>> 
       note: '熊本市中央区出水の熊本県立図書館に隣接する、子どものための図書施設。入館料は無料（公式）。平日は予約なしで入れ、土日祝と夏休みなどの長期休暇は1日4回の完全入れ替え制（各回定員50名・事前予約枠30名と予約なし枠20名、公式）。ベビーカーで入館でき、エレベーターがある（施設の案内）。子ども向けの催しを月に1回以上、無料で開いている（施設の案内）。',
       budget: 'free',
       budgetLabel: '入館無料',
-      agesLabel: '0歳〜中学生（中学生までを主な対象・施設の案内）',
+      agesLabel: '0歳〜中学生',
       excludeRecommendedItems: ['子供用室内シューズ（軽量）'], // 館内は全エリア土足（施設の案内）
       officialUrl: 'https://kodomohonnomori.kumamoto.jp/',
       reservation: 'recommended',
