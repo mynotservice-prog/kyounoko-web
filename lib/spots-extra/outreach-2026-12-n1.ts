@@ -110,9 +110,6 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_N1: Partial<Record<AreaSlug, Spot[]>> 
         },
       ],
       faqComplete: true,
-      images: ['/photos/spot-shizutani-1-2026-12.webp', '/photos/spot-shizutani-2-2026-12.webp'],
-      imageKind: '提供',
-      imageCredit: '写真提供：旧閑谷学校',
       businessHours: '9:00〜17:00・12月29日〜31日は休み（1月1日〜3日も開館・2026年12月、施設に確認）',
       verification: {
         verifiedAt: '2026-12-17',
