@@ -170,6 +170,8 @@ export type Spot = {
    * rel="noopener"（sponsored は付けない=通常の引用リンク）。
    */
   officialUrl?: string;
+  /** 公式サイトの表示名をスポット単位で差し替える（例: 'www.kcf.or.jp/fukagawa/'）。未指定ならURLのホスト名から www を外して出す */
+  officialUrlLabel?: string;
   crowdLevel?: {
     weekday?: 'low' | 'mid' | 'high';
     holiday?: 'low' | 'mid' | 'high';

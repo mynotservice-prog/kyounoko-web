@@ -485,6 +485,7 @@ export default async function SpotPage({ params }: Props) {
   const parking = spot.parking && spot.parking.exists !== 'unknown' ? spot.parking : null;
   const officialHost = (() => {
     if (!spot.officialUrl) return null;
+    if (spot.officialUrlLabel) return spot.officialUrlLabel;
     try {
       return new URL(spot.officialUrl).hostname.replace(/^www\./, '');
     } catch {
