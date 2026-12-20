@@ -147,6 +147,11 @@ export type Spot = {
   agesLabel?: string;
   /** 「料金の目安」の表示をスポット単位で差し替える（例: '〜1,500円'）。絞り込みは budget のまま */
   budgetLabel?: string;
+  /**
+   * 切り取り（16:9 の枠への cover）をしない画像の位置（images の添字・0始まり）。
+   * 作品画像など、施設が「トリミング不可」と指定したものに使う。元の縦横比のまま全体を見せる。
+   */
+  imageNoCrop?: number[];
   /** 「持ち物のおすすめ」から外す商品のラベル（施設のルールに合わないもの。例: 靴下必須の施設で室内シューズ） */
   excludeRecommendedItems?: string[];
   // ---- Instagram人気アカウントから学んだ情報密度UP項目 ----
@@ -2208,17 +2213,6 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'mid' },
       hiddenTip: '53ヘクタールの広さ、ベビーカー貸出あり。オカピ・インドライオンが見どころ',
-    },
-    {
-      name: '横浜アンパンマンこどもミュージアム', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3'], city: '横浜市', note: 'みなとみらい直結、0-3歳の定番', budget: 'mid',
-      nearestStation: 'minato-mirai',
-      walkMinutes: 5,
-      // 2026-10-02 公式で確認: 日時指定WEBチケット 1歳以上2,200〜2,800円（日により変動）
-      pricing: { adult: '2,200〜2,800円', elementary: '2,200〜2,800円', preschool: '2,200〜2,800円（1歳以上全員）', infant: '無料（1歳未満）' },
-      reservation: 'recommended',
-      crowdLevel: { weekday: 'mid', holiday: 'high' },
-      hiddenTip: '日時指定入館券制、土日は1ヶ月前に売切れも。1Fのショップ・レストランは入場無料',
-      summerCool: true,
     },
     {
       name: '新江ノ島水族館', category: 'aquarium', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '藤沢市', note: '相模湾大水槽とクラゲ展示', budget: 'mid',

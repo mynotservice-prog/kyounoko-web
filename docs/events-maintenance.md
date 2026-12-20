@@ -111,7 +111,6 @@
 | `tama-zoo-naku-mushi-2026` | 多摩動物公園 秋の鳴く虫展 | 2026-09-10〜2026-09-23 | 2027-09-10〜2027-09-23 | https://www.tokyo-zoo.net/tama/news/12747/index.html |
 | `kodomonokuni-aki-wakuwaku-2026` | こどもの国 秋のちびっこわくわくイベント | 2026-09-05〜2026-11-23 | 2027-09-05〜2027-11-23 | https://www.kodomonokuni.org/event_topics/detail.html?id=267 |
 | `kodomonokuni-field-game-aki-2026` | こどもの国 フィールドゲーム＜秋バージョン＞ | 2026-09-05〜2026-11-29 | 2027-09-05〜2027-11-29 | https://www.kodomonokuni.org/event_topics/detail.html?id=61 |
-| `yokohama-anpanman-halloween-2026` | 横浜アンパンマンこどもミュージアム ハロウィーンシールラリー | 2026-09-14〜2026-10-31 | 2027-09-14〜2027-10-31 | https://www.yokohama-anpanman.jp/news/article/92wo6bhzkvmxwvxp.html |
 | `zoorasia-fes-2026` | よこはま動物園ズーラシア ズーラシアフェス！〜アジアの動物たち〜 | 2026-10-01〜2026-10-31 | 2027-10-01〜2027-10-31 | https://www.hama-midorinokyokai.or.jp/zoo/zoorasia/details/2026/post-558906.php |
 | `nogeyama-kanazawa-halloween-2026` | 野毛山動物園・金沢動物園 ハロウィン装飾 | 2026-09-29〜2026-11-01 | 2027-09-29〜2027-11-01 | https://www.hama-midorinokyokai.or.jp/zoo/nogeyama/ |
 | `funabashi-andersen-cosmos-2026` | ふなばしアンデルセン公園 コスモスまつり | 2026-10-01〜2026-10-31 | 2027-10-01〜2027-10-31 | https://www.park-funabashi.or.jp/and/aevents/event_cosmosmaturi.html |
