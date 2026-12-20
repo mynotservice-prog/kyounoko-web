@@ -79,7 +79,7 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_N1: Partial<Record<AreaSlug, Spot[]>> 
       pricing: {
         adult: '450円（高校生以上）・65歳以上230円',
         elementary: '100円（小・中学生）',
-        infant: '未就学児の料金は公式記載なし（窓口で確認）',
+        infant: '未就学児は無料（2026年12月、施設に確認）',
       },
       facilities: {
         bathroom: 'yes',
@@ -94,7 +94,7 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_N1: Partial<Record<AreaSlug, Spot[]>> 
       faq: [
         {
           q: '入場料はいくらですか？',
-          a: '大人（高校生以上）450円、小・中学生100円、65歳以上230円です（公式）。未就学児の料金は公式に記載がないため、窓口で確認してください。',
+          a: '大人（高校生以上）450円、小・中学生100円、65歳以上230円です（公式）。未就学児は無料です（2026年12月、施設に確認）。',
         },
         {
           q: '授乳室やおむつ替えの場所はありますか？',
@@ -110,11 +110,14 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_N1: Partial<Record<AreaSlug, Spot[]>> 
         },
       ],
       faqComplete: true,
-      businessHours: '9:00〜17:00・12月29日〜31日は休み',
+      images: ['/photos/spot-shizutani-1-2026-12.webp', '/photos/spot-shizutani-2-2026-12.webp'],
+      imageKind: '提供',
+      imageCredit: '写真提供：旧閑谷学校',
+      businessHours: '9:00〜17:00・12月29日〜31日は休み（1月1日〜3日も開館・2026年12月、施設に確認）',
       verification: {
         verifiedAt: '2026-12-17',
         method: 'official',
-        note: 'shizutani.jp のトップ・/entrance（入場料・開門時間・休み・駐車場・見学のきまり）・/access・お知らせ（2026-12-08 第33回閑谷マルシェ）を2026-12-17に確認。設備が多目的トイレのみであることと、毎月第3日曜の閑谷マルシェでふわふわドームとアスレチックコースを無料開放することは施設の案内（2026-12-17）。未就学児の料金・1月1〜3日の扱い・車でのIC からの時間は公式記載なし。',
+        note: 'shizutani.jp のトップ・/entrance（入場料・開門時間・休み・駐車場・見学のきまり）・/access・お知らせ（2026-12-08 第33回閑谷マルシェ）を2026-12-17に確認。設備が多目的トイレのみであることと、毎月第3日曜の閑谷マルシェでふわふわドームとアスレチックコースを無料開放することは施設の案内（2026-12-17）。未就学児が無料であることと1月1〜3日も開館することは施設に確認（2026-12-20）。車でのIC からの時間は公式記載なし。',
       },
     },
   ],
