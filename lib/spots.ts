@@ -1737,16 +1737,16 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       hiddenTip: '都心とは思えない自然、4歳以上の自然観察デビューに最適',
     },
     {
-      name: '夢の島公園', category: 'park', place: 'outdoor', ages: ['2-3', '4-6'], city: '江東区', ward: '江東区', note: '熱帯植物館と広い芝生、BBQ可', budget: 'low',
+      name: '夢の島公園', category: 'park', place: 'outdoor', ages: ['2-3', '4-6'], city: '江東区', ward: '江東区', note: '広い芝生とバーベキュー広場（要予約）の都立公園、入園無料・常時開園', budget: 'low',
       nearestStation: 'shin-kiba',
       walkMinutes: 5,
-      // 2026-12-08 公式で確認: 公園は入園無料（一部有料施設あり）https://www.tokyo-park.or.jp/park/yumenoshima/ ／
-      // 夢の島熱帯植物館は一般250円・65歳以上120円・中学生（都外）100円・都内在住在学の中学生と小学生以下は無料 https://www.yumenoshima.jp/botanicalhall/access
-      budgetLabel: '入園無料（夢の島熱帯植物館は一般250円）',
-      pricing: { adult: '250円（熱帯植物館）', elementary: '無料（小学生以下・都内在住/在学の中学生。都外の中学生は100円・熱帯植物館）', preschool: '無料', infant: '無料' },
+      // 2026-12-20 公園と夢の島熱帯植物館を別ページに分けた（管理事務所の依頼）。植物館の料金・設備は別スポット「夢の島熱帯植物館」へ。
+      // 公園は入園無料・常時開園（公式 https://www.tokyo-park.or.jp/park/yumenoshima/ ・ https://www.yumenoshima.jp/park/rule で2026-12-20確認）
+      budgetLabel: '入園無料',
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'mid' },
-      hiddenTip: '熱帯植物館は雨天時の屋内避難に便利、冬も暖かい',
+      hiddenTip: '遊具中心の公園ではなく、広い芝生（グリーンパーク）で過ごす公園。バーベキュー広場は事前のネット予約が必要',
+      nearby: '園内にある夢の島熱帯植物館（入館有料・別のスポット）と組み合わせる日も作れる。植物館の料金・休館日・設備は植物館のページで確認する。',
       playgroundFeatures: ['bbq'],
     },
     {

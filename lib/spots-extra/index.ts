@@ -28,6 +28,8 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_B } from './outreach-2026-12-b';
 import { SPOTS_EXTRA_OUTREACH_2026_12_H1 } from './outreach-2026-12-h1';
 import { SPOTS_EXTRA_OUTREACH_2026_12_K } from './outreach-2026-12-k';
 import { SPOTS_EXTRA_OUTREACH_2026_12_M } from './outreach-2026-12-m';
+// 2026-12-20 夢の島熱帯植物館（夢の島公園のページから切り出した別スポット）
+import { SPOTS_EXTRA_YUMENOSHIMA_SPLIT_2026_12 } from './yumenoshima-split-2026-12';
 // 管理画面「新規スポット」で作成したスポット（/api/admin/spot-create が GitHub commit で追記）。
 // エリア(都道府県slug) → Spot[] の形。デプロイで本番反映される。
 import ADMIN_CREATED from './admin-created.json';
@@ -50,6 +52,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_OUTREACH_2026_12_H1,
   SPOTS_EXTRA_OUTREACH_2026_12_K,
   SPOTS_EXTRA_OUTREACH_2026_12_M,
+  SPOTS_EXTRA_YUMENOSHIMA_SPLIT_2026_12,
   ADMIN_CREATED as Partial<Record<AreaSlug, Spot[]>>,
 ];
 
