@@ -102,7 +102,7 @@ export function isAmazonTagConfigured(): boolean {
 
 /** 商品名でない作った言い回しの見出しは、Amazon の検索語に置き換える（見出しそのままだと的外れな結果になる）。 */
 const AMAZON_KEYWORD_OVERRIDES: Readonly<Record<string, string>> = {
-  '0〜3歳の絵本ベストセラーセット': '0歳 絵本 セット',
+  '0〜3歳の絵本ベストセラーセット': '絵本 セット 0歳 1歳 2歳 3歳',
 };
 
 /**
