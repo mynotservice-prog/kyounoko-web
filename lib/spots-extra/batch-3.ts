@@ -60,7 +60,6 @@ export const SPOTS_EXTRA_3: Partial<Record<AreaSlug, Spot[]>> = {
     { name: '鳥羽水族館', category: 'aquarium', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '鳥羽市', note: '飼育種類数日本一の水族館。ジュゴンに会えるのは日本でここだけ、自由通路で回れる', budget: 'mid',
       summerCool: true,
       waterPlay: true, },
-    { name: '名古屋アンパンマンこどもミュージアム＆パーク', category: 'amusement', place: 'mixed', ages: ['0-1', '2-3', '4-6'], city: '桑名市', note: 'アンパンマンの世界を体験できる施設。虹のすべりだいなど小さい子向け遊具が充実', budget: 'mid' },
     { name: 'ナガシマスパーランド', category: 'amusement', place: 'outdoor', ages: ['2-3', '4-6'], city: '桑名市', note: '絶叫マシンから子ども専用エリアまでそろう大型遊園地。温泉やアウトレットも隣接', budget: 'high' },
     { name: '鈴鹿サーキット', category: 'amusement', place: 'mixed', ages: ['0-1', '2-3', '4-6'], city: '鈴鹿市', note: '0歳から乗れる乗り物や子どもが自分で運転できるアトラクションがそろう遊園地', budget: 'mid' },
     { name: '伊勢シーパラダイス', category: 'aquarium', place: 'mixed', ages: ['0-1', '2-3', '4-6'], city: '伊勢市', note: 'セイウチやアザラシなど海獣とのふれあいが充実した水族館。距離が近く子どもが喜ぶ', budget: 'low',
