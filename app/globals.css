@@ -2505,6 +2505,10 @@ span > .pr-label {
   gap: 6px;
   min-width: 0;
 }
+/* 並びの中でカードの高さをそろえる（行の高さまでカードを伸ばす） */
+.affiliate-item > .affiliate-card {
+  flex: 1 1 auto;
+}
 .affiliate-amazon-link {
   align-self: flex-start; /* 右下の「目次へ戻る」の浮いたボタンと重ならないよう左寄せ */
   font-family: var(--font-sans), sans-serif;
