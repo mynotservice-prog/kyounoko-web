@@ -36,11 +36,15 @@ import {
 } from '@/lib/article-product-hints';
 import { getClusterNav } from '@/lib/article-cluster-links';
 import { ClusterNav } from '@/components/article/ClusterNav';
+import { NextRead } from '@/components/article/NextRead';
+import { getNextRead, splitBodyForNextRead } from '@/lib/next-read';
 import { getChainFacilitiesForArticle, FACILITY_LABELS, type FacilityKey } from '@/lib/chain-facilities';
 import { ChainFacilitiesBox } from '@/components/article/ChainFacilitiesBox';
 import { HomePlayCards } from '@/components/article/HomePlayCards';
 import { getHomePlays } from '@/lib/home-play';
 import { ChainComparisonTable } from '@/components/article/ChainComparisonTable';
+import { ParentEasePanel } from '@/components/article/ParentEasePanel';
+import { getParentEaseForArticle } from '@/lib/parent-ease';
 import {
   getRestaurantReservationOffer,
   getCoopOffer,
@@ -53,6 +57,9 @@ import { getApplyOffer } from '@/lib/apply-offers';
 import { getSupervisor } from '@/lib/supervisors';
 import { SupervisorLabel } from '@/components/article/SupervisorLabel';
 import { AdSlot } from '@/components/ads/AdSlot';
+import { InArticleAd } from '@/components/ads/InArticleAd';
+import { Exp49Cls } from '@/components/ads/Exp49Cls';
+import { exp49Group, isInArticleAdTarget, splitBodyForInArticleAd } from '@/lib/inarticle-ad';
 import { getTagsForArticle } from '@/lib/tags';
 import { FavoriteButton } from '@/components/ui/FavoriteButton';
 import { TriedButton } from '@/components/ui/TriedButton';
@@ -78,6 +85,10 @@ import { KkFooter } from '@/components/kk/KkFooter';
 import { KkFacilityInquiryLink } from '@/components/kk/KkFacilityInquiryLink';
 import { getArticlePr } from '@/lib/pr-placements';
 import { PrCard } from '@/components/pr/PrCard';
+import { optimizedImgAttrs } from '@/lib/img-optimize';
+
+// 記事ヒーロー（.container-article 最大760px・左右余白込み）の表示幅。先読みと <img> で同じ値を使う
+const HERO_IMG_SIZES = '(max-width: 760px) 100vw, 720px';
 
 /**
  * 本文HTML内の <table> を横スクロール用ラッパで包む（2026-09 リニューアル）。
@@ -853,6 +864,12 @@ function FileArticleView({ article }: { article: FileArticle }) {
   // 本判定（2026-09-15・PV比0.411%＜1.2%で収益不合格）の事前凍結どおり撤去した（2026-10-10）。
   const renderBodyHtml = checklistSplit ? checklistSplit.rest : article.body;
 
+  // 実験49 記事中の手動の広告枠: 処置の記事（lib/inarticle-ad-pilot.ts）だけ、本文の文字量で 40〜65% の H2 の直前に1枠。
+  // 本文をおうち遊びのカード・有償PR枠で分ける記事では使わない（下の描画で、その2つが無いときだけ出す）。
+  const inArticleAdSplit = isInArticleAdTarget(article.slug)
+    ? splitBodyForInArticleAd(renderBodyHtml)
+    : null;
+
   // おうち遊び記事: frontmatter homePlays の遊びを、本文の「遊び方カード」H2セクション末尾に
   // DB駆動カード(lib/home-play.ts)として差し込む。該当H2が無ければ本文末尾に出す。
   const homePlays = article.homePlays?.length ? getHomePlays(article.homePlays) : [];
@@ -865,6 +882,11 @@ function FileArticleView({ article }: { article: FileArticle }) {
   const prSplit = articlePr
     ? splitBodyAtSection(renderBodyHtml, articlePr.afterHeading) ?? [renderBodyHtml, '']
     : null;
+
+  // 実験48「次に読む」: 処置の記事（lib/next-read-pilot.ts）だけ、本文の 1/3 を過ぎた最初の H2 の直前に1枠。
+  // おうち遊びのカード・有償PR枠で本文を分けている記事には出さない（差し込みを重ねない）。
+  const nextReadItems = homePlaySplit || prSplit ? null : getNextRead(article.slug, getAllFileArticles());
+  const nextReadSplit = nextReadItems ? splitBodyForNextRead(renderBodyHtml) : null;
 
   // 末尾CTA用の関連商品（3点）。
   const endRelatedItems = getRelatedItemsForArticle(
@@ -1061,10 +1083,21 @@ function FileArticleView({ article }: { article: FileArticle }) {
 
   return (
     <>
-      {/* LCP 改善: hero 画像を最優先で先読み（CSS background のため Next.js Image priority が効かない） */}
-      {article.hero && (
-        <link rel="preload" as="image" href={article.hero} fetchPriority="high" />
-      )}
+      {/* LCP 改善: hero 画像を最優先で先読み。下の <img> と同じ候補（Blob 画像は /_next/image の srcset・sizes）を読む。
+          2026-11-30 まで href に Blob の原寸（約1MB）を直接入れていて、<img> を縮小版にしても原寸を取りに行っていた。 */}
+      {article.hero && (() => {
+        const hero = optimizedImgAttrs(article.hero, HERO_IMG_SIZES);
+        return (
+          <link
+            rel="preload"
+            as="image"
+            href={hero.src}
+            imageSrcSet={hero.srcSet}
+            imageSizes={hero.sizes}
+            fetchPriority="high"
+          />
+        );
+      })()}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdArticle) }}
@@ -1212,14 +1245,23 @@ function FileArticleView({ article }: { article: FileArticle }) {
               );
             })()}
 
-            {/* Article hero image（角丸・16:9。src は従来どおり CSS background） */}
+            {/* Article hero image（角丸・16:9）。
+                2026-11-30: CSS 背景から <img> に変更（LCP 対策）。背景画像は CSS を読むまでブラウザが見つけられず、
+                Blob の原寸（記事によって約1MBの JPEG）がそのまま届いていた。<img fetchpriority="high"> で早く見つけさせ、
+                Blob 画像は optimizedImgAttrs で /_next/image（表示幅に縮小＋AVIF/WebP）を通す。/public の画像は既に軽い webp なのでそのまま。
+                切り抜きは従来の background-size: cover / center と同じ（object-fit: cover）。 */}
             {article.hero && (
               <div className="article-hero av3-hero">
-                <div
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  {...optimizedImgAttrs(article.hero, HERO_IMG_SIZES)}
                   className="av3-hero-img"
-                  style={{ backgroundImage: `url(${article.hero})` }}
-                  role="img"
-                  aria-label={article.title}
+                  alt={article.title}
+                  width={1600}
+                  height={900}
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="async"
                 />
                 {/* 提供写真のクレジット（編集方針 5-5: 提供を受けた写真には提供元名を明記） */}
                 {article.heroCredit && <p className="av3-hero-credit">{article.heroCredit}</p>}
@@ -1340,6 +1382,12 @@ function FileArticleView({ article }: { article: FileArticle }) {
           {/* 比較ハブ記事: チェーン別早見表(DB駆動)。frontmatter chainComparison 指定時のみ */}
           {comparisonKey && <ChainComparisonTable focus={comparisonKey} />}
 
+          {/* 親のラクさ早見表（lib/parent-ease.ts に載せた施設の記事だけ。公式で確かめた6項目＋行ってみた記録） */}
+          {(() => {
+            const ease = getParentEaseForArticle(article.slug);
+            return ease ? <ParentEasePanel entry={ease} /> : null;
+          })()}
+
           {/* ランキング・比較記事には景表法対応の評価基準開示。
               frontmatter の hideRankingDisclosure: true を付けた記事だけ出さない（順位を外した記事用。既定は出す） */}
           {!article.hideRankingDisclosure && (article.slug.includes('ranking') || article.slug.includes('hikaku') || article.title.includes('ランキング') || article.title.includes('比較')) && (
@@ -1372,12 +1420,28 @@ function FileArticleView({ article }: { article: FileArticle }) {
                 <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(prSplit[1]) }} />
               )}
             </>
+          ) : nextReadSplit && nextReadItems ? (
+            <>
+              <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(nextReadSplit[0]) }} />
+              <NextRead items={nextReadItems} />
+              <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(nextReadSplit[1]) }} />
+            </>
           ) : (
-            <div
-              className="prose"
-              dangerouslySetInnerHTML={{ __html: prepareBody(renderBodyHtml) }}
-            />
+            inArticleAdSplit ? (
+              <>
+                <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(inArticleAdSplit[0]) }} />
+                <InArticleAd />
+                <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(inArticleAdSplit[1]) }} />
+              </>
+            ) : (
+              <div
+                className="prose"
+                dangerouslySetInnerHTML={{ __html: prepareBody(renderBodyHtml) }}
+              />
+            )
           )}
+          {/* 実験49 の止める線 G3（実ユーザーの CLS）。処置・対照の300本だけ。画面には何も出さない */}
+          {exp49Group(article.slug) && <Exp49Cls group={exp49Group(article.slug)!} />}
 
           {/* Pinterest 用の縦長Pin画像。本文内の実 <img> として描画し、
               「URLから保存」ピッカーで縦長を選べるようにする（og:imageは拾われないため）。 */}

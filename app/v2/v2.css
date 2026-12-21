@@ -71,8 +71,8 @@
   --v2-phone-w: 420px;
   --v2-nav-h: 64px;
 
-  --v2-sans: var(--font-sans), 'Zen Kaku Gothic New', 'Hiragino Sans', Meiryo, sans-serif;
-  --v2-brush: var(--v2-sans);
+  --v2-sans: var(--font-gothic);
+  --v2-brush: var(--font-head); /* 見出しだけ配信フォント（globals.css :root） */
 
   color: var(--v2-ink);
   font-family: var(--v2-sans);

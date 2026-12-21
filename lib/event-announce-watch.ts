@@ -396,10 +396,11 @@ export const ANNOUNCE_WATCH: AnnounceWatch[] = [
     category: 'seasonal',
     typicalPeriod: '9月下旬〜10月末',
     checkFromMonth: 9,
-    lastChecked: '2026-11-23',
+    lastChecked: '2026-11-30',
     lastCheckedState:
-      '2026-11-23確認: クリスマス・冬の季節企画は未発表。aquarium/js/event.js に「クリスマス」「イルミ」は0件で、新着はゲームとのコラボ「アビドスアクアリウム」（2026-12-11〜2027-01-17・季節企画ではないので未投入）のみ。全館のクリスマス関連は展望台の2件だけ。',
-    status: 'waiting',
+      '2026-11-30確認: 「サンシャイン水族館の冬休み」（2026/12/18〜2027/01/04、ホリデーver.と正月ver.）が詳細ページ entry-39407 に掲載。投入済み。',
+    status: 'added',
+    addedSlug: 'sunshine-aquarium-fuyuyasumi-2026',
   },
 
   // ── 2026-09-22 に新規登録（首都圏の大型冬イルミ。発表は例年10月中旬〜下旬に集中する）──
@@ -467,9 +468,9 @@ export const ANNOUNCE_WATCH: AnnounceWatch[] = [
     category: 'seasonal',
     typicalPeriod: '12月（クリスマス前後）',
     checkFromMonth: 12,
-    lastChecked: '2026-11-23',
+    lastChecked: '2026-12-21',
     lastCheckedState:
-      '2026-11-23確認: クリスマス特別演出は未発表。トピックスには Winter Holiday 2026（DQ×FFコラボ・11/14〜11/29、観覧車の特別演出イルミは11/21〜29）が出ているが、ゲームとのコラボで残り6日のため未投入。個別トピックの本文は HTML の <article> を直接読む（WP REST の content は空）。',
+      '2026-12-21確認: /topics/ の新着は劇場アニメ『魔法使いの夜』との協業（12/18）が増えただけ。ほかは12/17と同じ。2026-12-17確認: /topics/ に『原神』スタンプラリー（12/16〜1/16）、ぐるり森のウィンターカード、Winter Holiday 2026 の特別演出イルミ、大観覧車の優先券、新春子ども絵画コンテスト2027の作品募集。ゲームとの協業と販売案内が中心で、小さい子連れ向けの冬の催しとして会期を書ける企画は無く投入なし。',
     status: 'waiting',
   },
   {
@@ -564,9 +565,9 @@ export const ANNOUNCE_WATCH: AnnounceWatch[] = [
     category: 'seasonal',
     typicalPeriod: '不定（10月・12月）',
     checkFromMonth: 10,
-    lastChecked: '2026-11-23',
+    lastChecked: '2026-12-21',
     lastCheckedState:
-      '2026-11-23確認: press.bindcloud.jp の3系統（お知らせ 3U4nEb-MqAqO／当日申込 U2TUCFli7Mic／定期 rXZA2hQCdbJ）とも「クリスマス」「サンタ」「正月」「冬休み」は0件。お知らせ最新は11/18（近隣道路の電気工事）。冬はホタル観賞会（投入済み）のみ。',
+      '2026-12-21確認: 年つきで確認できたのは1/23のサイエンスカフェ「生命のカタチ」のみ（時間・料金・対象の記載なく大人向けの可能性が高く見送り）。冬の子ども向け企画は無し。2026-12-17確認: /cn1/index.html はお知らせ欄がテンプレートの変数名のまま表示され判定できず。冬のホタル観賞会（〜12/20の土日）は投入済み。次回は /event/event.html を見る。',
     status: 'waiting',
   },
   {
@@ -577,9 +578,9 @@ export const ANNOUNCE_WATCH: AnnounceWatch[] = [
     category: 'illumination',
     typicalPeriod: '冬（会期は公式発表待ち）',
     checkFromMonth: 11,
-    lastChecked: '2026-11-23',
+    lastChecked: '2026-12-21',
     lastCheckedState:
-      '2026-11-23確認: /event/ の1・2ページ目とトップに「イルミ」「ウインター」「ビスタ」は0件。冬関連はクラフト教室（11/27・12/12）と Sippo Festa 2026 冬（12/5・6）だけ。',
+      '2026-12-21確認: /event/ にイルミネーションなし。花みどり文化センターの「第13回 花とみどり・いのちと心展」（12/24〜1/24・無料）を投入。「木の実でつくろう！」は一覧と詳細で開催日が食い違うため見送り。2026-12-17確認: /event/ の1ページ目に「イルミ」「ウインター」を含む企画なし。冬はこもれびの里の正月飾り（投入済み）・まゆ玉飾り・お花炭焼き体験があるが、まゆ玉飾りとお花炭焼きは公式ページに年の記載がなく見送り。',
     status: 'waiting',
   },
   {
@@ -590,9 +591,9 @@ export const ANNOUNCE_WATCH: AnnounceWatch[] = [
     category: 'illumination',
     typicalPeriod: '冬（会期は公式発表待ち）',
     checkFromMonth: 11,
-    lastChecked: '2026-11-23',
+    lastChecked: '2026-12-21',
     lastCheckedState:
-      '2026-11-23確認: www.caretta.jp は今も503のメンテナンス画面（期間「2026年10月22日（木）8:00 ～ 未定」）。会期を公式で確認できないため未投入。',
+      '2026-12-21確認: HTTP 503 のメンテナンス画面に「Caretta Christmas \"TRUE COLORS\" 12/1（火）～25（金）」の掲出はあるが、催しの中身（子ども向けか）が読めず残り4日のため見送り。来冬は10月に再確認。2026-12-14確認: www.caretta.jp は引き続き HTTP 503。報道では「Caretta Christmas 2026」12/1〜12/25とされるが、公式ページで確認できないため未投入。会期が12/25で終わるので今冬はこのまま見送り。',
     status: 'waiting',
   },
   {
@@ -603,10 +604,11 @@ export const ANNOUNCE_WATCH: AnnounceWatch[] = [
     category: 'seasonal',
     typicalPeriod: '1月初め（会期は公式発表待ち）',
     checkFromMonth: 12,
-    lastChecked: '2026-11-09',
+    lastChecked: '2026-11-30',
     lastCheckedState:
-      '2026-11-09確認: 東京ズーネットのトップ・上野・葛西のページに2027年のお正月の催しの告知なし（「2026年上野動物園のお正月」の動画公開のお知らせのみ）。',
-    status: 'waiting',
+      '2026-11-30確認: 葛西「水族園のお正月2027」（1/2・3）、井の頭「未年だよ！文化園の新年イベント」（1/2〜2/14）、多摩の干支企画展（12/17〜2/23）、5園の謎めぐり（1/7〜3/14）を投入。上野動物園の2027年お正月の催しは未発表。',
+    status: 'added',
+    addedSlug: 'kasai-aquarium-oshogatsu-2027',
   },
   {
     venue: '湯島天満宮（湯島天神）',
@@ -616,9 +618,9 @@ export const ANNOUNCE_WATCH: AnnounceWatch[] = [
     category: 'matsuri',
     typicalPeriod: '2〜3月（会期は公式発表待ち）',
     checkFromMonth: 1,
-    lastChecked: '2026-11-09',
+    lastChecked: '2026-12-17',
     lastCheckedState:
-      '2026-11-09確認: 公式トップに2027年の梅まつりの告知なし（「梅」は境内紹介文のみ。2027年関連は初詣の巫女奉仕者募集だけ）。',
+      '2026-12-17確認: トップとお知らせ一覧に2027年の梅まつりの記載なし（令和9年の項目は年末年始・新年昇殿参拝・書道展のみ）。1月に再確認。',
     status: 'waiting',
   },
 ];
