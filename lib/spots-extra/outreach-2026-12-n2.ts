@@ -207,7 +207,7 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_N2: Partial<Record<AreaSlug, Spot[]>> 
         strollerRental: 'yes',
         note: '施設の案内（2026-12-21）では、ベビーカー・車いすの貸出、おむつ交換台、多目的トイレ、スロープ、エレベーター、無料コインロッカーがある。公式のバリアフリー情報に「ベビーカー2台ございます。受付にお申し出ください。」「1階の多目的トイレ及び有田焼トイレに、おむつ交換台とベビーチェアを設置しております。」「館内はバリアフリーになっておりますので、ベビーカーのままお入りいただけます。」の記載（2026-12-17確認）。身障者対応トイレは1階と2階。授乳室・キッズスペースは公式記載なし。',
       },
-      accessTips: 'JR有田駅から徒歩約12分、車・タクシーで約4分（公式）。駐車場は無料で310台（第1駐車場45台・第2駐車場255台、公式）。所在地は佐賀県西松浦郡有田町戸杓乙3100-1。',
+      accessTips: 'JR有田駅から徒歩約12分、車・タクシーで約4分（公式）。駐車場は無料で300台（第1駐車場40台・第2駐車場260台、施設の案内・2026-12-21）。所在地は佐賀県西松浦郡有田町戸杓乙3100-1。',
       hiddenTip: '館内にはカフェ「CAFE USEUM ARITA」があり、無料のコインロッカーもある（施設の案内）。展示室内の撮影可否は展示内容によって異なるため、館内の案内で確認する（施設の案内）。',
       relatedArticleSlugs: ['shitsunai-asobi-saga'],
       ageGuide: {
@@ -227,7 +227,7 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_N2: Partial<Record<AreaSlug, Spot[]>> 
         },
         {
           q: '駐車場はありますか？',
-          a: '無料の駐車場が310台（第1駐車場45台・第2駐車場255台）あります（公式）。',
+          a: '無料の駐車場が300台（第1駐車場40台・第2駐車場260台）あります（施設の案内）。',
         },
         {
           q: '館内で写真を撮れますか？',
@@ -239,7 +239,7 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_N2: Partial<Record<AreaSlug, Spot[]>> 
       verification: {
         verifiedAt: '2026-12-17',
         method: 'official',
-        note: '通常の観覧料・設備・撮影可否・対象年齢は施設の案内（2026-12-21）による。saga-museum.jp/ceramic/ のトップ・/information/（料金）・/information/barrier-free.html・/information/faq.html・/access/・/facility/ と駐車場の案内を2026-12-17に確認。駐車場は公式で310台（別のサイトの300台は採らない）。授乳室・キッズスペース・特別企画展の料金額は公式記載なし。',
+        note: '通常の観覧料・設備・撮影可否・対象年齢は施設の案内（2026-12-21）による。saga-museum.jp/ceramic/ のトップ・/information/（料金）・/information/barrier-free.html・/information/faq.html・/access/・/facility/ と駐車場の案内を2026-12-17に確認。駐車場の台数（第1駐車場40台・第2駐車場260台、計300台）は施設の案内（2026-12-21）による（公式サイトの表記とは異なるため、施設の案内を採る）。授乳室・キッズスペース・特別企画展の料金額は公式記載なし。',
       },
     },
   ],
