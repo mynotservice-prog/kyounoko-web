@@ -638,7 +638,7 @@ export default async function SpotPage({ params }: Props) {
 
         {/* hero 画像（写真が色を持つ。軽い角丸だけで枠・影・オーバーレイはつけない。src は従来どおり） */}
         <div className="sv3-hero">
-          <div className="sv3-hero-img">
+          <div className={spot.imageNoCrop?.includes(0) ? 'sv3-hero-img sv3-hero-img--nocrop' : 'sv3-hero-img'}>
             <V2Img src={heroImg} seed={slug} alt={spot.name} priority />
             {/* §5-1: 画像の種別/出典（実在施設のAI偽写真の誤認を防ぐ / UGC昇格時はクレジット） */}
             {(heroNote.image || heroNote.credit) && (
