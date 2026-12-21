@@ -430,9 +430,10 @@ export default async function SpotPage({ params }: Props) {
   const ugc = await getUgcImage(slug);
   const heroImg = ugc?.url ?? v2Spot.img;
   const heroNote = ugc ? { image: false, credit: ugc.credit } : heroImageNote;
-  // 中段・下段の追加画像は spot.images（施設提供など）なので、hero が UGC でも元の種別/出典を出す。
-  // 施設の「写真使用の際はクレジットを明記」の条件を、hero 以外の写真でも満たすため。
-  const galleryNoteText = heroImageNote.image ? '※イメージ' : heroImageNote.credit;
+  // 中段・下段の追加画像（spot.images）にも出典を出す。施設の「写真使用の際はクレジットを明記」の条件を、
+  // hero 以外の写真でも満たすため。hero が UGC 写真に替わっていても spot.images の出典を使う。
+  // ※イメージ の表示はここでは扱わない（hero だけのまま）。
+  const galleryNoteText = heroImageNote.credit;
 
   // P1-4: おすすめアイテムを楽天商品API（RAKUTEN_APP_ID）で実商品に解決。
   // env未設定なら product=null で従来の検索リンクにフォールバック（もしも変換は共通適用）。
