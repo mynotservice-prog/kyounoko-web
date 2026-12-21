@@ -2215,17 +2215,6 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       hiddenTip: '53ヘクタールの広さ、ベビーカー貸出あり。オカピ・インドライオンが見どころ',
     },
     {
-      name: '横浜アンパンマンこどもミュージアム', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3'], city: '横浜市', note: 'みなとみらい直結、0-3歳の定番', budget: 'mid',
-      nearestStation: 'minato-mirai',
-      walkMinutes: 5,
-      // 2026-10-02 公式で確認: 日時指定WEBチケット 1歳以上2,200〜2,800円（日により変動）
-      pricing: { adult: '2,200〜2,800円', elementary: '2,200〜2,800円', preschool: '2,200〜2,800円（1歳以上全員）', infant: '無料（1歳未満）' },
-      reservation: 'recommended',
-      crowdLevel: { weekday: 'mid', holiday: 'high' },
-      hiddenTip: '日時指定入館券制、土日は1ヶ月前に売切れも。1Fのショップ・レストランは入場無料',
-      summerCool: true,
-    },
-    {
       name: '新江ノ島水族館', category: 'aquarium', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '藤沢市', note: '相模湾大水槽とクラゲ展示', budget: 'mid',
       // 2026-10-02 公式で確認: 大人2,800円・高校生1,800円・中学生1,300円・小学生1,300円・幼児（3歳以上）900円
       pricing: { adult: '2,800円', elementary: '1,300円', preschool: '900円（3歳以上）', infant: '無料（2歳以下）' },

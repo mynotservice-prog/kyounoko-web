@@ -227,7 +227,6 @@ export const SPOTS_EXTRA_8: Partial<Record<AreaSlug, Spot[]>> = {
 
   // ===== 九州・沖縄 =====
   fukuoka: [
-    { name: '福岡アンパンマンこどもミュージアムinモール', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '福岡市', budget: 'mid', note: '中洲川端駅直結。ガラス屋根の館内でショーやふれあいを毎日開催、雨でも安心の屋内型。' },
     { name: '大牟田市動物園', category: 'zoo', place: 'mixed', ages: ['2-3', '4-6'], city: '大牟田市', budget: 'low', note: '「動物福祉を伝える動物園」を掲げ、動物が自然な行動を見せる工夫が随所にある小さな名園。' },
     { name: '諏訪公園', category: 'park', place: 'outdoor', ages: ['2-3', '4-6'], city: '大牟田市', budget: 'free', note: '市内最大の総合公園。リニューアルしたローラー滑り台やアスレチック、せせらぎで一日中遊べる。' },
     { name: 'モーリーファンタジー イオンモール大牟田', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '大牟田市', budget: 'low', note: '12歳以下向けの屋内遊園地。雨でも体を動かせるネット遊具やゲームが揃い買い物ついでに寄れる。' },
