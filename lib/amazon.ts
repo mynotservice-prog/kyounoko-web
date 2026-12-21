@@ -94,3 +94,19 @@ export function wrapAmazonAssociate(productUrl: string): string {
 export function isAmazonAssociateConfigured(): boolean {
   return Boolean(getMoshimoAmazonConfig()) || Boolean(getAssociateTag());
 }
+
+/** Amazon アソシエイトの直接タグ（NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG）が入っているか。 */
+export function isAmazonTagConfigured(): boolean {
+  return Boolean(getAssociateTag());
+}
+
+/**
+ * 商品名から Amazon の検索リンクを作る。タグ（NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG）が未設定なら null
+ * （印のないリンクは出さない）。楽天の商品リンクの横に並べる用。
+ */
+export function buildAmazonSearchHref(keyword: string): string | null {
+  const kw = keyword.replace(/\s+/g, ' ').trim();
+  if (!kw || !isAmazonTagConfigured()) return null;
+  const href = wrapAmazonAssociate(`https://www.amazon.co.jp/s?k=${encodeURIComponent(kw)}`);
+  return href;
+}

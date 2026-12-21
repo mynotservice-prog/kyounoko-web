@@ -973,6 +973,7 @@ export default async function StationPage({ params }: Props) {
               <RelatedItemsCTA
                 label="外食のときに持っていくとラクなもの"
                 placement="station-items"
+                amazonAlt={false} /* 駅の面は実験42・47 の対象。Amazon は並べない */
                 items={outingItems.map((it) => ({
                   href: it.href,
                   title: it.name,

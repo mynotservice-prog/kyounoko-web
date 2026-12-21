@@ -2498,6 +2498,32 @@ span > .pr-label {
   font-weight: 500;
 }
 
+/* 楽天カードの横（下）に並べる Amazon の検索リンク（タグ設定時のみ描画） */
+.affiliate-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.affiliate-amazon-link {
+  align-self: flex-end;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--clay-deep);
+  text-decoration: none;
+  padding: 6px 4px;
+  min-height: 32px;
+  line-height: 1.6;
+}
+.affiliate-amazon-link:hover { text-decoration: underline; }
+.kk-footer-affiliate {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--kk-ink-mute, #8a8478);
+}
+
 /* ==========================================================================
    Related items CTA — 記事末尾、キーワード推定で出す関連商品セクション
    AffiliateLinkGroup ほど強く主張せず、記事に溶け込ませるデザイン。
