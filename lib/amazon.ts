@@ -100,12 +100,18 @@ export function isAmazonTagConfigured(): boolean {
   return Boolean(getAssociateTag());
 }
 
+/** 商品名でない作った言い回しの見出しは、Amazon の検索語に置き換える（見出しそのままだと的外れな結果になる）。 */
+const AMAZON_KEYWORD_OVERRIDES: Readonly<Record<string, string>> = {
+  '0〜3歳の絵本ベストセラーセット': '0歳 絵本 セット',
+};
+
 /**
  * 商品名から Amazon の検索リンクを作る。タグ（NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG）が未設定なら null
  * （印のないリンクは出さない）。楽天の商品リンクの横に並べる用。
  */
 export function buildAmazonSearchHref(keyword: string): string | null {
-  const kw = keyword.replace(/\s+/g, ' ').trim();
+  // サイトが付けた説明のかっこ書き（全角・半角）は検索語に入れない
+  const kw = (AMAZON_KEYWORD_OVERRIDES[keyword.trim()] ?? keyword).replace(/[（(][^）)]*[）)]/g, ' ').replace(/\s+/g, ' ').trim();
   if (!kw || !isAmazonTagConfigured()) return null;
   const href = wrapAmazonAssociate(`https://www.amazon.co.jp/s?k=${encodeURIComponent(kw)}`);
   return href;

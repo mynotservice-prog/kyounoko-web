@@ -2506,7 +2506,7 @@ span > .pr-label {
   min-width: 0;
 }
 .affiliate-amazon-link {
-  align-self: flex-end;
+  align-self: flex-start; /* 右下の「目次へ戻る」の浮いたボタンと重ならないよう左寄せ */
   font-family: var(--font-sans), sans-serif;
   font-size: 12px;
   font-weight: 600;
