@@ -42,7 +42,6 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_KUMAMON: Partial<Record<AreaSlug, Spot
         '2-3': '360度ステージは時間が日によって違い、ステージ周辺のイスは子どもと子連れの方の優先席（公式の注意事項）。くまモンがいない時間は、ARゲームとフォトスポットが使える（公式）。',
         '4-6': 'くまモンがいない時間は、ARゲーム3種（くまモンいたずらフォト・DJくまモンリズムゲーム・くまモンを探せ）で遊べる。ARが使えない時間帯もある（公式）。',
       },
-      relatedArticleSlugs: ['shitsunai-asobi-kumamoto'],
       verification: {
         verifiedAt: '2026-12-15',
         method: 'official',
