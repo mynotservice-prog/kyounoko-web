@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-doko
 categoryName: 今日どこ行く
 publishedAt: '2026-08-24T00:00:00.000Z'
-updatedAt: '2026-12-22'
+updatedAt: '2026-12-17'
 area: all
 quickInfo:
   ageRanges:
