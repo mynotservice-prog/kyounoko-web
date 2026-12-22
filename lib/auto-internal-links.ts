@@ -98,8 +98,8 @@ export const FROZEN_TARGET_SLUGS = new Set([
   //   rinyuushoku-frozen-gekkabetsu ← 実験27の処置（おのでら・12/28 判定）の「離乳食」
   //   okashi-tezukuri-oyatsu-kodomo ← 実験34の処置3本・実験48/49の母集団4本の「おやつ」
   'rinyuushoku-frozen-gekkabetsu', 'okashi-tezukuri-oyatsu-kodomo',
-  // 2026-12-04 案: 判定の済んだ実験11・17（対照のタリーズは KY-GROW-NEWVSRETITLE の対照なので残す）・18・19・26（R1b・2本を除く）の56本を外した（docs/experiments-active.md「凍結の解除（2026-12-04 案）」）
   // 2026-12-22 案: 判定の済んだ実験8・8B（モーニング12本）・12・15・16・20・21・24 の26本を外した（docs/experiments-active.md の released）。実験22の2本はガードレール未確認のため残す
+  // 2026-12-04 案: 判定の済んだ実験11・17（対照のタリーズは KY-GROW-NEWVSRETITLE の対照なので残す）・18・19・26（R1b・2本を除く）の56本を外した（docs/experiments-active.md「凍結の解除（2026-12-04 案）」）
 ]);
 
 /**
