@@ -1236,10 +1236,10 @@
       "name": "ビッグボーイ",
       "group": "main",
       "sourceFile": "reports/rinyushoku-official-2026-09-25/H.tsv",
-      "quote": "ベビーフード ¥150（税込¥165）［キッズメニュー掲載。持ち込みはFAQ（メニュー/決済/アプリ）に子連れ・持ち込み項目なし］",
+      "quote": "ヴィクトリアステーションのおこさまメニューにベビーフード ¥150（税込¥165）、ビッグボーイ・ビッグボーイダイニングは和風ベビーランチ ¥300（税込¥330）［キッズメニュー掲載。持ち込みはFAQ（メニュー/決済/アプリ）に子連れ・持ち込み項目なし］",
       "sourceUrl": "https://www.bigboyjapan.co.jp/faq/",
       "positiveControl": "https://www.bigboyjapan.co.jp/menu/kids/",
-      "checkedAt": "2026-09-25",
+      "checkedAt": "2026-12-22",
       "cells": {
         "mochikomi": {
           "value": "記載なし"
