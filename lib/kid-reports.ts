@@ -344,15 +344,6 @@ export const KID_REPORTS: Record<string, KidReport> = {
     stayNote: '2〜4時間。',
     cautionNote: 'ドラえもんを知らないと親メインの感覚になりがち。',
   },
-  横浜アンパンマンこどもミュージアム: {
-    source: 'visited',
-    visitAge: '1〜4歳に最強クラス',
-    strollerNote: '休日はかなり混むのでベビーカー置き場の利用が多い。置き場の利用者もかなり多い。',
-    crowdNote: '朝イチが重要。昼はかなり混雑する。',
-    diaperNote: 'かなり安心感が高い。',
-    stayNote: '3〜6時間。',
-    cautionNote: 'アンパンマン期だと帰れなくなるほど夢中になる。',
-  },
   キッザニア東京: {
     source: 'visited',
     visitAge: '3歳以降にかなり向いている',
