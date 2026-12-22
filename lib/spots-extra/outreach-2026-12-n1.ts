@@ -228,7 +228,7 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_N1: Partial<Record<AreaSlug, Spot[]>> 
       verification: {
         verifiedAt: '2026-12-17',
         method: 'official',
-        note: 'gakushubunka.jp/bunsyokan/ のトップ・/access/hours/（開館時間・休館日・入館料）・/access/route/（経路図）・/access/parking/（駐車場案内図）・/qa/・/facilities/about/・/facilities/floor/・/facilities/guide/・お知らせ（館内エレベーター更新工事）を2026-12-17に確認。授乳室・おむつ替え台・ベビーカー貸出・駐車台数・最終入館時刻・見学の所要時間は公式記載なし。',
+        note: 'gakushubunka.jp/bunsyokan/ のトップのお知らせ（年末年始休館 12/29〜1/4・2026-12-22確認）・トップ・/access/hours/（開館時間・休館日・入館料）・/access/route/（経路図）・/access/parking/（駐車場案内図）・/qa/・/facilities/about/・/facilities/floor/・/facilities/guide/・お知らせ（館内エレベーター更新工事）を2026-12-17に確認。授乳室・おむつ替え台・ベビーカー貸出・駐車台数・最終入館時刻・見学の所要時間は公式記載なし。',
       },
     },
   ],
@@ -281,11 +281,11 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_N1: Partial<Record<AreaSlug, Spot[]>> 
         },
       ],
       faqComplete: true,
-      businessHours: '9:00〜17:00・月曜日（祝休日の場合はその翌平日）と12月28日〜1月4日は休館',
+      businessHours: '9:00〜17:00・月曜日（祝休日の場合はその翌平日）と2026年12月28日〜2027年1月4日は休館（公式のお知らせ。利用案内の休館日欄は12月29日〜1月3日の表記）',
       verification: {
         verifiedAt: '2026-12-17',
         method: 'official',
-        note: 'saga-museum.jp/nagoya/ のトップ・/information/（開館時間・休館日・入館料・コインロッカー）・/information/barrier-free.html・/access/・/access/parking.html・/exhibition/permanent.html・/exhibition/limited/ を2026-12-17に確認。授乳室（mamaro・おむつ替え可）は施設の案内（2026-12-17）で、公式サイトには記載がない。特別企画展の料金・最終入館時刻・所要時間は公式記載なし。',
+        note: 'saga-museum.jp/nagoya/ のお知らせ（年末年始の休館・2026-12-21掲載、2026-12-22確認）・トップ・/information/（開館時間・休館日・入館料・コインロッカー）・/information/barrier-free.html・/access/・/access/parking.html・/exhibition/permanent.html・/exhibition/limited/ を2026-12-17に確認。授乳室（mamaro・おむつ替え可）は施設の案内（2026-12-17）で、公式サイトには記載がない。特別企画展の料金・最終入館時刻・所要時間は公式記載なし。',
       },
     },
   ],
