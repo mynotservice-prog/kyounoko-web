@@ -1273,7 +1273,7 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
       allergenInfo: V(true, 'アレルゲン一覧を公式・店舗で用意。低アレルゲンおこさまハンバーグあり', { sourceUrl: 'https://www.bigboyjapan.co.jp/faq/', verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
     },
     extras: [
-      { label: '和風ベビーランチ', value: '税込330円（税抜300円。しらすの雑炊、彩り野菜の汁椀）。ビッグボーイ・ビッグボーイダイニングのおこさまメニュー（2026年12月22日 公式で確認。「ベビーフード」165円はヴィクトリアステーションのメニュー）。離乳食を忘れても店で買える。運営者の訪問では未開封のまま提供された（ロイヤルホストのように器へ移して温めた状態では出てこない）' },
+      { label: '和風ベビーランチ', value: '税込330円（税抜300円。しらすの雑炊、彩り野菜の汁椀）。ビッグボーイ・ビッグボーイダイニングのおこさまメニュー（2026年12月22日 公式で確認。「ベビーフード」165円はヴィクトリアステーションのメニュー）。離乳食を忘れても店で頼める' },
       { label: 'キッズ手ごねハンバーグ', value: '539円（単品・税込。ビッグボーイ・ビッグボーイダイニングとも同額）' },
       { label: 'キッズチーズ手ごねハンバーグ', value: '649円（同上）' },
       { label: 'キッズパンケーキ／うどん／スパゲティ', value: '各429円（同上）' },
@@ -1421,7 +1421,7 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
       stepFree: V('partial', '店舗による（公式店舗ページでスロープ表示は92店中45店）', { sourceUrl: 'https://stores.choushimaru.co.jp/', verifiedAt: '2026-09-11' }),
       boxSeat: V('partial', '一部店舗のみ（佐倉店の公式店舗ページにファミリーシート（BOX席）表示）', { sourceUrl: 'https://stores.choushimaru.co.jp/138', verifiedAt: '2026-09-11' }),
       kidsMenu: V(true, 'カロリー・アレルゲン一覧表（2026年12月1日作成）にキッズ軍艦3貫・おこさまセットを掲載', { sourceUrl: 'https://www.choushimaru.co.jp/pdf/cho_calorie.pdf', verifiedAt: '2026-12-22' }),
-      allergenInfo: V(true, 'カロリー・アレルゲン一覧表（28品目・PDF）', { sourceUrl: 'https://www.choushimaru.co.jp/pdf/cho_calorie.pdf', verifiedAt: '2026-09-11' }),
+      allergenInfo: V(true, 'カロリー・アレルゲン一覧表（特定原材料等29品目・PDF・2026年12月1日作成）', { sourceUrl: 'https://www.choushimaru.co.jp/pdf/cho_calorie.pdf', verifiedAt: '2026-12-22' }),
     },
     extras: [
       { label: '温め・お湯', value: '△（粉ミルク用のお湯対応店舗も・店舗差）' },
