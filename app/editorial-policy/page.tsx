@@ -312,7 +312,7 @@ export default function EditorialPolicyPage() {
           </ul>
 
           <p style={{ marginTop: 48, fontSize: 12, color: 'var(--ink-mute)' }}>
-            最終更新：2026年12月17日
+            最終更新：2027年1月3日
           </p>
         </article>
       </div>
