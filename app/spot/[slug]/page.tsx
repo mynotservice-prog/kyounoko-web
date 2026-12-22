@@ -1015,8 +1015,8 @@ export default async function SpotPage({ params }: Props) {
 
         {/* 地図・アクセス（P1-6） */}
         <SpotMap
-          name={spot.name}
-          area={spot.ward ?? spot.city}
+          name={spot.mapQuery ?? spot.name}
+          area={spot.mapQuery ? undefined : (spot.ward ?? spot.city)}
           stationLabel={
             nearestStationName
               ? `${nearestStationName}${spot.walkMinutes ? ` 徒歩${spot.walkApprox ? '約' : ''}${spot.walkMinutes}分` : ''}`
