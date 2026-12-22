@@ -32,7 +32,7 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_WAKAYAMA: Partial<Record<AreaSlug, Spo
       verification: {
         verifiedAt: '2026-12-15',
         method: 'official',
-        note: 'wakayama.aeonmall.jp のトップ・アクセス（/access）・営業時間（/guide/hours）・設備とサービス（/guide/equipment）・ふじとパークのお知らせ（/news/mallnews/5a50d7b0-f565-4ef3-8317-6aac5e4d4b57）を2026-12-15に確認。ふじとパークの対象年齢・利用時間、ベビーカー・きゃらくるカートの貸出、おむつ替え台と多目的トイレ、噴水ショーの時間と冬季休止は、施設の案内（2026年12月20日の連絡）による。',
+        note: 'wakayama.aeonmall.jp のトップ・アクセス（/access）・営業時間（/guide/hours）・設備とサービス（/guide/equipment）・ふじとパークのお知らせ（/news/mallnews/5a50d7b0-f565-4ef3-8317-6aac5e4d4b57）を2026-12-15に確認。設備とサービス（/guide/equipment）は2026-12-22にも確認し、キッズフォレストの開放時間（10:00〜18:30）は公式による。ふじとパークの対象年齢、ベビーカー・きゃらくるカートの貸出、おむつ替え台と多目的トイレ、噴水ショーの時間と冬季休止は、施設の案内（2026年12月20日の連絡）による。',
       },
     },
   ],
