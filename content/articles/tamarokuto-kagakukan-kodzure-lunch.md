@@ -6,8 +6,8 @@ metaDescription: >-
   多摩六都科学館（東京・西東京市）の子連れランチを、1階の食堂「ロクトショクドウ」（営業時間・お子様プレート・アレルギー表示）、お弁当を食べられる1階の休憩室、当日の再入館、授乳室、休館日まで、2026年12月22日に公式サイトで確認して整理しました。
 category: today-taberu
 categoryName: 今日何食べる？
-publishedAt: '2027-01-05'
-updatedAt: '2027-01-05'
+publishedAt: '2027-01-06'
+updatedAt: '2027-01-06'
 hero: /img/scenes/meal-12.webp
 heroAlt: レストランのテーブルで食事をする親子（イメージ画像）
 area: tokyo
