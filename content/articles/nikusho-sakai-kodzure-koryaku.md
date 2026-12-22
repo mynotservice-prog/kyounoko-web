@@ -192,7 +192,7 @@ A. 公式の「匠のこだわり」ページには、テーブルにあるタ�
 
 - 肉匠坂井 公式「メニュー紹介」（https://www.yakiniku.jp/nikushou_sakai/menu/ ）｜確認日 2026年12月22日 — 標準の4コースのメニュー表（一般料金・税込・品数・子ども料金・120分制、裏面の品目、ご用命品、注意書き）、一部店舗は価格が異なる旨
 - 肉匠坂井 公式 メニューページ「さいたま中央店・尾西店・白山松任店」（https://www.yakiniku.jp/nikushou_sakai/?page_id=7005 ）・「つくば研究学園店」（https://www.yakiniku.jp/nikushou_sakai/?page_id=6863 ）｜確認日 2026年12月22日 — 各コースの一般料金・品数・子ども料金
-- 肉匠坂井 公式 旧版（2026年9月27日確認）のメニューページ「中川原店・津島店・堺浜寺店」（https://www.yakiniku.jp/nikushou_sakai/?page_id=6897 ）・「岐阜正木店・池田店・新潟赤道店」（https://www.yakiniku.jp/nikushou_sakai/?page_id=7005 ）｜本文の「園児無料」表記（2026年12月22日は未確認）
+- 肉匠坂井 公式 旧版（2026年9月27日確認）のメニューページ「中川原店・津島店・堺浜寺店」（https://www.yakiniku.jp/nikushou_sakai/?page_id=6897 ）・「岐阜正木店・池田店・新潟赤道店」（https://www.yakiniku.jp/nikushou_sakai/?page_id=7005 ）｜本文の「園児無料」表記（2026年12月22日には、page_id=7005 はさいたま中央店・尾西店・白山松任店向けのページで、本文は「小学生半額、園児無料」。page_id=6897 は標準のメニューページからのリンクなし）
 - 肉匠坂井 公式「匠のこだわり」（https://www.yakiniku.jp/nikushou_sakai/kodawari/ ）｜確認日 2026年9月27日 — タブレット（セルフオーダー端末）での注文、子ども料金
 - 肉匠坂井 公式「店舗一覧」（https://www.yakiniku.jp/nikushou_sakai/%E5%BA%97%E8%88%97%E4%B8%80%E8%A6%A7-2/ ）｜確認日 2026年9月27日
 - 焼肉坂井ホールディングス 公式店舗検索（https://ys-holdings.co.jp/shop/?shop-brand%5B%5D=nikusyou-sakai 、2ページ目・3ページ目を含む）｜確認日 2026年9月27日 — 47店の店名・住所・電話番号・営業時間、サービス・設備の表示
