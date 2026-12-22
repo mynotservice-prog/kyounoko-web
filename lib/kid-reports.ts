@@ -266,7 +266,7 @@ export const KID_REPORTS: Record<string, KidReport> = {
     source: 'visited',
     visitAge: '2歳以降はかなり反応が良い（0〜1歳だと「親が見る場所」寄り）',
     strollerNote: 'かなり快適。エレベーターも広め。',
-    crowdNote: '企画展エリアは混む。午前中はかなり回りやすい。',
+    crowdNote: '特別展エリアは混む。午前中はかなり回りやすい。',
     diaperNote: 'かなり安心感がある。',
     stayNote: '3〜5時間。',
     cautionNote: '内容によっては幼児には難しい展示も多い。',
