@@ -124,8 +124,8 @@ Q&Aで雨続きの相談に多いのが「午前に公園へ行けないと昼�
 
 この記事の遊びに関係する公式の注意だけを挙げます。詳しくは各カードの公式リンクからご確認ください。
 
-1. **小麦粉粘土は、小麦アレルギーの子には作らない。** 日本玩具協会は「小麦アレルギーのある子供が「小麦粘土」に接触すると、アレルギー症状を呈することが懸念される」「食用には不適であり、幼い子供には窒息などの危険」としています（[日本玩具協会 STガイドライン改定](https://toys.or.jp/st/pdf/2018/st_guide_tuika_20181003.pdf)）。
-2. **寒天に沈めるおもちゃは、直径4cmより大きい物だけ。** 消費者庁は「子どもの口の大きさは直径約4cm。これより小さいものは子どもの口の中に入り、誤飲の原因になる可能性があります」としています。片栗粉も寒天も食べる物ではなく、口に入れたらすぐ出させます（[消費者庁 子ども安全メール Vol.544](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210225/)）。
+1. **小麦粉粘土は、小麦アレルギーの子には作らない。** 材料の主役は小麦粉です。小麦アレルギーのある子は避け、心配なときはかかりつけ医に相談してください。食べ物ではないので、口に入れたらすぐ出させます。
+2. **寒天に沈めるおもちゃは、直径4cmより大きい物だけ。** 消費者庁は「3歳児の口の大きさは直径約4cmであり、これより小さいものは子どもの口の中に入り、誤飲や窒息の危険があります」としています（[消費者庁 子ども安全メール Vol.642](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231206/)）。片栗粉も寒天も食べる物ではなく、口に入れたらすぐ出させます。
 3. **布団の山は、周りにクッションを積まず、掛け布団は軽い物にする。** こども家庭庁は「柔らかいクッションなどは窒息のおそれがあるため、転落防止のためであっても周りに置かない」（[事故防止ハンドブック](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-4)）、消費者庁は「掛布団は、子どもが払いのけられる軽いものを使用し、顔にかぶらないように」（[Vol.640](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231102/)）としています。
 4. **お風呂は「少しの水」でも目を離さない。** こども家庭庁は「たった3cm以上の深さがあれば、乳幼児は溺れる可能性があります」「溺れるとき、こどもは声を出さず、静かに沈むのです」（[こども家庭庁](https://www.cfa.go.jp/policies/child-safety-actions/cases/dekisui)）、消費者庁は「入浴後は浴槽の水を抜くことを習慣に」（[消費者庁](https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_052)）と呼びかけています。
 
@@ -150,8 +150,7 @@ A. 道具ゼロの[室内運動（動物歩き）](#play-shitsunai-undo)と[布�
 
 ## 出典
 
-- 出典：[日本玩具協会 STガイドライン改定（小麦粘土）](https://toys.or.jp/st/pdf/2018/st_guide_tuika_20181003.pdf)
-- 出典：[消費者庁 子ども安全メール Vol.544（子どもの口の大きさ）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210225/)
+- 出典：[消費者庁 子ども安全メール Vol.642（3歳児の口の大きさ）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231206/)
 - 出典：[こども家庭庁 事故防止ハンドブック（転落・転倒）](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-4)
 - 出典：[消費者庁 子ども安全メール Vol.640（就寝時の窒息）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231102/)
 - 出典：[こども家庭庁「水の危険は近くにあります」](https://www.cfa.go.jp/policies/child-safety-actions/cases/dekisui)
