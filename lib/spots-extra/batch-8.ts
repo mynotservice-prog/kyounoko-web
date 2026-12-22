@@ -19,7 +19,7 @@ export const SPOTS_EXTRA_8: Partial<Record<AreaSlug, Spot[]>> = {
     { name: '青森県立三沢航空科学館', category: 'museum', place: 'mixed', ages: ['2-3', '4-6'], city: '三沢市', budget: 'low', note: '航空・宇宙・科学を体感できる科学館。屋外の大空ひろばには大型遊具もあり晴れでも雨でも遊べる。' },
     { name: 'ねぶたの家 ワ・ラッセ', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '青森市', budget: 'low', note: '本物の大型ねぶたを間近で見られる文化施設。お囃子やハネト体験で青森の夏を一年中味わえる。' },
     { name: 'モヤヒルズ', category: 'park', place: 'outdoor', ages: ['2-3', '4-6'], city: '青森市', budget: 'free', note: '八甲田の麓に広がる高原リゾート。夏はチューブそりや芝生広場で体を思いきり動かせる。' },
-    { name: 'カクヒログループスーパーアリーナ キッズルーム', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '青森市', budget: 'low', note: '広々とした室内遊び場。天候に左右されず乳幼児から小学生までのびのび遊べる。' },
+    { name: 'カクヒログループスーパーアリーナ キッズルーム', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], agesLabel: '0〜12歳（小学6年生まで）', mapQuery: '青森市浦町字橋本335-17', city: '青森市', budget: 'low', note: '広々とした室内遊び場。天候に左右されず乳幼児から小学生までのびのび遊べる。' },
     { name: '青森県観光物産館アスパム', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '青森市', budget: 'low', note: '三角形が目印の青森の顔。展望台やパノラマ映画館で海を眺めながら郷土の魅力にふれられる。' },
   ],
   iwate: [
