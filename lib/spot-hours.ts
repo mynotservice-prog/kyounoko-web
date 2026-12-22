@@ -42,6 +42,8 @@ export type SpotHours = {
   source: string;
   /** 公式を読んだ日 */
   checkedAt: string;
+  /** 指定すると「確認日・公式サイトの記載…・出典」の注記を出さず、この文言で source へのリンクだけを出す（施設が日ごとの営業カレンダーを持つとき） */
+  sourceLinkLabel?: string;
 };
 
 /** name は lib/spots.ts の元の name。上書き後の表示名でも引ける（スポットページ用）。 */
