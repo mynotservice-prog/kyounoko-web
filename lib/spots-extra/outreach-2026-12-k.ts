@@ -86,7 +86,7 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_K: Partial<Record<AreaSlug, Spot[]>> =
       officialUrl: 'https://yumenity.com/nogata-tanio-art-museum/',
       pricing: {
         adult: '展覧会ごとに異なる（目安500円〜800円程度。常設展示室は閉鎖中で、常設展示の観覧料は100円・施設の回答）',
-        child: '中学生以下は無料（企画展の際は別途料金・公式の利用案内）',
+        child: '展覧会ごとに異なる（目安: 中学生以下無料。美術館のHPで確認・施設の回答 2026-12-16）',
       },
       facilities: {
         nursingRoom: 'no',
