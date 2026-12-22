@@ -36,11 +36,15 @@ import {
 } from '@/lib/article-product-hints';
 import { getClusterNav } from '@/lib/article-cluster-links';
 import { ClusterNav } from '@/components/article/ClusterNav';
+import { NextRead } from '@/components/article/NextRead';
+import { getNextRead, splitBodyForNextRead } from '@/lib/next-read';
 import { getChainFacilitiesForArticle, FACILITY_LABELS, type FacilityKey } from '@/lib/chain-facilities';
 import { ChainFacilitiesBox } from '@/components/article/ChainFacilitiesBox';
 import { HomePlayCards } from '@/components/article/HomePlayCards';
 import { getHomePlays } from '@/lib/home-play';
 import { ChainComparisonTable } from '@/components/article/ChainComparisonTable';
+import { ParentEasePanel } from '@/components/article/ParentEasePanel';
+import { getParentEaseForArticle } from '@/lib/parent-ease';
 import {
   getRestaurantReservationOffer,
   getCoopOffer,
@@ -879,6 +883,11 @@ function FileArticleView({ article }: { article: FileArticle }) {
     ? splitBodyAtSection(renderBodyHtml, articlePr.afterHeading) ?? [renderBodyHtml, '']
     : null;
 
+  // 実験48「次に読む」: 処置の記事（lib/next-read-pilot.ts）だけ、本文の 1/3 を過ぎた最初の H2 の直前に1枠。
+  // おうち遊びのカード・有償PR枠で本文を分けている記事には出さない（差し込みを重ねない）。
+  const nextReadItems = homePlaySplit || prSplit ? null : getNextRead(article.slug, getAllFileArticles());
+  const nextReadSplit = nextReadItems ? splitBodyForNextRead(renderBodyHtml) : null;
+
   // 末尾CTA用の関連商品（3点）。
   const endRelatedItems = getRelatedItemsForArticle(
     article.slug,
@@ -1373,6 +1382,12 @@ function FileArticleView({ article }: { article: FileArticle }) {
           {/* 比較ハブ記事: チェーン別早見表(DB駆動)。frontmatter chainComparison 指定時のみ */}
           {comparisonKey && <ChainComparisonTable focus={comparisonKey} />}
 
+          {/* 親のラクさ早見表（lib/parent-ease.ts に載せた施設の記事だけ。公式で確かめた6項目＋行ってみた記録） */}
+          {(() => {
+            const ease = getParentEaseForArticle(article.slug);
+            return ease ? <ParentEasePanel entry={ease} /> : null;
+          })()}
+
           {/* ランキング・比較記事には景表法対応の評価基準開示。
               frontmatter の hideRankingDisclosure: true を付けた記事だけ出さない（順位を外した記事用。既定は出す） */}
           {!article.hideRankingDisclosure && (article.slug.includes('ranking') || article.slug.includes('hikaku') || article.title.includes('ランキング') || article.title.includes('比較')) && (
@@ -1404,6 +1419,12 @@ function FileArticleView({ article }: { article: FileArticle }) {
               {prSplit[1] && (
                 <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(prSplit[1]) }} />
               )}
+            </>
+          ) : nextReadSplit && nextReadItems ? (
+            <>
+              <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(nextReadSplit[0]) }} />
+              <NextRead items={nextReadItems} />
+              <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(nextReadSplit[1]) }} />
             </>
           ) : (
             inArticleAdSplit ? (

@@ -39,7 +39,7 @@ export const SPOTS_EXTRA_1: Partial<Record<AreaSlug, Spot[]>> = {
     { name: '岩山パークランド', category: 'amusement', place: 'outdoor', ages: ['2-3', '4-6'], city: '盛岡市', note: '小さな子向け遊具から絶叫マシンまでそろう小さな遊園地。観覧車が目印。', budget: 'low' },
     { name: '歴史公園えさし藤原の郷', category: 'museum', place: 'outdoor', ages: ['4-6'], city: '奥州市', note: '平安時代の街並みを再現したテーマパーク。お城や貴族の館を散策できる。', budget: 'mid',
       summerCool: true, },
-    { name: '花巻おもちゃ美術館', category: 'museum', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '花巻市', note: '岩手県産の木材を使った屋内体験型ミュージアム。雨の日でも遊べる。', budget: 'low',
+    { name: '花巻おもちゃ美術館', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '花巻市', note: '岩手県産の木材を使った屋内体験型ミュージアム。雨の日でも遊べる。', budget: 'low',
       summerCool: true, },
   ],
   akita: [
