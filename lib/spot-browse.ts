@@ -13,6 +13,7 @@
  */
 import { getAllSpotsWithSlug, isSpotIndexable, type Spot, type SpotCategory } from './spots';
 import { getTempClosure } from './spot-temp-closed';
+import { CHAIN_SPOT_REDIRECTS } from './chain-spot-redirects';
 
 export type BrowseCategory = {
   id: SpotCategory;
@@ -66,6 +67,17 @@ export function spotsByCategory(
     .sort((a, b) => (a.spot.popular === b.spot.popular ? 0 : a.spot.popular ? -1 : 1));
 }
 
+/** まとめ記事へ転送している施設ページ。リンク先にしない。 */
+const REDIRECTED_SPOT_SLUGS = new Set(CHAIN_SPOT_REDIRECTS.map((r) => r.from));
+
+/** 実在・所在地・施設名を公式で確かめ直すまで、一覧からリンクしない施設。 */
+const RESTAURANT_LINK_HOLD = new Set([
+  'レストランフロイデ（としまえん跡周辺ほか）',
+  '近鉄百貨店奈良店 レストランフロア',
+  'お台場ヴィーナスフォート跡地～アクアシティお台場 レストラン',
+  '高松オルネ・コトデンそごう周辺 レストラン',
+]);
+
 /**
  * 検索に載せている飲食店（restaurant）の施設ページ。カテゴリの一覧・件数・絞り込みには入れず、
  * /spots の末尾に文字のリンクだけを出す（どこからもリンクされていない施設ページを残さないため）。
@@ -74,6 +86,10 @@ export function restaurantSpotsForIndex(
   ovMap?: Parameters<typeof getAllSpotsWithSlug>[0],
 ): SpotWithSlug[] {
   return spotsByCategory('restaurant', ovMap).filter(
-    (x) => isSpotIndexable(x.spot) && !getTempClosure(x.spot.name),
+    (x) =>
+      isSpotIndexable(x.spot) &&
+      !getTempClosure(x.spot.name) &&
+      !REDIRECTED_SPOT_SLUGS.has(x.slug) &&
+      !RESTAURANT_LINK_HOLD.has(x.spot.name),
   );
 }
