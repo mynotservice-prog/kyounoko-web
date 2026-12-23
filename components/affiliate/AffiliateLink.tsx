@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { wrapMoshimoRakuten } from '@/lib/moshimo';
-import { wrapAmazonAssociate } from '@/lib/amazon';
+import { buildAmazonSearchHref, wrapAmazonAssociate } from '@/lib/amazon';
 import { trackEvent } from '@/lib/analytics';
 import type { AffiliatePlacement } from '@/lib/affiliate-placement';
 
@@ -32,6 +32,12 @@ export type AffiliateLinkProps = {
 export type AffiliateLinkComponentProps = AffiliateLinkProps & {
   /** GA4 affiliate_click の placement（lib/affiliate-placement.ts） */
   placement: AffiliatePlacement;
+  /**
+   * 楽天のカードの横に Amazon の検索リンクを並べるか（既定 true）。
+   * Amazon のタグ（NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG）が未設定なら、true でも出さない。
+   * 実験の凍結・処置・対照の記事では呼び出し側が false を渡す（lib/amazon-alt.ts）。
+   */
+  amazonAlt?: boolean;
 };
 
 const PROVIDER_LABELS: Record<AffiliateProvider, string> = {
@@ -88,6 +94,7 @@ export function AffiliateLink({
   pr = true,
   itemId,
   placement,
+  amazonAlt = true,
 }: AffiliateLinkComponentProps) {
   const providerLabel = PROVIDER_LABELS[provider];
 
@@ -107,7 +114,10 @@ export function AffiliateLink({
   if (provider === 'rakuten') finalHref = wrapMoshimoRakuten(href);
   else if (provider === 'amazon') finalHref = wrapAmazonAssociate(href);
 
-  return (
+  const amazonHref =
+    provider === 'rakuten' && amazonAlt ? buildAmazonSearchHref(title) : null;
+
+  const card = (
     <a
       href={finalHref}
       className="affiliate-card"
@@ -148,5 +158,26 @@ export function AffiliateLink({
         )}
       </div>
     </a>
+  );
+
+  // Amazon のタグが無い（または対象外の面）ときは、これまでと同じ DOM（カードだけ）を返す。
+  if (!amazonHref) return card;
+
+  return (
+    <div className="affiliate-item">
+      {card}
+      <a
+        href={amazonHref}
+        className="affiliate-amazon-link"
+        target="_blank"
+        rel="sponsored nofollow noopener"
+        data-provider="amazon"
+        onClick={() => {
+          trackEvent('affiliate_click', { provider: 'amazon', item_id: itemId ?? title, placement });
+        }}
+      >
+        Amazonでも探す →
+      </a>
+    </div>
   );
 }
