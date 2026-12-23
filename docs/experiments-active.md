@@ -1556,6 +1556,16 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 
 ## 汚染の記録
 
+### 救急の案内・食品の切り方・アレルギー表示の品目数を公的資料に合わせて直した（変更案 2026-12-23・公開日は未定）— 実験22・48・49
+- **何を**: ①「けいれん・呼吸困難・意識がおかしい」などを #7119 へ案内していた文を、総務省消防庁の子ども向け案内に合わせて119番に直した。②ぶどう・ミニトマトの「半分」を、消費者庁の注意喚起に合わせて「4等分」に直した。③特定原材料の「7品目」を、消費者庁の令和8年4月時点の9品目（くるみ・カシューナッツを追加）に直した。題・説明文・節の数・サイト内のリンク・updatedAt は変えていない。見出しは、救急受診の見出し9本とアレルギーの見出し1本の文言だけを変えた。
+- **どの実験の・どの群に**:
+  - 実験49 処置: `aki-iro-asobi-kodomo` `kakigori-kodomo-tezukuri-recipe` `kodomo-mizuboso-taisho` `kodomo-rs-virus-symptoms` `kodomo-tashukubyou-taisho` `kodzure-restaurant-erabikata-kanzen-guide`
+  - 実験49 対照: `ikuji-noiroze-sign` `kodomo-adeno-symptoms` `kodomo-icho-en-taisho` `kodomo-pick-omoshiro-obento-kazarigiri-fuyou` `kodomo-toppatsuhasshin-taisho` `kodomo-yobou` `tanabata-kazari-tedukuri-kodomo` `tsuyu-obento-itamanai-kufuu-7`
+  - 実験48 対照: `kodomo-hitori-de-taberareru-5` `kodomo-no-hi-kyaraben`
+  - 実験22 ガードレール（凍結）: `youjishoku-kanryouki-1week-rota`（献立の表の1か所だけ。「半分カット」→「4等分にカット」）
+- **なぜ判定の後にしなかったか**: 子どもの救急と窒息に関わる誤りで、待つほど読んだ人に害が及ぶ恐れがあるため。
+- **判定での扱い**: どれも本文の数文字〜1文で、広告枠・「次に読む」・リンクの数は変わらない。実験48・49 は上の記事を外した値も並べて読む。実験22 のガードレールの確認では、公開日を注記する。
+
 ### #645 アンパンマンこどもミュージアム4館の削除で実験49の4本を直した（反映予定 2026-12-20・社長 2026-12-19「12/20に出す」）— 実験49（処置1本・対照3本）
 - **何を**: 横浜・名古屋・神戸・福岡のアンパンマンこどもミュージアムのスポットと専用プランを削除し、記事12本から施設の言及を外した（版権元の許諾の問題で仙台を #632 で削除したのと同じ理由・同じ消し方）。そのうち実験49の記事は次の4本。
   - 実験49 処置: `shitsunai-asobi-yokohama`（題「5選」→「4選」・説明文・結論・一覧表・施設の節1つ・年齢別の表・FAQ 1問を削除または書き換え）
