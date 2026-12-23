@@ -1534,6 +1534,22 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - **本文の自動リンク（`getFileArticle` で描画して確認）**: ホテル → `asagohan-5pun-reshipi-20`（「朝食」・#521 実験48 の一覧にある）・`baby-chair-ranking`（「ベビーチェア」）・`babycar-ranking-2026`（「ベビーカー」・実験49 の処置）。銭湯 → `youchien-nyuuen-junbi-list`（「幼稚園」）。初稿ではホテルから実験49 の**対照** `hoikuen-sougei-jitan`（「保育園」・相鉄フレッサインの「幼稚園・保育園卒園まで」）にも付いたため、その言い回しを「未就学児」（公式の補足では卒園まで）に直して外した。実験48・49 の処置面への1本ずつの流入は、両実験の読みで交絡として併記する
 - 対照なし。季節と全体の伸びを分離できないので、因果は主張しない
 
+### 定期便コホート 2026-12-22（新規記事・型ごと／#549・公開の後に登録）
+配分の正本は `~/.claude/company/kyounoko-article-teikibin.md`。凍結はしない（公開後は事実修正と公式への追従のみ）。実験番号は付けない（効果測定の枠を使わない・measuring no）。#549 は台帳への登録が無いまま公開されたので、公開の翌日（2026-12-23）、判定の窓（公開29〜56日目）が始まる前に合格線を固定した（この時点の GSC は公開当日の速報だけ）。
+
+- **公開日: 2026-12-22**（#549 マージ `6228281b`・12/23 にデプロイURLで5本とも200・noindex なしを確認）
+- **判定日: 2027-02-16**（公開日から56日後・窓 2027-01-20〜02-16）
+- **窓: 公開29〜56日目の28日間（判定日の直前28日・GSC final で読む。速報値は使わない）。page equals で記事URLだけを集計する**
+- 合格線は「合格線以上」かつ「表示のある記事が8割以上」（1本の型は「その1本に表示がある」）
+
+| 型 | slug | 合格線（2026-12-23 固定） | 基準値の取り方 |
+|---|---|---|---|
+| E 駅×子連れランチ（実績型） | `iidabashi-kodzure-lunch` `otemachi-kodzure-lunch` | 2本とも**表示あり**、かつ2本の中央値 **68クリック以上** | 12/08 の便で固定した型E の値をそのまま使う（8月公開の11本の公開29〜56日目の中央値68） |
+| 試し チェーン×個室・座敷（1本目） | `yumean-koshitsu` | **表示あり**、かつ **4クリック以上** | 既存の `*-koshitsu` 13本（6〜9月公開）の初表示29〜56日目のクリックの中央値4（seo-intel 倉庫・final・2026-12-21 取得） |
+| 試し 新幹線の停車駅×授乳室（11/25 決定の試しの2番） | `shin-osaka-station-babyroom` `shinagawa-station-babyroom` | 2本とも**表示あり**、かつ2本の中央値 **47クリック以上** | 駅の授乳室で窓まで届いている既存は `tokyo-station-babyroom` の1本だけ（初表示 2026-08-07・29〜56日目＝9/04〜10/01 に47クリック）。空港の `haneda-t1-babyroom` は同じ窓で220クリックだが、駅ではないので線に使わない。羽田T2・T3・成田は 11/25 まで noindex、`nagoya-station-babyroom` は 12/04 公開で窓に届かない |
+
+- 対照なし。季節と全体の伸びを分離できないので、因果は主張しない
+
 ## 汚染の記録
 
 ### #645 アンパンマンこどもミュージアム4館の削除で実験49の4本を直した（反映予定 2026-12-20・社長 2026-12-19「12/20に出す」）— 実験49（処置1本・対照3本）
@@ -2341,6 +2357,16 @@ PR #256 で関連記事に内部リンクを1行追加してしまった。実�
 - **交絡として残すもの**: 基準日 2027-01-18 の計算では、なだ万・美濃吉の関連欄はうかいが無ければ `kitaohji-okuizome`・`daishogun-kodzure-koryaku` に入れ替わるはずだった。うかいが入るので、**137本の `daishogun-kodzure-koryaku` は1月中旬以降に付くはずだった関連欄からのリンク2本（なだ万・美濃吉）が付かない**（今あるリンクが減るのではない）。凍結面・対照群・実験49 の記事の関連欄は、どの基準日でも変わっていない。
 - **本文の自動リンク**: 公開前の記録（定期便コホート 12/09・12/11）のとおりで、追加の補正はしない。
 - **送信**: 12/19 に2本を Google（Indexing API・2件成功）と IndexNow（200）へ送った（`docs/indexing-submitted.log`・`docs/indexnow-submitted.log`）。
+
+### 定期便 #549 の公開で関連記事欄が48ページ入れ替わった（反映 2026-12-22・確認 2026-12-23）— 凍結1本・実験48（処置3本・対照3本）・実験49（処置5本・対照7本）
+- **何が**: 新記事5本（`iidabashi-kodzure-lunch`・`otemachi-kodzure-lunch`・`yumean-koshitsu`・`shin-osaka-station-babyroom`・`shinagawa-station-babyroom`）の公開で、既存48ページの関連記事欄（section.av3-related）の1〜2枠が新記事に入れ替わった。既存記事の本文・題・見出し・広告の位置は変えていない。
+- **方法**: マージ直前（`6228281b^1`）とマージ後の `content/articles` を取り出し、`getRelatedFileArticles` と同じ採点（基準日 2026-12-23）で全ページを比べた。本番（Vercel のデプロイURL・12/23 取得）の6ページ（`ootoya-morning-kosodate`・`tokyo-station-babyroom`・`kinshicho-kodzure-lunch`・`tokyo-shibuya-kodzure-lunch`・`saizeriya-omutsu`・`uotami-kodzure-koryaku`）は、計算と同じ並びだった。
+- **どの実験の・どの群に**:
+  - 凍結: `ootoya-morning-kosodate`（2枠目に `yumean-koshitsu`）
+  - 実験48 処置: `kinshicho-kodzure-lunch`・`kura-sushi-mawaru-eisei-kodomo`・`tokyo-ikebukuro-kodzure-lunch`／対照: `akabane-kodzure-lunch`・`nihonbashi-kodzure-lunch`・`oimachi-kodzure-lunch`
+  - 実験49 処置: `shin-yokohama-kodzure-lunch`・`harajuku-kodzure-lunch`・`bikkuri-donkey-baby-chair`・`kodzure-restaurant-erabikata-kanzen-guide`・`tokyo-shibuya-kodzure-lunch`／対照: `ajino-mingei-okuizome-shichigosan`・`yotsuya-sanchome-kodzure-lunch`・`saizeriya-omutsu`・`marugame-kodzure-koryaku`・`rinyuushoku-mochikomi-ok-tokyo-15`・`tokyo-ueno-kodzure-lunch`・`tokyo-omotesando-kodzure-lunch`
+- **判定での扱い**: 変わったのは関連記事欄のリンク先だけ。実験48は回遊を読む実験なので、判定で 12/22 以降のこの6本（処置3・対照3で同数）を交絡として併記し、外した値も並べて読む。実験49は処置5・対照7を交絡として併記する。元に戻す変更はしない（もう一度入れ替わって交絡が増えるため）。
+- **送信**: 12/23 に5本を Google（Indexing API・5件成功）と IndexNow（200）へ送った（`docs/indexing-submitted.log`・`docs/indexnow-submitted.log`）。
 
 ## ゲートA1の例外（表示ゼロのクエリへの新規URL）
 
