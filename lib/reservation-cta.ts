@@ -600,6 +600,7 @@ export function getSpotReservationOffer(
     if (facility && facilityLanding) {
       return {
         href: buildVcDeepLink(base, facilityLanding),
+        eyebrow: 'チケットの購入',
         heading: `${facility.name}のチケット`,
         // 販売期間・料金・割引は日々変わるので言い切らない。販売ページがあることだけを書く。
         note: 'アソビュー！に、この施設のチケットの販売ページがあります。料金・販売期間・使える日は販売ページで確認してください。',
