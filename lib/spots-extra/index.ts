@@ -25,11 +25,13 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_A } from './outreach-2026-12-a';
 import { SPOTS_EXTRA_OUTREACH_2026_12_C } from './outreach-2026-12-c';
 import { SPOTS_EXTRA_OUTREACH_2026_12_E } from './outreach-2026-12-e';
 import { SPOTS_EXTRA_OUTREACH_2026_12_B } from './outreach-2026-12-b';
+// 2026-12 掲載依頼に応じた施設のスポット（係N2・11施設）
+import { SPOTS_EXTRA_OUTREACH_2026_12_N2 } from './outreach-2026-12-n2';
 import { SPOTS_EXTRA_OUTREACH_2026_12_H1 } from './outreach-2026-12-h1';
 import { SPOTS_EXTRA_OUTREACH_2026_12_K } from './outreach-2026-12-k';
 import { SPOTS_EXTRA_OUTREACH_2026_12_M } from './outreach-2026-12-m';
-// 2026-12 掲載依頼に応じた施設のスポット（係N2・11施設）
-import { SPOTS_EXTRA_OUTREACH_2026_12_N2 } from './outreach-2026-12-n2';
+import { SPOTS_EXTRA_OUTREACH_2026_12_BUSENA } from './outreach-2026-12-busena';
+import { SPOTS_EXTRA_OUTREACH_2026_12_NIIGATA_REKISHI } from './outreach-2026-12-niigata-rekishi';
 // 管理画面「新規スポット」で作成したスポット（/api/admin/spot-create が GitHub commit で追記）。
 // エリア(都道府県slug) → Spot[] の形。デプロイで本番反映される。
 import ADMIN_CREATED from './admin-created.json';
@@ -49,10 +51,12 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_OUTREACH_2026_12_C,
   SPOTS_EXTRA_OUTREACH_2026_12_E,
   SPOTS_EXTRA_OUTREACH_2026_12_B,
+  SPOTS_EXTRA_OUTREACH_2026_12_N2,
   SPOTS_EXTRA_OUTREACH_2026_12_H1,
   SPOTS_EXTRA_OUTREACH_2026_12_K,
   SPOTS_EXTRA_OUTREACH_2026_12_M,
-  SPOTS_EXTRA_OUTREACH_2026_12_N2,
+  SPOTS_EXTRA_OUTREACH_2026_12_BUSENA,
+  SPOTS_EXTRA_OUTREACH_2026_12_NIIGATA_REKISHI,
   ADMIN_CREATED as Partial<Record<AreaSlug, Spot[]>>,
 ];
 

@@ -422,7 +422,8 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_N2: Partial<Record<AreaSlug, Spot[]>> 
         },
       ],
       faqComplete: true,
-      businessHours: '臨時休館あり・2026年12月1日〜2027年3月4日は休館（3月5日再開）・通常は9:30〜17:00（入館16:30まで）・毎週月曜（祝日、春休み・夏休み中は開館）・12月29日〜31日は休館',
+      businessHoursLabel: '開館時間',
+      businessHours: '2026年12月1日〜2027年3月4日は休館（3月5日再開）・9:30〜17:00（入館16:30まで）・毎週月曜（祝日、春休み・夏休み中は開館）・12月29日〜31日は休館・臨時休館あり',
       verification: {
         verifiedAt: '2026-12-17',
         method: 'official',
