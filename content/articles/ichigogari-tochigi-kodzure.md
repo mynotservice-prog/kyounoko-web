@@ -165,6 +165,7 @@ lede: >-
 
 - **3歳未満は無料**です。各品種とも土・日・祝日は100円増しです（ロイヤルクイーンを除く）（2026年12月7日・公式サイトで確認）
 - **予約制**です（WEB予約か電話）。空いていれば予約なしでも案内する場合があります
+- **年末年始は2026年12月30日の午後から2027年1月4日まで休業**です。年内の「とちあいか」いちご狩りの予約は12月4日〜29日が対象と案内されています（2026年12月23日時点の公式の記載）
 - 品種ごとに案内の時刻が決まっています（とちおとめは10時・11時・13時・14時など）
 - 公式に「立ったままいちご狩りの出来る高設栽培」とあります。**ベビーカーの記載はありません**
 - ハウスまでは農道を移動するので、雨の日は雨具が要ると書かれています
@@ -236,7 +237,7 @@ lede: >-
 - いちごの里 公式サイト（[トップ](https://www.itigo.co.jp/)／[いちご狩り](https://www.itigo.co.jp/fruit/ichigo/)／[よくある質問](https://www.itigo.co.jp/fruit/ichigo/faq/)／[初物いちご狩り](https://www.itigo.co.jp/event/ichigogari/)）｜確認日 2026年12月7日
 - JAはが野 公式サイト（[いちご狩り（井頭観光いちご園・益子観光いちご団地）](https://www.ja-hagano.or.jp/product/ichigogari)）｜確認日 2026年12月7日
 - 佐野観光農園アグリタウン 公式サイト（[トップ](https://itigogari.com/)／[いちご狩り](https://itigogari.com/strawberry/)／[よくある質問](https://itigogari.com/faq/)）｜確認日 2026年12月7日
-- いわふねフルーツパーク 公式サイト（[トップ](https://iwafune-ichigo.jp/)／[カレンダー](https://iwafune-ichigo.jp/calender/)／[よくある質問](https://iwafune-ichigo.jp/faq/)）｜確認日 2026年12月7日
+- いわふねフルーツパーク 公式サイト（[トップ](https://iwafune-ichigo.jp/)／[カレンダー](https://iwafune-ichigo.jp/calender/)／[よくある質問](https://iwafune-ichigo.jp/faq/)／[休業日のお知らせ](https://iwafune-ichigo.jp/%e4%bc%91%e6%a5%ad%e6%97%a5%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/)／[本格オープンのお知らせ](https://iwafune-ichigo.jp/%e3%81%84%e3%81%a1%e3%81%94%e7%8b%a9%e3%82%8a12%e6%9c%884%e6%97%a5%e3%82%88%e3%82%8a%e3%82%aa%e3%83%bc%e3%83%97%e3%83%b3%ef%bc%81/)）｜確認日 2026年12月7日（本文で2026年12月23日時点とした内容は、同日の公式の記載）
 - 出会いの森いちご園 公式サイト（[トップ](https://www.kanuma.or.jp/ichigo/)／[いちご狩り](https://www.kanuma.or.jp/ichigo/ichigo.html)／[本店](https://www.kanuma.or.jp/ichigo/honten.html)／[ベリーちゃんハウス店](https://www.kanuma.or.jp/ichigo/berry.html)／[予約](https://www.kanuma.or.jp/ichigo/yoyaku.html)／[アクセス](https://www.kanuma.or.jp/ichigo/access.html)）｜確認日 2026年12月7日
 
 **確認日：2026年12月7日｜出典：日光ストロベリーパーク・いちごの里・JAはが野・佐野観光農園アグリタウン・いわふねフルーツパーク・出会いの森いちご園の各公式サイト**
