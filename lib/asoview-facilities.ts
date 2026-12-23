@@ -121,3 +121,27 @@ export function getAsoviewFacilityLanding(slug: string): string | null {
   const id = ASOVIEW_FACILITY_BASE_IDS[slug];
   return id ? `${ASOVIEW_ORIGIN}/base/${id}/` : null;
 }
+
+/**
+ * 1施設だけを扱う記事の slug → その施設ページの slug（上の表のキー）。
+ * 記事末尾の枠に、施設の販売ページへの導線を出すのに使う（lib/reservation-cta.ts の
+ * getArticleFacilityTicketOffer）。
+ *
+ * 載せる条件: 記事がその施設1つを主題にしていて、索引対象で、実験の対象（処置・対照）でないこと。
+ * 実験の対象の記事は、判定の後に足す。
+ */
+export const ASOVIEW_ARTICLE_FACILITIES: Readonly<Record<string, { spot: string; name: string }>> = {
+  'tama-zoo-kosodate': { spot: '-phb0', name: '多摩動物公園' },
+  'inokashira-shizen-bunkaen-kosodate': { spot: '-jlzu', name: '井の頭自然文化園' },
+  'tobu-zoo-kodzure': { spot: '-fkqw', name: '東武動物公園' },
+  'nasu-doubutsu-oukoku-kosodate': { spot: '-lrt8', name: '那須どうぶつ王国' },
+  'kobe-animal-kingdom-kosodate': { spot: '-9dd3', name: '神戸どうぶつ王国' },
+  'enoshima-aquarium-kosodate': { spot: '-83v5', name: '新江ノ島水族館' },
+  'nagoya-aquarium-kosodate': { spot: '-0eq0', name: '名古屋港水族館' },
+  'sunshine-aquarium-kosodate': { spot: '-cyxc', name: 'サンシャイン水族館' },
+  'sumida-aquarium-kosodate': { spot: '-w6hr', name: 'すみだ水族館' },
+  'kyoto-aquarium-kosodate': { spot: '-pwa7', name: '京都水族館' },
+  'kasai-aquarium-kosodate': { spot: '-ysyk', name: '葛西臨海水族園' },
+  'notojima-aquarium-kosodate': { spot: '-ow9l', name: 'のとじま水族館' },
+  'puroland-kosodate-guide': { spot: '-96gw', name: 'サンリオピューロランド' },
+};
