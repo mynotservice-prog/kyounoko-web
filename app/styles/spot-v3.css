@@ -79,7 +79,8 @@
   background: var(--kk-paper-deep);
 }
 .spot-v3 .sv3-hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.spot-v3 .sv3-hero-credit {
+.spot-v3 .sv3-hero-credit,
+.spot-v3 .sv3-figure-credit {
   position: absolute; right: 7px; bottom: 7px; z-index: 2;
   padding: 2px 7px; border-radius: 3px;
   background: rgba(37, 32, 27, .55); color: #fff;
@@ -165,10 +166,13 @@
 
 /* ---------- 追加画像（枠なし・軽い角丸だけ） ---------- */
 .spot-v3 .sv3-figure {
-  margin-top: 26px; border-radius: var(--kk-r-img); overflow: hidden;
+  position: relative; margin-top: 26px; border-radius: var(--kk-r-img); overflow: hidden;
   aspect-ratio: 16 / 9; background: var(--kk-paper-deep);
 }
 .spot-v3 .sv3-figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 施設が「トリミング不可」と指定した画像（Spot.imageNoCrop）は縦横比のまま全体を見せる */
+.spot-v3 .sv3-figure--nocrop { aspect-ratio: auto; background: transparent; }
+.spot-v3 .sv3-figure--nocrop img { height: auto; object-fit: contain; }
 
 /* ---------- 公式サイト（操作UI＝角丸を許す範囲） ---------- */
 .spot-v3 .sv3-official { justify-content: flex-start; gap: 9px; font-weight: 700; }
