@@ -517,7 +517,7 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "到津の森公園": { nearestStation: "小倉駅", accessNote: "JR小倉駅から西鉄バス約20分、「到津の森公園前」下車すぐ" },
   "道の駅 四季の郷公園 FOOD HUNTER PARK": { nearestStation: "伊太祈曽駅", walkMinutes: 20, accessNote: "和歌山電鐵伊太祈曽駅から徒歩約20分。" },
   "道の駅 大栄 すいかの里": { nearestStation: "由良駅", walkMinutes: 19, accessNote: "JR由良駅（コナン駅）から徒歩約19分。" },
-  "道の駅うれしの まるく": { nearestStation: "嬉野温泉駅", walkMinutes: 3, accessNote: "西九州新幹線 嬉野温泉駅に隣接、徒歩約3分" },
+  "道の駅うれしの まるく": { nearestStation: "嬉野温泉駅", walkMinutes: 1, accessNote: "西九州新幹線 嬉野温泉駅に隣接、徒歩約1分" },
   "徳島県立あすたむらんど": { nearestStation: "板野駅", accessNote: "JR板野駅から車約6分。JR徳島駅から「あすたむらんど行き」バス約36分" },
   "奈良県営馬見丘陵公園": { nearestStation: "五位堂駅", accessNote: "近鉄五位堂駅から奈良交通バス「馬見丘陵公園」下車すぐ。池部駅からは約2.6kmで徒歩圏外。" },
   "奈良県立民俗博物館・大和民俗公園": { nearestStation: "郡山駅", accessNote: "近鉄橿原線郡山駅から奈良交通バスで矢田東山下車徒歩約7～10分（バス利用）" },
