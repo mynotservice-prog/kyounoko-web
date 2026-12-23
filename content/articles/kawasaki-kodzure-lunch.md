@@ -83,6 +83,8 @@ lede: >-
 
 キッズチェアだけが載る店は、やさい家めい（4F・個室1室）、クア・アイナ（4F・75席）、焼肉 平城苑（4F・84席）、伊右衛門カフェ（2F・58席）などです。キッズメニューだけが載る店は、Eggs 'n Things（4F・110席）、牛たん炭焼 利久（4F・95席）、カリフォルニア ピザ キッチン（4F）などです。
 
+チェーンごとの子連れ情報は、[平城苑のお子さまメニューと個室](/article/heijoen-kodzure-koryaku)、[牛たん利久の座敷・個室のある店](/article/gyutan-rikyu-kodzure-koryaku)にまとめています。
+
 店の営業時間は、グルメガイドとショップガイドで表記が違う店があります。行く前に施設の「営業時間」ページで確かめてください。1Fのフードコート「ダイニング・セレクション」は10:00〜21:00（L.O.20:30）です。
 
 > 出典：[ラゾーナ川崎プラザ ベビー休憩室・mamaro](https://mitsui-shopping-park.com/lazona-kawasaki/service/babyroom.html)／[オムツの交換](https://mitsui-shopping-park.com/lazona-kawasaki/service/diaper.html)／[ベビーカーの貸し出し](https://mitsui-shopping-park.com/lazona-kawasaki/service/babycar.html)／[営業時間](https://mitsui-shopping-park.com/lazona-kawasaki/hour/)／[電車をご利用の方へ](https://mitsui-shopping-park.com/lazona-kawasaki/access/train.html)／[グルメガイド](https://mitsui-shopping-park.com/gourmet/lazona-kawasaki/)／[鼎泰豐](https://mitsui-shopping-park.com/gourmet/lazona-kawasaki/g0014000000042020/)／[寿司活](https://mitsui-shopping-park.com/gourmet/lazona-kawasaki/g0014000000042301/)／[大かまど飯 寅福](https://mitsui-shopping-park.com/gourmet/lazona-kawasaki/g0014000000040813/)／[韓美膳](https://mitsui-shopping-park.com/gourmet/lazona-kawasaki/g0014000000042201/)／[洋麺屋 五右衛門](https://mitsui-shopping-park.com/gourmet/lazona-kawasaki/g0014000000041700/)／[マクドナルド](https://mitsui-shopping-park.com/gourmet/lazona-kawasaki/g0014000000041901/)／[資生堂パーラー](https://mitsui-shopping-park.com/gourmet/lazona-kawasaki/g0014000000027403/)／[RHC CAFE](https://mitsui-shopping-park.com/gourmet/lazona-kawasaki/g0014000000024111/)／[LOVOT CAFE](https://mitsui-shopping-park.com/gourmet/lazona-kawasaki/g0014000000027101/)／[フードコート](https://mitsui-shopping-park.com/lazona-kawasaki/shopguide/2562111.html)

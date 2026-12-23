@@ -11,7 +11,8 @@
  * restaurant カテゴリは P1-1c（チェーン外食のDB整理）で別扱いのため、
  * ブラウズ導線・カテゴリ全件ページからは意図的に除外する。
  */
-import { getAllSpotsWithSlug, type Spot, type SpotCategory } from './spots';
+import { getAllSpotsWithSlug, isSpotIndexable, type Spot, type SpotCategory } from './spots';
+import { getTempClosure } from './spot-temp-closed';
 
 export type BrowseCategory = {
   id: SpotCategory;
@@ -63,4 +64,16 @@ export function spotsByCategory(
   return getAllSpotsWithSlug(ovMap)
     .filter((x) => x.spot.category === cat && isListableSpot(x.spot))
     .sort((a, b) => (a.spot.popular === b.spot.popular ? 0 : a.spot.popular ? -1 : 1));
+}
+
+/**
+ * 検索に載せている飲食店（restaurant）の施設ページ。カテゴリの一覧・件数・絞り込みには入れず、
+ * /spots の末尾に文字のリンクだけを出す（どこからもリンクされていない施設ページを残さないため）。
+ */
+export function restaurantSpotsForIndex(
+  ovMap?: Parameters<typeof getAllSpotsWithSlug>[0],
+): SpotWithSlug[] {
+  return spotsByCategory('restaurant', ovMap).filter(
+    (x) => isSpotIndexable(x.spot) && !getTempClosure(x.spot.name),
+  );
 }
