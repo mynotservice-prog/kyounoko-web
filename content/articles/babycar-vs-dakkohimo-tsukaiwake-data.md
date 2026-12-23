@@ -214,4 +214,4 @@ A. ベビーカーは**駅員さんに声をかけて運んでもらう**が安�
 
 - [ベビーカーランキング2026｜実用性・走行性で選ぶ](/article/babycar-ranking-2026)
 - [抱っこ紐ランキング2026｜新生児から3歳まで](/article/dakkohimo-ranking-2026)
-- [ベビーカーで「やらかした」失敗エピソード50連発](/article/babycar-yarakashi-50-keikenshudan)
+- [ベビーカーの「やらかし」あるある50](/article/babycar-yarakashi-50-keikenshudan)
