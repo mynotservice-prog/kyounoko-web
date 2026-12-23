@@ -1062,6 +1062,7 @@ export default async function TodayPage({ searchParams }: Props) {
                   <div className="today-items-grid">
                     {relatedItems.map((item) => (
                       <AffiliateLink
+                        amazonAlt={false}
                         key={item.id}
                         href={item.href}
                         title={item.name}

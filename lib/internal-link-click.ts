@@ -41,6 +41,7 @@ const PLACEMENT_RULES: ReadonlyArray<readonly [selector: string, placement: stri
   ['.av3-planlink', 'plan-cta'], // 「今日の流れ」への帯
   ['.av3-fallback', 'fallback'],
   ['.av3-nextq', 'body-nextq'], // 本文の「次に迷うこと」の節
+  ['.next-read', 'next-read'], // 本文の途中の「次に読む」（実験48）
   ['a.auto-internal-link', 'body-auto'], // 本文中のリンク（自動で付いたもの）
   ['.prose', 'body'], // 本文中のリンク（手で書いたもの）
   // --- 駅ページ ---
