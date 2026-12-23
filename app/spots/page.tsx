@@ -227,18 +227,28 @@ function BrowseMode({ ov }: { ov?: SpotOverridesMap }) {
       {restaurants.length > 0 && (
         <section id="cat-restaurant" className="kk-sec sv3-catsec">
           <KkSectionTitle as="div" title="お店・館内レストラン" />
-          <ul className="sv3-textlist">
-            {restaurants.map((x) => (
-              <li key={x.slug}>
-                <Link href={`/spot/${x.slug}`} prefetch={false}>
-                  {x.spot.name}
-                </Link>
-                {(x.spot.ward || x.spot.city) && <span>{x.spot.ward || x.spot.city}</span>}
-              </li>
-            ))}
-          </ul>
+          <RestaurantLinks list={restaurants.slice(0, PREVIEW)} />
+          <SpotListReveal remaining={restaurants.length - PREVIEW}>
+            <RestaurantLinks list={restaurants.slice(PREVIEW)} />
+          </SpotListReveal>
         </section>
       )}
     </>
+  );
+}
+
+/** 飲食店の施設ページへの文字のリンク。 */
+function RestaurantLinks({ list }: { list: ReturnType<typeof restaurantSpotsForIndex> }) {
+  return (
+    <ul className="sv3-textlist">
+      {list.map((x) => (
+        <li key={x.slug}>
+          <Link href={`/spot/${x.slug}`} prefetch={false}>
+            {x.spot.name}
+          </Link>
+          {(x.spot.ward || x.spot.city) && <span>{x.spot.ward || x.spot.city}</span>}
+        </li>
+      ))}
+    </ul>
   );
 }
