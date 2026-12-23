@@ -13,7 +13,7 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_SENDAIKO: Partial<Record<AreaSlug, Spo
       slug: '-i9i4', // 固定（名前を直しても URL を変えない）
       category: 'seasonal',
       categoryLabel: 'アウトレットモール',
-      place: 'mixed',
+      place: 'outdoor',
       ages: ['0-1', '2-3', '4-6'],
       city: '仙台市',
       nearestStation: '中野栄',
@@ -21,6 +21,7 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_SENDAIKO: Partial<Record<AreaSlug, Spo
       walkApprox: true,
       note: '仙台市宮城野区中野にあるアウトレットモール。JR仙石線「中野栄」駅から徒歩約8分。授乳室は4室で給湯器があり（施設の回答・2026年12月22日）、2階のフードコート横には子ども用トイレがある（公式）。観覧車「ポートフラワー」とメリーゴーラウンドもある。ベビーカー貸出は0円（100円コインリターン式。施設の回答・2026年12月22日）。',
       budget: 'low',
+      excludeRecommendedItems: ['水遊び用サンダル（滑らない）'],
       budgetLabel: '買い物・飲食は店ごと（観覧車600円・メリーゴーラウンド400円）',
       officialUrl: 'https://mitsui-shopping-park.com/mop/sendai/',
       facilities: {
