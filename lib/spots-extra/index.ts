@@ -12,6 +12,8 @@ import type { AreaSlug } from '../area';
 import type { Spot } from '../spots';
 import { SPOTS_EXTRA_1 } from './batch-1';
 import { SPOTS_EXTRA_2 } from './batch-2';
+// 2026-12 掲載依頼に応じた施設（阿南市科学センター）
+import { SPOTS_EXTRA_OUTREACH_2026_12_ANAN } from './outreach-2026-12-anan';
 import { SPOTS_EXTRA_3 } from './batch-3';
 import { SPOTS_EXTRA_4 } from './batch-4';
 import { SPOTS_EXTRA_5 } from './batch-5';
@@ -37,6 +39,7 @@ import ADMIN_CREATED from './admin-created.json';
 const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_1,
   SPOTS_EXTRA_2,
+  SPOTS_EXTRA_OUTREACH_2026_12_ANAN,
   SPOTS_EXTRA_3,
   SPOTS_EXTRA_4,
   SPOTS_EXTRA_5,
