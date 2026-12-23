@@ -44,7 +44,8 @@ youtubeSearch: バーガーキング 子連れ キッズセット 直火焼き �
 - [バーガーキング ブランドストーリー（公式）](https://www.burgerking.co.jp/story/about)
 - [バーガーキング メニュー（公式）](https://www.burgerking.co.jp/menu)
 - [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)
-- [消費者庁「食品による子供の窒息事故」](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/210127_1.pdf)
+- [消費者庁「みんなの消費安全ナビ Vol.549 ミニトマトや大粒のブドウは4等分しましょう!」](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210408/)
+- [消費者庁「みんなの消費安全ナビ Vol.617 硬い豆やナッツ類は5歳以下の子どもには食べさせないで!」](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20230124/)
 
 **最終更新日**：2026年5月22日。本ページは家族の利用体験と公開情報の要約を中心にまとめており、医療や栄養の最終判断は**かかりつけ医・管理栄養士・保健師**にご相談ください。
 
@@ -192,7 +193,7 @@ youtubeSearch: バーガーキング 子連れ キッズセット 直火焼き �
 
 **2. アレルゲンの初摂取はお店で行わない。** 卵・乳・小麦などの初摂取は、急変時に医療機関へアクセスしやすい**自宅・平日午前中**に行うのが原則です。バーガーキングはアレルゲン・栄養成分情報を開示していますが、コンタミの可能性はゼロではないため、重いアレルギーがある場合は**担当医に相談のうえ最終判断**してください。
 
-**3. 誤嚥・窒息リスクのある食材。** 消費者庁「[食品による子供の窒息事故](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/210127_1.pdf)」では、ミニトマト・ぶどう・ナッツ類などが0-3歳の窒息事故食材として挙げられています。ポテトやナゲット、丸い形状の食材は**月齢に合わせて小さくカット**してから与え、必ず目を離さないでください。
+**3. 誤嚥・窒息リスクのある食材。** 消費者庁は、乳幼児には[ミニトマトやブドウを4等分する](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210408/)こと、[硬い豆やナッツ類は5歳以下の子どもに食べさせない](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20230124/)ことを呼びかけています。ポテトやナゲット、丸い形状の食材は**月齢に合わせて小さくカット**してから与え、必ず目を離さないでください。
 
 **4. 暑い季節の来店。** 夏場は来店前後の車内・屋外で熱中症に注意。水分補給と無理のないスケジュールを心がけましょう（[0-6歳の熱中症予防](/article/nettyusho-yobou-0-6sai)）。
 
