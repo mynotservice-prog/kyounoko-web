@@ -33,7 +33,7 @@ lede: >-
 
 ## このページの見方
 
-- すべて**2026年12月7日**に、各園の公式サイトで確認しました
+- **2026年12月7日**に各園の公式サイトで確認し、「2026年12月23日時点」と書いた内容は同日の公式の記載に直しました
 - 実際に訪問して書いた記事ではありません
 - 「記載なし」は、出典に挙げた公式ページに書かれていなかったという意味です。「ない」という意味ではありません。園に確かめてください
 - いちご狩りは生育で営業日が変わり、いちごがなくなると早く終わります。出かける前に各園の公式サイトとSNSのお知らせを見てください
@@ -228,7 +228,7 @@ lede: >-
 - グランベリー大地 公式サイト（[トップ・お知らせ](https://granberry-joso.jp/)／[いちご狩りサイト](https://granberry-ichigo.jp/)）｜確認日 2026年12月7日
 - 深作農園 公式サイト（[トップ](https://www.fukasaku-ichigo.com/)／[利用方法・料金](https://www.fukasaku-ichigo.com/system/)／[いちご狩り](https://www.fukasaku-ichigo.com/ichigogari/)／[注意事項](https://www.fukasaku-ichigo.com/rule/)／[付帯設備](https://www.fukasaku-ichigo.com/facility/)／[よくあるご質問](https://www.fukasaku-ichigo.com/faq/)／[予約開始のお知らせ](https://www.fukasaku-ichigo.com/news/261123/)）｜確認日 2026年12月7日
 - 森ファーム 公式サイト（[いちご狩り](https://www.morifarm.co.jp/itigo/)）｜確認日 2026年12月7日
-- やすださん家のスィーツ園 公式サイト（[トップ](https://yasudafarm.com/)／[いちご狩り](https://yasudafarm.com/fruits/)／[いちご狩り予約](https://yasudafarm.com/reserve/)／[2026年12月6日のお知らせ](https://yasudafarm.com/archive/477/)）｜確認日 2026年12月7日
-- いちごパレットひたちなか 公式サイト（[トップ](https://www.ichigo-palette.com/)／[いちご狩り詳細](https://www.ichigo-palette.com/ichigogari.html)）｜確認日 2026年12月7日
+- やすださん家のスィーツ園 公式サイト（[トップ](https://yasudafarm.com/)／[いちご狩り](https://yasudafarm.com/fruits/)／[いちご狩り予約](https://yasudafarm.com/reserve/)／[2026年12月6日のお知らせ](https://yasudafarm.com/archive/477/)）｜確認日 2026年12月7日（本文で2026年12月23日時点とした内容は、同日の公式の記載）
+- いちごパレットひたちなか 公式サイト（[トップ](https://www.ichigo-palette.com/)／[いちご狩り詳細](https://www.ichigo-palette.com/ichigogari.html)）｜確認日 2026年12月7日（本文で2026年12月23日時点とした内容は、同日の公式の記載）
 
 **確認日：2026年12月7日｜出典：グランベリー大地・深作農園・森ファーム・やすださん家のスィーツ園・いちごパレットひたちなかの各公式サイト**
