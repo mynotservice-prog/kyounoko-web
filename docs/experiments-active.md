@@ -1617,7 +1617,7 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
   - 実験50: 処置・対照とも無し
   - 実験22 ガードレール（凍結）: `youjishoku-kanryouki-1week-rota`（献立の表の1か所だけ。「半分カット」→「4等分にカット」）
 - **実験48の「次に読む」のリンク先を直した関係**（元の記事→直した記事）: `sango-nukege-taisaku`→`sango-mental-care`、`natsu-kodomo-shokuyoku-nai-recipe-10`→`kakigori-kodomo-tezukuri-recipe`、`tanabata-kazari-tedukuri-0-6sai-7shurui`→`tanabata-kazari-tedukuri-kodomo`。ほかに `cafe-chain-kodzure-ranking-2026-6sha`・`halloween-isho-tedukuri-kazari-kodomo`・`hoikuen-kaeri-15min`・`kodzure-famires-15sen` も処置の記事のリンク先。
-- **直していないもの**: 凍結中の `bamiyan-kodzure-koryaku` `okashi-tezukuri-oyatsu-kodomo` `rinyuushoku-frozen-gekkabetsu` `shumatsu-gohan-tsukurioki-nashi` の同じ型の記述は、凍結が外れた後に直す。
+- **直していないもの**: `bamiyan-kodzure-koryaku` の同じ型の記述は、凍結が外れた後に直す。`okashi-tezukuri-oyatsu-kodomo` `rinyuushoku-frozen-gekkabetsu` `shumatsu-gohan-tsukurioki-nashi` は次の節の変更案で直す。
 - **なぜ判定の後にしなかったか**: 子どもの救急と窒息に関わる誤りで、待つほど読んだ人に害が及ぶ恐れがあるため。
 - **判定での扱い**: どれも本文の数文字〜数行で、広告枠・「次に読む」・リンクの数は変わらない。実験48・49 は上の記事を外した値も並べて読む。実験22 のガードレールの確認では、公開日を注記する。
 
@@ -1625,11 +1625,11 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - **何を**（記事11本）: 上の変更で残した記述。①「ナッツも小さく切ればよい」「3歳以上まで避ける」と読める文を、消費者庁の注意に合わせて「硬い豆・ナッツは砕いても5歳以下には食べさせない」に直した。②ぶどう・ミニトマトは「4等分」と分けて書いた。③開けなくなった消費者庁の PDF への案内を、開ける2ページに替えた。題・説明文・見出し・サイト内のリンク・updatedAt は変えていない。
 - **どの実験の・どの群に**:
   - 凍結中（判定済みで凍結の登録だけ残る）: `bikkuri-donkey-kodzure-koryaku`（実験2 処置）、`cocoichi-kids-menu`（実験13 処置）、`okashi-tezukuri-oyatsu-kodomo`（実験26 対23 処置）、`rinyuushoku-frozen-gekkabetsu`（実験26 対24 処置）
-  - 実験49・48 の一覧にある記事: `aki-iro-asobi-kodomo` `kodomo-aisu-itsukara`（実験49）、`jonathan-kodzure-koryaku`（実験48）
+  - 実験49 処置: `aki-iro-asobi-kodomo`／実験49 対照: `kodomo-aisu-itsukara`／実験48 対照: `jonathan-kodzure-koryaku`
   - 実験51 の対象でもある: `bikkuri-donkey-kodzure-koryaku`
   - それ以外: `burger-king-kodzure-koryaku` `kodomo-shokuzai-itsukara-hayami` `shumatsu-gohan-tsukurioki-nashi` `tetsubun-onigiri-2026`
 - **なぜ判定の後にしなかったか**: 子どもの窒息に関わる誤りのため。
-- **判定での扱い**: どれも本文の1〜3か所で、広告枠・「次に読む」・サイト内のリンクは変わらない。実験48・49・51 は上の記事を外した値も並べて読む。凍結の登録は外さない。
+- **判定での扱い**: どれも本文の1〜4か所で、広告枠・「次に読む」・サイト内のリンクは変わらない。実験48・49・51 は上の記事を外した値も並べて読む。凍結の登録は外さない。
 
 ### R1b の判定後に保留分を直す（作業 2026-12-04・反映日は社長承認後に記入）— 実験26（R1b・判定済み）対17の対照・対20の処置
 - **何を**: `ikea-smaland`（対17の対照）の凍結中に保留した6件を、IKEA 公式（スモーランドの案内ページ・福岡新宮／長久手／立川／船橋／新三郷のストアページ・2026年12月4日）で照合して直した。題・説明文・lede の「福岡新宮のみ予約制」を長久手の事前時間受付も含む書き方に、店舗表に新三郷・立川・長久手を追加、関連記事のアンカーの「離乳食無料」を現行の題に合わせて変更（リンク先と本数は不変）、出典 URL を現行の案内ページに更新、公式に記載のない設備の断定（設備表・呼び出し機・ベビーカー置き場・服の色の申告など）を外した。updatedAt を 2026-12-04 に。`fujiq-thomas-land-kosodate`（対20の処置）は「我が家のリアル」直下の保留の注記1文を削除（社長決定：体験の2段落は削除のまま）。
