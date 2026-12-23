@@ -396,6 +396,7 @@ export function getArticleFacilityTicketOffer(slug: string): ReservationOffer | 
   if (!landing || !isValidUrl(base)) return null;
   return {
     href: buildVcDeepLink(base, landing),
+    eyebrow: 'チケットの購入',
     heading: `${facility.name}のチケット`,
     note: 'アソビュー！に、この施設のチケットの販売ページがあります。料金・販売期間・使える日は販売ページで確認してください。',
     cta: 'アソビュー！でこの施設のチケットを見る →',
