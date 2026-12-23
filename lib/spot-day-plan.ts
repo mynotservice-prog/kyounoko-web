@@ -121,6 +121,8 @@ export function buildSpotDayPlan(entry: {
   if (!isSpotAvailableNow(axis.name)) return null;
   const override = axis.dayPlanOverride ?? DAY_PLAN_OVERRIDE_BY_SLUG[entry.slug];
   if (override) {
+    // steps が空の上書き＝このスポットでは1日の流れを出さない
+    if (override.steps.length === 0) return null;
     return {
       steps: override.steps.map((s) => ({ ...s, kind: 'spot' as const })),
       usedSlugs: [],

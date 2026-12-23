@@ -727,7 +727,7 @@ export default async function SpotPage({ params }: Props) {
           <div className="kk-sec sv3-sec">
             <div className="sv3-lab">運営者のひとこと</div>
             <div className="sv3-voice sv3-measure">
-              {toParagraphs(spot.hiddenTip).map((p, i) => (
+              {toParagraphs(spot.hiddenTip, spot.hiddenTipPer).map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
@@ -748,6 +748,9 @@ export default async function SpotPage({ params }: Props) {
             <KkSectionTitle as="h2" title="料金詳細" />
             <div className="sv3-measure">
               <KkInfoTable rows={pricingRows} className="sv3-pricing" />
+              {spot.pricingNote && (
+                <p style={{ fontSize: 13.5, margin: '8px 2px 0', color: 'var(--kk-ink-mute)' }}>{spot.pricingNote}</p>
+              )}
             </div>
           </div>
         )}
