@@ -1557,7 +1557,7 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 ## 汚染の記録
 
 ### 救急の案内・食品の切り方・アレルギー表示の品目数を公的資料に合わせて直した（変更案 2026-12-23・公開日は未定）— 実験22・48・49
-- **何を**（記事43本）: ①けいれん・呼吸困難・意識の異常・血便・止まらない嘔吐などを #7119 や日中の受診へ案内していた文を、総務省消防庁の子ども向け案内に合わせて119番に直した。②ぶどう・ミニトマトの「半分」「丸のまま」の書き方を、消費者庁の注意喚起に合わせて「乳幼児には4等分」にした。③硬い豆・ナッツ・福豆・落花生は、日本小児科学会などの注意に合わせて「5歳以下には食べさせない」と分けて書いた。④特定原材料の「7品目」「8品目」を、消費者庁の令和8年4月時点の9品目（くるみ・カシューナッツを追加）に直した。⑤相談窓口の名称と番号の書き方をそろえた。題・説明文・H2の数・サイト内のリンク・updatedAt は変えていない。見出しは、救急受診の9本、アレルギーの1本、誤嚥の1本、節分の代替案の1本の文言だけを変えた。箇条書きは年齢で分けるために行を増やし、節分の代替案から2項目を外した。
+- **何を**（記事44本）: ①けいれん・呼吸困難・意識の異常・血便・止まらない嘔吐などを #7119 や日中の受診へ案内していた文を、総務省消防庁の子ども向け案内に合わせて119番に直した。②ぶどう・ミニトマトの「半分」「丸のまま」の書き方を、消費者庁の注意喚起に合わせて「乳幼児には4等分」にした。③硬い豆・ナッツ・福豆・落花生は、日本小児科学会などの注意に合わせて「5歳以下には食べさせない」と分けて書いた。④特定原材料の「7品目」「8品目」を、消費者庁の令和8年4月時点の9品目（くるみ・カシューナッツを追加）に直した。⑤相談窓口の名称と番号の書き方をそろえた。題・説明文・H2の数・サイト内のリンク・updatedAt は変えていない。見出しは、救急受診の9本、アレルギーの1本、誤嚥の1本、節分の代替案の1本の文言だけを変えた。箇条書きは年齢で分けるために行を増やし、節分の代替案から2項目を外した。
 - **どの実験の・どの群に**（`lib/inarticle-ad-pilot.ts`・`lib/next-read-pilot.ts`・実験50 の一覧と機械で突き合わせた）:
   - 実験49 処置（9本）: `aki-iro-asobi-kodomo` `cafe-chain-kodzure-ranking-2026-6sha` `kakigori-kodomo-tezukuri-recipe` `kodomo-marshmallow-chocolate-bar-5min` `kodomo-mizuboso-taisho` `kodomo-renji-mushipan-3pattern-oyatsu` `kodomo-rs-virus-symptoms` `kodomo-tashukubyou-taisho` `kodzure-restaurant-erabikata-kanzen-guide`
   - 実験49 対照（10本）: `asagohan-hoikuen-15pun` `eiyou-bento-hoikuen-1week` `ikuji-noiroze-sign` `kodomo-adeno-symptoms` `kodomo-icho-en-taisho` `kodomo-pick-omoshiro-obento-kazarigiri-fuyou` `kodomo-toppatsuhasshin-taisho` `kodomo-yobou` `tanabata-kazari-tedukuri-kodomo` `tsuyu-obento-itamanai-kufuu-7`
