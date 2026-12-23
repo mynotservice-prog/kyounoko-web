@@ -38,8 +38,9 @@ const textLength = (html: string): number => html.replace(/<[^>]+>/g, '').replac
 
 /**
  * 本文 HTML を記事中の広告枠の位置で2つに分ける。条件を満たす H2 が無ければ null（枠を出さない）。
+ * nextReadIndex は「次に読む」を実際に出す位置（本文 HTML の添字）。そこからも本文の文字で 250 字は離す。
  */
-export function splitBodyForInArticleAd(bodyHtml: string): [string, string] | null {
+export function splitBodyForInArticleAd(bodyHtml: string, nextReadIndex?: number): [string, string] | null {
   if (!bodyHtml) return null;
   const total = textLength(bodyHtml);
   if (total === 0) return null;
@@ -53,6 +54,9 @@ export function splitBodyForInArticleAd(bodyHtml: string): [string, string] | nu
   const aRe = /<a\b[^>]*rel="[^"]*sponsored[^"]*"[^>]*>/gi;
   let a: RegExpExecArray | null;
   while ((a = aRe.exec(bodyHtml)) !== null) sponsored.push(textLength(bodyHtml.slice(0, a.index)));
+
+  // 「次に読む」のリンクの列と広告を隣り合わせにしない（アフィリのリンクと同じ間隔）。
+  if (nextReadIndex !== undefined) sponsored.push(textLength(bodyHtml.slice(0, nextReadIndex)));
 
   const h2Re = /<h2\b[^>]*>([\s\S]*?)<\/h2>/gi;
   let m: RegExpExecArray | null;

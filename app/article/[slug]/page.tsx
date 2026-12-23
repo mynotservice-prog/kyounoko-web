@@ -865,12 +865,6 @@ function FileArticleView({ article }: { article: FileArticle }) {
   // 本判定（2026-09-15・PV比0.411%＜1.2%で収益不合格）の事前凍結どおり撤去した（2026-10-10）。
   const renderBodyHtml = checklistSplit ? checklistSplit.rest : article.body;
 
-  // 実験49 記事中の手動の広告枠: 処置の記事（lib/inarticle-ad-pilot.ts）だけ、本文の文字量で 40〜65% の H2 の直前に1枠。
-  // 本文をおうち遊びのカード・有償PR枠で分ける記事では使わない（下の描画で、その2つが無いときだけ出す）。
-  const inArticleAdSplit = isInArticleAdTarget(article.slug)
-    ? splitBodyForInArticleAd(renderBodyHtml)
-    : null;
-
   // おうち遊び記事: frontmatter homePlays の遊びを、本文の「遊び方カード」H2セクション末尾に
   // DB駆動カード(lib/home-play.ts)として差し込む。該当H2が無ければ本文末尾に出す。
   const homePlays = article.homePlays?.length ? getHomePlays(article.homePlays) : [];
@@ -884,10 +878,24 @@ function FileArticleView({ article }: { article: FileArticle }) {
     ? splitBodyAtSection(renderBodyHtml, articlePr.afterHeading) ?? [renderBodyHtml, '']
     : null;
 
-  // 実験48「次に読む」: 処置の記事（lib/next-read-pilot.ts）だけ、本文の 1/3 を過ぎた最初の H2 の直前に1枠。
+  // 「次に読む」（実験48 の型）: 対象の記事（lib/next-read.ts）の、本文の 1/3 を過ぎた最初の H2 の直前に1枠。
   // おうち遊びのカード・有償PR枠で本文を分けている記事には出さない（差し込みを重ねない）。
-  const nextReadItems = homePlaySplit || prSplit ? null : getNextRead(article.slug, getAllFileArticles());
+  const nextReadItems = homePlaySplit || prSplit ? null : getNextRead(article.slug, getAllFileArticles(), renderBodyHtml);
   const nextReadSplit = nextReadItems ? splitBodyForNextRead(renderBodyHtml) : null;
+
+  // 記事中の手動の広告枠（実験49 の型）: 対象の記事（lib/inarticle-ad.ts）の、本文の文字量で 40〜65% の H2 の直前に1枠。
+  // 本文をおうち遊びのカード・有償PR枠で分ける記事では使わない（下の描画で、その2つが無いときだけ出す）。
+  const inArticleAdSplit = isInArticleAdTarget(article.slug)
+    ? splitBodyForInArticleAd(renderBodyHtml, nextReadSplit?.[0].length)
+    : null;
+
+  // 「次に読む」と記事中の広告枠の両方が出る記事は、本文を位置の順に3つに分ける（2つは別の H2 の直前）。
+  const twoInserts = nextReadSplit && nextReadItems && inArticleAdSplit
+    ? [
+        { at: nextReadSplit[0].length, node: <NextRead key="next-read" items={nextReadItems} /> },
+        { at: inArticleAdSplit[0].length, node: <InArticleAd key="in-article-ad" /> },
+      ].sort((a, b) => a.at - b.at)
+    : null;
 
   // 末尾CTA用の関連商品（3点）。
   const endRelatedItems = getRelatedItemsForArticle(
@@ -1420,6 +1428,14 @@ function FileArticleView({ article }: { article: FileArticle }) {
               {prSplit[1] && (
                 <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(prSplit[1]) }} />
               )}
+            </>
+          ) : twoInserts ? (
+            <>
+              <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(renderBodyHtml.slice(0, twoInserts[0].at)) }} />
+              {twoInserts[0].node}
+              <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(renderBodyHtml.slice(twoInserts[0].at, twoInserts[1].at)) }} />
+              {twoInserts[1].node}
+              <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(renderBodyHtml.slice(twoInserts[1].at)) }} />
             </>
           ) : nextReadSplit && nextReadItems ? (
             <>
