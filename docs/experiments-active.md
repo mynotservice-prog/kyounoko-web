@@ -2381,3 +2381,8 @@ A1は「表示ゼロのクエリへの新規URLは恒久的に禁止」だが、
 （GSCに行が出るのは2026-05以降で、サイトは秋冬春の需要期を一度も通過していない。
 かつそのトピックのページを持っていない語は需要があっても構造的に0impになる）。
 A1の運用はこの前提の上で見直すこと。
+
+### KFCの低アレルゲン記述の訂正（2026年12月23日・変更案の段階）— 安全に関わる事実誤りの訂正
+- **何を**: KFC公式FAQ「低アレルゲン対応メニューは現在販売しておりません。」に合わせ、販売しているように読める記述を訂正した。対象は `kfc-kodzure-koryaku`（lede・結論・表・見出し1つ・本文・FAQ・チェックリスト・出典）、`tei-allergen-menu-chain-hikaku`（本文1項目・FAQ 1件・出典）、`mcdonalds-kodzure-koryaku` と `mos-burger-kodzure-koryaku`（関連記事の行の文言だけ）、`lib/chain-facilities.ts` の KFC の1行。題・seoTitle・説明文・updatedAt は変えていない。
+- **凍結面**: `kfc-kodzure-koryaku` は実験13の対照（実験13は判定済み。凍結一覧に残っている）。
+- **判定への扱い**: この記事やこの訂正をまたぐ窓でほかの実験を読むときは、上の5ファイルに公開日の訂正が入ったことを併記する。`tei-allergen-menu-chain-hikaku` は定期便コホート 2026-12-09 の記事、`mcdonalds-kodzure-koryaku` は実験55で触れる記事。
