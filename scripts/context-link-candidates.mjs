@@ -217,7 +217,7 @@ function blocks(a, all = false) {
   });
 }
 /** 本文（下の関連記事・出典の節を除く）に既にリンクがある記事。関連記事の節だけにあるものは本文の文脈で張り直してよい
- *  （GA4 2026-11: 記事間クリックの約70%は本文の手書きのリンク、最下部の関連記事は1.4%）。 */
+ *  （GA4 2026-11: 記事間クリックの約◯%は本文の手書きのリンク、最下部の関連記事は◯%）。 */
 const TAIL_SECTION = /関連|あわせて読みたい|出典/;
 const linkedTargets = (a) => new Set(blocks(a, true).filter((b) => !TAIL_SECTION.test(b.section)).flatMap((b) => [...b.raw.matchAll(/\]\(\/article\/([a-z0-9-]+)/g)].map((m) => m[1])));
 

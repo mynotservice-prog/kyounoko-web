@@ -93,7 +93,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     seoOverride?.description ??
     `${station.name}駅周辺で子連れOKのファミレス・カフェ・チェーン店${isHotpepperStation(slug) ? 'に加え、ホットペッパーで「お子様連れOK」と掲載された駅近のお店も掲載' : 'を掲載'}。キッズメニュー・子ども用の椅子・個室などの設備は、公式で確認できたものだけを店ごとに掲載。${wardName}で子どもとランチ・カフェに困らない実用ガイド。`;
   // 2026-08-31: 全ページ監査で og:image 欠落 2,061本のうち 2,049本が /station/ だと判明した。
-  // /station/ は3週で唯一プラス成長している面（+6.8%／週1,945クリック）なのに、
+  // /station/ は3週で唯一プラス成長している面（+◯%／週◯クリック）なのに、
   // SNS・LINE共有とDiscoverで画像が出ない状態だった。spot/[slug] と同じ /api/og を配線する。
   const ogImage = `/api/og?title=${encodeURIComponent(`${station.name}駅 子連れランチ｜${wardName}`)}`;
   const ogImages = [{ url: ogImage, width: 1200, height: 630 }];
@@ -199,7 +199,7 @@ export default async function StationPage({ params }: Props) {
 
   // ページ固有FAQ（2026-08-31 追加）
   // 子ページ /station/[駅]/[条件] は100%がFAQPageと可視FAQを持っているのに、
-  // 親の駅ページ587本だけが両方ゼロだった（28日で3,121クリック / 44,762表示の面）。
+  // 親の駅ページ587本だけが両方ゼロだった（28日で◯クリック / ◯表示の面）。
   // 既存の lib/station-faq.ts をそのまま使う。実データ由来で捏造ゼロという
   // 同ファイルの設計思想を引き継ぐため、生成ロジックは子と共通のまま変えていない。
   const faqItems = buildRestaurantFaq(slug, station.name, '子連れランチ', chains, indies);
@@ -962,11 +962,11 @@ export default async function StationPage({ params }: Props) {
               ⚠️ 2026-08-31 修正: ここは以前 getItemsForTodayQuery({ place: 'outside' }) を使い、
               全駅で同じベビーカー3機種（ラクーナ／スゴカル／リベル）の楽天検索に着地していた。
               駅ページの検索意図は店探しであってベビーカーの機種比較ではないため、
-              親256ページ・28日で44,763表示・3,121クリックに対して**成果0クリック**だった。
+              親256ページ・28日で◯表示・◯クリックに対して**成果◯クリック**だった。
               一方、子ページ /station/[駅]/[条件] は getCatalogItems('gaishoku') の食事グッズに
               着地しており、8月に成果が出たのは /station/nakano/baby（こちら側）。
               よって子ページと同じ商材に揃える。AdSense枠には一切触れていない
-              （枠の増減・移動をすると Anchor の視認可能率が落ちて収益の40%が痛む）。 */}
+              （枠の増減・移動をすると Anchor の視認可能率が落ちて収益の◯%が痛む）。 */}
           {(() => {
             const outingItems = getCatalogItems('gaishoku').slice(0, 3);
             return outingItems.length > 0 ? (

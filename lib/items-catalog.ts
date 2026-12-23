@@ -37,7 +37,7 @@ export type CatalogItem = {
    * provider='rakuten' は「商品名の楽天検索結果」(search.rakuten.co.jp/search/mall/…) に
    * 着地させる。単品商品ページ直リンクは売り切れ・型番切替で死ぬうえ、検索結果着地の
    * ほうが成果が出る（remegift-lp の実測で確立した原則）。単品ページ直リンクだった
-   * 2026-07-01〜06 は 20クリック0成果だったため 2026-07-06 に全件を検索結果着地へ変換。
+   * 2026-07-01〜06 は ◯クリック◯成果だったため 2026-07-06 に全件を検索結果着地へ変換。
    * もしも経由への変換は AffiliateLink / wrapMoshimoRakuten が描画時に自動で行う。
    */
   href: string;

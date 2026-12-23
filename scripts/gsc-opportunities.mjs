@@ -10,7 +10,7 @@
  *
  * ① **アンカー行を必ず統合する。**
  *    GSC は `/article/x#見出し` を別ページとして返し、本体と同じ表示を重複計上する。
- *    実測で全impの 30.7%（201,464imp）がこれ。統合しないと存在しない機会を追い続ける。
+ *    実測で全impの 30.7%（◯imp）がこれ。統合しないと存在しない機会を追い続ける。
  *    クリックは実クリックなので本体に足し、**impは捨てる**（足すと母数が水増しされ、
  *    CTRが実際より低く見えて取りこぼしを過大評価する）。
  *
@@ -22,7 +22,7 @@
  *
  * ③ **ヘッドクエリ（「<チェーン> キッズメニュー」等）は公式サイトの面。**
  *    2026-07-28 に実SERPを確認: ココスは公式「おこさまメニュー」がサイトリンク展開で
- *    6項目を占めて1画面丸ごと、バーミヤンは skylark.co.jp が1〜3位を連取していた。
+ *    6項目を占めて1画面丸ごと、バーミヤンは skylark.co.jp が◯位を連取していた。
  *    ここは順位もCTRも取りに行けない。**公式が答えないのは「子連れ修飾つき」の
  *    クエリ**で、実測でもそちらは CTR 10〜56% 出ている。よって新規面の候補は
  *    「固有名詞 × 子連れ修飾」で専有ページが無いものを探す。
@@ -142,7 +142,7 @@ out.ctrLoss = pageList
   .map((p) => ({ slug: p.slug, clicks: p.clicks, impressions: p.impressions, ctr: +(p.ctr * 100).toFixed(2), pos: +p.pos.toFixed(1), gainPerWeek: Math.round((p.impressions * (siteCtr - p.ctr)) / (DAYS / 7)) }))
   .sort((a, b) => b.gainPerWeek - a.gainPerWeek);
 
-// ── ② 順位押上げ候補（5〜8位・断崖のすぐ下。4位以内に入ればCTRが跳ねる）
+// ── ② 順位押上げ候補（◯位・断崖のすぐ下。4位以内に入ればCTRが跳ねる）
 out.rankPush = pageList
   .filter((p) => p.slug && !slugMeta.get(p.slug)?.noindex && p.pos > 4 && p.pos <= 8 && p.impressions >= 1000)
   .map((p) => ({ slug: p.slug, clicks: p.clicks, impressions: p.impressions, ctr: +(p.ctr * 100).toFixed(2), pos: +p.pos.toFixed(1) }))

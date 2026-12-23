@@ -72,7 +72,7 @@ const BANDS: Array<{ key: string; min: number; max: number; fallbackCtr: number 
 
 /**
  * 「上位化できたら届くCTR」の基準に使う帯。
- * 8位のページが1〜3位まで飛ぶ想定は楽観的すぎるので、現実的な着地点である3-5位帯を使う。
+ * 8位のページが◯位まで飛ぶ想定は楽観的すぎるので、現実的な着地点である3-5位帯を使う。
  */
 const PUSH_TARGET_BAND = '3-5位';
 
@@ -82,7 +82,7 @@ const PUSH_TARGET_BAND = '3-5位';
  */
 const BAND_MIN_PAGES = 8;
 
-/** ベンチ算出の対象にするページの最低表示回数（0クリックの極小ページで基準が沈むのを防ぐ） */
+/** ベンチ算出の対象にするページの最低表示回数（◯クリックの極小ページで基準が沈むのを防ぐ） */
 const BENCH_MIN_IMPRESSIONS = 300;
 
 function median(xs: number[]): number {
@@ -189,8 +189,8 @@ export async function getDemandBoard(limit = 1000): Promise<DemandBoard> {
   const [cur, prev, ga4] = await Promise.all([
     getTopPages(DEMAND_DAYS, limit),
     getPrevPages(DEMAND_DAYS, limit).catch(() => [] as ScRow[]),
-    // 上限1000だとPV下位のページが黙って0PV扱いになる（実測: サイト全体91,904PVのうち
-    // 77,710PVしか紐付かなかった）。GA4は1リクエスト10万行まで返せるので余裕を持たせる。
+    // 上限1000だとPV下位のページが黙って◯PV扱いになる（実測: サイト全体◯PVのうち
+    // ◯PVしか紐付かなかった）。GA4は1リクエスト10万行まで返せるので余裕を持たせる。
     isGa4Configured()
       ? getGa4TopPagesByPrefix('/', DEMAND_DAYS, GA4_PAGE_LIMIT).catch(() => null)
       : Promise.resolve(null),
@@ -220,7 +220,7 @@ export async function getDemandBoard(limit = 1000): Promise<DemandBoard> {
 
   // ── 順位帯別の期待CTR（このサイト自身の実測から作る）
   //
-  // 平均ではなく「ページ単位の中央値」を使う。表示7万回・CTR1.8% のような巨大な1ページが
+  // 平均ではなく「ページ単位の中央値」を使う。表示7万回・CTR◯% のような巨大な1ページが
   // 加重平均を引きずり下ろし、同じ帯の他ページの取りこぼしが見えなくなるため。
   const bandAgg = BANDS.map((b) => ({ ...b, clicks: 0, impressions: 0, samples: [] as number[] }));
   for (const [, v] of curMap) {
@@ -239,7 +239,7 @@ export async function getDemandBoard(limit = 1000): Promise<DemandBoard> {
     ceiling = ctr;
     benchByBand.set(b.key, { ctr, measured, pages: b.samples.length });
   }
-  // 「上位化したら届くCTR」。1〜3位ではなく3-5位帯を現実的な着地点として使う。
+  // 「上位化したら届くCTR」。◯位ではなく3-5位帯を現実的な着地点として使う。
   const targetCtr =
     benchByBand.get(PUSH_TARGET_BAND)?.ctr ?? BANDS.find((b) => b.key === PUSH_TARGET_BAND)!.fallbackCtr;
 

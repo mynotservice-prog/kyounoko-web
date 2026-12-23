@@ -8,7 +8,7 @@ import { useEffect, useRef } from 'react';
  * CTAの「表示→クリック」を GA4 で割り算できるようにするための計測用。
  * 2026-09-23: LINE友だち追加CTAは28日でクリック13回（記事0）だったが、
  * 記事のカードは末尾（広告・FAQの下）にあり、75%までスクロールする読者が
- * 5.6% しかいないため「見えていない」のか「押されない」のかを区別できなかった。
+ * ◯% しかいないため「見えていない」のか「押されない」のかを区別できなかった。
  * IntersectionObserver が無い環境では何もしない（計測が欠けるだけで表示は変わらない）。
  */
 export function useViewOnce<T extends HTMLElement>(onView: () => void) {

@@ -121,8 +121,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/ranking`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.85 },
     { url: `${BASE}/reports`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.6 },
     { url: `${BASE}/area`, lastModified: STATIC_LASTMOD, changeFrequency: 'weekly', priority: 0.85 },
-    // 2026-07-31 剪定: /area/[slug]（23区＋都県）は30ページ生成して90日で計9クリック、
-    // GSCに出た20ページ中16ページが0クリック（/area/shibuya は115imp・pos31.6・0クリック）。
+    // 2026-07-31 剪定: /area/[slug]（23区＋都県）は30ページ生成して90日で計◯クリック、
+    // GSCに出た20ページ中16ページが◯クリック（/area/shibuya は◯imp・pos◯・◯クリック）。
     // 同じ区を扱う記事とテーマが重なるため noindex 化し、sitemap からも外す。
     // サイト内回遊の導線としてはページ自体を残す（robots は index:false / follow:true）。
     { url: `${BASE}/kid-reports`, lastModified: STATIC_LASTMOD, changeFrequency: 'monthly', priority: 0.9 },
@@ -433,7 +433,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // 個別イベントページ（/event/[slug]）。
   // 2026-08-27: sitemap にイベントが1本も入っていなかった（記事810・スポット787・駅2,092に対し
-  // event は0）。内部リンク経由でしか発見されておらず、それでも90日で25,954impある面なので入れる。
+  // event は0）。内部リンク経由でしか発見されておらず、それでも90日で◯impある面なので入れる。
   // **会期が終了したものは page.tsx 側で noindex にしているので除外する**
   // （終了イベントを送ると「送信済みだがnoindex」がGSCに積み上がる）。
   const eventPages: MetadataRoute.Sitemap = getAllEvents()

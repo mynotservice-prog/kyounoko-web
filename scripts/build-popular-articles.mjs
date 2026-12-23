@@ -10,7 +10,7 @@
  * `lib/popular-articles.ts` は **2026-05-25 時点のGSCデータを手で書き写した固定リスト**
  * だった。2か月放置され、実績と乖離していた。
  *
- *   GA4のセッション実測トップ3: ohsho-kids-menu(3,510) / sushiro-kids-menu(1,551) /
+ *   GA4のセッション実測トップ3: ohsho-kids-menu(◯) / sushiro-kids-menu(◯) /
  *   hoshino-morning-kosodate(1,543)  → **この3本は固定リストに1本も入っていなかった**
  *
  * さらに `pageReferrer` で遷移を追ったところ、**トップから記事へ進むのは全遷移の12%**で、

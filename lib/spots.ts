@@ -3673,7 +3673,7 @@ export function filterSpots(
  * エディターがキュレーションした人気スポットを返す。
  * - popular: true フラグ付きのスポットを対象
  * - 全都道府県横断で area 情報も併せて返す
- * - 将来 GA4 PV連動に差し替え可能な設計
+ * - 将来 GA◯ PV連動に差し替え可能な設計
  */
 export function getPopularSpots(limit = 6): { area: AreaSlug; spot: Spot }[] {
   const result: { area: AreaSlug; spot: Spot }[] = [];
@@ -4324,7 +4324,7 @@ export const TOKYO_RESTAURANTS: Spot[] = [
       summerCool: true,
   },
   {
-    // 流入は「矢場とん キッズメニュー / 子供メニュー」がほぼ全て（GSC 28日で97クリック・平均5.2位）。
+    // 流入は「矢場とん キッズメニュー / 子供メニュー」がほぼ全て（GSC 28日で◯クリック・平均◯位）。
     // 2026-08-12 に公式サイト（yabaton.com）のおしながき・店舗案内・よくあるご質問を確認したところ、
     // お子様メニュー／キッズメニューの区分も、ベビーカー・ベビーチェアの記載も無かった。
     // 以前は strollerAccess/babyChair を true にしていたが根拠が無いので落とし、

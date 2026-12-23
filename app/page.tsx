@@ -103,7 +103,7 @@ export default async function HomePage() {
   const latestArticles = allArticles.slice(0, 6);
 
   // 人気スポット: /ranking と同じ getSpotRanking() を使い、トップの順位と
-  // /ranking の順位がズレないようにする。上位5件を表示し、6〜10位は折りたたみ（目的別ランキングと同じ形）。
+  // /ranking の順位がズレないようにする。上位5件を表示し、◯位は折りたたみ（目的別ランキングと同じ形）。
   // getSpotRanking は公式写真枠で limit まで埋まった後に GA4 枠が1件足すことがあるので、ここで10件に切る。
   const spotRanking = (await getSpotRanking({ limit: 10 })).slice(0, 10);
   const topPr = getTopPr();
@@ -231,7 +231,7 @@ export default async function HomePage() {
           )}
         </section>
 
-        {/* 目的別 実用ランキング（首都圏 × 目的）。5件行リスト＋6〜10位は折りたたみ */}
+        {/* 目的別 実用ランキング（首都圏 × 目的）。5件行リスト＋◯位は折りたたみ */}
         <V2PurposeRanking />
 
         {/* 広告（枠数・placement は従来どおり1枠。位置も旧トップと同じ「人気スポットの直後」に置く。
