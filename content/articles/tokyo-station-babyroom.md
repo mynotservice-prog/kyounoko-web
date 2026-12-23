@@ -210,4 +210,4 @@ lede: >-
 
 ## 関連記事
 
-- [東京駅周辺の子連れランチ10選](/article/tokyo-station-kodzure-lunch)
+- [東京駅 子連れランチ9か所](/article/tokyo-station-kodzure-lunch)
