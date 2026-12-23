@@ -16,7 +16,7 @@ export const SPOTS_EXTRA_OUTREACH_2026_12_INAGE: Partial<Record<AreaSlug, Spot[]
       ages: ['0-1', '2-3', '4-6'],
       city: '千葉市',
       nearestStation: 'inagekaigan',
-      note: '千葉市美浜区の海沿いにある、面積約83haの総合公園（愛称 SUNSET BEACH PARK INAGE）。人工海浜「いなげの浜」、芝生広場、滑り台やブランコがある遊具広場「パルコース」のほか、植物とアートのミュージアム「BOTANICA MUSEUM」がある（公式・千葉市）。授乳室とおむつ替えができるスペースはBOTANICA MUSEUMの中にあり、スロープがあってベビーカーでも利用できる（施設の案内・2026-12-23）。プールと海水浴は夏だけの営業。',
+      note: '千葉市美浜区の海沿いにある、面積約83haの総合公園。公式サイトの名称は「SUNSET BEACH PARK INAGE」。人工海浜「いなげの浜」、芝生広場、滑り台やブランコがある遊具広場「パルコース」のほか、植物とアートのミュージアム「BOTANICA MUSEUM」がある（公式・千葉市）。授乳室とおむつ替えができるスペースはBOTANICA MUSEUMの中にあり、スロープがあってベビーカーでも利用できる（施設の案内・2026-12-23）。プールと海水浴は夏だけの営業。',
       budget: 'low',
       excludeRecommendedItems: ['水遊び用サンダル（滑らない）', '子供用お弁当箱・カトラリー'],
       budgetLabel: 'BOTANICA MUSEUM（昼）大人1,000円・4歳〜小学生500円・3歳以下無料',
