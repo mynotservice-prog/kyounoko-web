@@ -33,6 +33,14 @@ const RESERVATION_OPTIONS = [
   { v: 'recommended', label: '予約推奨' },
   { v: 'required', label: '要予約' },
 ];
+const IMAGE_KIND_OPTIONS = [
+  { v: '', label: '（変更しない）' },
+  { v: '提供', label: '提供（施設から提供）' },
+  { v: '実写', label: '実写（運営者撮影）' },
+  { v: 'streetview', label: 'Googleストリートビュー' },
+  { v: 'UGC', label: 'みんなの写真' },
+  { v: 'イメージ', label: 'イメージ（※イメージ表示）' },
+];
 const YESNO_OPTIONS = [
   { v: '', label: '（変更しない）' },
   { v: 'yes', label: 'あり' },
@@ -215,6 +223,8 @@ function SpotRow({
     crowdTips: override.crowdTips ?? '',
     accessTips: override.accessTips ?? '',
     nearby: override.nearby ?? '',
+    imageKind: override.imageKind ?? '',
+    imageCredit: override.imageCredit ?? '',
     img0: override.images?.[0] ?? override.image ?? '',
     img1: override.images?.[1] ?? '',
     img2: override.images?.[2] ?? '',
@@ -308,6 +318,8 @@ function SpotRow({
       crowdTips: form.crowdTips,
       accessTips: form.accessTips,
       nearby: form.nearby,
+      imageKind: form.imageKind,
+      imageCredit: form.imageCredit,
       image: '', // 旧フィールドは images に統合（クリア指示）
       // スロット位置を保持する（[0]=hero / [1]=中段 / [2]=下段）。
       // filter(Boolean) で詰めると「中段だけ入れた画像が hero に化ける」ため、
@@ -634,6 +646,10 @@ function SpotRow({
                 </div>
               );
             })}
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10, marginBottom: 12 }}>
+            {selectField('imageKind', '画像の種別（ヒーロー画像）', IMAGE_KIND_OPTIONS)}
+            {field('imageCredit', '写真クレジット（例: 写真提供：○○。100字以内）', spot.imageCredit)}
           </div>
           <div style={{ fontSize: 10, color: 'var(--ink-400)', lineHeight: 1.6, marginBottom: 16 }}>
             アップロード後に「保存」を押すと反映されます（本番は数分）。webp/jpg/png/gif・5MBまで。2枚目以降は本番ページの中段・下段に分散表示されます。
