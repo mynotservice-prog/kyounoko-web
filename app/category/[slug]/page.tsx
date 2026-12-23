@@ -17,6 +17,7 @@ import { KkIcon } from '@/components/kk/KkIcon';
 import { KkAddToHomeCard } from '@/components/kk/KkAddToHomeCard';
 import { KkLineCard } from '@/components/kk/KkLineCard';
 import { KkFooter } from '@/components/kk/KkFooter';
+import { plainLede } from '@/lib/plain-lede';
 
 export const revalidate = 86400;
 
@@ -183,12 +184,12 @@ export default async function CategoryPage({ params }: Props) {
           slug: a.slug,
           title: a.title,
           img: a.hero?.url || categoryHero(slug),
-          sub: a.lede,
+          sub: plainLede(a.lede),
           tags: [],
         }))
       : fileArticles.map((a) => {
           const v = articleToV2(a);
-          return { slug: a.slug, title: a.title, img: v.img, sub: a.lede, tags: v.tags || [] };
+          return { slug: a.slug, title: a.title, img: v.img, sub: plainLede(a.lede), tags: v.tags || [] };
         });
 
   return (

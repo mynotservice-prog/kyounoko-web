@@ -66,6 +66,7 @@ import { getSpotHours } from '@/lib/spot-hours';
 import { INDEXABLE_ROBOTS } from '@/lib/robots-meta';
 import { getSpotSponsor } from '@/lib/pr-placements';
 import { PRBadge } from '@/components/affiliate/PRBadge';
+import { plainLede } from '@/lib/plain-lede';
 
 export const revalidate = 86400;
 
@@ -1179,7 +1180,7 @@ export default async function SpotPage({ params }: Props) {
                     </span>
                     <span className="kk-row-body">
                       <span className="kk-row-title">{a.title}</span>
-                      {a.lede && <span className="kk-row-sub">{a.lede.slice(0, 60)}</span>}
+                      {a.lede && <span className="kk-row-sub">{plainLede(a.lede).slice(0, 60)}</span>}
                     </span>
                     <span className="kk-row-arrow">
                       <KkIcon name="arrow-right" size={16} />
