@@ -430,6 +430,10 @@ export default async function SpotPage({ params }: Props) {
   const ugc = await getUgcImage(slug);
   const heroImg = ugc?.url ?? v2Spot.img;
   const heroNote = ugc ? { image: false, credit: ugc.credit } : heroImageNote;
+  // 中段・下段の追加画像（spot.images）にも出典を出す。施設の「写真使用の際はクレジットを明記」の条件を、
+  // hero 以外の写真でも満たすため。hero が UGC 写真に替わっていても spot.images の出典を使う。
+  // ※イメージ の表示はここでは扱わない（hero だけのまま）。
+  const galleryNoteText = heroImageNote.credit;
 
   // P1-4: おすすめアイテムを楽天商品API（RAKUTEN_APP_ID）で実商品に解決。
   // env未設定なら product=null で従来の検索リンクにフォールバック（もしも変換は共通適用）。
@@ -785,6 +789,7 @@ export default async function SpotPage({ params }: Props) {
           <div className="v2-section">
             <div className={spot.imageNoCrop?.includes(1) ? 'sv3-figure sv3-figure--nocrop' : 'sv3-figure'}>
               <V2Img src={galleryImages[1]} seed={`${slug}-1`} alt={`${spot.name}の様子`} />
+              {galleryNoteText && <span className="sv3-figure-credit">{galleryNoteText}</span>}
             </div>
           </div>
         )}
@@ -1015,8 +1020,8 @@ export default async function SpotPage({ params }: Props) {
 
         {/* 地図・アクセス（P1-6） */}
         <SpotMap
-          name={spot.name}
-          area={spot.ward ?? spot.city}
+          name={spot.mapQuery ?? spot.name}
+          area={spot.mapQuery ? undefined : (spot.ward ?? spot.city)}
           stationLabel={
             nearestStationName
               ? `${nearestStationName}${spot.walkMinutes ? ` 徒歩${spot.walkApprox ? '約' : ''}${spot.walkMinutes}分` : ''}`
@@ -1161,6 +1166,7 @@ export default async function SpotPage({ params }: Props) {
           <div className="v2-section">
             <div className={spot.imageNoCrop?.includes(2) ? 'sv3-figure sv3-figure--nocrop' : 'sv3-figure'}>
               <V2Img src={galleryImages[2]} seed={`${slug}-2`} alt={`${spot.name}の様子`} />
+              {galleryNoteText && <span className="sv3-figure-credit">{galleryNoteText}</span>}
             </div>
           </div>
         )}
