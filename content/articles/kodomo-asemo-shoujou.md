@@ -34,7 +34,7 @@ legacyHero: /hero/baby-03.webp
 - **赤いあせもには医師処方の塗り薬を**
 - **掻きこわして膿むと「とびひ」に発展、要受診**
 
-迷ったら **#8000（子ども医療電話相談）**、意識がおかしい・ぐったりして反応が鈍いときは **119番**（[総務省消防庁の子ども向け案内](https://www.fdma.go.jp/publication/portal/items/portal009_kodomo2.pdf)）へ。
+迷ったら **#8000（子ども医療電話相談）**、発熱の有無にかかわらず、意識がおかしい・ぐったりして反応が鈍いときは **119番**（[総務省消防庁の子ども向け案内](https://www.fdma.go.jp/publication/portal/items/portal009_kodomo2.pdf)）へ。
 
 ## あせもとは
 
