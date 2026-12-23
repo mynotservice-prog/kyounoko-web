@@ -33,7 +33,7 @@ lede: >-
 
 ## このページの見方
 
-- すべて**2026年12月7日**に、各園の公式サイトで確認しました
+- **2026年12月7日**に各園の公式サイトで確認し、「2026年12月23日時点」と書いた内容は同日の公式の記載に直しました
 - 実際に訪問して書いた記事ではありません
 - 「記載なし」は、出典に挙げた公式ページに書かれていなかったという意味です。「ない」という意味ではありません。園に確かめてください
 - いちご狩りは生育で営業日や予約枠が変わります。出かける前に各園の公式サイトとSNSのお知らせを見てください
@@ -214,7 +214,7 @@ lede: >-
 
 - 苺一縁 公式サイト（[トップ](https://ichigo-ichien.jp/)／[今シーズンいちご狩り料金のお知らせ](https://ichigo-ichien.jp/news-event/1391/)／[ご利用案内](https://ichigo-ichien.jp/guide/)／[よくあるご質問](https://ichigo-ichien.jp/faq/)／[アクセス情報](https://ichigo-ichien.jp/access/)／[年末年始営業について](https://ichigo-ichien.jp/news-event/1416/)／[年末年始の予約受付](https://ichigo-ichien.jp/news-event/1419/)）｜確認日 2026年12月7日（本文で2026年12月23日時点とした内容は、同日の公式の記載）
 - ストロベリーハウスEBINA 公式サイト（[トップ](https://strawberryhouse-ebina.com/)／[2027年いちご狩りのお知らせ](https://strawberryhouse-ebina.com/?p=4331)／[当園でのいちご狩りについて](https://strawberryhouse-ebina.com/?p=1635)／[当園について](https://strawberryhouse-ebina.com/?p=2201)／[よくあるご質問](https://strawberryhouse-ebina.com/?p=1962)／[アクセス](https://strawberryhouse-ebina.com/?p=1912)）｜確認日 2026年12月7日
-- イチゴス横浜 公式サイト（[トップ](https://ichigos.jp/)／[いちご狩りの料金・予約](https://ichigos.jp/ichigogari/)／[子連れ・ベビーカーで行く横浜のいちご狩り](https://ichigos.jp/ichigogari-kodure/)）｜確認日 2026年12月7日
+- イチゴス横浜 公式サイト（[トップ](https://ichigos.jp/)／[いちご狩りの料金・予約](https://ichigos.jp/ichigogari/)／[子連れ・ベビーカーで行く横浜のいちご狩り](https://ichigos.jp/ichigogari-kodure/)）｜確認日 2026年12月7日（本文で2026年12月23日時点とした内容は、同日の公式の記載）
 - いちごはうす嘉山農園 公式サイト（[トップ](https://kayama.itigo.jp/)／[いちご狩り](https://kayama.itigo.jp/strawberry-picking/)／[アクセス](https://kayama.itigo.jp/access/)／[ご予約](https://kayama.itigo.jp/reserve/)）｜確認日 2026年12月7日
 
 **確認日：2026年12月7日｜出典：苺一縁・ストロベリーハウスEBINA・イチゴス横浜・いちごはうす嘉山農園の各公式サイト**
