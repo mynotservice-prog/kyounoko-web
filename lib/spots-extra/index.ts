@@ -8,8 +8,8 @@
  * batch-7: じゃぶじゃぶ池・無料水遊び場・噴水広場 30件（東京20+神奈川3+千葉4+埼玉3）
  * batch-8: 全国カバレッジ底上げ +160件（37都道府県を各10施設以上に）
  */
-import type { AreaSlug } from '../area';
 import { SPOTS_EXTRA_OUTREACH_2026_12_HITSUJIGAOKA } from './outreach-2026-12-hitsujigaoka';
+import type { AreaSlug } from '../area';
 import type { Spot } from '../spots';
 import { SPOTS_EXTRA_1 } from './batch-1';
 import { SPOTS_EXTRA_2 } from './batch-2';
