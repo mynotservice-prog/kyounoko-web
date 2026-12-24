@@ -15,7 +15,6 @@ import { SPOTS_EXTRA_2 } from './batch-2';
 import { SPOTS_EXTRA_3 } from './batch-3';
 import { SPOTS_EXTRA_4 } from './batch-4';
 import { SPOTS_EXTRA_5 } from './batch-5';
-import { SPOTS_EXTRA_OUTREACH_2026_12_KURAGAIKE } from './outreach-2026-12-kuragaike';
 import { SPOTS_EXTRA_6 } from './batch-6';
 import { SPOTS_EXTRA_7 } from './batch-7';
 import { SPOTS_EXTRA_8 } from './batch-8';
@@ -27,6 +26,7 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_C } from './outreach-2026-12-c';
 import { SPOTS_EXTRA_OUTREACH_2026_12_E } from './outreach-2026-12-e';
 import { SPOTS_EXTRA_OUTREACH_2026_12_B } from './outreach-2026-12-b';
 import { SPOTS_EXTRA_OUTREACH_2026_12_H1 } from './outreach-2026-12-h1';
+import { SPOTS_EXTRA_OUTREACH_2026_12_KURAGAIKE } from './outreach-2026-12-kuragaike';
 import { SPOTS_EXTRA_OUTREACH_2026_12_K } from './outreach-2026-12-k';
 import { SPOTS_EXTRA_OUTREACH_2026_12_M } from './outreach-2026-12-m';
 import { SPOTS_EXTRA_OUTREACH_2026_12_BUSENA } from './outreach-2026-12-busena';
@@ -41,7 +41,6 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_3,
   SPOTS_EXTRA_4,
   SPOTS_EXTRA_5,
-  SPOTS_EXTRA_OUTREACH_2026_12_KURAGAIKE,
   SPOTS_EXTRA_6,
   SPOTS_EXTRA_7,
   SPOTS_EXTRA_8,
@@ -52,6 +51,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_OUTREACH_2026_12_E,
   SPOTS_EXTRA_OUTREACH_2026_12_B,
   SPOTS_EXTRA_OUTREACH_2026_12_H1,
+  SPOTS_EXTRA_OUTREACH_2026_12_KURAGAIKE,
   SPOTS_EXTRA_OUTREACH_2026_12_K,
   SPOTS_EXTRA_OUTREACH_2026_12_M,
   SPOTS_EXTRA_OUTREACH_2026_12_BUSENA,
