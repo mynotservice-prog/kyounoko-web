@@ -45,7 +45,7 @@ youtubeSearch: フレッシュネスバーガー 子連れ キッズセット �
 - [フレッシュネスバーガー キッズメニュー（公式）](https://www.freshnessburger.co.jp/menu/kids)
 - [フレッシュネスバーガー アレルギー情報（公式PDF）](https://www.freshnessburger.co.jp/pdf/allergy.pdf)
 - [フレッシュネスバーガー よくある質問（公式）](https://www.freshnessburger.co.jp/qa)
-- [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)
+- [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」（こども家庭庁掲載）](https://www.cfa.go.jp/policies/boshihoken/junyuu/)
 - [消費者庁「食品による子供の窒息事故」](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/210127_1.pdf)
 
 **最終更新日**：2026年5月22日。本ページは家族の利用体験と公開情報の要約を中心にまとめており、医療や栄養の最終判断は**かかりつけ医・管理栄養士・保健師**にご相談ください。
@@ -156,13 +156,13 @@ youtubeSearch: フレッシュネスバーガー 子連れ キッズセット �
 2. **ポテトは小さくちぎる。** 細長いまま与えず、喉に詰まらない大きさに。
 3. **量は控えめに。** 塩分が多いので、子の分はあくまで少量に留める。
 
-離乳の進め方は厚生労働省「[授乳・離乳の支援ガイド](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)」も参考にしてください。離乳食の持ち込みがしやすいチェーンを横断で知りたい方は[離乳食の持ち込みOKなチェーン15選](/article/rinyuushoku-mochikomi-chain-15)もどうぞ。
+離乳の進め方は厚生労働省「[授乳・離乳の支援ガイド](https://www.cfa.go.jp/policies/boshihoken/junyuu/)」も参考にしてください。離乳食の持ち込みがしやすいチェーンを横断で知りたい方は[離乳食の持ち込みOKなチェーン15選](/article/rinyuushoku-mochikomi-chain-15)もどうぞ。
 
 ## 安全と医師相談｜0-2歳のハンバーガー外食で気をつけること
 
 外食はラクな一方で、0-2歳には注意点もあります。公式情報ベースで整理しました。**子の体調や月齢に少しでも不安がある場合は、外食前に必ずかかりつけ医に相談してください。**
 
-**1. 塩分・脂質に注意。** バーガー・ポテトは塩分・脂質が多めです。子の分は**プレーンな部分を少量だけ**にし、1歳未満は基本的に取り分け不可、1-2歳でも控えめが安全です。離乳の目安は厚生労働省「[授乳・離乳の支援ガイド](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)」を参照してください。
+**1. 塩分・脂質に注意。** バーガー・ポテトは塩分・脂質が多めです。子の分は**プレーンな部分を少量だけ**にし、1歳未満は基本的に取り分け不可、1-2歳でも控えめが安全です。離乳の目安は厚生労働省「[授乳・離乳の支援ガイド](https://www.cfa.go.jp/policies/boshihoken/junyuu/)」を参照してください。
 
 **2. アレルゲンの初摂取はお店で行わない。** 卵・乳・小麦などの初摂取は、急変時に医療機関へアクセスしやすい**自宅・平日午前中**に行うのが原則です。フレッシュネスはアレルゲン情報（28品目）を開示していますが、コンタミの可能性はゼロではないため、重いアレルギーがある場合は**担当医に相談のうえ最終判断**してください。
 
