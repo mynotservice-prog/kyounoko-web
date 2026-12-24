@@ -43,7 +43,6 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_5,
   SPOTS_EXTRA_6,
   SPOTS_EXTRA_7,
-  SPOTS_EXTRA_OUTREACH_2026_12_HANEGI,
   SPOTS_EXTRA_8,
   SPOTS_EXTRA_10,
   SPOTS_EXTRA_ICHIGO_2026,
@@ -61,6 +60,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
 
 /** 都道府県 slug → 追加スポット配列。全バッチを結合したもの。 */
 export const SPOTS_EXTRA: Partial<Record<AreaSlug, Spot[]>> = (() => {
+  BATCHES.push(SPOTS_EXTRA_OUTREACH_2026_12_HANEGI); // 一覧の行が他の追加とぶつからない位置で登録する
   const merged: Partial<Record<AreaSlug, Spot[]>> = {};
   for (const batch of BATCHES) {
     for (const [area, list] of Object.entries(batch) as [AreaSlug, Spot[]][]) {
