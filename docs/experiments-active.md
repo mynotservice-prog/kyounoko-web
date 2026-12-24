@@ -792,6 +792,14 @@ URLを知っているがクロール順を待たせている状態。したが�
 - **重なり**: #499（実験43・12/19 反映予定）も `FROZEN_TARGET_SLUGS` の同じ行のすぐ後に6本を足すので、後に入る方で文字の衝突を直す（中身はぶつからない）。#536（実験26 の判定の記入）の上に積んだ。
 - **効果測定**: 無し（記事・描画に変化が無いので、検索の実験には当たらない）。
 
+### 凍結の解除（2026-12-22 案・社長承認 2026-12-22「公開してよい」）— 判定の済んだ実験8・8B・12・15・16・20・21・24 と、閉じた題の変更の測定のモーニング4本、計26本
+
+- **何をするか**: 機械可読ブロックの `frozenSlugs` から26本を `released` へ移し、`lib/auto-internal-links.ts` の `FROZEN_TARGET_SLUGS` を同じに揃える。記事の本文・題・日付は1文字も変えない。外した後は、26本を事実の訂正以外の改稿（題・冒頭・節の追加）の対象に戻せる。判定の記入は別の変更案（#693）。
+- **外す26本**: 実験8・8B のモーニング8本（実験8の7本＝`bikkuri-donkey`・`royalhost`・`yayoiken`・`sukiya`・`bigboy`・`mos-burger`・`ootoya`、8B の `bamiyan`、いずれも各 `-morning-kosodate`）と、8/29 の題の変更の測定で凍結していたモーニング4本（`komeda`・`gusto`・`dennys`・`hoshino` の各 `-morning-kosodate`。この測定は 2026-09-12 に対照の汚染で測定不能として閉じている）／実験12 の2本（`machida-shoten-kodzure-koryaku`・`tadokoro-shoten-kodzure-koryaku`）／実験15 の2本（`akakara-kodzure-koryaku`・`kamukura-kodzure-koryaku`）／実験16 の `toraji-kodzure-koryaku`／実験20 の `yamanakaya-kodzure-koryaku`／実験21 の `yokozuna-ramen-kodzure-koryaku`／実験24 の7本（`1sai`・`1sai-han`・`2sai`・`3sai`・`4sai` の各 `-odekake-tokyo`・`akachan-odekake-3months-1year`・`kosodate-muryou-spots-tokyo`）。
+- **外さないもの（理由）**: 実験22 の2本（`youjishoku-1sai-kondate-1week`・`youjishoku-kanryouki-1week-rota`）は、ガードレール（勝ち記事への食い合い）の確認が済むまで残す。外すと2本のあいだに自動リンクが1本新しく張られる。実験10・13 の7本、実験17 の対照、実験23・27 の面、R1b の2本は触らない。
+- **影響の実測（この変更案の head・Node 24）**: 凍結ガードの描画層で、描画リンク 7999→7999・外す26本に出入りする描画リンクの数 249→249（増減0）。記事本文は変えていない（記事ファイルの差分0）。関連記事欄は凍結のリストを見ないので変わらない。実験48 の「次に読む」と実験49 の記事内広告は実行時に `FROZEN_TARGET_SLUGS` を見るが、どちらの割り付け表にも26本は入っていない。
+- **効果測定**: 描画が変わらないので、検索の実験には当たらない。ただし凍結を解くと以後の改稿が可能になるため、出す日は効果測定ありの枠として扱う。
+
 ### 27. 廻転鮨 銀座おのでら の子連れ記事（新規1本）— 「高級店は子連れで入れない」と思われている面の試し（2026-10-30 登録・社長承認「おのでらは試しに作ってみようか、大人だけしか入れないと思っているユーザーも多いので試す価値ある」 → 同日 社長「Release both」 / **公開日 2026-10-30**（PR #402 マージ 14:40 JST・本番 Ready 14:56 JST。Vercel別名URLと kyounoko.jp で200、title・canonical 自己参照・robots index, follow・FAQPage・本文の写真3枚・サイトマップ掲載を確認。東京駅への誤った駅リンクなし。CF 6パスをパージ）／**判定日 2026-11-30（+31日）・2026-12-28（+59日）**）
 
 根拠: 公式サイト（onodera-group.com）の廻転鮨7店の店舗ページ・お知らせに、子ども向けの記載が一つもない（2026-10-30確認）。社長が 2026-10-30 にハレザ池袋店を子連れで利用し、入店でき、注文タブレットの「お子様用食器 ¥0」が出てきた（`lib/chain-reports.ts` に登録）。上位の外部ページにも子連れの情報はほぼない。一方、Googleサジェストに子連れ系の語は出ず、需要は未知（自社の表示は0・コールドスタート）。勝ち面（チェーン×キッズメニュー）の型ではなく、**一次情報（実訪問）だけで差が付く面の試し**として登録する。
@@ -1118,29 +1126,10 @@ CIの凍結ガードは、上の各節から凍結slug・凍結URLを機械的�
 ```json frozen-check
 {
   "frozenSlugs": [
-    "komeda-morning-kosodate",
-    "gusto-morning-kosodate",
-    "dennys-morning-kosodate",
-    "hoshino-morning-kosodate",
-    "bikkuri-donkey-morning-kosodate",
-    "royalhost-morning-kosodate",
-    "yayoiken-morning-kosodate",
-    "sukiya-morning-kosodate",
-    "bigboy-morning-kosodate",
-    "mos-burger-morning-kosodate",
-    "ootoya-morning-kosodate",
-    "bamiyan-morning-kosodate",
     "ichiran-kodzure-koryaku",
     "yakiniku-king-kids-menu",
     "yakiniku-king-kodomo-ryokin",
-    "machida-shoten-kodzure-koryaku",
-    "tadokoro-shoten-kodzure-koryaku",
-    "akakara-kodzure-koryaku",
-    "kamukura-kodzure-koryaku",
-    "toraji-kodzure-koryaku",
     "tullys-coffee-kodzure-koryaku",
-    "yamanakaya-kodzure-koryaku",
-    "yokozuna-ramen-kodzure-koryaku",
     "ginza-onodera-kaitensushi-kodzure",
     "gyukaku-kodzure-koryaku",
     "cocoichi-kids-menu",
@@ -1151,13 +1140,6 @@ CIの凍結ガードは、上の各節から凍結slug・凍結URLを機械的�
     "kouen-yugu-funabashi",
     "shitsunai-asobi-funabashi",
     "mizuasobi-funabashi",
-    "1sai-odekake-tokyo",
-    "1sai-han-odekake-tokyo",
-    "2sai-odekake-tokyo",
-    "3sai-odekake-tokyo",
-    "4sai-odekake-tokyo",
-    "akachan-odekake-3months-1year",
-    "kosodate-muryou-spots-tokyo",
     "rinyuushoku-frozen-gekkabetsu",
     "okashi-tezukuri-oyatsu-kodomo"
   ],
@@ -1270,7 +1252,33 @@ CIの凍結ガードは、上の各節から凍結slug・凍結URLを機械的�
     "showa-kinen-koen-kodzure",
     "tokyo-fuwafuwa-park-20",
     "kodomo-kamareta-taisho",
-    "junior-seat-2-3sai-hikaku-15"
+    "junior-seat-2-3sai-hikaku-15",
+    "komeda-morning-kosodate",
+    "gusto-morning-kosodate",
+    "dennys-morning-kosodate",
+    "hoshino-morning-kosodate",
+    "bikkuri-donkey-morning-kosodate",
+    "royalhost-morning-kosodate",
+    "yayoiken-morning-kosodate",
+    "sukiya-morning-kosodate",
+    "bigboy-morning-kosodate",
+    "mos-burger-morning-kosodate",
+    "ootoya-morning-kosodate",
+    "bamiyan-morning-kosodate",
+    "machida-shoten-kodzure-koryaku",
+    "tadokoro-shoten-kodzure-koryaku",
+    "akakara-kodzure-koryaku",
+    "kamukura-kodzure-koryaku",
+    "toraji-kodzure-koryaku",
+    "yamanakaya-kodzure-koryaku",
+    "yokozuna-ramen-kodzure-koryaku",
+    "1sai-odekake-tokyo",
+    "1sai-han-odekake-tokyo",
+    "2sai-odekake-tokyo",
+    "3sai-odekake-tokyo",
+    "4sai-odekake-tokyo",
+    "akachan-odekake-3months-1year",
+    "kosodate-muryou-spots-tokyo"
   ],
   "releasedUrls": [
     "/spot/-m64q",
