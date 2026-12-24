@@ -81,7 +81,7 @@ CF側（第3層）へ移すか、middleware の UA 分岐を廃止すること�
 
 ## Cloudflare の実構成（2026-09-03 ダッシュボード実査）
 
-- **アカウント: `Service@remegift.jp's Account`**（`Mynot.service@gmail.com` の方ではない。
+- **アカウント: `Service@remegift.jp's Account`**（`（管理用のアカウント）` の方ではない。
   あちらはドメイン0件で kyounoko.jp が見えない）
 - **プラン: Free Website** → `cf.client.bot_score`（Bot Management）は**使えない**
 - 24時間の総リクエスト 1.14M / ユニーク訪問者 8.92k / Percent Cached 73.01%
