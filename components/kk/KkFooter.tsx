@@ -44,6 +44,9 @@ export function KkFooter() {
           </a>
         </div>
       </div>
+      <p className="kk-footer-affiliate">
+        Amazonのアソシエイトとして、きょうのこは適格販売により収入を得ています。
+      </p>
       <div className="kk-footer-copy">© 2026 きょうのこ</div>
     </footer>
   );

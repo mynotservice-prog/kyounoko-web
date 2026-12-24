@@ -135,7 +135,7 @@ A. 喜扇亭 人形町本店を除く18店のメニューページに、お子�
 
 > 出典：人形町今半 レストラン「お食い初め膳」の一覧（https://restaurant.imahan.com/post_kyoutuu/お食い初め膳/ ）と、一覧から開ける12店のお食い初めのページ｜確認日 2026年12月18日
 >
-> 出典：人形町今半 レストラン 各店の店舗ページ（https://restaurant.imahan.com/{店舗}/ ）とメニューページ（https://restaurant.imahan.com/menu-{店舗}/ ）の全19店（ginza・honten・ueno・shinjyuku-daiichi・nihonbashi-takashimaya・kioicho・ikebukuro-tobu・imahan-banyoh・kisentei-midtown・maihama・nagoya-midland-square・hakata・hanedaairport-3t・ikegamihonmonji・kisentei-honten・kisentei-kichijoji・kisentei-nagoya・shinjyuku-takashimaya・yokohama-takashimaya）｜確認日 2026年12月18日
+> 出典：人形町今半 レストラン 各店の店舗ページ（例：https://restaurant.imahan.com/ginza/ ）とメニューページ（例：https://restaurant.imahan.com/menu-ginza/ ）の全19店（ginza・honten・ueno・shinjyuku-daiichi・nihonbashi-takashimaya・kioicho・ikebukuro-tobu・imahan-banyoh・kisentei-midtown・maihama・nagoya-midland-square・hakata・hanedaairport-3t・ikegamihonmonji・kisentei-honten・kisentei-kichijoji・kisentei-nagoya・shinjyuku-takashimaya・yokohama-takashimaya）｜確認日 2026年12月18日
 >
 > 出典：人形町今半 レストラン 各店のメニューページから開ける年末年始のメニューの案内（PDF。紀尾井町・舞浜・銀座・新宿第一生命ビル・日本橋髙島屋S.C.・池袋東武・今半万窯・喜扇亭 東京ミッドタウン・名古屋ミッドランドスクエア・上野広小路・人形町本店）｜確認日 2026年12月18日
 

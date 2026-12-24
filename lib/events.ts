@@ -32,6 +32,43 @@ export type EventCategory =
   | 'show'          // ショー・人形劇
   | 'other';
 
+/** 出典つきの事実1件（去年の記録などで使う）。出典の本文で確かめたことだけを書く。 */
+export type EventSourcedFact = {
+  /** 見出し（例: '来場者数' '混雑' '開催日'） */
+  label: string;
+  /** 本文。出典に書いてあることだけ。推測・言い換えで数字を変えない */
+  text: string;
+  /** 出典のURL（主催者・施設・自治体の公式、または報道） */
+  sourceUrl: string;
+  /** 出典の表示名（例: '主催者の開催報告' '横浜市消防局'） */
+  sourceLabel: string;
+  /** 出典を開いて確かめた日（YYYY-MM-DD） */
+  checkedAt: string;
+};
+
+/**
+ * 前回までの開催の記録（2026-12-13 追加）。出典つきで確かめた事実だけを入れる。
+ * 毎年の行事で、前回の来場者数・混雑・待ち時間・整理券・売り切れ・天候による変更などを、
+ * 出典つきで回ごとに積む。年をまたいで同じページに積むので、2年目からは他に無い台帳になる。
+ */
+export type EventPastRecord = {
+  /** 何回目・何年の開催か（例: '2026年' '2025-2026シーズン'） */
+  edition: string;
+  facts: EventSourcedFact[];
+};
+
+/**
+ * 主催者に直接たずねて得た回答（公式ページに書いていない子連れの事実）。
+ * 主催者の返信に書かれたことだけを載せる。返信の無い項目は埋めない。
+ */
+export type EventOrganizerAnswers = {
+  /** 回答を受け取った日（YYYY-MM-DD） */
+  answeredAt: string;
+  /** 回答者の表示名（団体名・部署名まで。個人名は出さない） */
+  organizer: string;
+  items: { label: string; text: string }[];
+};
+
 export type EventEntry = {
   /** URL slug（英数 + ハイフン） */
   slug: string;
@@ -87,6 +124,10 @@ export type EventEntry = {
    * 毎年開く行事は、前回行ったときの記録を次回の回に残す（何年の訪問かを visitAge に書く）。
    */
   kidReport?: KidReport;
+  /** 前回までの開催の記録（出典つき） */
+  pastRecords?: EventPastRecord[];
+  /** 主催者への問い合わせの回答 */
+  organizerAnswers?: EventOrganizerAnswers;
 };
 
 /**
@@ -409,6 +450,19 @@ const BASE_EVENTS: EventEntry[] = [
     hero: '/hero-ai/cat-nature-03.webp',
     tags: ['花', '春', '屋外'],
     note: '西武秩父駅から徒歩20分。坂道なのでベビーカーは要注意。【2027年の開催日程は公式未発表。発表され次第、翌年日付へ繰り上げ予定】',
+    recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '2026年は4月3日（金）〜5月6日（水）の8時〜17時に開かれました。', sourceUrl: 'https://www.chichibuji.gr.jp/shiba2026/', sourceLabel: '秩父観光協会', checkedAt: '2026-12-13' },
+          { label: '入園料', text: '開花の状況を踏まえ、5月1日（金）から芝桜の丘の入園料が無料になりました。', sourceUrl: 'https://www.chichibuji.gr.jp/shiba2026/', sourceLabel: '秩父観光協会', checkedAt: '2026-12-13' },
+          { label: '混雑', text: '芝桜の対策期間中は園内と周辺道路が大変混雑するとして、公共交通機関での来場が案内されていました。', sourceUrl: 'https://www.chichibuji.gr.jp/shiba2026/', sourceLabel: '秩父観光協会', checkedAt: '2026-12-13' },
+          { label: '駐車場・交通規制', text: '羊山公園の駐車場は約300台分で、4月3日〜5月7日は公園内で交通規制などの対策が行われました。', sourceUrl: 'https://www.chichibuji.gr.jp/shiba2026/', sourceLabel: '秩父観光協会', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'saitama-aqua-paradise',
@@ -1254,6 +1308,16 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', '冬', '江の島', '夜'],
     note: '公式ページに「2026年12月1日（火）〜2027年2月28日（日）」と会期が掲載されています（2026-09-07確認）。点灯時間・料金は「詳細は随時更新します」の状態で2026-2027シーズン分は未掲載のため、公式で確認してください。島内は坂と階段が多く、エスカー（有料）の利用可否をあらかじめ確認しておくと安心です。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025-2026シーズン',
+        facts: [
+          { label: '受賞', text: '2025年11月に国際イルミネーションアワードの部門賞を受け、「日本三大イルミネーション」に初めて認定されたと運営が発表しました。', sourceUrl: 'https://enoshima-seacandle.com/information/post-3503/', sourceLabel: '江の島シーキャンドル（江ノ島電鉄）', checkedAt: '2026-12-13' },
+          { label: '会期の終わり', text: '前回は2026年2月28日までの開催でした。', sourceUrl: 'https://enoshima-seacandle.com/information/post-3503/', sourceLabel: '江の島シーキャンドル（江ノ島電鉄）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'showa-kinen-cosmos-2026',
@@ -2840,6 +2904,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['スケート', '冬', '屋外', '年末年始'],
     note: '公式プレスリリースPDF（pressrelease_261007.pdf・発行2026年10月7日）に「【期間】2026年12月5日（土）～2027年2月23日（火・祝）」「大人（高校生以上）／2,000円、ホリデー期間※：2,300円」「小人（中学生以下）／1,400円、ホリデー期間※：1,700円」「※ホリデー期間：2026年12月12日(土)～2027年1月3日(日)」「【貸靴料】500円」「リンクサイズ 20m × 42m（840㎡）」と明記（2026-10-12確認）。会場は公式表記で「東京ミッドタウン 芝生広場」。営業は11:00〜21:00（受付20:00まで）、2027年1月1日は休館日のためクローズ。今年で18回目。リンクの公式サイトは「11月12日（木）に公開予定」とされています。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025-2026シーズン',
+        facts: [
+          { label: '会期', text: '2025年11月21日（金）から2026年2月23日（月・祝）まで、芝生広場で開かれました（2026年1月1日は休館）。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000075.000061176.html', sourceLabel: '協賛社のプレスリリース（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '営業時間', text: '11:00〜21:00（受付は20:00まで）でした。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000075.000061176.html', sourceLabel: '協賛社のプレスリリース（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '料金', text: '滑走料は大人（高校生以上）2,000円・小人（中学生以下）1,400円で、ホリデー期間（2025年12月13日〜2026年1月4日）は大人2,300円・小人1,700円でした。貸靴は500円、付き添いの入場は300円でした。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000075.000061176.html', sourceLabel: '協賛社のプレスリリース（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '子ども向け', text: 'そりの貸出（20分500円）があり、平日11:00〜18:00（最終受付17:40）でした。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000075.000061176.html', sourceLabel: '協賛社のプレスリリース（PR TIMES）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'seibuen-awaodori-2026',
@@ -3034,7 +3110,7 @@ const BASE_EVENTS: EventEntry[] = [
   {
     slug: 'southeast-botanical-illumination-2026',
     title: '沖縄南国イルミネーション2026-2027（東南植物楽園）',
-    lede: '植物園の夜を光で彩る、翌年5月まで続く長期のイルミ。今季は海をイメージした「ひかりの海」が加わり、音楽に合わせたレーザーショーもあります。3歳以下は無料。12月19日以降は料金が変わる期間があるので出発前に確認を。',
+    lede: '植物園の夜を光で彩る、2027年5月23日まで続く長期の沖縄南国イルミネーション。今季は海をイメージした「ひかりの海」が加わり、音楽に合わせたレーザーショーもあります。3歳以下は無料。12月19日（土）～2027年1月3日（日）、1月9日（土）～11日（月）は料金が異なります。',
     category: 'illumination',
     startDate: '2026-10-24', endDate: '2027-05-23',
     venue: '東南植物楽園', area: 'okinawa', city: '沖縄市',
@@ -3514,6 +3590,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['スケート', '冬', '屋外', '駅近'],
     recurring: 'annual',
     note: '公式に「2026.12.05 - 2027.02.28」、平日13:00〜19:00・土日祝11:00〜19:00（受付は18:30まで）と明記（2026-11-09確認）。手袋の着用が必須。料金は公式ページに未掲載（11/9時点）なので来場前に確認を。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025-2026シーズン',
+        facts: [
+          { label: '会期', text: '2025年12月6日（土）から2026年3月1日（日）まで、中央広場で開かれました（2026年1月1日は休業）。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000014.000162228.html', sourceLabel: '二子玉川ライズのプレスリリース（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '料金', text: '貸靴代込みで、大人2,200円・学生（中・高・大）2,000円・小学生1,700円・未就学児1,200円でした。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000014.000162228.html', sourceLabel: '二子玉川ライズのプレスリリース（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '人数制限', text: '定員は150名で、状況により人数制限をすると案内されていました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000014.000162228.html', sourceLabel: '二子玉川ライズのプレスリリース（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '未就学児向けの時間', text: '未就学児向けの「キッズタイム」は大人1,600円・未就学児600円（貸靴代込）で、「アシカそり」などの補助アイテムを無料で貸し出していました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000014.000162228.html', sourceLabel: '二子玉川ライズのプレスリリース（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '親子教室', text: 'スケート未経験の子ども向けの「親子教室」がありました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000014.000162228.html', sourceLabel: '二子玉川ライズのプレスリリース（PR TIMES）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'puroland-christmas-2026',
@@ -3888,6 +3977,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['消防', '働く車', '防災体験', '無料'],
     recurring: 'annual',
     note: '公式に「2027.1.10(日) 午前10時00分～午後3時00分（予定）」「会場：横浜赤レンガ倉庫＆象の鼻パーク」と明記（2026-11-30確認）。主催は横浜市消防局・ラジオ日本。キッズスペース／赤ちゃん休憩室の案内ページあり。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年（1月11日）',
+        facts: [
+          { label: '開催（前回の告知）', text: '横浜消防出初式2026は、2026年1月11日（日）の10時から15時まで、小雨決行で開くと横浜市が発表しました。', sourceUrl: 'https://www.city.yokohama.lg.jp/city-info/koho-kocho/press/shobo/2025/1110dezome.files/0005_20251107.pdf', sourceLabel: '横浜市の記者発表資料（2025年11月10日）', checkedAt: '2026-12-13' },
+          { label: 'こども優先エリア', text: 'ステージの観客席に、小学生以下の子どもがいる家族を対象にした「こども優先エリア」（事前抽選）が設けられると告知されました。', sourceUrl: 'https://www.city.yokohama.lg.jp/city-info/koho-kocho/press/shobo/2025/1110dezome.files/0005_20251107.pdf', sourceLabel: '横浜市の記者発表資料（2025年11月10日）', checkedAt: '2026-12-13' },
+          { label: 'キッズスペース', text: '赤レンガ倉庫1号館3階に、子どもと室内で遊べるキッズスペースを拡充して設けると告知されました。', sourceUrl: 'https://www.city.yokohama.lg.jp/city-info/koho-kocho/press/shobo/2025/1110dezome.files/0005_20251107.pdf', sourceLabel: '横浜市の記者発表資料（2025年11月10日）', checkedAt: '2026-12-13' },
+          { label: '予約席', text: 'ふるさと納税の寄附者向けの「横浜消防応援席」は完全予約制と告知されました。', sourceUrl: 'https://www.city.yokohama.lg.jp/city-info/koho-kocho/press/shobo/2025/1110dezome.files/0005_20251107.pdf', sourceLabel: '横浜市の記者発表資料（2025年11月10日）', checkedAt: '2026-12-13' },
+          { label: 'ステージ', text: 'ステージの第二部に、パウ・パトロールのステージイベントが予定されていました。', sourceUrl: 'https://www.city.yokohama.lg.jp/city-info/koho-kocho/press/shobo/2025/1110dezome.files/0005_20251107.pdf', sourceLabel: '横浜市の記者発表資料（2025年11月10日）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'takino-snow-world-2026',
@@ -4017,7 +4119,7 @@ const BASE_EVENTS: EventEntry[] = [
   {
     slug: 'thm-pokemon-kogei-ten-2026',
     title: '東北歴史博物館「ポケモン×工芸展－美とわざの大発見－」',
-    lede: '人間国宝を含む20名の工芸作家が、ポケモンを題材に陶磁や漆、金工などで作った作品を並べる展覧会。国内を巡回してきた展示で、宮城会場が最後です。未就学児は無料で、ポケモン好きの子と本物の工芸に触れる入口になります。',
+    lede: '人間国宝を含む20名のアーティストによる、ポケモンを題材にした陶磁や漆、金工などの作品展。国内を巡回してきた展示で、宮城会場が最後です。未就学児は無料です。',
     category: 'other',
     startDate: '2026-10-10', endDate: '2026-12-27',
     venue: '東北歴史博物館', area: 'miyagi', city: '多賀城市',
@@ -4138,6 +4240,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['水族館', 'お正月', 'ペンギン', '和太鼓'],
     recurring: 'annual',
     note: '公式に「2027年1月2日（土）［雨天中止］」（ペンギンのお出迎え）と明記（2026-11-30確認）。観察シートは各日先着5,000部（公式の日付表記に「202年」の誤植あり）。新春かさりん寄席1/2、寿太鼓1/3。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年（1月2日〜4日）',
+        facts: [
+          { label: 'おみくじ（前回の告知）', text: '「開運・かさりんみくじ」は1月2日〜4日の各日9時30分〜16時に、各日先着5,000部を配ると告知されました。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+          { label: '観察シート', text: '「おめでたい生き物」観察シートは各日先着2,000部で、なくなり次第終了と告知されました。ゴールの受付は10時から、配布は16時までです。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+          { label: '太鼓の体験', text: '1月3日の江戸川太鼓の演奏では、演奏のほかに太鼓を打つ体験ができると告知されました（雨天中止）。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+          { label: '寄席', text: '「新春かさりん寄席」は各回約80名の先着順と告知されました。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'tama-zoo-eto-hitsuji-2027',
@@ -4150,6 +4264,16 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['動物園', '干支', 'ヒツジ', '企画展'],
     recurring: 'annual',
     note: '公式に「2026年12月17日（木）～2027年2月23日（火・祝）」と明記（2026-11-30確認）。講演会は2027年1月9日、締切12/19。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年（午年）',
+        facts: [
+          { label: '会期', text: '午年の干支の企画展は、2025年12月18日（木）から2026年2月24日（火）まで、ウォッチングセンターで開かれる予定と発表されました。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+          { label: '内容', text: 'モウコノウマと家畜の馬を、解説パネルや動画で紹介する内容と発表されました。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'sorahaku-nichio-uchu-ten-2026',
@@ -4199,6 +4323,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['動物園', '謎解き', 'スタンプラリー', '冬休み'],
     recurring: 'annual',
     note: '公式に「2027年1月7日（木）～3月14日（日）」と明記（2026-11-30確認）。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '2026年1月8日（木）から3月8日（日）まで、上野・多摩・井の頭・葛西の4園で開くと発表されました。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+          { label: '内容', text: 'スマートフォンを使う謎解きで、各園の謎を1つ解くごとにスタンプがもらえる形でした。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+          { label: '料金', text: '謎解きへの参加は無料で、入園料と通信料は自己負担と案内されました。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+          { label: '景品', text: 'スタンプを6個以上集めた人から抽選で、限定500名に刺繍バッグが当たる内容でした。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'rb-tawada-hikarium-2026',
@@ -4276,6 +4412,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['公園', '外遊び', '冬休み', '屋外'],
     recurring: 'annual',
     note: '公式に「12/5(土)～2/28(日)」と明記（2026-12-05更新、2026-12-07確認。曜日は2026〜27年の暦と一致）。受付は正面入口案内所、受付は14時まで・ゴールは16時まで、ペグシル付き。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025-2026シーズン',
+        facts: [
+          { label: '会期', text: '2025年12月6日（土）から2026年3月1日（日）まで開かれました。', sourceUrl: 'https://www.welcome.city.yokohama.jp/eventinfo/ev_detail.php?bid=yw9153', sourceLabel: '横浜市観光情報', checkedAt: '2026-12-13' },
+          { label: '内容', text: '園内にかくされた文字を歩きながら探すゲームで、2種類から選べました。', sourceUrl: 'https://www.welcome.city.yokohama.jp/eventinfo/ev_detail.php?bid=yw9153', sourceLabel: '横浜市観光情報', checkedAt: '2026-12-13' },
+          { label: '参加費', text: '1枚100円（ささやかな景品つき）で、受付は正面入口案内所でした。', sourceUrl: 'https://www.welcome.city.yokohama.jp/eventinfo/ev_detail.php?bid=yw9153', sourceLabel: '横浜市観光情報', checkedAt: '2026-12-13' },
+          { label: '受付時間', text: '受付は開園から14:00まで、ゴールは16:00まででした。', sourceUrl: 'https://www.welcome.city.yokohama.jp/eventinfo/ev_detail.php?bid=yw9153', sourceLabel: '横浜市観光情報', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'kodomonokuni-fuyu-no-mori-takaramono-2026',
@@ -4325,6 +4473,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['公園', '花', 'お正月', '屋外'],
     recurring: 'annual',
     note: '公式に「日程:1月2日(土)~1月31日(日)」「約20種類4万株」「約1万株で作るチューリップ迷路」と明記（2026-12-03更新、2026-12-07確認。1/2が土曜なのは2027年と一致）。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年（冬）',
+        facts: [
+          { label: '規模', text: '前回の冬は約4万株を植え、20種類のチューリップが咲いたと船橋市が紹介しています。', sourceUrl: 'https://www.city.funabashi.lg.jp/funabashistyle/jp/past-topics/p066503.html', sourceLabel: '船橋市 FUNABASHI Style（2026年1月8日更新）', checkedAt: '2026-12-13' },
+          { label: 'チューリップ迷路', text: 'メルヘンの丘ゾーンに、約1万株で作られたチューリップ迷路がありました。', sourceUrl: 'https://www.city.funabashi.lg.jp/funabashistyle/jp/past-topics/p066503.html', sourceLabel: '船橋市 FUNABASHI Style（2026年1月8日更新）', checkedAt: '2026-12-13' },
+          { label: '見ごろ', text: '2026年1月8日時点で、1月末頃まで咲く見込みとされていました。', sourceUrl: 'https://www.city.funabashi.lg.jp/funabashistyle/jp/past-topics/p066503.html', sourceLabel: '船橋市 FUNABASHI Style（2026年1月8日更新）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'saitama-kodomo-zoo-capybara-onsen-2026',
@@ -5236,6 +5395,67 @@ function getMergedEvents(ovMap?: EventOverridesMap): EventEntry[] {
 /** すでに会期が終了したイベントか（endDate < 今日）。 */
 export function isEventEnded(e: EventEntry): boolean {
   return e.endDate < todayString();
+}
+
+/** 読者の体験の口コミを入れる KV のキー（lib/reviews.ts の spotId 欄に入れる。スポットの slug とぶつからないよう接頭辞を付ける） */
+export function eventReviewKey(slug: string): string {
+  return `event:${slug}`;
+}
+
+/** 運営者の訪問記録で、記録した項目の数（行った年齢を除く。覚えていない項目は数えない） */
+function visitedNoteCount(e: EventEntry): number {
+  const r = e.kidReport;
+  if (!r || r.source !== 'visited') return 0;
+  return [r.strollerNote, r.crowdNote, r.diaperNote, r.stayNote, r.cautionNote].filter(
+    (v) => typeof v === 'string' && v.trim().length > 0,
+  ).length;
+}
+
+/** 運営者が子連れで行った記録が、索引に出せるだけある（記録した項目が3つ以上） */
+export function hasVisitedReport(e: EventEntry): boolean {
+  return visitedNoteCount(e) >= 3;
+}
+
+/** 前回までの記録の事実の件数（出典URLと確認日がそろったものだけ数える） */
+export function pastRecordFactCount(e: EventEntry): number {
+  return (e.pastRecords ?? []).reduce(
+    (n, r) => n + r.facts.filter((f) => f.text.trim() && /^https?:\/\//.test(f.sourceUrl) && f.checkedAt).length,
+    0,
+  );
+}
+
+/** 主催者の回答の項目数 */
+export function organizerAnswerCount(e: EventEntry): number {
+  return (e.organizerAnswers?.items ?? []).filter((i) => i.text.trim()).length;
+}
+
+/** 索引に出すのに要る、承認済みの読者の体験の件数 */
+export const EVENT_INDEX_MIN_READER_REPORTS = 2;
+
+/**
+ * イベント詳細ページを検索の索引に出すか（2026-12-13）。公式の情報の言い換えだけのページは出さず、
+ * 実際に行った記録・主催者の回答・出典つきの前回の記録があるページだけを出す。
+ *
+ * 二層の設計: 件数は一覧（/events・トップ・スポットの周辺イベント枠）に全部載せて数え、
+ * 詳細ページは**ほかに無い一次情報（実際に行った人の体験・主催者の回答・出典つきの前回の記録）があるものだけ**索引に出す。公式の日程・会場・料金の
+ * 言い換えだけのページは noindex（ページ自体は残し、一覧と内部リンクからは読める）。
+ *
+ * - 営業終了（closed）は出さない。
+ * - 一次情報 = 次のどれか。運営者の訪問記録（記録した項目が3つ以上）／承認済みの読者の体験が2件以上／
+ *   主催者への問い合わせの回答が3項目以上／前回までの記録が出典つきで3件以上（2026-12-13 追加）。
+ * - 会期が終わったら出さない。ただし毎年開く行事（recurring: 'annual'）で体験があるものは
+ *   体験が次の回にも役立つので、終了後も出し続ける（年をまたいで評価を積む）。
+ */
+export function isEventIndexable(e: EventEntry, approvedReaderReports = 0): boolean {
+  if (e.closed) return false;
+  const experienced =
+    hasVisitedReport(e) ||
+    approvedReaderReports >= EVENT_INDEX_MIN_READER_REPORTS ||
+    organizerAnswerCount(e) >= 3 ||
+    pastRecordFactCount(e) >= 3;
+  if (!experienced) return false;
+  if (isEventEnded(e) && e.recurring !== 'annual') return false;
+  return true;
 }
 
 /** 日付を「開催日」として出してよいか（公式で未確認・営業終了のものは出さない）。 */
