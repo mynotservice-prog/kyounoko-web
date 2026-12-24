@@ -149,8 +149,6 @@ export type Spot = {
   agesLabel?: string;
   /** 「料金の目安」の表示をスポット単位で差し替える（例: '〜1,500円'）。絞り込みは budget のまま */
   budgetLabel?: string;
-  /** 「屋内/屋外」の表示をスポット単位で差し替える（例: '屋外・屋内'）。絞り込みと「雨の日」は place のまま */
-  placeLabel?: string;
   /** 「最寄り駅」の表示の後ろに（ ）で添える注記（例: '土日祝のみ市営バス運行あり'） */
   stationNote?: string;
   /**
@@ -160,6 +158,10 @@ export type Spot = {
   imageNoCrop?: number[];
   /** 「持ち物のおすすめ」から外す商品のラベル（施設のルールに合わないもの。例: 靴下必須の施設で室内シューズ） */
   excludeRecommendedItems?: string[];
+  /** 雨の日の表示を施設ごとに指定する（未指定は place から自動）。note は表示に補足として添える。 */
+  rainyOverride?: { label: string; note?: string };
+  /** 基本情報の「屋内/屋外」の表示を施設ごとに指定する（未指定なら place から決める）。 */
+  placeLabelOverride?: string;
   // ---- Instagram人気アカウントから学んだ情報密度UP項目 ----
   pricing?: {
     adult?: string;      // '2,300円'
@@ -3422,7 +3424,7 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       pricing: { adult: '470円', elementary: '無料', preschool: '無料', infant: '無料' },
       // 2026-12-24 施設の校正に合わせた表示
       budgetLabel: '大人 470円（18歳未満・高校生以下は無料）',
-      placeLabel: '屋外・屋内',
+      placeLabelOverride: '屋外・屋内',
       stationNote: '土日祝のみ市営バス運行あり',
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'mid' },
