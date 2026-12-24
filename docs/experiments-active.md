@@ -1685,7 +1685,7 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - 2026-11-17 PR #473: `ichiran-kodzure-koryaku` の frontmatter に `sponsor`・`sponsorUrl`・`sponsorDisclosure` を足し、見出しの上に提供元の表示（PRバッジ）を出した。理由＝ステマ規制（景表法の告示）の表示を最初の画面に出すため。本文・題・説明文・見出し・内部リンクの本数・updatedAt は不変。`sponsorUrl` により本文中の ichiran.com へのリンク6本に rel="sponsored" が付く（リンクの本数・行き先は不変）。判定（12/01）では「11/17 以降、冒頭にPRバッジ」と併記する。
 
 ### チェーン7記事の事実訂正 先行分（作業 2026-12-24・反映日は社長承認後に記入）— 測定中の実験の処置・対照は含まない（判定済みの実験2・13ほかと、実験51の比較の群の記録）
-- **何を**: `yayoiken-kids-menu`・`yayoiken-kodzure-koryaku`（注文のない同伴者にごはんを分けない公式の決まり・お子様メニューのアレルギー表示）、`tadokoro-shoten-kodzure-koryaku`（国内157店の数え直し）、`machida-shoten-kodzure-koryaku`（田所商店の列と、2026-10-26 付の公式アレルギー表）、`gyukaku-kodzure-koryaku`（5コースの料金・469店の集計）、`torikizoku-kodzure-koryaku`（12月版の公式メニューとアレルギー表）、`ohsho-kids-menu`（会員の割引）を、2026-12-24 に確かめた公式に合わせた。
+- **何を**: `yayoiken-kids-menu`・`yayoiken-kodzure-koryaku`（注文のない同伴者にごはんを分けない公式の決まり・お子様メニューのアレルギー表示）、`tadokoro-shoten-kodzure-koryaku`（国内157店の数え直し）、`machida-shoten-kodzure-koryaku`（田所商店の列と、2026-10-26 付の公式アレルギー表）、`gyukaku-kodzure-koryaku`（5コースの料金・469店の集計）、`torikizoku-kodzure-koryaku`（12月版の公式メニューとアレルギー表。設備の箱の元の `lib/chain-facilities.ts` のお子様プレートの値段1行も）、`ohsho-kids-menu`（会員の割引）を、2026-12-24 に確かめた公式に合わせた。
 - **どの実験の・どの群に**: 判定済みの実験2・5・12・13・25・26 の記事を含むが、判定には影響しない。`yayoiken-kodzure-koryaku` と `gyukaku-kodzure-koryaku` は凍結の一覧に名前が残っているため、ここに書く。測定中の実験（42・44・48・49・50・51・55）の処置・対照は含まない。題・updatedAt は変えていない。
 - **描画層の変化（check-frozen）**: 測定面に関係する描画リンクの増減は0。
 - **判定での扱い**: 実験51の比較の群は「期間中に md の変更が無い -kids-menu／-kodzure-koryaku の記事」なので、この7本を比較の群から外して読む。
