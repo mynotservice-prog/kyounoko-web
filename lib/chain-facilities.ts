@@ -409,9 +409,9 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
       zashiki: V(false, '公式店舗検索で「座敷(大・小) あり／小上がり(畳席) あり」の表示 0/154店（2026-09-11集計）', { sourceUrl: 'https://store-info.skylark.co.jp/', verifiedAt: '2026-09-11', stores: 0, storesTotal: 154, method: 'official-store-search', scope: 'store-count' }),
       boxSeat: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       kidsChair: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
-      kidsMenu: V(true, 'おこさまメニュー（税込494円〜・小学生以下・10:30〜）', {
+      kidsMenu: V(true, 'おこさまメニュー（税込494円〜・小学生以下・朝6:00〜10:30と10:30以降の両方）', {
         sourceUrl: 'https://www.skylark.co.jp/jonathan/menu/menu_category.html?cid=191',
-        verifiedAt: '2026-10-01',
+        verifiedAt: '2026-12-24',
       }),
       kidsCutlery: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       diaperTable: V('partial', '公式店舗検索で「おむつ替え台あり」の表示 145/154店（2026-09-11集計）', { sourceUrl: 'https://store-info.skylark.co.jp/', verifiedAt: '2026-09-11', stores: 145, storesTotal: 154, method: 'official-store-search', scope: 'store-count' }),
