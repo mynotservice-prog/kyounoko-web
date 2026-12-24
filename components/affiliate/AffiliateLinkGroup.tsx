@@ -10,6 +10,8 @@ export type AffiliateLinkGroupProps = {
   heading?: string;
   /** GA4 affiliate_click の placement（lib/affiliate-placement.ts） */
   placement: AffiliatePlacement;
+  /** 楽天のカードの横に Amazon の検索リンクを出すか（既定 true。タグ未設定なら出ない） */
+  amazonAlt?: boolean;
 };
 
 /**
@@ -21,6 +23,7 @@ export function AffiliateLinkGroup({
   title,
   heading,
   placement,
+  amazonAlt = true,
 }: AffiliateLinkGroupProps) {
   if (items.length === 0) return null;
 
@@ -34,7 +37,7 @@ export function AffiliateLinkGroup({
       {title && <h3 className="affiliate-group-title">{title}</h3>}
       <div className="affiliate-group-list">
         {items.map((item) => (
-          <AffiliateLink key={item.href + item.title} {...item} placement={placement} />
+          <AffiliateLink key={item.href + item.title} {...item} placement={placement} amazonAlt={amazonAlt} />
         ))}
       </div>
     </section>

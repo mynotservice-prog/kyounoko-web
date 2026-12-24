@@ -99,6 +99,8 @@ export const SPOTS_EXTRA_5: Partial<Record<AreaSlug, Spot[]>> = {
       playgroundFeatures: ['athletic'], },
     { name: '到津の森公園', category: 'zoo', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: '北九州市', note: '約100種の動物展示に観覧車などの遊具も。ふれあい動物園が人気', budget: 'low' },
     { name: '北九州市立いのちのたび博物館', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '北九州市', note: '恐竜の骨格標本や動く恐竜ロボットが見どころの西日本最大級の自然史博物館', budget: 'low',
+      agesLabel: '0〜1歳・2〜3歳・4〜6歳・7歳以上', // 2026-12-16 施設の訂正（手書きの校正）
+      budgetLabel: '大人 600円', // 「料金の目安」は据え置き（KV の料金詳細に高校生・大学生の額を足しても「など」が付かないよう固定）
       summerCool: true, },
     { name: '響灘緑地（グリーンパーク）', category: 'park', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: '北九州市', note: '大芝生広場やバラ園、熱帯生態園がある北九州市内最大の都市公園', budget: 'low' },
     { name: 'キッザニア福岡', category: 'indoor', place: 'indoor', ages: ['4-6'], city: '福岡市', note: 'さまざまな職業を体験できる施設。専用通貨を使った社会体験ができる', budget: 'high',

@@ -20,6 +20,8 @@
 export type SpotAccess = {
   nearestStation: string;
   walkMinutes?: number;
+  /** 公式が「徒歩約N分」と書いているとき true（表示を「徒歩約N分」にする） */
+  walkApprox?: boolean;
   accessNote?: string;
 };
 
@@ -180,7 +182,7 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "ピュアハートキッズランド大垣": { nearestStation: "美濃青柳駅", walkMinutes: 23, accessNote: "養老鉄道「美濃青柳駅」から徒歩約23分。JR大垣駅からは名阪近鉄バスで約17分が便利" },
   "ピュアハートキッズランド尼崎つかしん": { nearestStation: "稲野駅", walkMinutes: 5, accessNote: "阪急伊丹線稲野駅から約300m、JR宝塚線猪名寺駅から約400m。" },
   "ピュアハートキッズランド伏見桃山": { nearestStation: "六地蔵駅", walkMinutes: 8, accessNote: "JR奈良線・地下鉄東西線六地蔵駅から徒歩約8分（京阪宇治線六地蔵駅からは徒歩約10分）。" },
-  "ひらかたパーク": { nearestStation: "枚方公園駅", walkMinutes: 3, accessNote: "京阪電車「枚方公園駅」下車徒歩約3分" },
+  "ひらかたパーク": { nearestStation: "枚方公園駅", walkMinutes: 3, walkApprox: true, accessNote: "京阪電車「枚方公園駅」下車徒歩約3分" },
   "ヒルゼン高原センター ジョイフルパーク": { nearestStation: "中国勝山駅", accessNote: "JR中国勝山駅から蒜山高原行きバス約80分、「蒜山高原センター前」下車すぐ" },
   "ファンタジーキッズリゾート新さっぽろ": { nearestStation: "新さっぽろ駅", walkMinutes: 3, accessNote: "地下鉄東西線新さっぽろ駅・JR新札幌駅から専用通路で徒歩約3分" },
   "ふくふくこども館": { nearestStation: "下関駅", walkMinutes: 3, accessNote: "JR山陽本線下関駅東口から徒歩約1〜3分（リピエ下関3F）" },
@@ -406,7 +408,6 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "新江ノ島水族館": { nearestStation: "片瀬江ノ島駅", walkMinutes: 3, accessNote: "小田急江ノ島線片瀬江ノ島駅から徒歩約3分。江ノ電江ノ島駅からは徒歩約10分。" },
   "新青森県総合運動公園": { nearestStation: "野内駅", accessNote: "青い森鉄道野内駅から市民バス「滝沢」行きで約10分、新総合運動公園前下車すぐ。徒歩は約40分で非現実的。" },
   "森とリスの遊園地 メルヘン村": { nearestStation: "嬉野温泉駅", accessNote: "最寄りは西九州新幹線嬉野温泉駅だが徒歩圏外（車で約4～10分）" },
-  "神戸アンパンマンこどもミュージアム&モール": { nearestStation: "神戸駅", walkMinutes: 8, accessNote: "JR神戸駅から徒歩約8分、市営地下鉄海岸線ハーバーランド駅から徒歩約8分" },
   "神戸どうぶつ王国": { nearestStation: "計算科学センター駅", walkMinutes: 1, accessNote: "ポートライナー計算科学センター（神戸どうぶつ王国・「富岳」前）駅から徒歩約1分。" },
   "神戸市立須磨離宮公園": { nearestStation: "須磨駅", accessNote: "JR須磨駅・山陽須磨駅からバス、離宮公園前下車徒歩約2分。地下鉄妙法寺駅からもバス。徒歩圏外。" },
   "神崎農村公園ヨーデルの森": { nearestStation: "生野駅", accessNote: "JR播但線生野駅から神姫グリーンバスで約8分「ヨーデルの森」下車。徒歩圏外。" },
@@ -442,7 +443,6 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "石川県ふれあい昆虫館": { nearestStation: "鶴来駅", walkMinutes: 20, accessNote: "北陸鉄道石川線鶴来駅から徒歩約20分。市営バスめぐーる利用なら約5分＋徒歩2分。" },
   "石川県西田幾多郎記念哲学館": { nearestStation: "宇野気駅", walkMinutes: 20, accessNote: "JR七尾線 宇野気駅から徒歩約20分" },
   "石川県立航空プラザ": { nearestStation: "小松駅", accessNote: "JR小松駅から小松空港行きバス約12分、小松空港下車徒歩3分" },
-  "仙台アンパンマンこどもミュージアム": { nearestStation: "宮城野通駅", walkMinutes: 7, accessNote: "地下鉄東西線宮城野通駅から徒歩7分、JR仙台駅東口から徒歩9分" },
   "仙台うみの杜水族館": { nearestStation: "中野栄駅", walkMinutes: 15, accessNote: "JR仙石線中野栄駅から徒歩約15分。無料シャトルバスも運行。" },
   "仙台市天文台": { nearestStation: "愛子駅", accessNote: "JR仙山線 愛子駅からバス約10分「錦ケ丘七丁目北・天文台入口」下車徒歩約5分" },
   "千葉市動物公園": { nearestStation: "動物公園駅", walkMinutes: 1, accessNote: "千葉都市モノレール 動物公園駅から徒歩約1分" },
@@ -527,7 +527,7 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "那須ハイランドパーク": { nearestStation: "黒磯駅", accessNote: "JR黒磯駅から無料シャトルバスで約60分、那須塩原駅からバス約70分。徒歩圏外" },
   "那須高原りんどう湖ファミリー牧場": { nearestStation: "黒磯駅", accessNote: "JR黒磯駅から車で約20分、那須塩原駅から予約制シャトルバス等。徒歩圏外" },
   "休暇村館山": { nearestStation: "館山駅", accessNote: "JR内房線 館山駅東口からJRバス約25分「休暇村館山前」下車（徒歩圏外）" },
-  "日光江戸村": { nearestStation: "東武日光駅", accessNote: "東武日光駅から東照宮まで世界遺産めぐりバス利用、徒歩なら約30分。江戸村はSL大樹で鬼怒川温泉方面" },
+  "日光江戸村": { nearestStation: "鬼怒川温泉駅", accessNote: "鬼怒川温泉駅から路線バスで約20分、タクシーで約15分（2026年12月、施設に確認）" },
   "オシドリ観察小屋": { nearestStation: "根雨駅", walkMinutes: 5, accessNote: "JR伯備線 根雨駅から徒歩約5分。なお当施設は鳥取県『日野町』根雨に所在しており、入力のloc『日南町』は誤りの可能性" },
   "日峯大神子広域公園こども広場": { nearestStation: "中田駅", accessNote: "JR牟岐線中田駅から約2.7km。JR徳島駅から市バス利用、徒歩圏外" },
   "日本民家園": { nearestStation: "向ヶ丘遊園駅", walkMinutes: 13, accessNote: "小田急線向ヶ丘遊園駅から徒歩約13分（生田緑地内）。" },
@@ -578,7 +578,6 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "福井県立こども歴史文化館": { nearestStation: "福井駅", walkMinutes: 15, accessNote: "JR福井駅東口から徒歩約15分。コミュニティバスも利用可。" },
   "福井県立一乗谷朝倉氏遺跡博物館": { nearestStation: "一乗谷駅", walkMinutes: 3, accessNote: "JR越美北線一乗谷駅から徒歩約3分" },
   "福井県立恐竜博物館": { nearestStation: "勝山駅", accessNote: "えちぜん鉄道勝山駅から直通バスまたはタクシー約10〜15分" },
-  "福岡アンパンマンこどもミュージアムinモール": { nearestStation: "中洲川端駅", walkMinutes: 1, accessNote: "地下鉄空港線中洲川端駅直結（博多リバレインモール5・6F）。" },
   "福岡市動物園": { nearestStation: "薬院大通駅", walkMinutes: 15, accessNote: "地下鉄七隈線薬院大通駅2番出口から徒歩約15分。" },
   "福山市立動物園": { nearestStation: "福山駅", accessNote: "JR福山駅からバス乗継または車で約30分。徒歩圏外、バス・タクシー利用" },
   "平城宮跡歴史公園 朱雀門ひろば": { nearestStation: "大和西大寺駅", walkMinutes: 20, accessNote: "近鉄大和西大寺駅南口から徒歩約20分。同駅からバス「朱雀門ひろば前」下車約6分も利用可。" },
@@ -595,7 +594,6 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "万博記念公園": { nearestStation: "万博記念公園駅", walkMinutes: 1, accessNote: "大阪モノレール 万博記念公園駅から徒歩約1分" },
   "夢見が丘キッズパーク": { nearestStation: "西都城駅", accessNote: "JR日豊本線西都城駅から宮崎交通バス霧島神宮線で夢見ヶ丘下車徒歩約2分。宮崎道高原ICから車約30分。徒歩圏外" },
   "霧島市こども館 すかいぴあ": { nearestStation: "国分駅", accessNote: "JR国分駅から車約20分（上野原テクノパーク内）" },
-  "名古屋アンパンマンこどもミュージアム＆パーク": { nearestStation: "桑名駅", accessNote: "JR・近鉄 桑名駅から三重交通バス約20分「長島温泉」下車すぐ（ナガシマリゾート内）" },
   "名古屋港水族館": { nearestStation: "名古屋港駅", walkMinutes: 5, accessNote: "名古屋市営地下鉄名港線名古屋港駅3番出口から徒歩約5分" },
   "名古屋市科学館": { nearestStation: "伏見駅", walkMinutes: 5, accessNote: "地下鉄東山線・鶴舞線伏見駅から徒歩約5分。" },
   "鳴門ウチノ海総合公園": { nearestStation: "鳴門駅", accessNote: "JR鳴門線鳴門駅からバスで約15分、高島バス停下車徒歩約3分。" },
