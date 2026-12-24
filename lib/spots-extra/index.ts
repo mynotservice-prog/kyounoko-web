@@ -16,6 +16,7 @@ import { SPOTS_EXTRA_3 } from './batch-3';
 import { SPOTS_EXTRA_4 } from './batch-4';
 import { SPOTS_EXTRA_5 } from './batch-5';
 import { SPOTS_EXTRA_6 } from './batch-6';
+import { SPOTS_EXTRA_OUTREACH_2026_12_YAKUMOTATSU } from './outreach-2026-12-yakumotatsu';
 import { SPOTS_EXTRA_7 } from './batch-7';
 import { SPOTS_EXTRA_8 } from './batch-8';
 import { SPOTS_EXTRA_10 } from './batch-10-shinagawa';
@@ -41,6 +42,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_4,
   SPOTS_EXTRA_5,
   SPOTS_EXTRA_6,
+  SPOTS_EXTRA_OUTREACH_2026_12_YAKUMOTATSU,
   SPOTS_EXTRA_7,
   SPOTS_EXTRA_8,
   SPOTS_EXTRA_10,
