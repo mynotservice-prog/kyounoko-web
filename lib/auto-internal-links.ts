@@ -308,7 +308,7 @@ const LINK_RULES: LinkRule[] = [
   { keyword: '回転レーン', targetSlug: 'kura-sushi-mawaru-eisei-kodomo', priority: 7 },
 
   // ▼ 順位押上げスプリント（2026-08-27）
-  //    GSC 90日で「高需要 × pos6.5以下 × 被リンク僅少」だった面に権威を回す。
+  //    GSC 90日で「高需要 × pos◯以下 × 被リンク僅少」だった面に権威を回す。
   //    対象の実測は reports/rank-pushup-2026-08-27.md を参照。
   //    ※凍結記事では発火しない（addedAfterFreeze）
   { keyword: 'モーニング', targetSlug: 'kodzure-morning-cafe-10', priority: 6, addedAfterFreeze: true },

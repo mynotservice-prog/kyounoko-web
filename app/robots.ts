@@ -59,7 +59,7 @@ export default function robots(): MetadataRoute.Robots {
   // 【2026-09-02 追加】AIクローラー専用の追加Disallow。
   //
   //   8/27〜9/2 の6日間で Vercel インフラ費が $39（月換算$200ペース）に急増。
-  //   Vercel Observability の実測で、直近12hのエッジリクエスト42.1万件のうち
+  //   Vercel Observability の実測で、直近12hのエッジリクエスト◯万件のうち
   //   ClaudeBot 31.6万 + GPTBot 8.9万 = 96% が /today のクエリ変種
   //   （?station=…&age=…&weather=… の組合せ空間）を毎秒〜7reqで総当たりしていた。
   //   /today はクエリごとに別キャッシュキー＝ほぼ毎回 Function 起動
@@ -138,7 +138,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: 'bingbot', allow: baseAllow, disallow: aiDisallow },
       { userAgent: 'BingPreview', allow: baseAllow, disallow: aiDisallow },
 
-      // Amazonbot（Alexa。実測11K/12hで/todayクエリを叩いていたため専用グループ化）
+      // Amazonbot（Alexa。実測◯K/12hで/todayクエリを叩いていたため専用グループ化）
       { userAgent: 'Amazonbot', allow: baseAllow, disallow: aiDisallow },
 
       // Applebot（Siri・Spotlight・Apple Intelligence）

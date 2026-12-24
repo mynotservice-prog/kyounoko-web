@@ -490,7 +490,7 @@ function expand(defs: A8ProgramDef[]): AffiliateProduct[] {
 }
 
 const A8_PROGRAMS_2026_05: AffiliateProduct[] = expand([
-  // ---- ① こどもちゃれんじ・進研ゼミ（最強プログラム / EPC 349.57） ----
+  // ---- ① こどもちゃれんじ・進研ゼミ（最強プログラム / EPC◯） ----
   {
     id: 'a8-kodomochallenge',
     provider: 'a8',
@@ -520,7 +520,7 @@ const A8_PROGRAMS_2026_05: AffiliateProduct[] = expand([
       'chiiku-omocha-subsc-5sha-hikaku-2026',
     ],
   },
-  // ---- ② ワンダーボックス（STEAM通信教材 / EPC 28.58） ----
+  // ---- ② ワンダーボックス（STEAM通信教材 / EPC◯） ----
   {
     id: 'a8-wonderbox',
     provider: 'a8',
@@ -538,7 +538,7 @@ const A8_PROGRAMS_2026_05: AffiliateProduct[] = expand([
       'chiiku-omocha-subsc-5sha-hikaku-2026',
     ],
   },
-  // ---- ③ モグモ（幼児向け冷凍宅食 / EPC 97.46） ----
+  // ---- ③ モグモ（幼児向け冷凍宅食 / EPC◯） ----
   {
     id: 'a8-mogumo',
     provider: 'a8',
@@ -568,7 +568,7 @@ const A8_PROGRAMS_2026_05: AffiliateProduct[] = expand([
       'kodomo-asa-udon-tamagotoji-rinyuushoku-go',
     ],
   },
-  // ---- ⑤ スタジオシエル（フォトスタジオ / 来店¥1,000〜4,000） ----
+  // ---- ⑤ スタジオシエル（フォトスタジオ / 来店¥◯） ----
   {
     id: 'a8-studio-ciel',
     provider: 'a8',
@@ -605,7 +605,7 @@ const A8_PROGRAMS_2026_05: AffiliateProduct[] = expand([
     price: 'おためしセット ¥1,980前後',
     slugs: ['takuhai-shoku-5sha-hikaku-2026'],
   },
-  // ---- ⑨ Z会の通信教育（2026-06-16 承認 / 素材ID155 幼児向け・EPC50以上・クリック率5%以上） ----
+  // ---- ⑨ Z会の通信教育（2026-06-16 承認 / 素材ID155 幼児向け・EPC◯以上・クリック率5%以上） ----
   {
     id: 'a8-zkai',
     provider: 'a8',
@@ -622,7 +622,7 @@ const A8_PROGRAMS_2026_05: AffiliateProduct[] = expand([
       'chiiku-subsc-hikaku-4sha',
     ],
   },
-  // ---- ⑩ きらりライフサポート（家事代行・キッズシッター / 2026-06-18 承認 / 新規無料相談¥10,000・EPC227） ----
+  // ---- ⑩ きらりライフサポート（家事代行・キッズシッター / 2026-06-18 承認 / 新規無料相談¥◯・EPC◯） ----
   {
     id: 'a8-kirari-life-support',
     provider: 'a8',

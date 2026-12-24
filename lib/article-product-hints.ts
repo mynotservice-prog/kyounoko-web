@@ -215,7 +215,7 @@ export function getRelatedItemsForArticle(
 
   // 0) 面（surface）単位のオファーが定義されていれば最優先で返す。
   //    slug個別指定より先に評価するのは、クリックが集まるのは個別記事ではなく
-  //    「面」だから（GSC実測: mizuasobi-* 45本3,672clk に対し、slug指定51本は合計13clk）。
+  //    「面」だから（GSC実測: mizuasobi-* 45本◯clk に対し、slug指定51本は合計◯clk）。
   //    ここで拾わないと下の HINT_RULES の needle 'asobi' が mizu-asobi を誤爆して
   //    水遊び記事に木製積み木を出してしまう（2026-07-27 本番HTMLで実測した不具合）。
   const surface = getSurfaceOffers(slug, category, title);
@@ -248,8 +248,8 @@ export function getRelatedItemsForArticle(
   //      **自宅用ハイチェア（ストッケ トリップトラップ / リッチェル / 大和屋・¥13,000〜30,000級）**
   //      を出していた。本番HTMLで実測（HTTP 200）:
   //        kurasushi-baby-chair → ストッケ トリップトラップ / リッチェル / 大和屋
-  //      GSC 28日（2026-07-04〜07-31・アンカー行除外）で 10面 501clk が該当。
-  //      読者の実クエリは「くら寿司 子供椅子 49clk」「くら寿司 赤ちゃん 椅子 22clk」で、
+  //      GSC 28日（2026-07-04〜07-31・アンカー行除外）で 10面 ◯clk が該当。
+  //      読者の実クエリは「くら寿司 子供椅子 ◯clk」「くら寿司 赤ちゃん 椅子 ◯clk」で、
   //      店の椅子の有無を知りたい人に自宅用の高額チェアは意図が合わない。
   //
   //      直し方は「兄弟記事と同じ着地に揃える」だけに留める（hamasushi-baby-chair /
@@ -258,7 +258,7 @@ export function getRelatedItemsForArticle(
   //      ⚠️ RESTAURANT_NEEDLES 側は意図的に変更していない。あれを触ると
   //      `isRestaurantContext` 経由で `getRestaurantReservationOffer`（ホットペッパー予約）と
   //      `getRestaurantBridgeOffer`（幼児食宅配）まで点灯し、PR枠が純増して
-  //      AdSense の視認可能率（実測 64.03%→54.47% と悪化中）に別の影響が出る。
+  //      AdSense の視認可能率（実測 ◯%→◯% と悪化中）に別の影響が出る。
   //      本修正は「出す商品を直す」だけで、ページあたりのPR枠数を1枠も増やさない。
   //
   //      `baby-chair-ranking` / `gaishoku-baby-chair-matome` 等は末尾が `-baby-chair` では
@@ -303,7 +303,7 @@ export function isRestaurantContext(
 /**
  * 離乳食（0-1歳期）シグナルの判定トークン。
  * GSC実数で「ガスト 離乳食」「サイゼ 離乳食 持ち込み」等の離乳食意図が
- * 外食kodzureページに月2,885imp集中している（=0-1歳の親）。
+ * 外食kodzureページに月◯imp集中している（=0-1歳の親）。
  * この層には1-3歳向け幼児食（mogumo）より、月齢別の離乳食宅配が年齢一致で刺さる。
  */
 const RINYUSHOKU_NEEDLES = ['離乳食', 'rinyushoku', 'rinyuushoku'];
@@ -311,9 +311,9 @@ const RINYUSHOKU_NEEDLES = ['離乳食', 'rinyushoku', 'rinyuushoku'];
 /**
  * 外食文脈向けの「高単価ブリッジ」オファーを1点返す（非外食文脈なら null）。
  *
- * 外食トラフィック（全体の約7割）は楽天低単価グッズしか刺さらず収益天井が低い。
+ * 外食トラフィック（全体の約◯割）は楽天低単価グッズしか刺さらず収益天井が低い。
  * 「外食が続く週は家では宅配でラクに」という文脈的に正直な導線で、
- * 1件¥1,000〜の高単価アフィ（冷凍宅配 / A8）へ橋渡しする。
+ * ◯件¥◯〜の高単価アフィ（冷凍宅配 / A8）へ橋渡しする。
  * 低単価グッズCTAとは別枠で、控えめな1点に絞って表示する。
  *
  * 意図ズレ対策（2026-06）: ページが離乳食(0-1歳)シグナルを持つなら
@@ -575,8 +575,8 @@ const THEME_PARK_CHAINS = new Set(['disney', 'legoland']);
 
 /**
  * `{chain}-kodzure-koryaku`（来店ロジ記事）と `{chain}-kids-menu`（メニュー記事）が
- * **同一stemで両方実在する**チェーン。来店ロジ記事は流入主力で pos4-6 と強く、
- * メニュー記事は pos7-8 で停滞しがち。強→弱へ「キッズメニュー」アンカーの内部リンクを
+ * **同一stemで両方実在する**チェーン。来店ロジ記事は流入主力で pos◯ と強く、
+ * メニュー記事は pos◯ で停滞しがち。強→弱へ「キッズメニュー」アンカーの内部リンクを
  * 降らせて menu クラスタの順位を押し上げる（getChainCrossLinks の kodzure 分岐で使用）。
  * スラッグ命名が一致する16チェーンのみ列挙（denny-s/dennys 等の不一致stemは対象外）。
  */
@@ -604,8 +604,8 @@ export function getChainCrossLinks(slug: string): HubLink[] {
   const isKidsMenu = slug.endsWith('-kids-menu');
   const isBabyChair = slug.endsWith('-baby-chair');
 
-  // 来店ロジ記事（{chain}-kodzure-koryaku, pos4-6で稼ぐ強ページ）から、同チェーンの
-  // メニュー記事（{chain}-kids-menu, pos7-8で停滞）へ「キッズメニュー」アンカーで
+  // 来店ロジ記事（{chain}-kodzure-koryaku, pos◯で稼ぐ強ページ）から、同チェーンの
+  // メニュー記事（{chain}-kids-menu, pos◯で停滞）へ「キッズメニュー」アンカーで
   // 内部リンクを降らせ、menuクラスタの順位を押し上げる。markdownを編集せずレンダリング層で
   // 勝ちクラスタの票を集約する（SEOプレイブック §A 内部リンク集中の実装）。
   if (slug.endsWith('-kodzure-koryaku')) {

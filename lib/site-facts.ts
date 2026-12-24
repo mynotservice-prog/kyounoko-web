@@ -49,7 +49,7 @@ export const SITE_FACTS = {
   searchImpressions: 1791116,
   searchAvgPosition: 7.1,
 
-  /** 読者（%・9月セッション比。端末は全体比、地域は国=日本のうち地域が判明した90,392セッション比） */
+  /** 読者（%・9月セッション比。端末は全体比、地域は国=日本のうち地域が判明した◯セッション比） */
   mobileShare: 93.1,
   tokyoShare: 51.1,
   /** 1都6県 */

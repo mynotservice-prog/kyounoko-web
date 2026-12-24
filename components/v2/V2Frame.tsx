@@ -49,7 +49,7 @@ function V2MobileMenu({
     { label: 'ホーム', href: '/', icon: 'home' as const },
     { label: '今日の流れ', href: '/today', icon: 'sparkle' as const },
     // 2026-08-04: ボトムナビ廃止に伴い、そこにしか無かった /articles の導線をここへ移設。
-    // 記事はサイト全クリックの81.5%を生む最大の面なので、導線を失わせない。
+    // 記事はサイト全クリックの◯%を生む最大の面なので、導線を失わせない。
     { label: '記事', href: '/articles', icon: 'book' as const },
     { label: 'エリア・駅', href: '/area', icon: 'pin' as const },
     { label: 'イベント', href: '/events', icon: 'calendar' as const },
@@ -403,8 +403,8 @@ function V2DesktopHeader({ active }: { active?: V2NavActive }) {
     { k: 'home', t: 'ホーム', icon: 'home', href: '/' },
     { k: 'today', t: '今日の流れ', icon: 'sparkle', href: '/today' },
     { k: 'spots', t: 'スポット一覧', icon: 'flag', href: '/spots' },
-    // 2026-07-31: 記事はサイト全クリックの81.5%・1ページあたり39クリックを生む最大の面だが
-    // ナビに導線が1つも無かった。一方 /area は90日で計9クリック（20ページ中16ページが0）で
+    // 2026-07-31: 記事はサイト全クリックの◯%・1ページあたり◯クリックを生む最大の面だが
+    // ナビに導線が1つも無かった。一方 /area は90日で計◯クリック（◯ページ中◯ページが0）で
     // noindex 化したため、この枠を記事に置き換える。
     { k: 'articles', t: '記事', icon: 'book', href: '/articles' },
     { k: 'events', t: 'イベント', icon: 'calendar', href: '/events' },

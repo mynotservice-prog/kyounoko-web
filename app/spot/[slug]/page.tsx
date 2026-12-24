@@ -105,10 +105,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const SPOT_TITLE_NAME_MAX = 24;
   // 2026-09-01 CTR取りこぼしの修正:
   //   スポット面は設備クエリ（「◯◯ 授乳室」「◯◯ ベビーカー」「◯◯ キッズスペース」）で
-  //   pos5〜9に入っているのに、タイトルが「{区}の{カテゴリ}子連れガイド」という汎用テンプレで
+  //   pos◯に入っているのに、タイトルが「{区}の{カテゴリ}子連れガイド」という汎用テンプレで
   //   検索語を1語も含まず、クリックされていなかった。GSC 90日で
-  //   **上位10位以内・imp25以上・CTR2%未満が63件／計3,180imp**（二子玉川ライズ335imp/0clk、
-  //   GINZA SIX 241imp/0clk、アクアシティお台場173imp/0clk…）。
+  //   **上位10位以内・imp◯以上・CTR◯%未満が◯件／計◯imp**（二子玉川ライズ◯imp/◯clk、
+  //   GINZA SIX ◯imp/◯clk、アクアシティお台場◯imp/◯clk…）。
   //   そこで、その面が実際に持っている設備語をタイトルへ出す。
   //   出典は **spot.note（＝公開済みの meta description 本文）と facilities フラグ** に限る。
   //   note に書いていない設備をタイトルで主張しないこと（新しい事実主張を作らないため）。
@@ -137,7 +137,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // 「〇〇公園 遊具」は施設名クエリとして継続的に表示が出ている（2026-09-12 実測）。
   if (spot.playground) facilityHints.unshift([true, '遊具・アスレチック']);
   // 季節営業（SPOT_SEASON）があるときは、その活動名（ぶどう狩り・じゃぶじゃぶ池 等）を先頭に出す。
-  // 「〇〇農園 ぶどう狩り」「〇〇公園 じゃぶじゃぶ池」は施設名クエリの主形（2026-09-18 実測: 舎人公園58,029表示）。
+  // 「〇〇農園 ぶどう狩り」「〇〇公園 じゃぶじゃぶ池」は施設名クエリの主形（2026-09-18 実測: 舎人公園◯表示）。
   // 年が古い会期（stale-year）は語彙にしない（今年もやっているか未確認のため）。
   const seasonWords = Array.from(
     new Set((spot.season ?? []).filter((w) => getSeasonState(w) !== 'stale-year').map((w) => SEASON_ACTIVITY_LABEL[w.activity])),

@@ -10,7 +10,7 @@ import { getAreaName } from '@/lib/area';
  * @chia_odekake や @akane345k 等のInstagram人気アカウントと同様に、
  * 「具体的な施設名で毎日刺さる」体験を提供する。
  *
- * 将来的に GA4 PV連動に差し替え可能な設計（getPopularSpots の実装を差し替えるだけ）。
+ * 将来的に GA◯ PV連動に差し替え可能な設計（getPopularSpots の実装を差し替えるだけ）。
  */
 export async function PopularSpots() {
   const picks = await getPopularSpotsFromGA4(6);

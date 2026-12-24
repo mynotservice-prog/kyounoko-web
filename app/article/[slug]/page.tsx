@@ -792,7 +792,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
   const inlineCtaItem = affiliateProducts[0] ?? keywordRelatedItems[0];
 
   // 外食文脈の記事には高単価ブリッジ（幼児食宅配）を末尾に1点だけ添える。
-  // 低単価グッズCTAとは別枠で、外食トラフィックを¥1,000〜/件のアフィへ橋渡しする。
+  // 低単価グッズCTAとは別枠で、外食トラフィックを¥◯〜/件のアフィへ橋渡しする。
   const restaurantBridge = getRestaurantBridgeOffer(
     article.slug,
     article.category,
@@ -850,7 +850,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
   // 理由は2つ:
   //  1. 水遊び面は travelOffer 側で既にアソビューが出るため、重ねるとアソビュー枠が2つになる。
   //  2. AdSense: 記事末尾は AdSlot(article-end) の直上。ここにPRブロックを積み増すと
-  //     広告の視認可能率（実測 92.5%→65.7% に低下済）をさらに押し下げ、
+  //     広告の視認可能率（実測 ◯%→◯% に低下済）をさらに押し下げ、
   //     「価値の低い広告枠／広告過多」のポリシーリスクにも近づく。
   //     本変更は生協枠を外食面から外した分の“置き換え”に留め、ページあたりのPR枠数は
   //     どの面でも増やさない（純増ゼロ）。
