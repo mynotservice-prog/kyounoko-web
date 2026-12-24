@@ -497,7 +497,10 @@ export default async function SpotPage({ params }: Props) {
   })();
   const spotHours = getSpotHours(spot.name);
   const infoRows: KkInfoRow[] = [
-    { icon: 'age', label: '対象年齢', value: spot.agesLabel ?? spot.ages.map((a) => AGE_LABEL[a]).join('・') },
+    // 対象年齢を載せないスポット（ages が空）は行ごと出さない
+    ...(spot.agesLabel || spot.ages.length
+      ? [{ icon: 'age' as const, label: '対象年齢', value: spot.agesLabel ?? spot.ages.map((a) => AGE_LABEL[a]).join('・') }]
+      : []),
     { icon: 'yen', label: '料金の目安', value: budgetLabel },
     // 営業時間・喫煙は値があるときだけ（2026-10-27 追加。既存データには無い＝既存ページは不変）
     ...(spot.businessHours ? [{ icon: 'clock' as const, label: '営業時間', value: spot.businessHours }] : []),
@@ -729,7 +732,7 @@ export default async function SpotPage({ params }: Props) {
             元からある「運営者のひとこと」に戻した（社長指示）。文は段落に割って読みやすくする。 */}
         {spot.hiddenTip && (
           <div className="kk-sec sv3-sec">
-            <div className="sv3-lab">運営者のひとこと</div>
+            <div className="sv3-lab">{spot.hiddenTipLabel ?? '運営者のひとこと'}</div>
             <div className="sv3-voice sv3-measure">
               {toParagraphs(spot.hiddenTip).map((p, i) => (
                 <p key={i}>{p}</p>
