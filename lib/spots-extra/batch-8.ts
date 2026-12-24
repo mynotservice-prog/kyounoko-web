@@ -19,7 +19,7 @@ export const SPOTS_EXTRA_8: Partial<Record<AreaSlug, Spot[]>> = {
     { name: '青森県立三沢航空科学館', category: 'museum', place: 'mixed', ages: ['2-3', '4-6'], city: '三沢市', budget: 'low', note: '航空・宇宙・科学を体感できる科学館。屋外の大空ひろばには大型遊具もあり晴れでも雨でも遊べる。' },
     { name: 'ねぶたの家 ワ・ラッセ', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '青森市', budget: 'low', note: '本物の大型ねぶたを間近で見られる文化施設。お囃子やハネト体験で青森の夏を一年中味わえる。' },
     { name: 'モヤヒルズ', category: 'park', place: 'outdoor', ages: ['2-3', '4-6'], city: '青森市', budget: 'free', note: '八甲田の麓に広がる高原リゾート。夏はチューブそりや芝生広場で体を思いきり動かせる。' },
-    { name: 'カクヒログループスーパーアリーナ キッズルーム', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '青森市', budget: 'low', note: '広々とした室内遊び場。天候に左右されず乳幼児から小学生までのびのび遊べる。' },
+    { name: 'カクヒログループスーパーアリーナ キッズルーム', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], agesLabel: '0〜12歳（小学6年生まで）', mapQuery: '青森市浦町字橋本335-17', city: '青森市', budget: 'low', note: '広々とした室内遊び場。天候に左右されず乳幼児から小学生までのびのび遊べる。' },
     { name: '青森県観光物産館アスパム', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '青森市', budget: 'low', note: '三角形が目印の青森の顔。展望台やパノラマ映画館で海を眺めながら郷土の魅力にふれられる。' },
   ],
   iwate: [
@@ -181,7 +181,28 @@ export const SPOTS_EXTRA_8: Partial<Record<AreaSlug, Spot[]>> = {
     { name: '山口県立山口博物館', category: 'museum', place: 'indoor', ages: ['4-6'], city: '山口市', budget: 'low', note: '恐竜骨格やプラネタリウム、屋外のSL展示まで盛りだくさん。理科好きの芽を育てる老舗の総合博物館。' },
   ],
   tokushima: [
-    { name: '鳴門市ドイツ館', category: 'museum', place: 'indoor', ages: ['4-6'], city: '鳴門市', budget: 'low', note: '第九初演の地で楽器演奏やドイツ文化を体験できる館。ロボット劇など子ども向け展示も用意。' },
+    {
+      name: '鳴門市ドイツ館',
+      category: 'museum',
+      place: 'indoor',
+      ages: [],
+      agesLabel: '小学生以上が目安（歴史に興味のある子向け）',
+      city: '鳴門市',
+      budget: 'low',
+      note: '第一次世界大戦のドイツ兵捕虜と地域の人々の交流を伝える史料館で、ベートーヴェンの第九がアジアで初めて全楽章演奏された地の歴史を学べる。映像とロボットで初演の逸話を紹介する「第九シアター」（10時から30分ごとに上映・公式）がある。展示は歴史史料が中心で、館内で静かにしてもらう場面があり、小さな子どもには楽しめない可能性がある（施設への確認・2026年12月）。小学生以上で歴史に興味がある子向け。',
+      officialUrl: 'https://doitsukan.com/',
+      facilities: {
+        bathroom: 'yes',
+        nursingRoom: 'no',
+        strollerRental: 'no',
+        note: 'ベビーカーの貸出と授乳室はない。授乳は、申し出れば会議室を使える場合があるが、来客や会議で使用中なら断ることもある（施設への確認・2026年12月）。公式の利用案内にも「ベビーベッド・授乳室はインフォメーションに声をかけて」とある。トイレは1階と2階にあり、洋式と車イス用は1階のみ（公式）。',
+      },
+      verification: {
+        verifiedAt: '2026-12-15',
+        method: 'official',
+        note: '公式サイト doitsukan.com の「ドイツ館とは」「利用案内」を2026-12-15に確認。ベビーカー貸出なし・授乳室なし・会議室を貸す場合があること・静かにしてもらう場面があり小さな子には楽しめない可能性があることは施設への確認（2026年12月）。',
+      },
+    },
     { name: '鳴門ウチノ海総合公園', category: 'park', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: '鳴門市', budget: 'free', note: '穏やかな内海に面した県立公園。カラフルな大型遊具と芝生広場が広がり潮風の中で遊べる。' },
     { name: '大谷焼 窯元 体験工房', category: 'museum', place: 'indoor', ages: ['4-6'], city: '鳴門市', budget: 'mid', note: '二百年続く大谷焼の里でろくろや手びねり体験。世界に一つの器づくりに親子でじっくり挑戦できる。' },
   ],
@@ -206,7 +227,6 @@ export const SPOTS_EXTRA_8: Partial<Record<AreaSlug, Spot[]>> = {
 
   // ===== 九州・沖縄 =====
   fukuoka: [
-    { name: '福岡アンパンマンこどもミュージアムinモール', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '福岡市', budget: 'mid', note: '中洲川端駅直結。ガラス屋根の館内でショーやふれあいを毎日開催、雨でも安心の屋内型。' },
     { name: '大牟田市動物園', category: 'zoo', place: 'mixed', ages: ['2-3', '4-6'], city: '大牟田市', budget: 'low', note: '「動物福祉を伝える動物園」を掲げ、動物が自然な行動を見せる工夫が随所にある小さな名園。' },
     { name: '諏訪公園', category: 'park', place: 'outdoor', ages: ['2-3', '4-6'], city: '大牟田市', budget: 'free', note: '市内最大の総合公園。リニューアルしたローラー滑り台やアスレチック、せせらぎで一日中遊べる。' },
     { name: 'モーリーファンタジー イオンモール大牟田', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '大牟田市', budget: 'low', note: '12歳以下向けの屋内遊園地。雨でも体を動かせるネット遊具やゲームが揃い買い物ついでに寄れる。' },
