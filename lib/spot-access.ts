@@ -527,7 +527,7 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "那須ハイランドパーク": { nearestStation: "黒磯駅", accessNote: "JR黒磯駅から無料シャトルバスで約60分、那須塩原駅からバス約70分。徒歩圏外" },
   "那須高原りんどう湖ファミリー牧場": { nearestStation: "黒磯駅", accessNote: "JR黒磯駅から車で約20分、那須塩原駅から予約制シャトルバス等。徒歩圏外" },
   "休暇村館山": { nearestStation: "館山駅", accessNote: "JR内房線 館山駅東口からJRバス約25分「休暇村館山前」下車（徒歩圏外）" },
-  "日光江戸村": { nearestStation: "東武日光駅", accessNote: "東武日光駅から東照宮まで世界遺産めぐりバス利用、徒歩なら約30分。江戸村はSL大樹で鬼怒川温泉方面" },
+  "日光江戸村": { nearestStation: "鬼怒川温泉駅", accessNote: "鬼怒川温泉駅から路線バスで約20分、タクシーで約15分（2026年12月、施設に確認）" },
   "オシドリ観察小屋": { nearestStation: "根雨駅", walkMinutes: 5, accessNote: "JR伯備線 根雨駅から徒歩約5分。なお当施設は鳥取県『日野町』根雨に所在しており、入力のloc『日南町』は誤りの可能性" },
   "日峯大神子広域公園こども広場": { nearestStation: "中田駅", accessNote: "JR牟岐線中田駅から約2.7km。JR徳島駅から市バス利用、徒歩圏外" },
   "日本民家園": { nearestStation: "向ヶ丘遊園駅", walkMinutes: 13, accessNote: "小田急線向ヶ丘遊園駅から徒歩約13分（生田緑地内）。" },
