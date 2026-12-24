@@ -955,8 +955,8 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
     },
     extras: [
       // 2026-08-01 に「トリキのお子様プレート」(A唐揚/B焼鳥ムネたれ・各税込390円)が
-      // グランドメニュー入り。公式は「通常メニューと同じ味付け、大きさ」と明記。
-      { label: 'キッズメニュー', value: '✓ お子様プレート390円（2026/8/1〜・味付けと大きさは大人と同じ）' },
+      // グランドメニュー入り。2026-10-01 の改定で税込410円（2026-12-24 に12月版の公式メニューで確認）。公式は「通常メニューと同じ味付け、大きさ」と明記。
+      { label: 'キッズメニュー', value: '✓ お子様プレート410円（税込・味付けと大きさは大人と同じ・2026-12-24確認）' },
     ],
   },
   {
@@ -999,13 +999,13 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
     ],
     items: {
       stepFree: V('partial', '公式店舗検索で「バリアフリー」の表示 94/473店（2026-09-11集計）', { sourceUrl: 'https://map.reins.co.jp/gyukaku', verifiedAt: '2026-09-11', stores: 94, storesTotal: 473, method: 'official-store-search', scope: 'store-count' }),
-      zashiki: V('partial', '公式店舗検索で「座敷あり」の表示 193/473店（2026-09-11集計）', { sourceUrl: 'https://map.reins.co.jp/gyukaku', verifiedAt: '2026-09-11', stores: 193, storesTotal: 473, method: 'official-store-search', scope: 'store-count' }),
+      zashiki: V('partial', '公式店舗検索で「座敷あり」の表示 194/469店（2026-12-24集計）', { sourceUrl: 'https://map.reins.co.jp/gyukaku', verifiedAt: '2026-12-24', stores: 194, storesTotal: 469, method: 'official-store-search', scope: 'store-count' }),
       boxSeat: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
-      kidsChair: V('partial', '公式店舗検索で「お子様用備品あり」の表示 248/473店（2026-09-11集計）', { sourceUrl: 'https://map.reins.co.jp/gyukaku', verifiedAt: '2026-09-11', stores: 248, storesTotal: 473, method: 'official-store-search', scope: 'store-count' }),
+      kidsChair: V('partial', '公式店舗検索で「お子様用備品あり」の表示 253/469店（2026-12-24集計）', { sourceUrl: 'https://map.reins.co.jp/gyukaku', verifiedAt: '2026-12-24', stores: 253, storesTotal: 469, method: 'official-store-search', scope: 'store-count' }),
       kidsMenu: V(true, 'キッズプレート528円ほか（税込・一部店舗で販売なし）', { sourceUrl: 'https://www.gyukaku.ne.jp/menu/menu-kids.php', verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       kidsCutlery: V('partial', '公式「お子様用食器」（店舗によりサービスは異なる）', { sourceUrl: 'https://www.gyukaku.ne.jp/lp/202412_kids/', verifiedAt: '2026-10-24', method: 'official-site', scope: 'some-stores' }),
-      diaperTable: V('partial', '公式店舗検索で「おむつ交換台あり」の表示 97/473店（2026-09-11集計）', { sourceUrl: 'https://map.reins.co.jp/gyukaku', verifiedAt: '2026-09-11', stores: 97, storesTotal: 473, method: 'official-store-search', scope: 'store-count' }),
-      nursingRoom: V('partial', '公式店舗検索で「授乳スペースあり」の表示 6/473店（2026-09-11集計）', { sourceUrl: 'https://map.reins.co.jp/gyukaku', verifiedAt: '2026-09-11', stores: 6, storesTotal: 473, method: 'official-store-search', scope: 'store-count' }),
+      diaperTable: V('partial', '公式店舗検索で「おむつ交換台あり」の表示 96/469店（2026-12-24集計）', { sourceUrl: 'https://map.reins.co.jp/gyukaku', verifiedAt: '2026-12-24', stores: 96, storesTotal: 469, method: 'official-store-search', scope: 'store-count' }),
+      nursingRoom: V('partial', '公式店舗検索で「授乳スペースあり」の表示 6/469店（2026-12-24集計）', { sourceUrl: 'https://map.reins.co.jp/gyukaku', verifiedAt: '2026-12-24', stores: 6, storesTotal: 469, method: 'official-store-search', scope: 'store-count' }),
       toriwake: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       strollerToSeat: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       allergenInfo: V(true, '公式のアレルギー情報PDF', { sourceUrl: 'https://www.gyukaku.ne.jp/menu/information.php', verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),

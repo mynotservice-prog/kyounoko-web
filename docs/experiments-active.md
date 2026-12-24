@@ -1724,11 +1724,11 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - **判定時の扱い**: モーニング4本の判定では `komeda-morning-kosodate` を反映日以降の期間から除外するか、反映日前後の不連続を確認する。
   星乃の再測（11/16 見切り案）では、被リンク3本のアンカー文言が反映日に変わったことを併記する。
 
-### 牛角・鳥貴族・道とん堀・魚民ほかの料金と店舗数の事実訂正（作業 2026-12-24・反映日は社長承認後に記入）— 実験48（対照1本）・実験49（処置1本）・実験50（対照1本）・実験51（処置1本）・実験55（1本）、判定済みの実験9・13・25・44
-- **何を**: 2026-12-24 に公式で取り直した値に合わせた。①`gyukaku-kodzure-koryaku`・`gyukaku-kodomo-ryokin`: 食べ放題のコース（3つから5つ）と料金、店舗の集計（469店）、牛角焼肉食堂の説明 ②`torikizoku-kids-menu`・`torikizoku-kodzure-koryaku`: 12月版の公式メニューの品名と、家族の会計の合計 ③`dohtonbori-kodzure-koryaku`: 店舗の集計（170店）、お子様メニューの対象（小学生以下）、調味料のアレルゲン、出典のURL ④`uotami-kodzure-koryaku`: 店舗数と開店時刻 ⑤`yakiniku-king-koshitsu`: 100分の料金の税込の表示 ⑥`ohsho-kids-menu`: 会員の割引 ⑦`yamaokaya-kodzure-koryaku`: 朝ラーメンの行。
-- **どの実験の・どの群に**: 実験48の対照 `yakiniku-king-koshitsu`、実験49の処置 `gyukaku-kodomo-ryokin`、実験50の対照 `dohtonbori-kodzure-koryaku`、実験51の処置 `torikizoku-kids-menu`、実験55（事後の登録・参考の値）の `yamaokaya-kodzure-koryaku`。ほかは判定済みの実験の記事で、判定には影響しない。題・見出しの並び・updatedAt は変えていない。`gyukaku-kodomo-ryokin` は、見出し3つの中の店の種類の名前と確認月を実際に合わせ、早見表に2行を足した。
+### 牛角・鳥貴族・道とん堀・魚民ほかの料金と店舗数の事実訂正（作業 2026-12-24・反映日は社長承認後に記入）— 実験48（対照1本）・実験49（処置1本）・実験50（対照1本）・実験51（処置1本）・実験55（1本）・実験44（処置1本・測定中）
+- **何を**: 2026-12-24 に公式で取り直した値に合わせた。①`gyukaku-kodomo-ryokin`: 食べ放題のコース（3つから5つ）と料金、店舗の集計（469店）、牛角焼肉食堂の説明 ②`torikizoku-kids-menu`: 12月版の公式メニューの品名と、家族の会計の合計 ③`dohtonbori-kodzure-koryaku`: 店舗の集計（170店）、お子様メニューの品（3品）と対象、調味料のアレルゲン、出典のURL ④`uotami-kodzure-koryaku`: 店舗数と開店時刻 ⑤`yakiniku-king-koshitsu`: 100分の料金の税込の表示 ⑥`yamaokaya-kodzure-koryaku`: 朝ラーメンの行 ⑦`lib/chain-facilities.ts`: 鳥貴族のお子様プレートの値段と、牛角の店舗検索の件数（`torikizoku-kodzure-koryaku`・`gyukaku-kodzure-koryaku` の設備の箱と、設備の比較表に出る）。
+- **どの実験の・どの群に**: 実験48の対照 `yakiniku-king-koshitsu`、実験49の処置 `gyukaku-kodomo-ryokin`、実験50の対照 `dohtonbori-kodzure-koryaku`、実験51の処置 `torikizoku-kids-menu`、実験55（事後の登録・参考の値）の `yamaokaya-kodzure-koryaku`、実験44の処置 `uotami-kodzure-koryaku`（2026-12-09 反映・判定 2027-01-16 で測定中。直したのは店舗数と開店時刻だけ）。題・見出しの並び・updatedAt は変えていない。`gyukaku-kodomo-ryokin` は、見出し3つの中の店の種類の名前と確認月を実際に合わせ、早見表に2行を足した。
 - **描画層の変化（check-frozen）**: なし（描画リンク 8003→8003・測定面に関係するもの 1032→1032）。関連記事の欄も変化0。
-- **判定での扱い**: 実験48〜51は、判定のときにこの4本の反映日の前後の不連続を確かめ、目立つなら対象から外して読む。
+- **判定での扱い**: 実験44・48〜51は、判定のときにこの5本の反映日の前後の不連続を確かめ、目立つなら対象から外して読む。
 - **なぜ**: 公式から消えたコース・品名・URLと、古い店舗数を案内していた。
 
 ### バーガーキング攻略の「おもちゃ」節の事実訂正（2026-11-09・11/08 役員会の持ち込み議題3で採用・反映日は社長承認後に記入）— 実験25（R1・観察のみ）対3の処置・本文の事実訂正
