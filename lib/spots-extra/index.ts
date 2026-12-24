@@ -9,6 +9,7 @@
  * batch-8: 全国カバレッジ底上げ +160件（37都道府県を各10施設以上に）
  */
 import type { AreaSlug } from '../area';
+import { SPOTS_EXTRA_OUTREACH_2026_12_KYOTOMM } from './outreach-2026-12-kyotomm';
 import type { Spot } from '../spots';
 import { SPOTS_EXTRA_1 } from './batch-1';
 import { SPOTS_EXTRA_2 } from './batch-2';
@@ -29,7 +30,7 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_H1 } from './outreach-2026-12-h1';
 import { SPOTS_EXTRA_OUTREACH_2026_12_K } from './outreach-2026-12-k';
 import { SPOTS_EXTRA_OUTREACH_2026_12_M } from './outreach-2026-12-m';
 import { SPOTS_EXTRA_OUTREACH_2026_12_BUSENA } from './outreach-2026-12-busena';
-import { SPOTS_EXTRA_OUTREACH_2026_12_KYOTOMM } from './outreach-2026-12-kyotomm';
+import { SPOTS_EXTRA_OUTREACH_2026_12_NIIGATA_REKISHI } from './outreach-2026-12-niigata-rekishi';
 // 管理画面「新規スポット」で作成したスポット（/api/admin/spot-create が GitHub commit で追記）。
 // エリア(都道府県slug) → Spot[] の形。デプロイで本番反映される。
 import ADMIN_CREATED from './admin-created.json';
@@ -53,8 +54,9 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_OUTREACH_2026_12_K,
   SPOTS_EXTRA_OUTREACH_2026_12_M,
   SPOTS_EXTRA_OUTREACH_2026_12_BUSENA,
-  SPOTS_EXTRA_OUTREACH_2026_12_KYOTOMM,
+  SPOTS_EXTRA_OUTREACH_2026_12_NIIGATA_REKISHI,
   ADMIN_CREATED as Partial<Record<AreaSlug, Spot[]>>,
+  SPOTS_EXTRA_OUTREACH_2026_12_KYOTOMM,
 ];
 
 /** 都道府県 slug → 追加スポット配列。全バッチを結合したもの。 */
