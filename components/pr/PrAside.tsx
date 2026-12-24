@@ -13,6 +13,9 @@ export type PrEventParams = {
   placement: 'article-body-pr' | 'station-pr';
 };
 
+/** 「半分見えた」の境目。端数の丸めで 0.5 にわずかに届かない端末があるので 0.49 にする。 */
+const HALF = 0.49;
+
 /**
  * PR枠の外側の <aside>。枠の半分以上が1秒以上続けて画面に映ったら `pr_impression` を1回だけ送る。
  * 要素は増やさないので、見た目とレイアウトは変わらない。
@@ -52,11 +55,12 @@ export function PrAside({
     };
     const io = new IntersectionObserver(
       (entries) => {
-        // isIntersecting は少しでも重なれば true になるので、比率で判定する
-        half = entries[entries.length - 1].intersectionRatio >= 0.49;
+        // isIntersecting は少しでも重なれば true になるので、比率で判定する。
+        // 監視の境目と同じ値で比べる（ずれると、出ていく途中の値を「半分見えた」と数える）
+        half = entries[entries.length - 1].intersectionRatio >= HALF;
         update();
       },
-      { threshold: 0.5 },
+      { threshold: HALF },
     );
     const stop = () => {
       window.clearTimeout(timer);
