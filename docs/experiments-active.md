@@ -1743,6 +1743,14 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - **同じ便で直したほかの4本**: 同じ「しらすの雑炊 税込165円」（または旧名）が残っていた `cocos-kids-menu`・`rinyuushoku-mochikomi-ok-tokyo-15`・`rinyuushoku-mochikomi-chain-15`・`kodzure-famires-zenkoku-kanzen-2026` を、公式（2026-11-04）の「しらすの雑炊＆彩り野菜の汁椀」税込330円に直し、確認日を更新した。題・updatedAt は変えていない。
 - **`cocos-kids-menu`（実験2の処置群・凍結中）への影響**: 凍結の例外（事実誤りの修正）。実験2の判定日（2026-09-16・2026-10-21）はどちらも過ぎている。直したのは、しらすの雑炊の名前・値段（165円→330円）・目安の月齢（記事の「離乳食後期〜」を公式の「生後7ヶ月頃から」へ）と、「低アレルゲンいちごアイス」の名前（公式は「低アレルゲン豆乳いちごアイス」）、全品照合の日付（2026-08-19→2026-11-04）。ほかの値段は公式と一致していたので変えていない。リンク・題・見出しは変えていない。
 
+### アレルギーの誤った書き方の訂正 測定中の記事の分（作業 2026-12-24・反映日は社長承認後に記入）— 実験48・49 の処置と対照
+- **何を**: 「加熱すれば・薄めれば・塩なら・別の魚に替えれば、アレルギーを避けられる」と読める文を12本で直した（各記事1〜9か所の文の置き換え）。牛丼の比較2本は、なか卯の「出汁が薄め」「薄味」も外し、うどんがそばと同じ湯でゆでられていることを足した。根拠は食物アレルギーの栄養食事指導の手引き2022と、各チェーンの公式のアレルゲン一覧（2026-12-24 確認）。
+- **どの実験の・どの群に**: 実験48の処置 `anrakutei-kodzure-koryaku`・`kodzure-yakiniku-shabu-7`・`kodzure-udon-anzen-kanzen-guide`・`kodomo-chara-tamagoyaki-rinji-5min`・`kodomo-fruit-yogurt-bowl-asa`、対照 `kodomo-butter-rice-onigiri-sake-flake`。実験49の処置 `gyudon-chain-kodzure-ranking-2026-4sha`・`gyudon-4chain-kodzure-hayami`・`kodomo-asa-udon-tamagotoji-rinyuushoku-go`・`kodomo-tofu-hamburger-rinyuushoku-otona`・`kodomo-marshmallow-chocolate-bar-5min`、対照 `burger-chain-kodzure-ranking-2026-5sha`。
+- **変えていないもの**: 題・見出し・updatedAt・内部リンク・体験の節。実験49の広告枠と実験48の「次に読む」が入る見出しの位置も、処置の記事で変わらないことを確かめた。
+- **描画層の変化（check-frozen）**: なし（描画リンク 8003→8003）。
+- **判定での扱い**: 判定のときに、この12本の反映日の前後の不連続を確かめ、目立つなら対象から外して読む。
+- **なぜ**: 健康に関わる誤り。加熱した卵でも卵アレルギーの症状は起こりうる。
+
 ### 根拠のない集計節「編集部に届いた声（約N件集計）」を5記事から外した（2026-11-03・PR #317）— 実験2・処置群と対照群
 
 - **何を**: `bamiyan-kodzure-koryaku`（実験2の処置群）と `yayoiken-kodzure-koryaku`（実験2の対照群）、ほかに `cocos-kodzure-koryaku`・`denny-s-kodzure-koryaku`・`gusto-kodzure-koryaku` から、集計の記録がない「編集部に届いた声（約N件集計）」の節を丸ごと外し、updatedAt を 2026-11-03 にした。リンクの増減はない（節の中に内部リンクは無かった）。
