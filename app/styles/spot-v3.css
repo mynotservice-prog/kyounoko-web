@@ -79,7 +79,8 @@
   background: var(--kk-paper-deep);
 }
 .spot-v3 .sv3-hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.spot-v3 .sv3-hero-credit {
+.spot-v3 .sv3-hero-credit,
+.spot-v3 .sv3-figure-credit {
   position: absolute; right: 7px; bottom: 7px; z-index: 2;
   padding: 2px 7px; border-radius: 3px;
   background: rgba(37, 32, 27, .55); color: #fff;
@@ -165,7 +166,7 @@
 
 /* ---------- 追加画像（枠なし・軽い角丸だけ） ---------- */
 .spot-v3 .sv3-figure {
-  margin-top: 26px; border-radius: var(--kk-r-img); overflow: hidden;
+  position: relative; margin-top: 26px; border-radius: var(--kk-r-img); overflow: hidden;
   aspect-ratio: 16 / 9; background: var(--kk-paper-deep);
 }
 .spot-v3 .sv3-figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
