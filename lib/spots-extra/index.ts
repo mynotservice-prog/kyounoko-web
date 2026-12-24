@@ -11,7 +11,6 @@
 import type { AreaSlug } from '../area';
 import type { Spot } from '../spots';
 import { SPOTS_EXTRA_1 } from './batch-1';
-import { SPOTS_EXTRA_OUTREACH_2026_12_MIBU } from './outreach-2026-12-mibu';
 import { SPOTS_EXTRA_2 } from './batch-2';
 import { SPOTS_EXTRA_3 } from './batch-3';
 import { SPOTS_EXTRA_4 } from './batch-4';
@@ -25,6 +24,7 @@ import { SPOTS_EXTRA_ICHIGO_2026 } from './batch-11-ichigo';
 import { SPOTS_EXTRA_OUTREACH_2026_12_A } from './outreach-2026-12-a';
 import { SPOTS_EXTRA_OUTREACH_2026_12_C } from './outreach-2026-12-c';
 import { SPOTS_EXTRA_OUTREACH_2026_12_E } from './outreach-2026-12-e';
+import { SPOTS_EXTRA_OUTREACH_2026_12_MIBU } from './outreach-2026-12-mibu';
 import { SPOTS_EXTRA_OUTREACH_2026_12_B } from './outreach-2026-12-b';
 import { SPOTS_EXTRA_OUTREACH_2026_12_H1 } from './outreach-2026-12-h1';
 import { SPOTS_EXTRA_OUTREACH_2026_12_K } from './outreach-2026-12-k';
@@ -37,7 +37,6 @@ import ADMIN_CREATED from './admin-created.json';
 
 const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_1,
-  SPOTS_EXTRA_OUTREACH_2026_12_MIBU,
   SPOTS_EXTRA_2,
   SPOTS_EXTRA_3,
   SPOTS_EXTRA_4,
@@ -50,6 +49,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_OUTREACH_2026_12_A,
   SPOTS_EXTRA_OUTREACH_2026_12_C,
   SPOTS_EXTRA_OUTREACH_2026_12_E,
+  SPOTS_EXTRA_OUTREACH_2026_12_MIBU,
   SPOTS_EXTRA_OUTREACH_2026_12_B,
   SPOTS_EXTRA_OUTREACH_2026_12_H1,
   SPOTS_EXTRA_OUTREACH_2026_12_K,
