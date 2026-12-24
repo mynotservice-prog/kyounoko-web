@@ -34,7 +34,7 @@ import { isStationAsobibaLive, getStationAsobiba } from '@/lib/station-asobiba';
 import { getConditionStores } from '@/lib/station-cond-stores';
 import { FEATURE_PAGES } from '@/lib/feature-pages';
 import { AFFILIATE_TARGET_SLUGS } from '@/lib/affiliate-products';
-import { getAllEvents, isEventEnded } from '@/lib/events';
+import { getAllEvents, isEventIndexable } from '@/lib/events';
 
 const BASE = 'https://kyounoko.jp';
 
@@ -434,10 +434,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 個別イベントページ（/event/[slug]）。
   // 2026-08-27: sitemap にイベントが1本も入っていなかった（記事810・スポット787・駅2,092に対し
   // event は0）。内部リンク経由でしか発見されておらず、それでも90日で25,954impある面なので入れる。
-  // **会期が終了したものは page.tsx 側で noindex にしているので除外する**
-  // （終了イベントを送ると「送信済みだがnoindex」がGSCに積み上がる）。
+  // **page.tsx で noindex にしているものは除外する**（「送信済みだがnoindex」がGSCに積み上がる）。
+  // 2026-12-13: 索引に出すのは一次情報（体験・主催者の回答・前回の記録）があるイベントだけ（isEventIndexable）。
+  // ここでは読者の体験を除いて判定する（読者の体験の件数はKVにあり、sitemap で366件読まない）。
+  // 読者の体験で索引に入ったページは、一覧・内部リンクから見つけてもらう。
   const eventPages: MetadataRoute.Sitemap = getAllEvents()
-    .filter((e) => !isEventEnded(e))
+    .filter((e) => isEventIndexable(e))
     .map((e) => ({
       url: `${BASE}/event/${e.slug}`,
       lastModified: clampLastMod(new Date(e.startDate)),
