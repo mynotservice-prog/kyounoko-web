@@ -2370,6 +2370,12 @@ PR #256 で関連記事に内部リンクを1行追加してしまった。実�
 - **本文の自動リンク**: 公開前の記録（定期便コホート 12/09・12/11）のとおりで、追加の補正はしない。
 - **送信**: 12/19 に2本を Google（Indexing API・2件成功）と IndexNow（200）へ送った（`docs/indexing-submitted.log`・`docs/indexnow-submitted.log`）。
 
+### 記録で裏づけられない体験の記述を外した（2026年12月25日・変更案の段階・公開は2027年1月20日以降の予定）
+- **何を**: `cocoichi-kids-menu`・`kfc-kodzure-koryaku`・`yakiniku-king-kids-menu`・`shitsunai-asobi-edogawa-tokyo` の本文から、体験の記述の一部を外した。題・説明文・更新日・リンクは変えていない。
+- **凍結面**: `cocoichi-kids-menu`・`kfc-kodzure-koryaku`（実験13）と `yakiniku-king-kids-menu`（実験10）。どちらの実験も判定は済んでいて、凍結の一覧に残っている。
+- **実験50**: `shitsunai-asobi-edogawa-tokyo` は処置。外したのは1文で、リンクと見出しは変えていない。公開は判定の読み（2027年1月12日）の後。
+- **判定への扱い**: この公開日をまたぐ窓で4本を使うときは、本文の一部削除があったことを併記する。
+
 ## ゲートA1の例外（表示ゼロのクエリへの新規URL）
 
 A1は「表示ゼロのクエリへの新規URLは恒久的に禁止」だが、社長裁可で例外を3件出している。
