@@ -11,6 +11,7 @@
 import type { AreaSlug } from '../area';
 import type { Spot } from '../spots';
 import { SPOTS_EXTRA_1 } from './batch-1';
+import { SPOTS_EXTRA_OUTREACH_2026_12_MIBU } from './outreach-2026-12-mibu';
 import { SPOTS_EXTRA_2 } from './batch-2';
 import { SPOTS_EXTRA_3 } from './batch-3';
 import { SPOTS_EXTRA_4 } from './batch-4';
@@ -36,6 +37,7 @@ import ADMIN_CREATED from './admin-created.json';
 
 const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_1,
+  SPOTS_EXTRA_OUTREACH_2026_12_MIBU,
   SPOTS_EXTRA_2,
   SPOTS_EXTRA_3,
   SPOTS_EXTRA_4,
