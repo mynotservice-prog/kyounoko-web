@@ -350,7 +350,7 @@ A. **ゆず庵・丸源ラーメン**は、食物アレルギーのお子さま�
 - ロイヤルホスト「おこさまメニュー」（https://www.royalhost.jp/menu/kids/ ）・ベビーフード（https://www.royalhost.jp/menu/kids/post_854.html ）
 - 丸源ラーメン「キッズメニュー」（https://www.syodai-marugen.jp/menu/kids ）
 - デニーズ「おこさまメニュー」（https://www.dennys.jp/menu/kids/ ）｜確認日 2026年12月24日 — 乳児向けベビーフード おかゆ しらすとにんじん（生後7～8ヶ月）300円（税込330円）
-- ココス「しらすの雑炊＆彩り野菜の汁椀」（https://www.cocos-jpn.co.jp/menu/kids/jr_zosui2109.html ・2026年11月4日確認。旧名「しらすの雑炊」税込165円）
+- ココス「しらすの雑炊＆彩り野菜の汁椀」（https://www.cocos-jpn.co.jp/menu/kids/jr_zosui2109.html ・2026年11月4日確認）
 - ビッグボーイ「キッズメニュー」（https://www.bigboyjapan.co.jp/menu/kids/ ）｜確認日 2026年12月24日 — 和風ベビーランチ しらすの雑炊、彩り野菜の汁椀 ¥300（税込¥330）
 - 炭焼きレストランさわやか「よくあるご質問」（https://www.genkotsu-hb.com/faq/ ）
 - スシロー「お知らせ」（調乳に関する掲載の取り下げ）（https://www.akindo-sushiro.co.jp/news/detail.php?id=3517 ）
