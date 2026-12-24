@@ -245,7 +245,7 @@ export function getRelatedItemsForArticle(
   //      実slugと違うチェーン（needle `kurazushi` ≠ 実slug `kurasushi`、`shabuyou` ≠ `shabuyo`、
   //      `royalhost` ≠ `royal-host`、marukame/nakau/anrakutei/ringerhut/hanamarudon は欠落）と、
   //      そもそも外食ではないテーマパーク（puroland/tds）が下の `baby-chair` ルールへ落ち、
-  //      **自宅用ハイチェア（ストッケ トリップトラップ / リッチェル / 大和屋・¥◯級）**
+  //      **自宅用ハイチェア（ストッケ トリップトラップ / リッチェル / 大和屋・¥13,000〜30,000級）**
   //      を出していた。本番HTMLで実測（HTTP 200）:
   //        kurasushi-baby-chair → ストッケ トリップトラップ / リッチェル / 大和屋
   //      GSC 28日（2026-07-04〜07-31・アンカー行除外）で 10面 ◯clk が該当。
@@ -311,7 +311,7 @@ const RINYUSHOKU_NEEDLES = ['離乳食', 'rinyushoku', 'rinyuushoku'];
 /**
  * 外食文脈向けの「高単価ブリッジ」オファーを1点返す（非外食文脈なら null）。
  *
- * 外食トラフィック（全体の約7割）は楽天低単価グッズしか刺さらず収益天井が低い。
+ * 外食トラフィック（全体の約◯割）は楽天低単価グッズしか刺さらず収益天井が低い。
  * 「外食が続く週は家では宅配でラクに」という文脈的に正直な導線で、
  * ◯件¥◯〜の高単価アフィ（冷凍宅配 / A8）へ橋渡しする。
  * 低単価グッズCTAとは別枠で、控えめな1点に絞って表示する。

@@ -189,7 +189,7 @@ export async function getDemandBoard(limit = 1000): Promise<DemandBoard> {
   const [cur, prev, ga4] = await Promise.all([
     getTopPages(DEMAND_DAYS, limit),
     getPrevPages(DEMAND_DAYS, limit).catch(() => [] as ScRow[]),
-    // 上限1000だとPV下位のページが黙って◯PV扱いになる（実測: サイト全体◯PVのうち
+    // 上限1000だとPV下位のページが黙って0PV扱いになる（実測: サイト全体◯PVのうち
     // ◯PVしか紐付かなかった）。GA4は1リクエスト10万行まで返せるので余裕を持たせる。
     isGa4Configured()
       ? getGa4TopPagesByPrefix('/', DEMAND_DAYS, GA4_PAGE_LIMIT).catch(() => null)

@@ -180,7 +180,7 @@ export function findCtrOpportunities(
 }
 
 /**
- * 順位押し上げ候補: ◯位のクエリ（あと一押しでTOP10）
+ * 順位押し上げ候補: 11〜20位のクエリ（あと一押しでTOP10）
  */
 export function findPushUpCandidates(rows: ScRow[]): ScRow[] {
   return rows

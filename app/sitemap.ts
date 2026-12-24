@@ -122,7 +122,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/reports`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.6 },
     { url: `${BASE}/area`, lastModified: STATIC_LASTMOD, changeFrequency: 'weekly', priority: 0.85 },
     // 2026-07-31 剪定: /area/[slug]（23区＋都県）は30ページ生成して90日で計◯クリック、
-    // GSCに出た20ページ中16ページが◯クリック（/area/shibuya は◯imp・pos◯・◯クリック）。
+    // GSCに出た◯ページ中◯ページが◯クリック（/area/shibuya は◯imp・pos◯・◯クリック）。
     // 同じ区を扱う記事とテーマが重なるため noindex 化し、sitemap からも外す。
     // サイト内回遊の導線としてはページ自体を残す（robots は index:false / follow:true）。
     { url: `${BASE}/kid-reports`, lastModified: STATIC_LASTMOD, changeFrequency: 'monthly', priority: 0.9 },

@@ -97,7 +97,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: `${m.name}で子連れで楽しめるスポット・ランチ・イベントを集めました。`,
     alternates: { canonical: `/area/${slug}` },
     // 2026-07-31 剪定: /area/ は30ページ生成して90日で計◯クリック、
-    // GSCに出た20ページ中16ページが◯クリック、順位も pos◯ で戦えていない
+    // GSCに出た◯ページ中◯ページが◯クリック、順位も pos◯ で戦えていない
     // （例: /area/shibuya は◯imp・pos◯・◯クリック）。
     // 同じ区を扱う記事（shitsunai-asobi-*, mizuasobi-* 等）とテーマが重なるため、
     // 検索面からは外して記事側に集約する。サイト内回遊の導線としては残すので

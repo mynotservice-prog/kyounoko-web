@@ -98,7 +98,7 @@ export const ARTICLE_REDIRECTS: { from: string; to: string }[] = [
   { from: 'boshitechou-toha', to: 'boshi-techou-toha' },
   //   tasogarenaki-toha(◯imp/pos◯) → tasogare-naki-toha(◯imp/pos◯) ※SBS注意は統合先に既出のため移植不要
   { from: 'tasogarenaki-toha', to: 'tasogare-naki-toha' },
-  //   kosodate-shien-toha(90日imp<300) → kosodate-shien-center-toha(◯imp/pos◯) ※同一タイトルの重複。サービス内容の例の表を移植 2026-09-05
+  //   kosodate-shien-toha(90日imp<◯) → kosodate-shien-center-toha(◯imp/pos◯) ※同一タイトルの重複。サービス内容の例の表を移植 2026-09-05
   { from: 'kosodate-shien-toha', to: 'kosodate-shien-center-toha' },
   // 2026-09-18 おうち遊び刷新: 2026-04公開の家遊び〇選12本は2か月表示0で noindex 済み（2026-06-25）。
   //   「年齢×困りごと」型の新記事（lib/home-play.ts のDBカード付き）へ301統合し、内部リンクを集約する。

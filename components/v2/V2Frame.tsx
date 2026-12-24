@@ -404,7 +404,7 @@ function V2DesktopHeader({ active }: { active?: V2NavActive }) {
     { k: 'today', t: '今日の流れ', icon: 'sparkle', href: '/today' },
     { k: 'spots', t: 'スポット一覧', icon: 'flag', href: '/spots' },
     // 2026-07-31: 記事はサイト全クリックの◯%・1ページあたり◯クリックを生む最大の面だが
-    // ナビに導線が1つも無かった。一方 /area は90日で計◯クリック（20ページ中16ページが0）で
+    // ナビに導線が1つも無かった。一方 /area は90日で計◯クリック（◯ページ中◯ページが0）で
     // noindex 化したため、この枠を記事に置き換える。
     { k: 'articles', t: '記事', icon: 'book', href: '/articles' },
     { k: 'events', t: 'イベント', icon: 'calendar', href: '/events' },
