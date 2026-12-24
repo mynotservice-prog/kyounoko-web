@@ -58,13 +58,13 @@
     },
     "hanbai": {
       "stated": 8,
-      "denominator": 50,
+      "denominator": 51,
       "total": 57,
       "counts": {
-        "記載なし": 42,
+        "記載なし": 43,
         "明記あり": 8,
         "未確認": 3,
-        "未照合": 4
+        "未照合": 3
       },
       "chains": [
         "cocos",
@@ -577,8 +577,8 @@
           "value": "記載なし"
         }
       },
-      "articleSlug": null,
-      "articleKind": null
+      "articleSlug": "hanamaru-udon-kodzure-koryaku",
+      "articleKind": "koryaku"
     },
     {
       "key": "mcdonalds",
@@ -652,8 +652,8 @@
           "value": "記載なし"
         }
       },
-      "articleSlug": "kfc-kodzure-koryaku",
-      "articleKind": "koryaku"
+      "articleSlug": null,
+      "articleKind": null
     },
     {
       "key": "burger-king",
@@ -834,8 +834,8 @@
           "value": "記載なし"
         }
       },
-      "articleSlug": "tullys-coffee-kodzure-koryaku",
-      "articleKind": "koryaku"
+      "articleSlug": null,
+      "articleKind": null
     },
     {
       "key": "misdo",
@@ -912,8 +912,8 @@
           "value": "記載なし"
         }
       },
-      "articleSlug": "gyukaku-kodzure-koryaku",
-      "articleKind": "koryaku"
+      "articleSlug": null,
+      "articleKind": null
     },
     {
       "key": "shabuyou",
@@ -964,8 +964,8 @@
           "value": "記載なし"
         }
       },
-      "articleSlug": null,
-      "articleKind": null
+      "articleSlug": "yakiniku-king-kodzure-koryaku",
+      "articleKind": "koryaku"
     },
     {
       "key": "onyasai",
@@ -1070,8 +1070,8 @@
           "value": "記載なし"
         }
       },
-      "articleSlug": "cocoichi-kodzure-koryaku",
-      "articleKind": "koryaku"
+      "articleSlug": null,
+      "articleKind": null
     },
     {
       "key": "kourakuen",
@@ -1236,8 +1236,8 @@
       "name": "ビッグボーイ",
       "group": "main",
       "sourceFile": "reports/rinyushoku-official-2026-09-25/H.tsv",
-      "quote": "ベビーフード ¥150（税込¥165）［キッズメニュー掲載。持ち込みはFAQ（メニュー/決済/アプリ）に子連れ・持ち込み項目なし］",
-      "sourceUrl": "https://www.bigboyjapan.co.jp/faq/",
+      "quote": "和風ベビーランチ しらすの雑炊、彩り野菜の汁椀 ¥300（税込¥330）［キッズメニュー・2026-12-24確認］",
+      "sourceUrl": "https://www.bigboyjapan.co.jp/menu/kids",
       "positiveControl": "https://www.bigboyjapan.co.jp/menu/kids/",
       "checkedAt": "2026-09-25",
       "cells": {
@@ -1251,9 +1251,11 @@
           "value": "記載なし"
         },
         "hanbai": {
-          "value": "明記あり"
+          "value": "明記あり",
+          "note": "和風ベビーランチ（しらすの雑炊、彩り野菜の汁椀）¥300（税込¥330）。対象月齢・「離乳食」の語はページに無い（2026-12-24確認）"
         }
       },
+      "correction": "2026-12-24 再照合: 公式キッズメニューの「ベビーフード ¥150（税込¥165）」が無くなり、「和風ベビーランチ しらすの雑炊、彩り野菜の汁椀 ¥300（税込¥330）」が載っている。販売の明記は続いているので値は明記ありのまま、文言と出典を差し替え（ページに対象月齢や「離乳食」の語は無い）。",
       "articleSlug": "bigboy-kids-menu",
       "articleKind": "koryaku"
     },
@@ -1468,7 +1470,8 @@
           "note": "同ページ・すかいらーくグループFAQに調乳用のお湯の記載なし"
         },
         "hanbai": {
-          "value": "未照合"
+          "value": "記載なし",
+          "note": "2026-12-24 照合: 同ページ・ガストのメニューデータ（/gusto/menu/json/）・すかいらーくFAQ検索（離乳食・ベビーフード）に販売・提供の記載なし"
         }
       },
       "articleSlug": "gusto-rinyushoku-mochikomi",
@@ -1505,7 +1508,7 @@
       "name": "デニーズ",
       "group": "main",
       "sourceFile": "scripts/build-rinyushoku-survey.mjs#ADDITIONS",
-      "quote": "乳児向けベビーフード しらすの雑炊（生後7～8ヶ月頃）300円（税込330円）［おこさまメニュー。持ち込みの記載なし］",
+      "quote": "乳児向けベビーフード おかゆ しらすとにんじん（生後7～8ヶ月）300円（税込330円）［おこさまメニュー・2026-12-24確認。持ち込みの記載なし］",
       "sourceUrl": "https://www.dennys.jp/service/",
       "positiveControl": "https://www.dennys.jp/menu/kids/ （おこさまメニューに乳児向けベビーフードを掲載）",
       "checkedAt": "2026-09-25",
@@ -1525,7 +1528,7 @@
         "hanbai": {
           "value": "明記あり",
           "sourceUrl": "https://www.dennys.jp/menu/kids/",
-          "note": "乳児向けベビーフード しらすの雑炊（生後7～8ヶ月頃）"
+          "note": "乳児向けベビーフード おかゆ しらすとにんじん（生後7～8ヶ月）・2026-12-24確認（2026-09〜10月時点は「しらすの雑炊（生後7～8ヶ月頃）」）"
         }
       },
       "articleSlug": "dennys-rinyushoku-mochikomi",
