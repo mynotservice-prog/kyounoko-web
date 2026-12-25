@@ -1,3 +1,4 @@
+import { isStationConditionWithoutFacts } from '@/lib/station-cond-noindex';
 import '@/app/styles/station-v3.css';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -804,7 +805,11 @@ export default async function StationPage({ params }: Props) {
                   : count;
               return { cond: c, count, shown, kind: k };
               // 404化した noindex combo（spot系全部＋需要なしminor駅）へリンクしない
-            }).filter((x) => isStationConditionIndexable(slug, x.cond.slug, x.count, x.kind, station.scale));
+            }).filter(
+              (x) =>
+                isStationConditionIndexable(slug, x.cond.slug, x.count, x.kind, station.scale) &&
+                !isStationConditionWithoutFacts(slug, x.cond.slug),
+            );
             if (conditionLinks.length === 0) return null;
             return (
               <section className="station-conditions-cta stv3-sec ruled">
