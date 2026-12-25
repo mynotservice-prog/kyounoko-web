@@ -35,7 +35,7 @@ export function ReservationCTA({ offer, placement }: ReservationCTAProps) {
         <span className="pr-label">PR</span>
         <span className="av3-resv-eyebrow">{offer.eyebrow ?? '今から行くなら・ネット予約'}</span>
       </div>
-      <h4 className="av3-resv-title">{offer.heading}</h4>
+      <div className="av3-resv-title">{offer.heading}</div>
       <p className="av3-resv-note">{offer.note}</p>
       <a
         href={offer.href}
