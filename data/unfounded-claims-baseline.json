@@ -125,24 +125,6 @@
       "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
     },
     {
-      "slug": "cafe-chain-kodzure-ranking-2026-6sha",
-      "rule": "rank",
-      "until": "2026-12-03",
-      "note": "便3・採点12本の1つ"
-    },
-    {
-      "slug": "cafe-chain-kodzure-ranking-2026-6sha",
-      "rule": "ratio",
-      "until": "2026-12-03",
-      "note": "便3・採点12本の1つ"
-    },
-    {
-      "slug": "cafe-chain-kodzure-ranking-2026-6sha",
-      "rule": "score",
-      "until": "2026-12-03",
-      "note": "便3・採点12本の1つ"
-    },
-    {
       "slug": "cocos-kodzure-koryaku",
       "rule": "aggregate",
       "until": "2026-10-22",
@@ -467,24 +449,6 @@
       "note": "2026-10-11 の検査の強化で検出（名前を伏せた他人の声の引用）。便の案 K3/K4"
     },
     {
-      "slug": "mochikaeri-sushi-chain-kodzure-4sha",
-      "rule": "rank",
-      "until": "2026-11-26",
-      "note": "便2・採点12本の1つ"
-    },
-    {
-      "slug": "mochikaeri-sushi-chain-kodzure-4sha",
-      "rule": "ratio",
-      "until": "2026-11-26",
-      "note": "便2・採点12本の1つ"
-    },
-    {
-      "slug": "mochikaeri-sushi-chain-kodzure-4sha",
-      "rule": "score",
-      "until": "2026-11-26",
-      "note": "便2・採点12本の1つ"
-    },
-    {
       "slug": "natsu-drink-chain-kodzure-ranking-2026-5sha",
       "rule": "rank",
       "until": "2026-11-12",
@@ -599,24 +563,6 @@
       "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
     },
     {
-      "slug": "shabushabu-chain-kodzure-ranking-2026-5sha",
-      "rule": "rank",
-      "until": "2026-12-10",
-      "note": "便4・採点12本の1つ"
-    },
-    {
-      "slug": "shabushabu-chain-kodzure-ranking-2026-5sha",
-      "rule": "ratio",
-      "until": "2026-12-10",
-      "note": "便4・採点12本の1つ"
-    },
-    {
-      "slug": "shabushabu-chain-kodzure-ranking-2026-5sha",
-      "rule": "score",
-      "until": "2026-12-10",
-      "note": "便4・採点12本の1つ"
-    },
-    {
       "slug": "shabushabu-yakiniku-buffet-3chain",
       "rule": "ratio",
       "until": "2027-01-31",
@@ -669,18 +615,6 @@
       "rule": "score",
       "until": "2026-11-12",
       "note": "便1・弁当の採点への言及"
-    },
-    {
-      "slug": "teishoku-chain-kodzure-ranking-4sha",
-      "rule": "rank",
-      "until": "2026-11-26",
-      "note": "便2・採点12本の1つ"
-    },
-    {
-      "slug": "teishoku-chain-kodzure-ranking-4sha",
-      "rule": "score",
-      "until": "2026-11-26",
-      "note": "便2・採点12本の1つ"
     },
     {
       "slug": "tokyo-23ku-data-comparison-jiyugaoka-futako",
@@ -771,24 +705,6 @@
       "rule": "rank",
       "until": "2026-12-03",
       "note": "便3・カフェと夏ドリンクの採点の順位を1文で引用"
-    },
-    {
-      "slug": "udon-chain-kodzure-4sha-hikaku",
-      "rule": "rank",
-      "until": "2026-12-03",
-      "note": "便3・採点12本の1つ"
-    },
-    {
-      "slug": "udon-chain-kodzure-4sha-hikaku",
-      "rule": "ratio",
-      "until": "2026-12-03",
-      "note": "便3・採点12本の1つ"
-    },
-    {
-      "slug": "udon-chain-kodzure-4sha-hikaku",
-      "rule": "score",
-      "until": "2026-12-03",
-      "note": "便3・採点12本の1つ"
     },
     {
       "slug": "udon-soba-3chain-kodzure",
