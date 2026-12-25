@@ -149,6 +149,8 @@ export type Spot = {
   agesLabel?: string;
   /** 「料金の目安」の表示をスポット単位で差し替える（例: '〜1,500円'）。絞り込みは budget のまま */
   budgetLabel?: string;
+  /** 「最寄り駅」の表示の後ろに（ ）で添える注記（例: '土日祝のみ市営バス運行あり'） */
+  stationNote?: string;
   /**
    * 切り取り（16:9 の枠への cover）をしない画像の位置（images の添字・0始まり）。
    * 作品画像など、施設が「トリミング不可」と指定したものに使う。元の縦横比のまま全体を見せる。
@@ -156,6 +158,10 @@ export type Spot = {
   imageNoCrop?: number[];
   /** 「持ち物のおすすめ」から外す商品のラベル（施設のルールに合わないもの。例: 靴下必須の施設で室内シューズ） */
   excludeRecommendedItems?: string[];
+  /** 雨の日の表示を施設ごとに指定する（未指定は place から自動）。note は表示に補足として添える。 */
+  rainyOverride?: { label: string; note?: string };
+  /** 基本情報の「屋内/屋外」の表示を施設ごとに指定する（未指定なら place から決める）。 */
+  placeLabelOverride?: string;
   // ---- Instagram人気アカウントから学んだ情報密度UP項目 ----
   pricing?: {
     adult?: string;      // '2,300円'
@@ -3415,7 +3421,11 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
     {
       name: 'のいち動物公園', category: 'zoo', place: 'outdoor', ages: ['2-3', '4-6'], city: '香南市', note: '展示のクオリティ高さで評価高い', budget: 'low',
       // 2026-10-02 公式で確認: 大人470円・18歳未満／高校生以下無料
-      pricing: { adult: '470円', elementary: '無料（18歳未満・高校生以下）', preschool: '無料', infant: '無料' },
+      pricing: { adult: '470円', elementary: '無料', preschool: '無料', infant: '無料' },
+      // 2026-12-24 施設の校正に合わせた表示
+      budgetLabel: '大人 470円（18歳未満・高校生以下は無料）',
+      placeLabelOverride: '屋外・屋内',
+      stationNote: '土日祝のみ市営バス運行あり',
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'mid' },
       hiddenTip: '全国ランキング常連の動物園、展示の質が高く小規模でも見応え十分',
@@ -5157,6 +5167,7 @@ for (const { spot, slug } of allSpotsForMerge()) {
 const OFFICIAL_NAME_BY_SLUG: Readonly<Record<string, string>> = {
   '-z8ap': '栃木県なかがわ水遊園',
   '-jc4b': '江戸ワンダーランド日光江戸村',
+  '-wmsv': '高知県立のいち動物公園',
 };
 
 for (const { spot, slug } of allSpotsForMerge()) {
