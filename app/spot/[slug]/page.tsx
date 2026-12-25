@@ -734,7 +734,7 @@ export default async function SpotPage({ params }: Props) {
           <div className="kk-sec sv3-sec">
             <div className="sv3-lab">{spot.displayLabels?.hiddenTip ?? '運営者のひとこと'}</div>
             <div className="sv3-voice sv3-measure">
-              {toParagraphs(spot.hiddenTip).map((p, i) => (
+              {(spot.displayLabels?.hiddenTipParagraphs ?? toParagraphs(spot.hiddenTip)).map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>

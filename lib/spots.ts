@@ -153,6 +153,8 @@ export type Spot = {
     hideAges?: boolean;
     /** 「運営者のひとこと」の見出し */
     hiddenTip?: string;
+    /** 「運営者のひとこと」の段落の区切り（未指定なら2文ずつの自動の区切り）。つなげると hiddenTip と同じ文になること */
+    hiddenTipParagraphs?: string[];
     /** 料金詳細の「小学生」「幼児」の見出し */
     elementary?: string;
     preschool?: string;
