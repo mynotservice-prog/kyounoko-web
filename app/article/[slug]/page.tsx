@@ -82,6 +82,7 @@ import { KkSectionTitle } from '@/components/kk/KkSectionTitle';
 import { KkIcon } from '@/components/kk/KkIcon';
 import { KkAddToHomeCard } from '@/components/kk/KkAddToHomeCard';
 import { KkFooter } from '@/components/kk/KkFooter';
+import { allowAmazonAlt } from '@/lib/amazon-alt';
 import { KkFacilityInquiryLink } from '@/components/kk/KkFacilityInquiryLink';
 import { getArticlePr } from '@/lib/pr-placements';
 import { PrCard } from '@/components/pr/PrCard';
@@ -1498,11 +1499,13 @@ function FileArticleView({ article }: { article: FileArticle }) {
               title="この記事で紹介したアイテム"
               items={affiliateProducts}
               placement="article-end-picks"
+              amazonAlt={allowAmazonAlt(article.slug)}
             />
           ) : (
             <RelatedItemsCTA
               items={getRelatedItemsForArticle(article.slug, article.category, article.title)}
               placement="article-end-related"
+              amazonAlt={allowAmazonAlt(article.slug)}
             />
           )}
 
