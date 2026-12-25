@@ -9,6 +9,7 @@ import { KUMAMOTO_BIJUTSUKAN } from './kumamoto-bijutsukan';
 import { UMIKAJI } from './umikaji';
 import { ASHIBINAA } from './ashibinaa';
 import { TOYOHASHI } from './toyohashi';
+import { ISHINOMORI } from './ishinomori';
 import { SAGAJO } from './sagajo';
 import { SAITAMA_SUIZOKUKAN } from './saitama-suizokukan';
 
@@ -18,6 +19,7 @@ export const SPOTS_EXTRA_OUTREACH_2027_01: Partial<Record<AreaSlug, Spot[]>>[] =
   UMIKAJI,
   ASHIBINAA,
   TOYOHASHI,
+  ISHINOMORI,
   SAGAJO,
   SAITAMA_SUIZOKUKAN,
 ];
