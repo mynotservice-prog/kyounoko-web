@@ -1878,6 +1878,7 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - **実験48の対照群**: `yuzuan-kodzure-koryaku`・`kourakuen-kodzure-koryaku`・`onyasai-kodzure-koryaku`。
 - **実験49（記事中の広告枠）の処置群**: `gyudon-4chain-kodzure-hayami`・`seal-book-ranking`。**対照群**: `udon-soba-3chain-kodzure`。
 - **凍結中**: `tullys-coffee-kodzure-koryaku`（実験17の対照。計画中の KY-GROW-NEWVSRETITLE の対照でもある）。順位の1文と関連記事の一覧のリンクの文字だけ。
+- **描画で変わるもの**: `seal-book-ranking` は見出しの「◯位」が無くなるため、構造化データの ItemList（5項目）が出なくなる。`seal-book-ranking`・`udon-soba-3chain-kodzure`・`cafe-3chain-kodzure-hikaku` は、順位が無くなったので「ランキング・No.1等の表記」の注記を出さない（`hideRankingDisclosure`）。
 - **どの実験にも入らない記事**: `yakiniku-5chain-kodomo-2026`・`sanmarc-cafe-kodzure-koryaku`・`hottomotto-kodzure-koryaku`・`ringer-hut-kodzure-koryaku`・`cafe-3chain-kodzure-hikaku`・`kanto-doubutsuen-1sai-kara-ranking`。
 - **判定での扱い**: 各実験の主判定からは外さない。反映日以降をまたぐ窓で読むときは、上の記事に本文の小さな訂正が入ったことを併記する。
 - **今回は残した箇所（先に出る変更案と隣り合うため、その公開の後に直す）**: `gyudon-4chain-kodzure-hayami` の冒頭の一覧の「子連れ総合1位」（#796 の後）・`jonathan-morning-kosodate` の冒頭の一覧の「約76%」（#795 の後）・`yakiniku-5chain-kodomo-2026` の冒頭の一覧の「総合1位」（#834 の後）。
