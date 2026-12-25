@@ -91,7 +91,7 @@ const RECOMMENDATIONS: ShindanRecommendation<Tag>[] = [
     id: 'swimming',
     category: '運動系・定番',
     name: 'スイミング',
-    reason: '体力UP・心肺機能・全身運動。0歳から始められるベビースイミングもあり、親子参加が定番。喘息予防効果も期待できる人気No.1習い事。',
+    reason: '体力UP・心肺機能・全身運動。0歳から始められるベビースイミングもあり、親子参加が定番。',
     pros: ['全身運動でバランスが良い', 'ベビースイミングは0歳〜OK', '体力・免疫向上'],
     cons: ['塩素・抜け毛・送迎前後が大変', '冬場の風邪リスク管理'],
     href: '/article/swimming-nansai-kara',
@@ -255,10 +255,10 @@ export default function NaraigotoMatchPage() {
 
         <section style={{ marginTop: 56 }}>
           <h2 style={{ fontFamily: 'var(--font-mincho), serif', fontSize: 20, margin: '0 0 14px' }}>
-            診断ロジックの根拠
+            診断のしくみ
           </h2>
           <p style={{ color: 'var(--ink-sub)', fontSize: 14, lineHeight: 1.95 }}>
-            きょうのこ編集部が、0-6歳児を持つ家庭150世帯にヒアリングし、習い事の継続率・満足度・親の負担感を集計。性格×目的×予算×通わせ方の4軸で「相性が高い習い事」が傾向として見えました。本診断はこのデータベースを元に、9種の主要習い事から上位3つを提案します。
+            回答の選択肢ごとに割り当てた特徴（年齢・性格・目的・予算・通わせ方）と、習い事ごとの特徴の重なりを数え、主要9種から上位3つを出しています。アンケートや調査にもとづくものではなく、比べ始めるための目安です。
           </p>
         </section>
 

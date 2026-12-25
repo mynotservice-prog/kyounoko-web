@@ -21,7 +21,6 @@ const TOOLS = [
     desc: '生活シーン・予算・住環境の5問に答えるだけ。あなたに合うベビーカー3モデルを提案します。',
     questions: 5,
     durationMin: 2,
-    featured: true,
   },
   {
     slug: 'naraigoto-match',
@@ -80,7 +79,7 @@ export default function ToolsPage() {
           <span className="eyebrow">Tools</span>
           <h1>子育て診断ツール</h1>
           <p className="lead">
-            「ベビーカーどれ買えば？」「うちの子に合う習い事は？」——子育ての迷いを<strong>3分の質問</strong>で解消する無料ツール集。すべて編集部の独自データに基づく診断ロジックです。
+            「ベビーカーどれ買えば？」「うちの子に合う習い事は？」——子育ての迷いを<strong>3分の質問</strong>で解消する無料ツール集。どれも、回答の組み合わせから候補を出す簡易な診断です。
           </p>
         </header>
 
@@ -95,7 +94,7 @@ export default function ToolsPage() {
                   padding: 24,
                   border: '1px solid var(--line)',
                   borderRadius: 'var(--radius-lg)',
-                  background: t.featured ? 'linear-gradient(135deg, rgba(20,147,209,0.08), rgba(201,96,62,0.05))' : 'var(--paper-card)',
+                  background: 'var(--paper-card)',
                   textDecoration: 'none',
                   color: 'inherit',
                   transition: 'transform 0.18s ease, box-shadow 0.18s ease',
@@ -106,11 +105,6 @@ export default function ToolsPage() {
                 </div>
                 <h2 style={{ fontFamily: 'var(--font-mincho), serif', fontSize: 22, fontWeight: 600, margin: '0 0 10px' }}>
                   {t.title}
-                  {t.featured && (
-                    <span style={{ fontSize: 11, fontWeight: 700, marginLeft: 8, padding: '2px 8px', borderRadius: 999, background: 'var(--clay)', color: '#fff', verticalAlign: 'middle' }}>
-                      人気
-                    </span>
-                  )}
                 </h2>
                 <p style={{ margin: '0 0 14px', color: 'var(--ink-sub)', lineHeight: 1.85, fontSize: 14 }}>
                   {t.desc}
@@ -130,7 +124,7 @@ export default function ToolsPage() {
             きょうのこ診断ツールの特徴
           </h2>
           <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 1.95, color: 'var(--ink-sub)', fontSize: 14 }}>
-            <li><strong>独自データに基づく</strong>：編集部の3,277店データ・290+記事の知見をもとに設計</li>
+            <li><strong>回答の組み合わせで判定</strong>：調査や統計にもとづくものではなく、選ぶときの目安です</li>
             <li><strong>登録不要・完全無料</strong>：メールアドレス入力なし、結果も即時表示</li>
             <li><strong>結果は理由付きで提示</strong>：単に「これ」だけでなく、なぜその結果かまで説明</li>
             <li><strong>診断後のアクション付き</strong>：おすすめ商品・関連記事への動線で即「次の一手」</li>
