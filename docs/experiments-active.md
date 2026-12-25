@@ -1881,7 +1881,7 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - **描画で変わるもの**: `seal-book-ranking` は見出しの「◯位」が無くなるため、構造化データの ItemList（5項目）が出なくなる。`seal-book-ranking`・`udon-soba-3chain-kodzure`・`cafe-3chain-kodzure-hikaku` は、順位が無くなったので「ランキング・No.1等の表記」の注記を出さない（`hideRankingDisclosure`）。
 - **どの実験にも入らない記事**: `yakiniku-5chain-kodomo-2026`・`sanmarc-cafe-kodzure-koryaku`・`hottomotto-kodzure-koryaku`・`ringer-hut-kodzure-koryaku`・`cafe-3chain-kodzure-hikaku`・`kanto-doubutsuen-1sai-kara-ranking`。
 - **判定での扱い**: 各実験の主判定からは外さない。反映日以降をまたぐ窓で読むときは、上の記事に本文の小さな訂正が入ったことを併記する。
-- **今回は残した箇所（先に出る変更案と隣り合うため、その公開の後に直す）**: `gyudon-4chain-kodzure-hayami` の冒頭の一覧の「子連れ総合1位」（#796 の後）・`jonathan-morning-kosodate` の冒頭の一覧の「約76%」（#795 の後）・`yakiniku-5chain-kodomo-2026` の冒頭の一覧の「総合1位」（#834 の後）。
+- **今回は残した箇所（先に出る変更案と隣り合うため、その公開の後に直す）**: `gyudon-4chain-kodzure-hayami` の冒頭の一覧の「子連れ総合1位」「取り分け最強」（#796 の後）・`jonathan-morning-kosodate` の冒頭の一覧の「約76%」（#795 の後）・`yakiniku-5chain-kodomo-2026` の冒頭の一覧の「総合1位」（#834 の後）。
 
 ### 実験13の仕上げ（2026-10-17・赤から/神座のPRに同梱）— 統合元へ残っていた描画リンクの除去
 
