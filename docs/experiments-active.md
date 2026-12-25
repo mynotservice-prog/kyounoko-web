@@ -2007,6 +2007,7 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - **どの実験の・どの群に**: 実験48の対照 `yakiniku-king-koshitsu`、実験48の処置 `kodzure-yakiniku-shabu-7`・`yakiniku-king-time-system`（どれも事実の訂正。「次に読む」の割り付けとリンク先は変えていない）。`yakiniku-king-kodzure-koryaku`・`yakiniku-5chain-kodomo-2026` は実験51・55の比較の群から外して読む。
 - **直していないもの**: 実験49の判定前のため `shabushabu-yakiniku-buffet-3chain`（処置）の「家族個室」の1文と、`koshitsu-kodzure-lunch`（対照）の焼肉きんぐの個室を「公式に記載なし」とする記述は、判定を読んだ後（2027-01-03以降）に直す。
 - **判定での扱い**: 実験48は上の3本を含めた値と外した値を併記する。
+- **凍結面へのリンク**: `kodzure-yakiniku-shabu-7` の `yakiniku-king-kodomo-ryokin` へのリンクがある段落は、同じ段落の個室の文を直したので周辺文が変わった（リンク先と文言は同じ）。
 
 ### `yakiniku-5chain-kodomo-2026` の事実訂正で凍結面リンクの周辺文が変わった（2026-10-02）— **本数は不変**
 
