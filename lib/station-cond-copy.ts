@@ -10,10 +10,17 @@ import { getVerifiedStores } from './station-verified-stores';
 import { getIndieRestaurantsByStation, HOTPEPPER_GENERATED_AT } from './indie-restaurants';
 import { filterIndiesByCondition, type StationConditionSlug } from './station-conditions';
 import { CHAINS } from './station-restaurants';
+import HOTPEPPER_COND from './indie-restaurants/hotpepper-cond.json';
+import { isRainyStationSurveyed, RAINY_NOT_SURVEYED_TEXT } from './station-rainy-surveyed';
 
 export type StationCondCopy = { title: string; h1: string; description: string; lead: string };
 
 const CHAIN_NAME = new Map<string, string>(CHAINS.map((c) => [c.slug, c.name]));
+
+/** 個人店は取り込みの上限がある（scripts/hotpepper-indie-import.mjs の 8・hotpepper-cond-import.mjs の 12） */
+const INDIE_CAP = 8;
+const COND_CAP = 12;
+const HP_COND = (HOTPEPPER_COND as { stations: Record<string, Record<string, unknown[]>> }).stations;
 
 /** 条件ごとの「何の店か」（0店の文にも使う） */
 const NOUN: Record<string, string> = {
@@ -21,7 +28,7 @@ const NOUN: Record<string, string> = {
   'private-room': '個室・座敷のある店',
   baby: '赤ちゃん向けの設備や記載がある店',
   famiresu: 'ファミレス',
-  kaitenzushi: '回転寿司・寿司店',
+  kaitenzushi: '回転寿司チェーン',
   yakiniku: '焼肉・しゃぶしゃぶの店',
   rainy: '直結の建物にある店',
   indie: 'お子様連れOK掲載の個人店',
@@ -33,8 +40,8 @@ const LIST_RULE: Record<string, string> = {
   'private-room': '個室・座敷があると、公式の表示か店の掲載で確かめられた店',
   baby: '赤ちゃん向けの設備や記載を、公式の表示か店の掲載で確かめられた店',
   famiresu: 'ファミレスの店',
-  kaitenzushi: '回転寿司・寿司の店',
-  yakiniku: '焼肉・しゃぶしゃぶの店',
+  kaitenzushi: '回転寿司チェーンの店',
+  yakiniku: '焼肉・しゃぶしゃぶの店と、焼肉・韓国料理などの個人店',
   rainy: '駅に直結すると公式に書かれた建物の中の店',
   indie: 'ホットペッパーグルメに「お子様連れOK・歓迎」とランチ営業が掲載された個人店',
 };
@@ -88,17 +95,39 @@ export function buildStationCondCopy(
   const range = condition === 'rainy' ? '' : `${station}から直線1km以内の`;
 
   if (total === 0) {
-    const h1 = `${head}｜${condition === 'rainy' ? '直結の建物で確認できた店はありません' : `確認できた${noun}はありません`}`;
+    const unsurveyed = condition === 'rainy' && !isRainyStationSurveyed(stationSlug);
+    const h1 = `${head}｜${
+      unsurveyed
+        ? '直結の建物の店はまだ調べられていません'
+        : condition === 'rainy'
+          ? '直結の建物で確認できた店はありません'
+          : `確認できた${noun}はありません`
+    }`;
     const others = getOtherVerifiedStores(stationSlug, condition).total;
     const next = others > 0 ? `条件を外すと、駅から直線1km以内で実在を確認した店が${others}店あります。` : '';
-    const lead = `この一覧は、${LIST_RULE[condition]}だけを載せます。${range || `${station}では`}該当する店は見つかっていません。お店に設備が無いと確かめたわけではありません。${next}`;
+    const none = unsurveyed
+      ? `${station}の${RAINY_NOT_SURVEYED_TEXT}。`
+      : `${range || `${station}では`}該当する店は見つかっていません。`;
+    // 「設備が無いと確かめたわけではない」は、設備で絞るページだけに出す
+    const caveat = ['kids-menu', 'private-room', 'baby'].includes(condition) ? 'お店に設備が無いと確かめたわけではありません。' : '';
+    const lead = `この一覧は、${LIST_RULE[condition]}だけを載せます。${none}${caveat}${next}`;
     const description = condition === 'rainy'
-      ? `${station}に直結する建物では、確認できた店がありません。${next}`
+      ? `${unsurveyed ? none : `${station}に直結する建物では、確認できた店がありません。`}${next}`
       : `${station}の${noun}は、確認できた店がありません。${next}`;
     return { title: h1, h1, lead, description };
   }
 
-  let fact = `${noun}${total}店`;
+  // 「焼肉・しゃぶしゃぶ」に韓国料理などの店を数え入れない
+  let shownNoun = noun;
+  if (condition === 'yakiniku') {
+    const others = stores.filter((s) => s.kind === 'indie' && !s.genre?.includes('焼肉'));
+    if (others.length > 0) {
+      shownNoun =
+        others.length === total && others.every((s) => s.genre?.includes('韓国')) ? '韓国料理の店' : '焼肉・韓国料理などの店';
+    }
+  }
+
+  let fact = `${shownNoun}${total}店`;
   let brands = '';
   /** 説明文の「確かめた項目」 */
   let checked = '';
@@ -122,14 +151,13 @@ export function buildStationCondCopy(
       : '子ども用の椅子やおむつ替え台を公式の表示で確かめられた店はなく、店の掲載の記載を載せています。';
   } else if (condition === 'famiresu' || condition === 'kaitenzushi' || condition === 'yakiniku') {
     brands = brandNames(stores);
-    if (condition === 'kaitenzushi' && chainCount === 0) fact = `お子様連れOK掲載の寿司店${total}店`;
-    else if (condition === 'yakiniku') fact = `焼肉・しゃぶしゃぶ${total}店`;
+    if (shownNoun === '焼肉・しゃぶしゃぶの店') fact = `焼肉・しゃぶしゃぶ${total}店`;
     const how = [
       chainCount > 0 ? `チェーンは公式の店舗検索（${chainDate}）` : '',
       indieCount > 0 ? `個人店はホットペッパーグルメの掲載（${hpDate}取得）` : '',
     ].filter(Boolean).join('、');
     checked = `確かめたのは業態と店があることで、${how}です。`;
-    note = `業態で集めた一覧で、${how}で店があることを確かめています。キッズメニューや子ども用の椅子などの設備は、このページでは示していません。`;
+    note = `業態で集めた一覧で、${how}で店があることを確かめています。条件に合う店の一覧では、キッズメニューや子ども用の椅子などの設備を示していません。`;
   } else if (condition === 'indie') {
     checked = `「お子様連れOK・歓迎」とランチ営業の掲載を確かめています（${hpDate}取得）。`;
     note = `情報は${hpDate}に取得しました。設備は、店の掲載に書かれているものだけを示しています。`;
@@ -150,10 +178,24 @@ export function buildStationCondCopy(
     }
   }
 
+  // 取り込みの上限に当たった駅は、総数として読める書き方をしない
+  const listed = cs ? stores.length : total;
+  const indieCapped =
+    condition === 'indie' &&
+    getIndieRestaurantsByStation(stationSlug).filter((r) => r.source === 'hotpepper').length >= INDIE_CAP;
+  const condCapped = (HP_COND[stationSlug]?.[condition]?.length ?? 0) >= COND_CAP;
+  const cap = indieCapped ? `（駅に近い順に最大${INDIE_CAP}店）` : condCapped ? `（個人店は駅に近い順に最大${COND_CAP}店）` : '';
+  if (cap && condition !== 'baby') fact += listed < total ? '以上' : '掲載';
+
   const h1 = `${head}｜${fact}`;
-  const count = condition === 'indie' ? `${station}の近くの個人店は${total}店` : condition === 'rainy' ? `${station}に直結する建物の店は${total}店` : `${range}${noun}は${total}店`;
+  const subject =
+    condition === 'indie' ? `${station}の近くの個人店` : condition === 'rainy' ? `${station}に直結する建物の店` : `${range}${shownNoun}`;
+  const count =
+    listed < total
+      ? `${subject}で、確かめた店は${total}店（条件に合う店の一覧には${listed}店）${cap}`
+      : `${subject}で、確かめて載せているのは${total}店${cap}`;
   const near = nearest ? `いちばん近いのは${nearest.name}（直線約${nearest.m}m）。` : '';
-  const within = cs && condition !== 'rainy' && cs.within800 < total ? `800m以内は${cs.within800}店です。` : '';
+  const within = cs && condition !== 'rainy' && cs.within800 < total ? `このうち800m以内は${cs.within800}店です。` : '';
   const description = `${count}。${near}${checked}`;
   const lead = `この一覧は、${LIST_RULE[condition]}を、駅に近い順に載せています。${note}${count}です。${within}`;
 

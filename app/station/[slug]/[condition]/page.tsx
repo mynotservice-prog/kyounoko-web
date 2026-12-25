@@ -47,6 +47,7 @@ import { buildRestaurantFaq, buildConditionStoresFaq, faqToJsonLd } from '@/lib/
 import { getConditionStores, getOtherVerifiedStores } from '@/lib/station-cond-stores';
 import { ConditionStoreList } from '@/components/station/ConditionStoreList';
 import { buildStationCondCopy } from '@/lib/station-cond-copy';
+import { isRainyStationSurveyed, RAINY_NOT_SURVEYED_TEXT } from '@/lib/station-rainy-surveyed';
 import { buildStoreItemListLd, buildConditionStoresLd } from '@/lib/station-ld';
 import { EvidenceChips, EVIDENCE_CHIPS_NOTE } from '@/components/station/EvidenceChips';
 import { INDEXABLE_ROBOTS } from '@/lib/robots-meta';
@@ -287,10 +288,13 @@ export default async function StationConditionPage({ params }: Props) {
     : buildRestaurantInsight(slug, chains, indies);
   const insightText = insightToSentence(insight, cond.label, '店');
 
+  // 雨の日で店が0の駅のうち、直結の建物をまだ調べていない駅は「ありません」と書かない
+  const notSurveyed = conditionSlug === 'rainy' && cs?.within1000 === 0 && !isRainyStationSurveyed(slug);
+
   // 該当店の実データのみから組むページ固有FAQ（捏造ゼロ・該当0件の設問は出さない）。
   // 境界ページ（該当3件前後）に固有の実質コンテンツと AEO 用の明示的 Q&A を与える。
   const faqItems = cs
-    ? buildConditionStoresFaq(station.name, cond.label, cs, others ?? undefined)
+    ? buildConditionStoresFaq(station.name, cond.label, cs, others ?? undefined, notSurveyed)
     : buildRestaurantFaq(slug, station.name, cond.label, chains, indies);
   const faqLd = faqToJsonLd(faqItems);
 
@@ -484,7 +488,9 @@ export default async function StationConditionPage({ params }: Props) {
                   lineHeight: 1.7,
                 }}
               >
-                {cs.within1000 === 0 ? (
+                {notSurveyed ? (
+                  <>{station.name}駅の{RAINY_NOT_SURVEYED_TEXT}。</>
+                ) : cs.within1000 === 0 ? (
                   <>{station.name}駅から直線1km以内で、{cond.label}に当てはまると確かめられた店は<strong>ありませんでした</strong>。</>
                 ) : (
                   <>{station.name}駅から直線1km以内で、{cond.label}に当てはまると確かめられた店は<strong>{cs.within1000}店</strong>です。</>
@@ -533,7 +539,7 @@ export default async function StationConditionPage({ params }: Props) {
             <div className="station-summary" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 20 }}>
               {cs ? (
                 <>
-                  <span className="meta-chip clay">1km以内 {cs.within1000}店</span>
+                  {!notSurveyed && <span className="meta-chip clay">1km以内で確認 {cs.within1000}店</span>}
                   {cs.within800 > 0 && <span className="meta-chip clay">800m以内 {cs.within800}店</span>}
                 </>
               ) : (
