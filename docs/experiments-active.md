@@ -2296,7 +2296,7 @@ PR #256 で関連記事に内部リンクを1行追加してしまった。実�
 ### 閉鎖された公式サイトへのリンクの差し替え `tokyo-hanabi-taikai-kodzure-2026`（反映 2026-12-25）— 汚染の記録
 
 - **何を**: 2026年11月30日に閉鎖された花火大会の公式サイトの住所が、関係のない別のサイトへ転送されるようになったため、出典を中央区と港区の公式ページに差し替えた。10月24日の開催が済んだことに合わせて、日程の文も直した。題・見出し・内部リンク・広告は変えていない。この記事は実験の群に入っていない
-- **混ざるもの**: updatedAt を 2026-12-25 にしたので、記事下の関連記事欄（新しさの加点）で、18本の欄に この記事が入るか、並びが変わる。うち実験の群は、実験48の処置 `halloween-isho-tedukuri-kazari-kodomo`・`nashigari-kawasaki-tokyo-kodzure`、実験48の対照 `halloween-kodzure-events-2026`・`tokyo-kakigori-kodzure-20`、実験49の処置 `obake-yashiki-kodzure-tokyo`、実験49の対照 `xmas-market-kodzure`。判定のときに併記する
+- **混ざるもの**: updatedAt を 2026-12-25 にしたので、記事下の関連記事欄（新しさの加点）で、18本の欄にこの記事が入るか、並びが変わる。うち実験の群は、実験48の処置 `halloween-isho-tedukuri-kazari-kodomo`・`nashigari-kawasaki-tokyo-kodzure`、実験48の対照 `halloween-kodzure-events-2026`・`tokyo-kakigori-kodzure-20`、実験49の処置 `obake-yashiki-kodzure-tokyo`、実験49の対照 `xmas-market-kodzure`。実験4（判定日は過ぎている）の処置 `fureai-nouen-setagaya-aki-kodzure`・`mogitori-nerima-aki-kodzure` と比較基準 `imohori-kanto-kodzure` も入る。判定のときに併記する
 - **変わる記事の一覧**（2026-12-26 の時点・本番と同じ計算で再現）: `1sai-han-odekake-tokyo`・`akachan-odekake-3months-1year`・`fruitgari-kanto-kodzure`・`fureai-nouen-setagaya-aki-kodzure`・`halloween-isho-tedukuri-kazari-kodomo`・`halloween-kodzure-events-2026`・`imohori-kanto-kodzure`・`kodzure-yakiniku-stroller-tokyo-20`・`mogitori-nerima-aki-kodzure`・`nashigari-kawasaki-tokyo-kodzure`・`obake-yashiki-kodzure-tokyo`・`shichigosan-fukusou-shashin-kanzen`・`tokyo-hanabi-kodzure-20`・`tokyo-kakigori-kodzure-20`・`tokyo-kawaasobi-spots-10`・`tokyo-kodomo-mushiyoke-spot`・`tokyo-shineibun-kodomo-museum`・`xmas-market-kodzure`
 
 ### サイト全体のテンプレート変更（2026-08-24）— 全実験に一様に適用
