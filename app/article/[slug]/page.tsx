@@ -394,7 +394,7 @@ export default async function ArticlePage({ params }: Props) {
       '@id': 'https://kyounoko.jp/#organization',
       name: 'きょうのこ',
       url: 'https://kyounoko.jp',
-      logo: { '@type': 'ImageObject', url: 'https://kyounoko.jp/img/ogp-default-v2.webp' },
+      logo: { '@type': 'ImageObject', url: 'https://kyounoko.jp/icons/icon-512.png', width: 512, height: 512 },
     },
     image: article.hero?.url,
     mainEntityOfPage: {
@@ -959,7 +959,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
       '@id': 'https://kyounoko.jp/#organization',
       name: 'きょうのこ',
       url: 'https://kyounoko.jp',
-      logo: { '@type': 'ImageObject', url: 'https://kyounoko.jp/img/ogp-default-v2.webp' },
+      logo: { '@type': 'ImageObject', url: 'https://kyounoko.jp/icons/icon-512.png', width: 512, height: 512 },
     },
     image: heroUrlAbsolute,
     // canonical URL と一致した @id を持つ WebPage を mainEntityOfPage として参照
