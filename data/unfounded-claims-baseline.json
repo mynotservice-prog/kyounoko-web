@@ -113,18 +113,6 @@
       "note": "便2・採点12本の1つ"
     },
     {
-      "slug": "cafe-3chain-kodzure-hikaku",
-      "rule": "rank",
-      "until": "2027-01-31",
-      "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
-    },
-    {
-      "slug": "cafe-3chain-kodzure-hikaku",
-      "rule": "ratio",
-      "until": "2027-01-31",
-      "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
-    },
-    {
       "slug": "cafe-chain-kodzure-ranking-2026-6sha",
       "rule": "rank",
       "until": "2026-12-03",
@@ -233,12 +221,6 @@
       "note": "便3・採点12本の1つ"
     },
     {
-      "slug": "halloween-kasou-junbi",
-      "rule": "rank",
-      "until": "2027-01-31",
-      "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
-    },
-    {
       "slug": "hitorikko-sodateru",
       "rule": "anon-voice",
       "until": "2026-11-10",
@@ -249,12 +231,6 @@
       "rule": "anon-voice",
       "until": "2026-11-10",
       "note": "2026-10-11 の検査の強化で検出（名前を伏せた他人の声の引用）。便の案 K2"
-    },
-    {
-      "slug": "hottomotto-kodzure-koryaku",
-      "rule": "rank",
-      "until": "2026-11-12",
-      "note": "便1・弁当の採点の順位を1文で引用"
     },
     {
       "slug": "ichiji-hoiku-toha",
@@ -327,12 +303,6 @@
       "rule": "score",
       "until": "2026-11-12",
       "note": "便1・採点12本の1つ"
-    },
-    {
-      "slug": "kanto-doubutsuen-1sai-kara-ranking",
-      "rule": "rank",
-      "until": "2027-01-31",
-      "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
     },
     {
       "slug": "kobanare-dekinai-oya",
@@ -431,12 +401,6 @@
       "note": "2026-10-11 の検査の強化で検出（名前を伏せた他人の声の引用）。便の案 K2"
     },
     {
-      "slug": "kourakuen-kodzure-koryaku",
-      "rule": "rank",
-      "until": "2026-12-10",
-      "note": "便4・ラーメンの採点の順位を1文で引用"
-    },
-    {
       "slug": "kura-sushi-bikkurapon-real",
       "rule": "aggregate",
       "until": "2027-03-04",
@@ -503,12 +467,6 @@
       "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
     },
     {
-      "slug": "onyasai-kodzure-koryaku",
-      "rule": "rank",
-      "until": "2026-12-10",
-      "note": "便4・しゃぶしゃぶの採点の順位を1文で引用"
-    },
-    {
       "slug": "origin-bento-kodzure-koryaku",
       "rule": "rank",
       "until": "2026-11-12",
@@ -537,12 +495,6 @@
       "rule": "rank",
       "until": "2027-01-31",
       "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
-    },
-    {
-      "slug": "ringer-hut-kodzure-koryaku",
-      "rule": "rank",
-      "until": "2026-12-10",
-      "note": "便4・ラーメンの採点の順位を1文で引用"
     },
     {
       "slug": "saizeriya-baby-real-voices",
@@ -579,24 +531,6 @@
       "rule": "anon-voice",
       "until": "2026-11-10",
       "note": "2026-10-11 の検査の強化で検出（名前を伏せた他人の声の引用）。便の案 K2"
-    },
-    {
-      "slug": "sanmarc-cafe-kodzure-koryaku",
-      "rule": "rank",
-      "until": "2026-12-03",
-      "note": "便3・カフェの採点の順位と点数を1文で引用"
-    },
-    {
-      "slug": "sanmarc-cafe-kodzure-koryaku",
-      "rule": "score",
-      "until": "2026-12-03",
-      "note": "便3・カフェの採点の順位と点数を1文で引用"
-    },
-    {
-      "slug": "seal-book-ranking",
-      "rule": "rank",
-      "until": "2027-01-31",
-      "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
     },
     {
       "slug": "shabushabu-chain-kodzure-ranking-2026-5sha",
@@ -663,12 +597,6 @@
       "rule": "ratio",
       "until": "2027-01-31",
       "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
-    },
-    {
-      "slug": "takeout-bento-kodzure-anzen-guide",
-      "rule": "score",
-      "until": "2026-11-12",
-      "note": "便1・弁当の採点への言及"
     },
     {
       "slug": "teishoku-chain-kodzure-ranking-4sha",
@@ -767,12 +695,6 @@
       "note": "2026-10-11 の検査の強化で検出（名前を伏せた他人の声の引用）。便の案 K2"
     },
     {
-      "slug": "tullys-coffee-kodzure-koryaku",
-      "rule": "rank",
-      "until": "2026-12-03",
-      "note": "便3・カフェと夏ドリンクの採点の順位を1文で引用"
-    },
-    {
       "slug": "udon-chain-kodzure-4sha-hikaku",
       "rule": "rank",
       "until": "2026-12-03",
@@ -789,18 +711,6 @@
       "rule": "score",
       "until": "2026-12-03",
       "note": "便3・採点12本の1つ"
-    },
-    {
-      "slug": "udon-soba-3chain-kodzure",
-      "rule": "rank",
-      "until": "2027-01-31",
-      "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
-    },
-    {
-      "slug": "udon-soba-3chain-kodzure",
-      "rule": "ratio",
-      "until": "2027-01-31",
-      "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
     },
     {
       "slug": "ueshima-coffee-kodzure-koryaku",
@@ -825,12 +735,6 @@
       "rule": "aggregate",
       "until": "2026-10-22",
       "note": "2026-10-11 の検査の強化で検出。下書きPR #317 で節を外す（反映は 10/22 の案）。#317 が先に入れば、この行は「もう当たっていない行」になる"
-    },
-    {
-      "slug": "yuzuan-kodzure-koryaku",
-      "rule": "rank",
-      "until": "2026-12-10",
-      "note": "便4・しゃぶしゃぶの採点の順位を1文で引用"
     }
   ]
 }

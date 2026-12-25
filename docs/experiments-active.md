@@ -1871,6 +1871,18 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 
 `kisoji-okuizome-shichigosan`（凍結外・137本コホート外・どの実験の処置・対照でもない）。「お食い初め膳の単品名・料金は公式に確認できませんでした」等の記述が、公式「お子様料理」ページ（お食い初め膳 税込3,850円・一歳お祝いプラン 税込8,800円・お子様御膳 税込2,200円・ぼんぼり 税込1,100円）と食い違っていたため、公式の記載に合わせて本文・早見表・FAQ・出典を訂正する（社長承認 2026-10-18「事実訂正なので通常のSEO実験とは区別」）。**title・H1・metaDescription・updatedAt は変えない**（表示の「情報確認」日＝verifiedAt だけを 2026-10-18 に）。実験として合否は作らない。updatedAt を据え置くので、関連記事の選定（更新7日以内の加点）で他ページの関連欄は動かない。
 
+### 根拠の記録が無い順位・点数・比率の一言を16本から外した（便A・作業 2026-12-25・反映日は社長承認後に記入）— 事実の訂正
+- **何を**: 「総合◯位」「◯/50点」「5軸採点」「No.1」「約◯%」や、順位の根拠が無い見出しの「◯位」を外した。題・見出しの並び・内部リンクの本数と行き先・updatedAt は変えていない（updatedAt を動かすと関連記事欄が凍結面と実験の記事で入れ替わるため）。関連記事欄の変化は0。
+- **見出し・リンクの文字を変えた記事**: `yuzuan-kodzure-koryaku`（見出し1本の「No.1」を削除）・`seal-book-ranking`（見出し5本の「◯位：」）・`halloween-kasou-junbi`（見出し5本の「ランキング」「◯位：」「番外：」）・`kanto-doubutsuen-1sai-kara-ranking`（見出し11本）・`tullys-coffee-kodzure-koryaku`／`kourakuen-kodzure-koryaku`（関連記事の一覧のリンクの文字から点数・順位の語を削除。行き先は同じ）。
+- **実験48（次に読む）の処置群**: `jonathan-morning-kosodate`・`takeout-bento-kodzure-anzen-guide`・`halloween-kasou-junbi`。
+- **実験48の対照群**: `yuzuan-kodzure-koryaku`・`kourakuen-kodzure-koryaku`・`onyasai-kodzure-koryaku`。
+- **実験49（記事中の広告枠）の処置群**: `gyudon-4chain-kodzure-hayami`・`seal-book-ranking`。**対照群**: `udon-soba-3chain-kodzure`。
+- **凍結中**: `tullys-coffee-kodzure-koryaku`（実験17の対照。計画中の KY-GROW-NEWVSRETITLE の対照でもある）。順位の1文と関連記事の一覧のリンクの文字だけ。
+- **描画で変わるもの**: `seal-book-ranking` は見出しの「◯位」が無くなるため、構造化データの ItemList（5項目）が出なくなる。`seal-book-ranking`・`udon-soba-3chain-kodzure`・`cafe-3chain-kodzure-hikaku` は、順位が無くなったので「ランキング・No.1等の表記」の注記を出さない（`hideRankingDisclosure`）。
+- **どの実験にも入らない記事**: `yakiniku-5chain-kodomo-2026`・`sanmarc-cafe-kodzure-koryaku`・`hottomotto-kodzure-koryaku`・`ringer-hut-kodzure-koryaku`・`cafe-3chain-kodzure-hikaku`・`kanto-doubutsuen-1sai-kara-ranking`。
+- **判定での扱い**: 各実験の主判定からは外さない。反映日以降をまたぐ窓で読むときは、上の記事に本文の小さな訂正が入ったことを併記する。
+- **今回は残した箇所（先に出る変更案と隣り合うため、その公開の後に直す）**: `gyudon-4chain-kodzure-hayami` の冒頭の一覧の「子連れ総合1位」「取り分け最強」（#796 の後）・`jonathan-morning-kosodate` の冒頭の一覧の「約76%」（#795 の後）・`yakiniku-5chain-kodomo-2026` の冒頭の一覧の「総合1位」（#834 の後）。
+
 ### 実験13の仕上げ（2026-10-17・赤から/神座のPRに同梱）— 統合元へ残っていた描画リンクの除去
 
 `lib/article-product-hints.ts` のチェーン横断チップ（「同じお店・チェーン比較で迷わない」）が、統合で消えた `gyukaku-kids-menu`（牛角攻略から）と `cocoichi-baby-chair`（CoCo壱 kids-menu から・301で自分自身へ戻る）へのリンクを描画し続けていたため、両チェーンを `CHAIN_DISPLAY_NAMES`・`CHAINS_WITH_KIDS_MENU` から外した。凍結中の処置ページ2本の描画リンクが各1本減る（実験13の処置の一部。対照 kfc は不変）。
