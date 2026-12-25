@@ -11,7 +11,12 @@ export const MIMOCA: Partial<Record<AreaSlug, Spot[]>> = {
       name: '丸亀市猪熊弦一郎現代美術館',
       slug: '-2uow',
       // 広報用画像の条件: 作品写真の部分使用と文字の重ねは不可・画像ごとに説明と出典を書く。
-      // 画像と一緒に届く説明と出典の文を、imageCaptions に images と同じ順で入れる。
+      // 説明と出典は images と同じ順。掲載する画像にも、写真の下の帯に同じ説明と出典・無断転載禁止を入れてある。
+      imageCaptions: [
+        '外観　撮影：増田好郎（無断転載禁止）',
+        '1階 エントランスホール　撮影：増田好郎（無断転載禁止）',
+        'Cafe MIMOCA　撮影：増田好郎（無断転載禁止）',
+      ],
       imageNoCrop: [0, 1, 2],
       category: 'museum',
       place: 'indoor',
