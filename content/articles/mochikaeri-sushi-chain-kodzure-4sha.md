@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-05-21'
-updatedAt: '2027-01-18'
+updatedAt: '2027-01-20'
 hideRankingDisclosure: true
 area: all
 lede: >-
@@ -33,26 +33,28 @@ heroAlt: 持ち帰り寿司のパックを家のテーブルに広げ、家族�
 | 項目 | スシロー | くら寿司 | はま寿司 | かっぱ寿司 |
 |---|---|---|---|---|
 | 持ち帰りの注文 | ネット注文、店頭、電話 | アプリ、電話、店頭（11:00〜22:30） | WEB、店頭、電話 | アプリ、WEB予約 |
-| 店内の子ども向けメニュー | ぷちローセット（グッズ付き） | 公式に記載なし（店舗へ確認） | はまっこセット、はまっこ海鮮丼（税込380〜410円） | おこさまプレート（カプセルトイのコイン付き） |
+| 持ち帰りのわさび | ネット注文はわさび抜き・別添（一部の商品は添える場合あり） | あり・なしを選べる | 袋詰めコーナーで自由に取る（ドライブスルーは付けて渡す） | ロッカー受け取りは、付属品を必要な分取る |
+| 持ち帰りの子ども向け商品 | 公式に記載なし（店舗へ確認） | ビッくらポン！人気軍艦セット（わさびなし） | はまっこ海鮮丼（税込380円・都市型は410円） | 公式に記載なし（店舗へ確認） |
+| 店内の子ども向けメニュー | ぷちローセット（グッズ付き） | 公式に記載なし（店舗へ確認） | はまっこセット（税込319〜506円）、はまっこ海鮮丼（税込380〜410円） | おこさまプレート（カプセルトイのコイン付き） |
 | 店内の子ども用いす | あり | 公式に記載なし（店舗へ確認） | 全店にある（補助いす） | あり |
 | 店内のおむつ替え | おむつ替えシートは619店舗（2026年6月時点） | 公式に記載なし（店舗へ確認） | 店舗による（公式の店舗検索で「ベビーシート」を確かめられる） | おむつ替え台あり（一部店舗を除く） |
-| アレルゲン情報の公開 | あり | あり | あり | あり（PDF） |
+| アレルゲン情報の公開 | あり | あり | あり | あり |
 
 表は2026年12月25日に各社の公式サイトで確かめた内容です。「公式に記載なし（店舗へ確認）」は、公式のよくある質問・店舗検索・持ち帰りやお子様向けのページなどを見ても記載が見つからなかったという意味で、「ない」という意味ではありません。価格や扱いは店舗や時期で変わります。
 
 ## 読むときの注意
 
-- 持ち帰りのわさびは、[くら寿司](https://www.kurasushi.co.jp/takeout/)が有無を選べると案内し、はま寿司は[よくある質問](https://www.hama-sushi.co.jp/contact/faq/)で袋詰めコーナーから自由に取ると案内しています。スシローとかっぱ寿司は公式に記載が見つからなかったので、注文のときに確かめてください。子ども向けの持ち帰り商品は、公式の記載を確認できたのが[くら寿司](https://www.kurasushi.co.jp/takeout/)の「ビッくらポン！人気軍艦セット」だけでした。
-- くら寿司の持ち帰りは、受け取りから1時間以内に食べるよう案内しています。
+- くら寿司の持ち帰りは、[購入後1時間以内](https://www.kurasushi.co.jp/takeout/)に食べるよう案内しています。
 - 生の魚を何歳から食べさせるかは、この記事では決めていません。心配な場合はかかりつけの小児科に相談し、持ち帰ったら早めに食べてください。
 - かっぱ寿司は店内で、ねぎ抜きや細巻きを小さく切る対応を注文時に受け付けると案内しています。スシローも同じ対応を「こどもスシロー」で案内しています。
+- かっぱ寿司は[店内に離乳食があり、温めも受け付ける](https://www.kappasushi.jp/kappa-kids)と案内しています。
 
 ## 出典（公式サイト）
 
-- スシロー：[スシロー「よくあるご質問」](https://www.akindo-sushiro.co.jp/faq/)・[スシロー「こどもスシロー」](https://www.akindo-sushiro.co.jp/campaign/detail.php?id=3508)・[スシロー「アレルギー情報」](https://www.akindo-sushiro.co.jp/menu/allergy.html)
+- スシロー：[スシロー「よくあるご質問」](https://www.akindo-sushiro.co.jp/faq/)・[スシロー「お持ち帰りネット注文のよくある質問」](https://takeout.akindo-sushiro.co.jp/faq)・[スシロー「お持ち帰りネット注文」](https://takeout.akindo-sushiro.co.jp/)・[スシロー「こどもスシロー」](https://www.akindo-sushiro.co.jp/campaign/detail.php?id=3508)・[スシロー「アレルギー情報」](https://www.akindo-sushiro.co.jp/menu/allergy.html)
 - くら寿司：[くら寿司「お持ち帰り」](https://www.kurasushi.co.jp/takeout/)・[くら寿司「アレルゲン情報」](https://www.kurasushi.co.jp/app/app_allergen.html)
-- はま寿司：[はま寿司「よくあるご質問」](https://www.hama-sushi.co.jp/contact/faq/)・[はま寿司「メニュー」](https://www.hama-sushi.co.jp/menu/)・[はま寿司 店舗検索](https://maps.hama-sushi.co.jp/jp/index.html)・[はま寿司「アレルゲン情報」](https://www.hama-sushi.co.jp/menu/allergen/)
-- かっぱ寿司：[かっぱ寿司「かっぱキッズ」](https://www.kappasushi.jp/kappa-kids)・[かっぱ寿司「アレルゲン情報（PDF）」](https://www.kappasushi.jp/master_data/pdf/info_allergen.pdf)
+- はま寿司：[はま寿司「よくあるご質問」](https://www.hama-sushi.co.jp/contact/faq/)・[はま寿司「メニュー」](https://www.hama-sushi.co.jp/menu/)・[はま寿司「はまっこセット」](https://www.hama-sushi.co.jp/menu/hamakkoset/)・[はま寿司 店舗検索](https://maps.hama-sushi.co.jp/jp/index.html)・[はま寿司「アレルゲン情報」](https://www.hama-sushi.co.jp/menu/allergen/)
+- かっぱ寿司：[かっぱ寿司「かっぱキッズ」](https://www.kappasushi.jp/kappa-kids)・[かっぱ寿司「お持ち帰りのよくある質問」](https://takeout.kappasushi.jp/main/faq)・[かっぱ寿司「お持ち帰りWEB予約」](https://takeout.kappasushi.jp/main/)・[かっぱ寿司「アレルゲン情報」](https://www.kappasushi.jp/menu_info/?type=allergen)
 
 確認日はすべて2026年12月25日です。
 
@@ -62,24 +64,15 @@ heroAlt: 持ち帰り寿司のパックを家のテーブルに広げ、家族�
 - 食物アレルギーがある子は、注文の前に公式のアレルゲン情報を確かめ、主治医の指示に従ってください。初めて食べる食材を外食で試すのは避けてください
 - 熱い料理や飲み物は、子どもの手が届かない場所に置いてください
 
-## この記事から外したもの
-
-以前の版にあった次の内容は、根拠の記録や公式の確認が取れないため外しました。
-
-- 各チェーンの点数（5軸の採点）、順位、年齢別の1位
-- 「我が家では」「実際に使った」などの体験の記述と、利用した割合
-- 公式の記載や確認の記録がない、座席の広さ、ベビーカーの入りやすさ、店の雰囲気の説明
-- 公式で確かめていない価格
-
 ## よくある質問
 
 ### Q. 持ち帰りでわさび抜きはできますか？
 
-A. くら寿司はわさびの有無を選べると案内しています。はま寿司はわさびを袋詰めコーナーから自分で取る方式です。スシローとかっぱ寿司は出典ページで確認できなかったので、注文のときに確かめてください。
+A. スシローのネット注文はすべてわさび抜きで、わさびは別添です（一部の商品は添える場合があります）。くら寿司はわさびの有無を選べます。はま寿司は袋詰めコーナーから自分で取り、ドライブスルーでは付けて渡されます。かっぱ寿司は、ロッカー受け取りの場合、わさびなどの付属品を必要な分取る方式です。
 
 ### Q. 子ども向けの持ち帰り商品はありますか？
 
-A. 公式の持ち帰りページで確認できたのは、くら寿司の「ビッくらポン！人気軍艦セット」です。
+A. くら寿司の「ビッくらポン！人気軍艦セット」と、はま寿司の「はまっこ海鮮丼」を公式で確認できました。扱いは店舗や時期で変わります。
 
 ### Q. 受け取ったあと、いつまでに食べればいいですか？
 
@@ -88,11 +81,11 @@ A. くら寿司は購入後1時間以内に食べるよう案内しています�
 ## あわせて読みたい
 
 - [【2026年版】回転寿司4チェーン子連れ比較｜スシロー・くら・はま・かっぱ8項目](/article/kaiten-sushi-4chain-comparison)
-- [スシロー子連れ攻略｜ベビーカー・キッズ・取り分けの実体験メモ](/article/sushiro-kodzure-koryaku)
+- [スシロー子連れ攻略｜ベビーカー・キッズ・取り分け](/article/sushiro-kodzure-koryaku)
 - [くら寿司子連れ攻略｜ビッくらポンと取り分けのリアル](/article/kura-sushi-kodzure-koryaku)
-- [くら寿司ビッくらポンは何歳から楽しめる？実体験レビュー](/article/kura-sushi-bikkurapon-real)
+- [くら寿司ビッくらポンは何歳から楽しめる？](/article/kura-sushi-bikkurapon-real)
 - [はま寿司子連れ攻略｜ロードサイド店の使い勝手レビュー](/article/hama-sushi-kodzure-koryaku)
-- [かっぱ寿司子連れ攻略｜ベビーカー・お子様セット・新幹線レーンの実体験](/article/kappa-sushi-kodzure-koryaku)
+- [かっぱ寿司子連れ攻略｜ベビーカー・お子様セット・新幹線レーン](/article/kappa-sushi-kodzure-koryaku)
 - [【2026年版】テイクアウト弁当チェーン子連れランキング4社](/article/bento-takeout-chain-kodzure-4sha)
 - [【2026年版】コンビニ子連れキッズ食材ランキング4社](/article/conveni-kodzure-kids-shokuzai-4sha)
 - [子連れ向けデリ・テイクアウト10選](/article/kodzure-deli-takeout-10)
