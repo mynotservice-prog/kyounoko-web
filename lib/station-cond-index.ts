@@ -30,6 +30,9 @@ export const STATION_CONDITION_MIN_MATCHES = 3;
 
 export type StationScale = 'terminal' | 'major' | 'minor';
 
+/** 掲載が「個室はない」の店を外して2店になった面。公開中の URL を 404 にしないため配信を続ける（2026-12-25） */
+const KEEP_SERVING: ReadonlySet<string> = new Set(['nishi-ogikubo/private-room']);
+
 /**
  * 店単位で作り直した面（照合済みの575駅×6条件・lib/station-cond-stores.ts）の配信の型（2026-10-28・Phase 2）。
  *   'full'  … 主要駅・ターミナル駅（または表示実績の救済リスト）で、根拠のある店が1km以内に3店以上
@@ -56,6 +59,7 @@ export function stationConditionServeMode(
   if (STATION_COND_LIVE_2026_10.has(key)) return 'few';
   if (STATION_COND_LOST_2026_10.has(key) && STATION_COND_DEMAND.has(key) && cs.within1000 >= 1) return 'few';
   if (STATION_COND_ZERO_TRIAL.has(key)) return 'few';
+  if (KEEP_SERVING.has(key)) return 'few';
   return null;
 }
 
