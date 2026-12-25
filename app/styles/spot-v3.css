@@ -90,6 +90,8 @@
 .spot-v3 .sv3-hero-note {
   margin: 7px 2px 0; font-size: 11.5px; line-height: 1.6; color: var(--kk-ink-mute);
 }
+/* 説明を写真の下に出すとき（imageCaptions）は、出典の表記のための余白がいらない */
+.spot-v3 .sv3-hero-img.sv3-hero-img--nocrop:not(:has(.sv3-hero-credit)) { padding-bottom: 0; }
 
 /* ---------- タグ・リード ---------- */
 .spot-v3 .sv3-tags { margin-top: 18px; }
@@ -455,7 +457,5 @@
 .spot-v3 .sv3-hero-img.sv3-hero-img--nocrop .sv3-hero-credit { right: 0; bottom: 4px; background: transparent; color: var(--kk-ink-mute); padding: 0; }
 .spot-v3 .sv3-hero-fav-row { display: flex; justify-content: flex-end; margin-top: 4px; }
 .spot-v3 .sv3-hero-fav-row .v2-sd-hero-fav { position: static; box-shadow: none; }
-/* 説明を写真の下に出すとき（imageCaptions）は、出典の表記のための余白がいらない */
-.spot-v3 .sv3-hero-img.sv3-hero-img--nocrop:not(:has(.sv3-hero-credit)) { padding-bottom: 0; }
 /* 「トリミング不可」の写真は、近くのスポットのカードでも切り取らない */
 .spot-v3 .sv3-nb-img--nocrop img { object-fit: contain; }

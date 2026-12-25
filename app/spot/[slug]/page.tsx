@@ -659,9 +659,9 @@ export default async function SpotPage({ params }: Props) {
           {spot.imageNoCrop?.includes(0) && (
             <div className="sv3-hero-fav-row"><V2SdHeroFav id={slug} /></div>
           )}
-          {heroCaption && <p className="sv3-hero-note">{heroCaption}</p>}
           {/* 写真についての注記（施設からの依頼で入れる。例: 家具・設備が写真と異なる場合がある） */}
           {spot.imageNote && <p className="sv3-hero-note">{spot.imageNote}</p>}
+          {heroCaption && <p className="sv3-hero-note">{heroCaption}</p>}
         </div>
 
         {/* 閉館バナー（小さなステータスなので枠を許す。文言は従来どおり） */}
