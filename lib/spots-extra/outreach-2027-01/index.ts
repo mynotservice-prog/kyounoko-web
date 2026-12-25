@@ -7,6 +7,7 @@ import type { Spot } from '../../spots';
 import { KOFUNKAN } from './kofunkan';
 import { KUMAMOTO_BIJUTSUKAN } from './kumamoto-bijutsukan';
 import { UMIKAJI } from './umikaji';
+import { KIRISHIMA_ART } from './kirishima-art';
 import { ASHIBINAA } from './ashibinaa';
 import { TOYOHASHI } from './toyohashi';
 import { SAGAJO } from './sagajo';
@@ -16,6 +17,7 @@ export const SPOTS_EXTRA_OUTREACH_2027_01: Partial<Record<AreaSlug, Spot[]>>[] =
   KOFUNKAN,
   KUMAMOTO_BIJUTSUKAN,
   UMIKAJI,
+  KIRISHIMA_ART,
   ASHIBINAA,
   TOYOHASHI,
   SAGAJO,
