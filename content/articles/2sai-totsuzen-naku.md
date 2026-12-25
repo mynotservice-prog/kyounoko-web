@@ -119,7 +119,7 @@ legacyHero: /hero/baby-03.webp
 - [1〜2歳の育児完全マップ](/article/1-2sai-ikuji-kanzen-map)
 - [3〜6歳の育児完全マップ](/article/3-6sai-ikuji-kanzen-map)
 - [イヤイヤ期とは？完全ガイド](/article/iyaiya-ki-toha-kanzen-guide)
-- [2歳の癇癪 声かけTOP10](/article/2sai-kanshaku-koekake-top10)
+- [2歳のかんしゃくと声かけ](/article/2sai-kanshaku-koekake-top10)
 
 ---
 

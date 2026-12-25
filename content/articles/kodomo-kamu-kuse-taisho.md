@@ -240,7 +240,7 @@ A. 多くは個人差の範囲。3歳半過ぎても頻繁・激しい場合は�
 ## 関連記事
 
 - [イヤイヤ期とは｜時期・原因・乗り越え方完全ガイド](/article/iyaiya-ki-toha-kanzen-guide)
-- [2歳児癇癪 声かけTOP10](/article/2sai-kanshaku-koekake-top10)
+- [2歳のかんしゃくと声かけ](/article/2sai-kanshaku-koekake-top10)
 - [兄妹喧嘩 仲直りのテクニック](/article/kyoudai-kenka-naka-naoshi-natsuyasumi)
 - [子供のおしゃべりはいつから？](/article/kodomo-shaberu-itsukara)
 - [1〜2歳の育児 完全マップ](/article/1-2sai-ikuji-kanzen-map)

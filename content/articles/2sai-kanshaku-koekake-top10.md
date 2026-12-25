@@ -87,10 +87,6 @@ legacyHero: /hero-ai/cat-parent-child-01.webp
 
 体調の変化やけがなど、かんしゃくのほかに気になることがあるときは、かかりつけの小児科にも相談してください。
 
-## この記事から外したもの
-
-以前の版にあった順位づけ、人数や件数を挙げた集計、年齢や時間の目安は、裏づける記録や公的な出典を確認できないため外しました。
-
 ## 出典
 
 - こども家庭庁が掲載する資料「体罰等によらない子育てのために～みんなで育児を支える社会に～」の啓発用冊子（https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/30e11e09-7848-46af-8713-5e3a311c7913/ef50744a/20231204_policies_jidougyakutai_taibatsu_17.pdf）｜確認日 2026年12月25日
