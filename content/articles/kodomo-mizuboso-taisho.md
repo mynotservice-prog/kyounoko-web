@@ -146,7 +146,7 @@ legacyHero: /hero/baby-02.webp
 
 定期接種をしっかり受けて、流行時にも慌てない準備を。
 
-水痘ワクチンの時期と無料の期限は、2026年12月に次の公的な資料と照らして直しました：[厚生労働省「水痘ワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/chickenpox/index.html)、[厚生労働省「1歳頃に受ける予防接種」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/years-1.html)。
+水痘ワクチンの時期と無料の期限は、2026年12月に次の公的な資料と照らして直しました：[厚生労働省「水痘ワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/chickenpox/index.html)、[厚生労働省「1歳頃から推奨される予防接種」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/years-1.html)。
 
 ## 関連記事
 

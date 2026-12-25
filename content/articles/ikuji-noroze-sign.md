@@ -126,7 +126,7 @@ SNSや育児本の「理想の親像」と自分を比べてしまい、達成�
 - 「完璧な親」より「生きている親」が子には大切
 - 危険なサイン（希死念慮等）は今すぐ専門家へ
 
-相談先と119番の目安は、2026年12月に次の公的な資料と照らして直しました：[厚生労働省「まもろうよ こころ」電話相談](https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/)、[こども家庭庁「児童相談所虐待対応ダイヤル 189 について」](https://www.cfa.go.jp/policies/jidougyakutai/gyakutai-taiou-dial)、[厚生労働省「こども医療電話相談事業（#8000）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/newpage_55223.html)、[こども家庭庁「児童虐待防止対策」（こども家庭センターの説明）](https://www.cfa.go.jp/policies/jidougyakutai)。
+相談先は、2026年12月に次の公的な資料と照らして直しました：[厚生労働省「まもろうよ こころ」電話相談](https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/)、[こども家庭庁「児童相談所虐待対応ダイヤル 189 について」](https://www.cfa.go.jp/policies/jidougyakutai/gyakutai-taiou-dial)、[厚生労働省「こども医療電話相談事業（#8000）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/newpage_55223.html)、[こども家庭庁「児童虐待防止対策」（こども家庭センターの説明）](https://www.cfa.go.jp/policies/jidougyakutai)。
 
 ## 関連記事
 

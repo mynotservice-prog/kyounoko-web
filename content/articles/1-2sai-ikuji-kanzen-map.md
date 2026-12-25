@@ -47,7 +47,7 @@ legacyHero: /hero/baby-02.webp
 **「自分でやりたい」が爆発** する時期。イヤイヤ期が本格化。
 
 - 体重・身長：月平均100〜200g増
-- 主な発達：二語文、走る、ジャンプ
+- 主な発達：二語文、走る（両足ジャンプは2歳を過ぎてから）
 - 主な悩み：イヤイヤ期、言葉の遅れ心配、食事の偏り
 
 **この時期の重要記事**：
@@ -198,7 +198,7 @@ A. 2歳児の発達の証。1日中いやだいやだは正常。本人の意思
 
 **Q. 言葉が遅い**
 
-A. 1歳半検診の指摘がなければ多くは個人差。指差し・視線でコミュニケーションが取れていれば焦らない。[詳しい解説](/article/kotoba-okureru-taiou-2sai)
+A. 1歳半健診で指摘がなければ、多くは個人差。2歳でもう一度、言葉の数を確かめます。指差し・視線でコミュニケーションが取れていれば焦らない。[詳しい解説](/article/kotoba-okureru-taiou-2sai)
 
 **Q. 食事をほとんど食べない**
 
@@ -225,7 +225,7 @@ A. 上の子最優先の時間を1日30分作る。「お兄ちゃん・お姉�
 - [おしゃぶり いつまで？](/article/akachan-oshaburi-itsumade)
 - [おもちゃ いつから？](/article/akachan-omosharya-itsukara)
 
-予防接種の時期と期限は、2026年12月に次の公的な資料と照らして直しました：[厚生労働省「水痘ワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/chickenpox/index.html)、[厚生労働省「1歳頃に受ける予防接種」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/years-1.html)、[厚生労働省「5種混合ワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/dpt-ipv-hib/index.html)、[厚生労働省「B型肝炎ワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/hepatitis-b/index.html)。
+予防接種の時期と期限は、2026年12月に次の公的な資料と照らして直しました：[厚生労働省「水痘ワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/chickenpox/index.html)、[厚生労働省「1歳頃から推奨される予防接種」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/years-1.html)、[厚生労働省「5種混合ワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/dpt-ipv-hib/index.html)、[厚生労働省「B型肝炎ワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/hepatitis-b/index.html)。
 
 ## 関連ピラーページ
 

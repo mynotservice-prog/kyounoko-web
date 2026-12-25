@@ -2245,6 +2245,19 @@ PR #256 で関連記事に内部リンクを1行追加してしまった。実�
   料金見出しの併記セクションを本文に追加＝「タイトルのみ変更」の単一変数が崩れた。
   **9/30の判定はこの3本を除外し、`cocoichi-kids-menu` `mos-burger-kids-menu` `gusto-kids-menu` の3本で行う。**
 
+### 医療・応急・発達の記事37本を、公的な資料に合わせて直した（変更案 2026-12-25・反映日は承認後に記入）— 実験48・49 の汚染の記録
+
+- **何を**（記事37本。うち8本は、赤ちゃんの寝かせ方の行だけ）: 誤飲・窒息・やけど・けが・発熱・熱中症・感染症の「119番の目安」と手当て、予防接種の期限、寝かせ方、心がつらいときの相談先、発達を相談する目安などを、消防庁・厚生労働省・こども家庭庁・日本小児科学会・日本中毒情報センターなどの資料と1文ずつ照らして直した。関連記事の節の前に、照らした範囲と資料へのリンクを1行足した（寝かせ方の8本と `sango-nukege-taisaku` は無し）。題を変えたのは `kodomo-misui-taisho` だけ（「吐かせ方」の語を外した）。説明文は `kodomo-misui-taisho`・`honyuubin-shoudoku`・`ikuji-noiroze-sign`・`ikuji-noroze-sign`・`sango-mental-care`。見出しは16か所の言葉を直した（H2とH3の数・並びは同じ）。サイト内のリンク・広告は変えていない
+- **どの実験の・どの群に**（`lib/inarticle-ad-pilot.ts`・`lib/next-read-pilot.ts` と突き合わせた。48の処置はリンク元だけを数えた）:
+  - 実験49 処置: `kodomo-koushuu-genin-keacare`・`kodomo-mizuboso-taisho`・`kodomo-rs-virus-symptoms`・`kodomo-shaberu-itsukara`・`kodomo-tashukubyou-taisho`・`mugi-aleergi-meal-kodomo`・`wanope-tsurai-taisho`
+  - 実験49 対照: `ikuji-noiroze-sign`・`ikuji-noroze-sign`・`kodomo-toppatsuhasshin-taisho`・`kodomo-yakedo-taisho`・`kodomo-yobou`
+  - 実験48 処置: `3-6sai-ikuji-kanzen-map`・`honyuubin-shoudoku`・`sango-nukege-taisaku`
+  - 実験48 対照: `1-2sai-ikuji-kanzen-map`・`2sai-jump-dekinai-shinpai`・`2sai-tomodachi-asobenai-taisho`・`sango-haircare`・`sango-sex-less`・`sango-taikei-modoshi`
+  - 群に入っていない: `0sai-ikuji-kanzen-map`・`9gatsu-yobosesshu-4sai-made-checklist`・`hatattsu-mileage-0-6sai-checklist`・`kodomo-allergy-bien`・`kodomo-hatsunetsu-kyu-taisho`・`kodomo-ichouen-taisho`・`kodomo-kega-oukyu`・`kodomo-misui-taisho`・`sango-mental-care`・`akachan-yoku-haku-genin-taisho`・`oyasumi-ato-oya-jikan`・`kodomo-rs-shoujou`・`kodomo-seki-tomaranai`・`kodomo-kaze-hayaku-naosu-kanzen-guide`・`kodomo-no-kaze-hatsunetsu-taiou`・`kodomo-hanamizu-tsuduku-byouin`
+- **更新日**: 37本とも動かしていない（12/23 の安全の訂正44本と同じ）。動かすと関連記事の欄が100本以上で入れ替わり、実験48・49 の面に広く及ぶため。関連記事の欄が変わるのは、題を直した `kodomo-misui-taisho` の1本だけ（本番と同じ計算で再現）
+- **なぜ判定の後にしなかったか**: 通報や受診が遅れる・手当てを誤る恐れのある書き方があり、待つほど読んだ人に害が及ぶため
+- **判定での扱い**: 上の処置・対照の記事を外した値も並べて読む
+
 ### 実験4の処置群3本 — FAQセクションが公開時から未描画だった（2026-09-01に修正）
 
 **処置群3本すべてで、`## よくある質問` セクションが本番にまったく出ていなかった。** 原因は
@@ -2315,19 +2328,6 @@ PR #256 で関連記事に内部リンクを1行追加してしまった。実�
 凍結中の記事を含む全ページの描画が変わる。処置群・対照群の**双方に一様に**載るため
 群間比較は歪まない判断だが、判定時に絶対値の不連続（2026-08-24前後）が見えたら
 このテンプレ変更を原因候補に入れること。
-
-### 医療・応急・発達の記事29本を、公的な資料に合わせて直した（変更案 2026-12-25・反映日は承認後に記入）— 実験48・49 の汚染の記録
-
-- **何を**（記事29本）: 誤飲・窒息・やけど・けが・発熱・熱中症・感染症の「119番の目安」と手当て、予防接種の期限、寝かせ方、心がつらいときの相談先、発達を相談する目安などを、消防庁・厚生労働省・こども家庭庁・日本小児科学会・日本中毒情報センターなどの資料と1文ずつ照らして直した。関連記事の節の前に、照らした範囲と資料へのリンクを1行足した。題を変えたのは `kodomo-misui-taisho` だけ（「吐かせ方」の語を外した）。説明文は `kodomo-misui-taisho`・`honyuubin-shoudoku`・`ikuji-noiroze-sign`・`ikuji-noroze-sign`・`sango-mental-care`。見出しは13か所の言葉を直した（H2とH3の数・並びは同じ）。サイト内のリンク・広告は変えていない
-- **どの実験の・どの群に**（`lib/inarticle-ad-pilot.ts`・`lib/next-read-pilot.ts` と突き合わせた。48の処置はリンク元だけを数えた）:
-  - 実験49 処置: `kodomo-koushuu-genin-keacare`・`kodomo-mizuboso-taisho`・`kodomo-rs-virus-symptoms`・`kodomo-shaberu-itsukara`・`kodomo-tashukubyou-taisho`・`mugi-aleergi-meal-kodomo`
-  - 実験49 対照: `ikuji-noiroze-sign`・`ikuji-noroze-sign`・`kodomo-toppatsuhasshin-taisho`・`kodomo-yakedo-taisho`・`kodomo-yobou`
-  - 実験48 処置: `3-6sai-ikuji-kanzen-map`・`honyuubin-shoudoku`・`sango-nukege-taisaku`
-  - 実験48 対照: `1-2sai-ikuji-kanzen-map`・`2sai-jump-dekinai-shinpai`・`2sai-tomodachi-asobenai-taisho`・`sango-haircare`・`sango-sex-less`・`sango-taikei-modoshi`
-  - 群に入っていない: `0sai-ikuji-kanzen-map`・`9gatsu-yobosesshu-4sai-made-checklist`・`hatattsu-mileage-0-6sai-checklist`・`kodomo-allergy-bien`・`kodomo-hatsunetsu-kyu-taisho`・`kodomo-ichouen-taisho`・`kodomo-kega-oukyu`・`kodomo-misui-taisho`・`sango-mental-care`
-- **更新日**: 29本とも動かしていない（12/23 の安全の訂正44本と同じ）。動かすと関連記事の欄が100本以上で入れ替わり、実験48・49 の面に広く及ぶため。関連記事の欄が変わるのは、題を直した `kodomo-misui-taisho` の1本だけ（本番と同じ計算で再現）
-- **なぜ判定の後にしなかったか**: 通報や受診が遅れる・手当てを誤る恐れのある書き方があり、待つほど読んだ人に害が及ぶため
-- **判定での扱い**: 上の処置・対照の記事を外した値も並べて読む
 
 ### `tokyo-kodomo-mushiyoke-spot.md` — 実験1から除外（2026-08-19）
 一次情報の監査で、この記事が**採集を公式に禁止している場所を最上位で推していた**こと

@@ -151,7 +151,7 @@ legacyHero: /hero/baby-01.webp
 - 生後2ヶ月：ロタウイルス（1回目は生後14週6日まで）、B型肝炎、肺炎球菌、五種混合（ヒブを含む・1回目）
 - 生後3ヶ月：五種混合（2回目）など
 - 生後4ヶ月：五種混合（3回目）など
-- 生後5〜8ヶ月：BCG
+- 生後5〜8ヶ月：BCG、B型肝炎（3回目は生後7〜8ヶ月ごろ）
 - 生後6ヶ月〜：インフルエンザ（冬）
 
 詳細は自治体・かかりつけ医に従ってください。
@@ -239,7 +239,7 @@ A. 体力・経済状況・保育園確保の3つで判断。0歳児クラスの
 - [子どもが喋らない 心配は何歳から？](/article/kodomo-shaberu-itsukara)
 - [子どもの睡眠時間目安](/article/kodomo-suiminji-mokuyasu)
 
-寝かせ方・予防接種の時期・体重の増え方は、2026年12月に次の公的な資料と照らして直しました：[厚生労働省「5種混合ワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/dpt-ipv-hib/index.html)、[こども家庭庁「赤ちゃんが安全に眠れるように」](https://www.cfa.go.jp/policies/boshihoken/kenkou/sids)、[日本救急医療財団「救急蘇生法の指針2025（市民用）」](https://qqzaidan.jp/wp-content/uploads/2026/09/shishin2025_shimin_teisei_0910.pdf)、[厚生労働省「ロタウイルスワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/rota/index.html)、[厚生労働省「B型肝炎ワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/hepatitis-b/index.html)。
+寝かせ方・予防接種の時期・体重の増え方は、2026年12月に次の公的な資料と照らして直しました：[厚生労働省「授乳・離乳の支援ガイド」（2019年改定版）](https://sukoyaka21.cfa.go.jp/media/tools/s02_nin_gai015.pdf)、[厚生労働省「5種混合ワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/dpt-ipv-hib/index.html)、[こども家庭庁「赤ちゃんが安全に眠れるように」](https://www.cfa.go.jp/policies/boshihoken/kenkou/sids)、[日本救急医療財団「救急蘇生法の指針2025（市民用）」](https://qqzaidan.jp/wp-content/uploads/2026/09/shishin2025_shimin_teisei_0910.pdf)、[厚生労働省「ロタウイルスワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/rota/index.html)、[厚生労働省「B型肝炎ワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/hepatitis-b/index.html)。
 
 ## 関連ピラーページ
 
