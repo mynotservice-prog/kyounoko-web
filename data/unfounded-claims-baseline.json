@@ -101,6 +101,18 @@
       "note": "便1・採点12本の1つ"
     },
     {
+      "slug": "burger-chain-kodzure-ranking-2026-5sha",
+      "rule": "rank",
+      "until": "2026-11-26",
+      "note": "便2・採点12本の1つ"
+    },
+    {
+      "slug": "burger-chain-kodzure-ranking-2026-5sha",
+      "rule": "score",
+      "until": "2026-11-26",
+      "note": "便2・採点12本の1つ"
+    },
+    {
       "slug": "cafe-3chain-kodzure-hikaku",
       "rule": "rank",
       "until": "2027-01-31",
@@ -201,6 +213,24 @@
       "rule": "rank",
       "until": "2026-12-03",
       "note": "便3・牛丼の採点の順位への言及"
+    },
+    {
+      "slug": "gyudon-chain-kodzure-ranking-2026-4sha",
+      "rule": "rank",
+      "until": "2026-12-03",
+      "note": "便3・採点12本の1つ"
+    },
+    {
+      "slug": "gyudon-chain-kodzure-ranking-2026-4sha",
+      "rule": "ratio",
+      "until": "2026-12-03",
+      "note": "便3・採点12本の1つ"
+    },
+    {
+      "slug": "gyudon-chain-kodzure-ranking-2026-4sha",
+      "rule": "score",
+      "until": "2026-12-03",
+      "note": "便3・採点12本の1つ"
     },
     {
       "slug": "halloween-kasou-junbi",
@@ -483,6 +513,24 @@
       "rule": "rank",
       "until": "2026-11-12",
       "note": "便1・弁当の採点の順位を1文で引用（noindex）"
+    },
+    {
+      "slug": "ramen-chain-kodzure-ranking-2026-5sha",
+      "rule": "rank",
+      "until": "2026-12-10",
+      "note": "便4・採点12本の1つ"
+    },
+    {
+      "slug": "ramen-chain-kodzure-ranking-2026-5sha",
+      "rule": "ratio",
+      "until": "2026-12-10",
+      "note": "便4・採点12本の1つ"
+    },
+    {
+      "slug": "ramen-chain-kodzure-ranking-2026-5sha",
+      "rule": "score",
+      "until": "2026-12-10",
+      "note": "便4・採点12本の1つ"
     },
     {
       "slug": "reitou-shokuhin-ranking",
