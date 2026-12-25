@@ -428,7 +428,7 @@ A. 対応する決済手段は店ごとに異なります。交通系ICが使え
 - 母子手帳・保険証コピー
 
 ### 新幹線利用時
-- 子のおやつ（飴・ラムネは、のどに詰まりやすいので5歳まで避ける。[日本小児科学会](https://www.jpeds.or.jp/society-activities/column/proposals-assertions/50123.html)）
+- 子のおやつ（飴・ラムネは、のどに詰まりやすいので5歳まで避ける。[こども家庭庁の食材整理表](https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/787dd8a4-3b44-4eed-a661-b9d0729f70c9/7b13cf0d/20260126_policies_child-safety_effort_tsuchi_42.pdf)でも、保育園などで使用を避ける食べ物に入っている）
 - 飲み物（水筒またはペットボトル）
 - ストロー付きの容器
 - 耳抜き対策（飲み物を少しずつ）
