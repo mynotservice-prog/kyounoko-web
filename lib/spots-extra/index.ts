@@ -9,6 +9,7 @@
  * batch-8: 全国カバレッジ底上げ +160件（37都道府県を各10施設以上に）
  */
 import type { AreaSlug } from '../area';
+import { SPOTS_EXTRA_OUTREACH_2027_01B } from './outreach-2027-01b';
 import type { Spot } from '../spots';
 import { SPOTS_EXTRA_1 } from './batch-1';
 import { SPOTS_EXTRA_2 } from './batch-2';
@@ -60,6 +61,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   ADMIN_CREATED as Partial<Record<AreaSlug, Spot[]>>,
 ];
 
+for (const b of SPOTS_EXTRA_OUTREACH_2027_01B) BATCHES.push(b);
 /** 都道府県 slug → 追加スポット配列。全バッチを結合したもの。 */
 export const SPOTS_EXTRA: Partial<Record<AreaSlug, Spot[]>> = (() => {
   const merged: Partial<Record<AreaSlug, Spot[]>> = {};

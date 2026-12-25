@@ -165,7 +165,7 @@ export const SPOT_SEASON: Record<string, SpotSeasonWindow[]> = {
     { activity: 'ichigogari', opensAt: '2026-11-24', closesAt: '2027-05-05', hours: '案内 平日10:00・11:00・13:00・14:00（初物の期間は平日11:00・14:00）、土日祝は9:30〜15:00の間の案内時刻', source: 'いちごの里公式サイト（初物いちご狩り https://www.itigo.co.jp/event/ichigogari/ ・いちご狩り https://www.itigo.co.jp/fruit/ichigo/ ）', checkedAt: '2026-12-15', note: '11/24〜12/31は初物いちご狩り、1/1〜5/5が通常のいちご狩り。完全予約制。生育状況により内容変更・延長の場合がある。' },
   ],
   '越谷いちごタウン': [
-    { activity: 'ichigogari', opensAt: '2027-01-03', closesAt: '2027-05-30', hours: '10:00〜14:30（最終受付14:00）', closedDays: ['1〜2月は毎週月曜・金曜', '3〜5月は毎週月曜', '月曜が祝日の場合は営業し火曜が休園'], source: '越谷いちごタウン公式サイト（いちご狩りについて https://ichigo-town.com/ichigogari/ ）', checkedAt: '2026-12-15', note: '予約制で、10時と11時30分の回がある。いちごがなくなり次第閉園。いちごの状態により臨時休園あり。' },
+    { activity: 'ichigogari', opensAt: '2027-01-03', closesAt: '2027-05-30', hours: '10:00〜14:30（最終受付14:00）', closedDays: ['1〜2月は毎週月曜・金曜（2027年1月4日は営業）', '2027年1月5日は休園', '3〜5月は毎週月曜', '月曜が祝日の場合は営業し火曜が休園'], source: '越谷いちごタウン公式サイト（いちご狩りについて https://ichigo-town.com/ichigogari/ ・お知らせ「1月3日4日の11:30予約」「1月5日（火）休園日」）', checkedAt: '2026-12-23', note: '予約制で、10時と11時30分の回がある。いちごがなくなり次第閉園。いちごの状態により臨時休園あり。' },
   ],
   '森ファーム': [
     { activity: 'ichigogari', opensAt: '2027-01-09', closesAt: '2027-05-31', hours: '10時・11時・12時・13時の各回（各40分）', source: '森ファーム公式サイト（いちご狩り https://www.morifarm.co.jp/itigo/ ）', checkedAt: '2026-12-15', note: '公式は「予定」と記載。開催日は公式に「第一水曜・木曜日以外」とある。WEB予約は前日まで、当日の予約は電話のみ。' },
