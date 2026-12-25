@@ -129,7 +129,7 @@ OS-1やアクアライトORSを **5〜10mLずつ・5分おき** に与えます�
 
 夜間の嘔吐は親も体力を削られますが、手順を知っておくと格段に落ち着いて動けます。
 
-水分と食事の再開・寝かせ方・受診の目安・ロタウイルスワクチンの時期は、2026年12月に次の公的な資料と照らして直しました：[こども家庭庁「保育所における感染症対策ガイドライン」](https://www.mhlw.go.jp/content/10900000/20231010_policies_hoiku_25.pdf)、[こども家庭庁「赤ちゃんが安全に眠れるように」](https://www.cfa.go.jp/policies/boshihoken/kenkou/sids)、[厚生労働省「上手な医療のかかり方」資料](https://kakarikata.mhlw.go.jp/assets/pdf/slide.pdf)、[日本小児救急医学会「エビデンスに基づいた子どもの腹部救急診療ガイドライン2017」](https://minds.jcqhc.or.jp/common/summary/pdf/c00577.pdf)、[厚生労働省「ロタウイルスワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/rota/index.html)。
+水分と食事の再開・寝かせ方・受診の目安・ロタウイルスワクチンの時期は、2026年12月に次の公的な資料と照らして直しました：[こども家庭庁「保育所における感染症対策ガイドライン」](https://www.mhlw.go.jp/content/10900000/20231010_policies_hoiku_25.pdf)、[こども家庭庁「赤ちゃんが安全に眠れるように」](https://www.cfa.go.jp/policies/boshihoken/kenkou/sids)、[厚生労働省「上手な医療のかかり方」資料](https://kakarikata.mhlw.go.jp/assets/pdf/slide.pdf)、[日本小児救急医学会「エビデンスに基づいた子どもの腹部救急診療ガイドライン2017」](https://minds.jcqhc.or.jp/common/summary/pdf/c00577.pdf)、[日本小児科学会「こどもの救急」頭を強くぶつけた](https://kodomo-qq.jp/index.php?pname=atamabutsuketa)、[厚生労働省「ロタウイルスワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/rota/index.html)。
 
 ## 関連記事
 
