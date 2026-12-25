@@ -7,7 +7,7 @@ metaDescription: >-
 category: today-doko
 categoryName: 今日どこ行く？
 publishedAt: '2026-09-17T00:00:00.000Z'
-updatedAt: '2026-12-29'
+updatedAt: '2027-01-03'
 hero: /img/scenes/jidoukan-02.webp
 area: gunma
 quickInfo:

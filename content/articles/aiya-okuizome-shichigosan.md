@@ -7,7 +7,7 @@ metaDescription: >-
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-11-03T00:00:00.000Z'
-updatedAt: '2026-12-29'
+updatedAt: '2027-01-03'
 hero: /img/scenes/meal-39.webp
 heroAlt: 明るい店内のテーブルで、両親が小さな子どもに食事を食べさせている様子（イメージ）
 area: all

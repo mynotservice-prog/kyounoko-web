@@ -7,7 +7,7 @@ metaDescription: >-
 category: today-doko
 categoryName: 今日どこ行く？
 publishedAt: '2026-09-17T00:00:00.000Z'
-updatedAt: '2026-09-17'
+updatedAt: '2027-01-03'
 hero: /img/scenes/mallkids-01.webp
 area: hyogo
 quickInfo:

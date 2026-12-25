@@ -5,7 +5,7 @@ metaDescription: 松屋はベビーカーで入れる？キッズメニュー、
 category: today-doko
 categoryName: 今日どこ行く
 publishedAt: '2026-05-18'
-updatedAt: '2026-12-29'
+updatedAt: '2027-01-03'
 hero: /img/scenes/selfudon-01.webp
 area: tokyo
 quickInfo:

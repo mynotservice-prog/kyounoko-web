@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-nani
 categoryName: 今日何する？
 publishedAt: '2026-05-19'
-updatedAt: '2026-12-29'
+updatedAt: '2027-01-03'
 hero: /img/scenes/rain-03.webp
 quickInfo:
   ageRanges:

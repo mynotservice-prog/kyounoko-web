@@ -2293,73 +2293,89 @@ PR #256 で関連記事に内部リンクを1行追加してしまった。実�
 外し忘れると、凍結記事だけ内部リンクが薄いまま固定される。
 
 
-### 開けなくなった出典リンクの差し替え（作業 2026-12-25・反映予定 2026-12-29 以降）— 汚染の記録
+### 開けなくなった出典リンクの差し替え（作業 2026-12-25・反映予定 2027-01-03）— 汚染の記録
 
-- **何を**: 公式ページが開けなくなった出典を、今の公式ページに差し替えた（差し替え先が無いものは「掲載終了」と注記）。題・seoTitle・見出し・関連記事のリンク・本文の内部リンクは変えていない。事実の文を直した記事は updatedAt を 2026-12-29 にした
+- **何を**: 公式ページが開けなくなった出典を、今の公式ページに差し替えた（差し替え先が無いものは「2026年12月25日時点で開けなくなっています」と注記）。題・seoTitle・関連記事のリンク・本文の内部リンクは変えていない。見出しは4つだけ、事実に合わせて直した（松のや「お子様メニュー3品の…」→「お子様メニューの…」、平塚「3歳〜小2」→「0歳〜小2」、松屋のグッズの名前2つ「すみっコぐらし」→「パウ・パトロール」）。事実の文を直した25記事は updatedAt を 2027-01-03 にした
+- **関連記事の欄**: updatedAt を上げるので、新しさの加点で記事下の関連記事の欄が変わる（本番と同じ計算で再現。2027-01-03 に220本、2027-01-11 と 2027-01-20 に175本）。2027-01-03 の220本のうち、実験48の処置29・対照19、実験49の処置33・対照30、実験50の母集団17。実験49の広告の枠の期間（〜2027-01-02）は終わっている。判定のときに併記する
 - **対象の記事**（実験の群や節に載っているものを1行ずつ）:
-  - `2sai-odekake-tokyo`（実験24の節に記載）: 出典のリンク・出典の注記だけ
+  - `2sai-odekake-tokyo`（実験24の節に記載）: 出典のリンク・出典の注記・確認日だけ
   - `2sai-ouchi-asobi-tsukaresaseru`（実験39の節に記載）: 公式に合わせて事実の文も直した
-  - `3sai-odekake-tokyo`（実験24の節に記載）: 出典のリンク・出典の注記だけ
-  - `4sai-odekake-tokyo`（実験24の節に記載）: 出典のリンク・出典の注記だけ
+  - `3sai-odekake-tokyo`（実験24の節に記載）: 出典のリンク・出典の注記・確認日だけ
+  - `4sai-odekake-tokyo`（実験24の節に記載）: 出典のリンク・出典の注記・確認日だけ
   - `aiya-okuizome-shichigosan`（実験49の対照）: 公式に合わせて事実の文も直した
-  - `baskin-robbins-31-kodzure-koryaku`（実験48の対照）: 出典のリンク・出典の注記だけ
-  - `chichi-no-hi-purezento-2-6sai-tedukuri-15sen`（実験49の対照）: 出典のリンク・出典の注記だけ
-  - `conveni-kodzure-kids-shokuzai-4sha`（実験48の対照）: 出典のリンク・出典の注記だけ
-  - `gaishoku-chain-kodomo-anzen-guide`（実験48の対照）: 出典のリンク・出典の注記だけ
-  - `kamakura-pasta-kodzure-koryaku`（実験50の母集団・実験50の節に記載）: 出典のリンク・出典の注記だけ
-  - `kineya-kodzure-koryaku`（実験50の母集団・実験50の節に記載）: 出典のリンク・出典の注記だけ
-  - `kisei-ryokou-omocha-ikisaki-betsu`（実験48の対照）: 出典のリンク・出典の注記だけ
-  - `kita-senju-kodzure-lunch`（実験48の対照）: 出典のリンク・出典の注記だけ
-  - `kodomo-grape-itsukara`（実験6の節に記載・実験26の節に記載）: 出典のリンク・出典の注記だけ
-  - `kodomo-nuts-itsukara`（実験26の節に記載）: 出典のリンク・出典の注記だけ
-  - `kodomo-peanut-itsukara`（実験49の処置）: 出典のリンク・出典の注記だけ
-  - `kodomo-petit-tomato-itsukara`（実験49の対照）: 出典のリンク・出典の注記だけ
+  - `baskin-robbins-31-kodzure-koryaku`（実験48の対照）: 出典のリンク・出典の注記・確認日だけ
+  - `chichi-no-hi-purezento-2-6sai-tedukuri-15sen`（実験49の対照）: 出典のリンク・出典の注記・確認日だけ
+  - `conveni-kodzure-kids-shokuzai-4sha`（実験48の対照）: 出典のリンク・出典の注記・確認日だけ
+  - `fureai-nouen-setagaya-aki-kodzure`（実験4の処置・凍結の対象）: 出典のリンク・出典の注記・確認日だけ
+  - `gaishoku-chain-kodomo-anzen-guide`（実験48の対照）: 出典のリンク・出典の注記・確認日だけ
+  - `kamakura-pasta-kodzure-koryaku`（実験50の母集団）: 出典のリンク・出典の注記・確認日だけ
+  - `kineya-kodzure-koryaku`（実験50の母集団）: 出典のリンク・出典の注記・確認日だけ
+  - `kisei-ryokou-omocha-ikisaki-betsu`（実験48の対照）: 出典のリンク・出典の注記・確認日だけ
+  - `kita-senju-kodzure-lunch`（実験48の対照）: 出典のリンク・出典の注記・確認日だけ
+  - `kodomo-chocolate-itsukara`（実験48の処置）: 出典のリンク・出典の注記・確認日だけ
+  - `kodomo-grape-itsukara`（実験6の節に記載・実験26の節に記載）: 出典のリンク・出典の注記・確認日だけ
+  - `kodomo-nuts-itsukara`（実験26の節に記載）: 出典のリンク・出典の注記・確認日だけ
+  - `kodomo-peanut-itsukara`（実験49の処置）: 出典のリンク・出典の注記・確認日だけ
+  - `kodomo-petit-tomato-itsukara`（実験49の対照）: 出典のリンク・出典の注記・確認日だけ
   - `kodzure-ramen-anzen-kanzen-guide`（実験21の節に記載）: 公式に合わせて事実の文も直した
-  - `kodzure-yakiniku-anzen-kanzen-guide`（実験16の節に記載・実験20の節に記載）: 出典のリンク・出典の注記だけ
-  - `kourakuen-kodzure-koryaku`（実験48の対照）: 出典のリンク・出典の注記だけ
-  - `koyou-kanto-kodzure-20`（実験49の対照）: 出典のリンク・出典の注記だけ
-  - `kurashiki-coffee-kodzure-koryaku`（実験50の母集団・実験50の節に記載）: 出典のリンク・出典の注記だけ
-  - `matsunoya-kodzure-koryaku`（実験50の母集団・実験50の節に記載）: 公式に合わせて事実の文も直した
+  - `kodzure-yakiniku-anzen-kanzen-guide`（実験16の節に記載・実験20の節に記載）: 出典のリンク・出典の注記・確認日だけ
+  - `kourakuen-kodzure-koryaku`（実験48の対照）: 出典のリンク・出典の注記・確認日だけ
+  - `koyou-kanto-kodzure-20`（実験49の対照）: 出典のリンク・出典の注記・確認日だけ
+  - `kurashiki-coffee-kodzure-koryaku`（実験50の母集団）: 出典のリンク・出典の注記・確認日だけ
+  - `matsunoya-kodzure-koryaku`（実験50の母集団）: 出典のリンク・出典の注記・確認日だけ
   - `matsuya-kodzure-koryaku`（実験25の節に記載）: 公式に合わせて事実の文も直した
-  - `misdo-kodzure-koryaku`（実験5の節に記載・実験36の節に記載）: 出典のリンク・出典の注記だけ
-  - `mizuasobi-nerima-tokyo`（実験48の対照）: 出典のリンク・出典の注記だけ
-  - `mizuasobi-setagaya-tokyo`（実験49の対照）: 出典のリンク・出典の注記だけ
-  - `mizuasobi-shinagawa-tokyo`（実験49の対照）: 出典のリンク・出典の注記だけ
-  - `mizuasobi-yokohama`（実験49の処置）: 出典のリンク・出典の注記だけ
+  - `misdo-kodzure-koryaku`（実験5の節に記載・実験36の節に記載）: 出典のリンク・出典の注記・確認日だけ
+  - `mizuasobi-kobe`（実験48の処置）: 出典のリンク・出典の注記・確認日だけ
+  - `mizuasobi-nerima-tokyo`（実験48の対照）: 出典のリンク・出典の注記・確認日だけ
+  - `mizuasobi-saitama`（実験48の処置）: 出典のリンク・出典の注記・確認日だけ
+  - `mizuasobi-setagaya-tokyo`（実験49の対照）: 出典のリンク・出典の注記・確認日だけ
+  - `mizuasobi-shinagawa-tokyo`（実験49の対照）: 公式に合わせて事実の文も直した
+  - `mizuasobi-yokohama`（実験49の処置）: 出典のリンク・出典の注記・確認日だけ
   - `oya-netenpo-asobi-1-3sai`（実験39の節に記載）: 公式に合わせて事実の文も直した
-  - `pronto-kodzure-koryaku`（実験50の母集団・実験50の節に記載）: 出典のリンク・出典の注記だけ
-  - `shabuyou-kodzure-koryaku`（実験6の節に記載・実験25の節に記載・実験50の節に記載）: 出典のリンク・出典の注記だけ
-  - `shitsunai-asobi-ageo`（実験49の処置）: 出典のリンク・出典の注記だけ
-  - `shitsunai-asobi-akashi`（実験48の対照）: 出典のリンク・出典の注記だけ
-  - `shitsunai-asobi-amagasaki`（実験49の処置）: 出典のリンク・出典の注記だけ
-  - `shitsunai-asobi-fukushima`（実験49の対照）: 出典のリンク・出典の注記だけ
+  - `pronto-kodzure-koryaku`（実験50の母集団）: 公式に合わせて事実の文も直した
+  - `shabuyou-kodzure-koryaku`（実験6の節に記載・実験25の節に記載・実験50の節に記載）: 出典のリンク・出典の注記・確認日だけ
+  - `shitsunai-asobi-ageo`（実験49の処置）: 出典のリンク・出典の注記・確認日だけ
+  - `shitsunai-asobi-akashi`（実験48の対照）: 出典のリンク・出典の注記・確認日だけ
+  - `shitsunai-asobi-amagasaki`（実験49の処置）: 出典のリンク・出典の注記・確認日だけ
+  - `shitsunai-asobi-fukushima`（実験49の対照）: 出典のリンク・出典の注記・確認日だけ
   - `shitsunai-asobi-hino`（実験48の対照）: 公式に合わせて事実の文も直した
   - `shitsunai-asobi-hirakata`（実験41の節に記載）: 公式に合わせて事実の文も直した
   - `shitsunai-asobi-hiratsuka`（実験49の対照）: 公式に合わせて事実の文も直した
   - `shitsunai-asobi-ichinomiya`（実験48の対照）: 公式に合わせて事実の文も直した
   - `shitsunai-asobi-kagoshima`（実験48の対照）: 公式に合わせて事実の文も直した
-  - `shitsunai-asobi-kawaguchi`（実験49の対照）: 出典のリンク・出典の注記だけ
+  - `shitsunai-asobi-kawaguchi`（実験49の対照）: 出典のリンク・出典の注記・確認日だけ
+  - `shitsunai-asobi-koshigaya`（実験48の処置）: 公式に合わせて事実の文も直した
   - `shitsunai-asobi-koto-tokyo`（実験42の節に記載）: 公式に合わせて事実の文も直した
-  - `shitsunai-asobi-kumagaya`（実験48の対照）: 出典のリンク・出典の注記だけ
-  - `shitsunai-asobi-kurashiki`（実験49の処置）: 出典のリンク・出典の注記だけ
-  - `shitsunai-asobi-nishinomiya`（実験48の対照）: 出典のリンク・出典の注記だけ
+  - `shitsunai-asobi-kumagaya`（実験48の対照）: 出典のリンク・出典の注記・確認日だけ
+  - `shitsunai-asobi-kurashiki`（実験49の処置）: 出典のリンク・出典の注記・確認日だけ
+  - `shitsunai-asobi-nishinomiya`（実験48の対照）: 公式に合わせて事実の文も直した
+  - `shitsunai-asobi-oita`（実験48の処置）: 公式に合わせて事実の文も直した
   - `shitsunai-asobi-okazaki`（実験41の節に記載）: 公式に合わせて事実の文も直した
   - `shitsunai-asobi-sumida-tokyo`（実験47の節に記載）: 公式に合わせて事実の文も直した
+  - `shitsunai-asobi-takasaki`（実験48の処置）: 公式に合わせて事実の文も直した
   - `shitsunai-asobi-toda`（実験48の対照）: 公式に合わせて事実の文も直した
-  - `shitsunai-asobi-toyota`（実験49の処置）: 出典のリンク・出典の注記だけ
-  - `shitsunai-asobi-wakayama`（実験49の対照）: 出典のリンク・出典の注記だけ
-  - `stay-reoma-kodzure`（実験49の対照）: 出典のリンク・出典の注記だけ
-  - `tanabata-kazari-tedukuri-0-6sai-7shurui`（実験48の節に記載）: 公式に合わせて事実の文も直した
-  - `tokyo-midtown-yaesu-christmas-kodzure`（実験49の処置）: 出典のリンク・出典の注記だけ
-  - `toraji-kodzure-koryaku`（実験16の節に記載）: 出典のリンク・出典の注記だけ
-  - `totomaru-kodzure-koryaku`（実験50の母集団・実験50の節に記載）: 公式に合わせて事実の文も直した
-  - `udon-west-kodzure-koryaku`（実験50の母集団・実験50の節に記載）: 出典のリンク・出典の注記だけ
+  - `shitsunai-asobi-toyota`（実験49の処置）: 出典のリンク・出典の注記・確認日だけ
+  - `shitsunai-asobi-wakayama`（実験49の対照）: 出典のリンク・出典の注記・確認日だけ
+  - `stay-reoma-kodzure`（実験49の対照）: 出典のリンク・出典の注記・確認日だけ
+  - `takeout-bento-kodzure-anzen-guide`（実験48の処置）: 出典のリンク・出典の注記・確認日だけ
+  - `tanabata-kazari-tedukuri-0-6sai-7shurui`（実験48の処置）: 公式に合わせて事実の文も直した
+  - `tokyo-midtown-yaesu-christmas-kodzure`（実験49の処置）: 出典のリンク・出典の注記・確認日だけ
+  - `toraji-kodzure-koryaku`（実験16の節に記載）: 出典のリンク・出典の注記・確認日だけ
+  - `totomaru-kodzure-koryaku`（実験50の母集団）: 出典のリンク・出典の注記・確認日だけ
+  - `tsuyu-ie-asobi-0-6sai-15pattern`（実験48の処置）: 公式に合わせて事実の文も直した
+  - `udon-west-kodzure-koryaku`（実験50の母集団）: 出典のリンク・出典の注記・確認日だけ
   - `yugata-guzuru-1-2sai-asobi`（実験39の節に記載）: 公式に合わせて事実の文も直した
-  - `yumemigasaki-zoo-kosodate`（実験50の母集団・実験50の節に記載）: 出典のリンク・出典の注記だけ
+  - `yumemigasaki-zoo-kosodate`（実験50の母集団）: 出典のリンク・出典の注記・確認日だけ
 
 ### 実験50の汚染の記録（追加分）
 
 - #695（royal-host-kodzure-koryaku・反映 2026-12-25）
+
+### 閉鎖された公式サイトへのリンクの差し替え `tokyo-hanabi-taikai-kodzure-2026`（反映 2026-12-25）— 汚染の記録
+
+- **何を**: 2026年11月30日に閉鎖された花火大会の公式サイトの住所が、関係のない別のサイトへ転送されるようになったため、出典を中央区と港区の公式ページに差し替えた。10月24日の開催が済んだことに合わせて、日程の文も直した。題・見出し・内部リンク・広告は変えていない。この記事は実験の群に入っていない
+- **混ざるもの**: updatedAt を 2026-12-25 にしたので、記事下の関連記事欄（新しさの加点）で、18本の欄にこの記事が入るか、並びが変わる。うち実験の群は、実験48の処置 `halloween-isho-tedukuri-kazari-kodomo`・`nashigari-kawasaki-tokyo-kodzure`、実験48の対照 `halloween-kodzure-events-2026`・`tokyo-kakigori-kodzure-20`、実験49の処置 `obake-yashiki-kodzure-tokyo`、実験49の対照 `xmas-market-kodzure`。実験4（判定日は過ぎている）の処置 `fureai-nouen-setagaya-aki-kodzure`・`mogitori-nerima-aki-kodzure` と比較基準 `imohori-kanto-kodzure` も入る。判定のときに併記する
+- **変わる記事の一覧**（2026-12-26 の時点・本番と同じ計算で再現）: `1sai-han-odekake-tokyo`・`akachan-odekake-3months-1year`・`fruitgari-kanto-kodzure`・`fureai-nouen-setagaya-aki-kodzure`・`halloween-isho-tedukuri-kazari-kodomo`・`halloween-kodzure-events-2026`・`imohori-kanto-kodzure`・`kodzure-yakiniku-stroller-tokyo-20`・`mogitori-nerima-aki-kodzure`・`nashigari-kawasaki-tokyo-kodzure`・`obake-yashiki-kodzure-tokyo`・`shichigosan-fukusou-shashin-kanzen`・`tokyo-hanabi-kodzure-20`・`tokyo-kakigori-kodzure-20`・`tokyo-kawaasobi-spots-10`・`tokyo-kodomo-mushiyoke-spot`・`tokyo-shineibun-kodomo-museum`・`xmas-market-kodzure`
 
 ### サイト全体のテンプレート変更（2026-08-24）— 全実験に一様に適用
 
