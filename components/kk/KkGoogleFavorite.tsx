@@ -15,7 +15,7 @@ export function KkGoogleFavorite({ className }: { className?: string }) {
         Google 検索のお気に入りに「きょうのこ」を追加
       </a>
       <span className={styles.note}>
-        追加すると、Google の検索で きょうのこ の記事へのリンクが表示されやすくなります。
+        追加すると、Google のトップニュースや AI による概要・AI モードで、きょうのこ の記事へのリンクが表示されやすくなります。
       </span>
     </p>
   );
