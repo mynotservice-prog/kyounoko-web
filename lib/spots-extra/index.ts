@@ -23,6 +23,7 @@ import { SPOTS_EXTRA_10 } from './batch-10-shinagawa';
 import { SPOTS_EXTRA_ICHIGO_2026 } from './batch-11-ichigo';
 import { SPOTS_EXTRA_OUTREACH_2026_12_A } from './outreach-2026-12-a';
 import { SPOTS_EXTRA_OUTREACH_2026_12_C } from './outreach-2026-12-c';
+import { SPOTS_EXTRA_OUTREACH_2026_12_TAGAWA } from './outreach-2026-12-tagawa';
 import { SPOTS_EXTRA_OUTREACH_2026_12_E } from './outreach-2026-12-e';
 import { SPOTS_EXTRA_OUTREACH_2026_12_B } from './outreach-2026-12-b';
 import { SPOTS_EXTRA_OUTREACH_2026_12_H1 } from './outreach-2026-12-h1';
@@ -47,6 +48,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_ICHIGO_2026,
   SPOTS_EXTRA_OUTREACH_2026_12_A,
   SPOTS_EXTRA_OUTREACH_2026_12_C,
+  SPOTS_EXTRA_OUTREACH_2026_12_TAGAWA,
   SPOTS_EXTRA_OUTREACH_2026_12_E,
   SPOTS_EXTRA_OUTREACH_2026_12_B,
   SPOTS_EXTRA_OUTREACH_2026_12_H1,
