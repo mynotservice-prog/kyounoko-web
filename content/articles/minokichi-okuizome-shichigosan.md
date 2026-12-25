@@ -128,7 +128,7 @@ A. 天満橋店は「お客様のお持込の器でもご用意させて頂き�
 
 > 出典：美濃吉公式「店舗案内」（https://www.minokichi.co.jp/shops ）・「お祝い・法事」（https://www.minokichi.co.jp/anniversary ）｜確認日 2026年12月8日
 >
-> 出典：各店の店舗ページとお祝いPDF（https://www.minokichi.co.jp/shops/11 ・/12 ・/13 ・/23 ・/24 ・/25 ・/28 ・/31 ・/32 ・/33 ・/34 ・/36 ・/38 と、それぞれの https://www.minokichi.co.jp/assets/{店番号}/iwai.pdf ）｜確認日 2026年12月8日
+> 出典：各店の店舗ページとお祝いPDF（https://www.minokichi.co.jp/shops/11 ・/12 ・/13 ・/23 ・/24 ・/25 ・/28 ・/31 ・/32 ・/33 ・/34 ・/36 ・/38 と、それぞれのお祝いPDF。例：https://www.minokichi.co.jp/assets/11/iwai.pdf ）｜確認日 2026年12月8日
 >
 > 出典：京懐石 みのきち 新宿住友ビル店「お祝い・ご法事料理」（https://www.minokichi.co.jp/sumitomo/celebration ）・「メニュー」（https://www.minokichi.co.jp/sumitomo/menu ）・「個室」（https://www.minokichi.co.jp/sumitomo/room ）｜確認日 2026年12月8日
 >
