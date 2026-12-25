@@ -46,6 +46,7 @@ import { buildStationIntro, buildRestaurantInsight, insightToSentence } from '@/
 import { buildRestaurantFaq, buildConditionStoresFaq, faqToJsonLd } from '@/lib/station-faq';
 import { getConditionStores, getOtherVerifiedStores } from '@/lib/station-cond-stores';
 import { ConditionStoreList } from '@/components/station/ConditionStoreList';
+import { isStationConditionWithoutFacts } from '@/lib/station-cond-noindex';
 import { conditionEvidenceCount } from '@/lib/station-evidence';
 import { buildStoreItemListLd, buildConditionStoresLd } from '@/lib/station-ld';
 import { EvidenceChips, EVIDENCE_CHIPS_NOTE } from '@/components/station/EvidenceChips';
@@ -187,7 +188,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : `${stationName}駅周辺の${cond.label}を${countPart ? `${countPart}` : ''}掲載。${cond.description}${wardName}で${cond.label}を探すならここから。`;
 
   // 剪定(2026-06): スポット系は常にnoindex / 外食系は需要実績 or (主要駅×matched>=閾値)のみindex。
-  const shouldNoindex = !isStationConditionIndexable(
+  // 店が0のページは配信を続けたまま索引から外す（lib/station-cond-noindex.ts）
+  const shouldNoindex = isStationConditionWithoutFacts(slug, condition) || !isStationConditionIndexable(
     slug,
     condition,
     matchedCount,

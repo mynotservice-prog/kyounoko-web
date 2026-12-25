@@ -32,6 +32,7 @@ import { getSpotsForStation, hasMatchingSpots, filterSpotsByCondition, getSpotCo
 import { isStationConditionIndexable } from '@/lib/station-cond-index';
 import { isStationAsobibaLive, getStationAsobiba } from '@/lib/station-asobiba';
 import { getConditionStores } from '@/lib/station-cond-stores';
+import { isStationConditionWithoutFacts } from '@/lib/station-cond-noindex';
 import { FEATURE_PAGES } from '@/lib/feature-pages';
 import { AFFILIATE_TARGET_SLUGS } from '@/lib/affiliate-products';
 import { getAllEvents, isEventIndexable } from '@/lib/events';
@@ -341,6 +342,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const indies = getIndieRestaurantsByStation(s.slug);
     const { all: spotsAll } = getSpotsForStation(s.slug);
     for (const cond of STATION_CONDITIONS) {
+      if (isStationConditionWithoutFacts(s.slug, cond.slug)) continue;
       const k = getConditionKind(cond.slug);
       // 剪定(2026-06): スポット系条件は90日ほぼ表示0のため index/sitemapから除外。
       if (k === 'spot' && !(cond.slug === 'asobiba' && isStationAsobibaLive(s.slug))) continue;
