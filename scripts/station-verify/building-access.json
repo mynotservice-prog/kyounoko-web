@@ -6116,5 +6116,223 @@
    "https://www.metro-pro.jp/enterprise/commerce/metrom_korakuen/",
    "https://www.metropro-sc.jp/metro-m-korakuen/shop/gourmet/"
   ]
+ },
+ "ootemori": {
+  "name": "OOTEMORI",
+  "officialName": "OOTEMORI（大手町タワー）",
+  "officialUrl": "https://www.ootemori.jp/",
+  "nearStations": [
+   "otemachi"
+  ],
+  "storesInLedger": 2,
+  "directAccess": {
+   "verdict": "確認済み",
+   "value": "yes",
+   "evidence": "「大手町駅」直結",
+   "source": "https://www.ootemori.jp/access/",
+   "checkedAt": "2026-12-25",
+   "stations": [
+    "「大手町駅」直結"
+   ]
+  },
+  "facilities": {},
+  "looked": [
+   "https://www.ootemori.jp/",
+   "https://www.ootemori.jp/access/",
+   "https://www.ootemori.jp/shop/floor.html"
+  ]
+ },
+ "otemachi-bldg": {
+  "name": "大手町ビル",
+  "officialName": "大手町ビル",
+  "officialUrl": "https://office.mec.co.jp/search/detail/011506/",
+  "nearStations": [
+   "otemachi"
+  ],
+  "storesInLedger": 2,
+  "directAccess": {
+   "verdict": "確認済み",
+   "value": "yes",
+   "evidence": "千代田線、丸ノ内線、半蔵門線「大手町駅」 直結",
+   "source": "https://office.mec.co.jp/search/detail/011506/",
+   "checkedAt": "2026-12-25",
+   "stations": [
+    "千代田線、丸ノ内線、半蔵門線「大手町駅」 直結"
+   ]
+  },
+  "facilities": {},
+  "looked": [
+   "https://office.mec.co.jp/search/detail/011506/",
+   "https://www.marunouchi.com/building/otemachi/"
+  ]
+ },
+ "otemachi-park-bldg": {
+  "name": "大手町パークビルディング",
+  "officialName": "大手町パークビルディング",
+  "officialUrl": "https://office.mec.co.jp/search/detail/011521/",
+  "nearStations": [
+   "otemachi"
+  ],
+  "storesInLedger": 1,
+  "directAccess": {
+   "verdict": "確認済み",
+   "value": "yes",
+   "evidence": "千代田線「大手町駅」 直結",
+   "source": "https://office.mec.co.jp/search/detail/011521/",
+   "checkedAt": "2026-12-25",
+   "stations": [
+    "千代田線「大手町駅」 直結"
+   ]
+  },
+  "facilities": {},
+  "looked": [
+   "https://office.mec.co.jp/search/detail/011521/",
+   "https://www.marunouchi.com/building/yoimachi/"
+  ]
+ },
+ "shin-otemachi-bldg": {
+  "name": "新大手町ビル",
+  "officialName": "新大手町ビル",
+  "officialUrl": "https://office.mec.co.jp/search/detail/011505/",
+  "nearStations": [
+   "otemachi"
+  ],
+  "storesInLedger": 1,
+  "directAccess": {
+   "verdict": "確認済み",
+   "value": "yes",
+   "evidence": "東西線「大手町駅」 直結",
+   "source": "https://office.mec.co.jp/search/detail/011505/",
+   "checkedAt": "2026-12-25",
+   "stations": [
+    "東西線「大手町駅」 直結"
+   ]
+  },
+  "facilities": {},
+  "looked": [
+   "https://office.mec.co.jp/search/detail/011505/",
+   "https://www.marunouchi.com/building/shinootemachi/"
+  ]
+ },
+ "tokyo-garden-terrace": {
+  "name": "東京ガーデンテラス紀尾井町",
+  "officialName": "東京ガーデンテラス紀尾井町",
+  "officialUrl": "https://www.tgt-kioicho.jp/",
+  "nearStations": [
+   "nagatacho"
+  ],
+  "storesInLedger": 8,
+  "directAccess": {
+   "verdict": "確認済み",
+   "value": "yes",
+   "evidence": "東京メトロ「永田町駅」 9a出口直結",
+   "source": "https://www.tgt-kioicho.jp/access/",
+   "checkedAt": "2026-12-25",
+   "stations": [
+    "東京メトロ「永田町駅」 9a出口直結"
+   ]
+  },
+  "facilities": {},
+  "looked": [
+   "https://www.tgt-kioicho.jp/",
+   "https://www.tgt-kioicho.jp/access/",
+   "https://www.tgt-kioicho.jp/shop/"
+  ]
+ },
+ "shin-aoyama-bldg": {
+  "name": "新青山ビル（青山ツイン）",
+  "officialName": "新青山ビル",
+  "officialUrl": "https://office.mec.co.jp/search/detail/011603/",
+  "nearStations": [
+   "aoyama-itchome"
+  ],
+  "storesInLedger": 4,
+  "directAccess": {
+   "verdict": "確認済み",
+   "value": "yes",
+   "evidence": "銀座線、半蔵門線、都営大江戸線「青山一丁目駅」 直結",
+   "source": "https://office.mec.co.jp/search/detail/011603/",
+   "checkedAt": "2026-12-25",
+   "stations": [
+    "銀座線、半蔵門線、都営大江戸線「青山一丁目駅」 直結"
+   ]
+  },
+  "facilities": {},
+  "looked": [
+   "https://office.mec.co.jp/search/detail/011603/",
+   "https://www.aoyama-twin.com/floor.html"
+  ]
+ },
+ "akasaka-biz-tower": {
+  "name": "赤坂Bizタワー",
+  "officialName": "赤坂Bizタワー SHOPS&DINING",
+  "officialUrl": "https://mitsui-shopping-park.com/urban/akasakabiztower-sd/",
+  "nearStations": [
+   "akasaka"
+  ],
+  "storesInLedger": 1,
+  "directAccess": {
+   "verdict": "確認済み",
+   "value": "yes",
+   "evidence": "「赤坂駅」１･3a･3b 出口直結",
+   "source": "https://mitsui-shopping-park.com/urban/akasakabiztower-sd/",
+   "checkedAt": "2026-12-25",
+   "stations": [
+    "「赤坂駅」１･3a･3b 出口直結"
+   ]
+  },
+  "facilities": {},
+  "looked": [
+   "https://mitsui-shopping-park.com/urban/akasakabiztower-sd/",
+   "https://mitsui-shopping-park.com/urban/akasakabiztower-sd/floorguide.html"
+  ]
+ },
+ "kabukiza": {
+  "name": "歌舞伎座（木挽町広場）",
+  "officialName": "歌舞伎座",
+  "officialUrl": "https://www.shochiku.co.jp/play/theater/kabukiza/facility/",
+  "nearStations": [
+   "higashi-ginza"
+  ],
+  "storesInLedger": 1,
+  "directAccess": {
+   "verdict": "確認済み",
+   "value": "yes",
+   "evidence": "「東銀座」駅から直結",
+   "source": "https://www.shochiku.co.jp/play/theater/kabukiza/facility/",
+   "checkedAt": "2026-12-25",
+   "stations": [
+    "「東銀座」駅から直結"
+   ]
+  },
+  "facilities": {},
+  "looked": [
+   "https://www.shochiku.co.jp/play/theater/kabukiza/facility/"
+  ]
+ },
+ "palaceside": {
+  "name": "パレスサイドビル",
+  "officialName": "パレスサイドビル",
+  "officialUrl": "https://palaceside.jp/",
+  "nearStations": [
+   "takebashi"
+  ],
+  "storesInLedger": 3,
+  "directAccess": {
+   "verdict": "確認済み",
+   "value": "yes",
+   "evidence": "東京メトロ東西線 竹橋駅直結",
+   "source": "https://palaceside.jp/access/",
+   "checkedAt": "2026-12-25",
+   "stations": [
+    "東京メトロ東西線 竹橋駅直結"
+   ]
+  },
+  "facilities": {},
+  "looked": [
+   "https://palaceside.jp/",
+   "https://palaceside.jp/access/",
+   "https://palaceside.jp/restaurant-and-cafe"
+  ]
  }
 }
