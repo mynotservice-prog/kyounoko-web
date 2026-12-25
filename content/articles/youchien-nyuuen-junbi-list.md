@@ -294,4 +294,4 @@ lede: 4月入園に向けて3月までにやるべきことを「持ち物」「
 
 - [幼児の習い事、何歳から始める？目的別・費用別の選び方6パターン](/article/youji-naraigoto-nansai-kara)
 - [入園準備 名前付け時短テク10選](/article/nyuuen-namaetsuke-jitan-tech-10)
-- [衣替え 子供服の収納テクと処分基準](/article/koromogae-kodomofuku-shuunou-shobun)
+- [子供服の衣替えと収納｜お下がり・手放す前の確認](/article/koromogae-kodomofuku-shuunou-shobun)

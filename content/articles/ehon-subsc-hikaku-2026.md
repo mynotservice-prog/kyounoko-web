@@ -162,4 +162,4 @@ A. 各社とも生活習慣系の絵本が配本に含まれることがあり�
 - [絵本の読み聞かせコツ｜0〜6歳年齢別の工夫](/article/ehon-yomikikase-kotsu)
 - [寝かしつけ絵本10選【2026年版】](/article/nekashitsuke-ehon-10sen-2026)
 - [紙絵本vs電子絵本どっちがいい？](/article/kami-ehon-vs-denshi-ehon)
-- [知育玩具サブスク5社徹底比較](/article/chiiku-omocha-subsc-5sha-hikaku-2026)
+- [知育玩具サブスク4社比較](/article/chiiku-omocha-subsc-5sha-hikaku-2026)

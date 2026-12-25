@@ -61,10 +61,6 @@ legacyHero: /hero-ai/cat-home-cozy-02.webp
 - [ ] しまう袋や箱にサイズと季節を書いたか
 - [ ] 手放す服の出し先を自治体の案内で確かめたか
 
-## この記事から外したもの
-
-以前の版にあった、人数を挙げた調査の体裁と割合の数字、時間や金額、交換の目安は、裏づける記録や公的な出典を確認できないため外しました。
-
 ## 出典
 
 - 東京都生活文化局「子供服の安全性に関するJIS」（https://www.shouhiseikatu.metro.tokyo.lg.jp/anzen/publication/documents/kodomohuku3.pdf）｜確認日 2026年12月25日

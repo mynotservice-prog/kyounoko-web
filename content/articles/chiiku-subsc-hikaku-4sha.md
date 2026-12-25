@@ -255,7 +255,7 @@ A. **担当変更を申し出れば対応してもらえる社が多い**とさ�
 
 ## 関連記事
 
-- [知育玩具サブスク5社徹底比較（最新2026年版）](/article/chiiku-omocha-subsc-5sha-hikaku-2026)
+- [知育玩具サブスク4社比較](/article/chiiku-omocha-subsc-5sha-hikaku-2026)
 - [子育てサブスク3社比較：絵本・おもちゃ・服どれが続く？](/article/kosodate-subsc-3sha-hikaku)
 - [買ってよかった幼児向けおもちゃ10選（年齢別：0〜6歳）](/article/omocha-year-by-age)
 - [通信教育比較：こどもちゃれんじ・ポピー・Z会・スマイルゼミ](/article/tsuushin-kyouzai-hikaku)
