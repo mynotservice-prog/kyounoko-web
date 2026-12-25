@@ -8,6 +8,7 @@
  * batch-7: じゃぶじゃぶ池・無料水遊び場・噴水広場 30件（東京20+神奈川3+千葉4+埼玉3）
  * batch-8: 全国カバレッジ底上げ +160件（37都道府県を各10施設以上に）
  */
+import { SPOTS_EXTRA_OUTREACH_2026_12_HITSUJIGAOKA } from './outreach-2026-12-hitsujigaoka';
 import type { AreaSlug } from '../area';
 import type { Spot } from '../spots';
 import { SPOTS_EXTRA_1 } from './batch-1';
@@ -56,6 +57,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_OUTREACH_2026_12_NIIGATA_REKISHI,
   ADMIN_CREATED as Partial<Record<AreaSlug, Spot[]>>,
 ];
+BATCHES.push(SPOTS_EXTRA_OUTREACH_2026_12_HITSUJIGAOKA);
 
 /** 都道府県 slug → 追加スポット配列。全バッチを結合したもの。 */
 export const SPOTS_EXTRA: Partial<Record<AreaSlug, Spot[]>> = (() => {
