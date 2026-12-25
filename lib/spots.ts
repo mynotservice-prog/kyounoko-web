@@ -5145,3 +5145,23 @@ for (const { spot, slug } of allSpotsForMerge()) {
     if (ov[f] !== undefined) (spot as Record<string, unknown>)[f] = ov[f];
   }
 }
+
+// ============================================================================
+// 施設の正式名称への表示名の改名（必ずこのファイルの最後に置く）
+//
+// 名前を変えると spotToSlug が別の URL を作ってしまうので、slug を現行のまま固定してから name を直す。
+// SPOT_ACCESS・SPOT_FACILITIES・SPOT_VERIFICATION などの素データは**元の name を鍵に**しており、
+// 上の名寄せで焼き付け済み。順番を入れ替えない（先に改名すると設備・確認日・アクセスが外れる）。
+// 本番の上書き（KV）に name が入っていれば、そちらが優先される（mergeSpot）。
+// ============================================================================
+const OFFICIAL_NAME_BY_SLUG: Readonly<Record<string, string>> = {
+  '-z8ap': '栃木県なかがわ水遊園',
+  '-jc4b': '江戸ワンダーランド日光江戸村',
+};
+
+for (const { spot, slug } of allSpotsForMerge()) {
+  const officialName = OFFICIAL_NAME_BY_SLUG[slug];
+  if (!officialName) continue;
+  spot.slug = slug;
+  spot.name = officialName;
+}
