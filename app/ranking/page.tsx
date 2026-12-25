@@ -62,6 +62,8 @@ export default async function RankingPage({ searchParams }: Props) {
   const areaOpts = getRankingAreas();
   // GA4 の実PVで並んでいるか（フォールバック時は編集部キュレーション）
   const isLive = ranking.some((it) => it.views !== undefined);
+  // 絞り込みで閲覧の記録が足りないときは、後ろに定番のスポットを足している（lib/spot-ranking.ts）
+  const hasCurated = isLive && ranking.some((it) => it.views === undefined);
 
   // 現在の条件を保ったままチップのリンク先を作る
   const buildHref = (patch: { area?: string | null; age?: string | null }): string => {
@@ -112,7 +114,9 @@ export default async function RankingPage({ searchParams }: Props) {
           <h1 className="sv3-h1">人気スポットランキング</h1>
           <p className="sv3-lead">
             {isLive
-              ? 'いま子連れ家族に見られているおでかけスポットを、直近1週間の閲覧数をもとに集計しました。'
+              ? `いま子連れ家族に見られているおでかけスポットを、直近1週間の閲覧数の多い順に並べました。${
+                  hasCurated ? '記録が足りない分は、定番のスポットを後ろに載せています。' : ''
+                }`
               : '0〜6歳の子連れで定番の人気おでかけスポットを編集部が厳選しました。'}
           </p>
         </div>
