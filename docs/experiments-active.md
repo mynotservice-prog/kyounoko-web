@@ -1622,6 +1622,10 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - **描画層の変化（check-frozen）**: 設備表の「絵本」「おやつ」の語を外したため、本文キーワード自動リンク2本（`ikea-smaland` → `ehon-yomikikase-kotsu`、`ikea-smaland` → `okashi-tezukuri-oyatsu-kodomo`）が消える。`okashi-tezukuri-oyatsu-kodomo` は R1b 対23の処置で判定済み、`ehon-yomikikase-kotsu` はほかの進行中の実験に登録なし。
 - **判定での扱い**: なし（判定済み）。
 
+### 利用の回数の記述を外した・ファミレスと定食の記事2本（作業 2026年12月25日・公開は台帳登録後）— 実験48の処置2本
+- **何を**: `kodzure-famires-15sen` と `teishoku-chain-kodzure-ranking-4sha` から、記録で確かめられない利用の回数・訪問の記述と、それを前提にした文を外した。題・更新日・手書きの内部リンクは変えていない。
+- **実験48**: 処置。見出しの並びと「関連記事」の節は変えていない。見出しの語を一部直し、本文が短くなる。
+
 ### 定期便 #506（12/04 マージ）の公開で R1b の6本の関連記事欄が1本ずつ入れ替わった（確認 2026-12-04・Vercel デプロイURL）— 実験26（R1b）
 - **何が**: 新記事4本の公開後、関連記事欄（section.av3-related）に新記事が入った。`tokyo-station-babyroom`・`haneda-t1-babyroom` ← `nagoya-station-babyroom`／`takanawa-gateway-kodzure-lunch`・`tokyo-kichijoji-kodzure-lunch`・`tokyo-station-kodzure-lunch` ← `kahaku-ueno-kodzure-lunch`／`haneda-rinyushoku-milk` ← `tetsudo-hakubutsukan-kodzure-lunch`。#506 の本文の予測どおり。
 - **判定での扱い**: R1b の比較窓（11/02〜11/29）の後の反映なので、判定には重ならない。延長して読む場合は 12/04 以降を交絡として併記する。
