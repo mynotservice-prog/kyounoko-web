@@ -185,7 +185,7 @@ A. 車内向けに挙げた3点は、いずれも音が小さいか鳴らない�
 ## 関連記事
 
 - [【2026年】トイサブ！料金・解約・デメリットまで徹底解説](/article/toysub-tettei-kaisetsu-2026)
-- [【2026年】知育玩具サブスク 5社徹底比較](/article/chiiku-omocha-subsc-5sha-hikaku-2026)
+- [知育玩具サブスク4社比較](/article/chiiku-omocha-subsc-5sha-hikaku-2026)
 - [チャイルドシート 新生児向けおすすめ5選](/article/child-seat-shinseiji-osusume-5sen-2026)
 
 ※本記事は2026年9月16日時点で各メーカー・販売元の公式サイトを確認して作成しています。対象年齢・仕様・価格は変わることがあるため、購入前に公式サイトでご確認ください。
