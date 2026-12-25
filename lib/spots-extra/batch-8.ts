@@ -116,7 +116,7 @@ export const SPOTS_EXTRA_8: Partial<Record<AreaSlug, Spot[]>> = {
     { name: 'おやつタウン', category: 'amusement', place: 'indoor', ages: ['2-3', '4-6'], city: '津市', budget: 'mid', note: 'ベビースターの工場一体型テーマパーク。巨大アスレチックや味づくり体験が雨でも楽しめる。' },
     { name: 'そらんぽ四日市（四日市市立博物館・プラネタリウム）', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '四日市市', budget: 'low', note: '1億4千万個の星が瞬くプラネタリウムと、昔の町並みを再現した体感展示で親子で学べる。' },
     { name: 'ミキモト真珠島', category: 'museum', place: 'mixed', ages: ['4-6'], city: '鳥羽市', budget: 'mid', note: '真珠養殖発祥の島。白い磯着の海女が潜る実演は迫力満点で、海と真珠の物語に触れられる。' },
-    { name: '三重県総合博物館 MieMu', category: 'museum', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '津市', budget: 'free', note: '高校生以下無料。三重の自然と歴史の展示に加え、未就学児が遊べる体験室が嬉しい。' },
+    { name: '三重県総合博物館 MieMu', category: 'museum', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '津市', budget: 'free', budgetLabel: '無料（展示エリアは有料 ※高校生以下無料）', imageCaptions: ['ミエゾウ全身骨格復元標本（写真提供：三重県総合博物館（MieMu））', 'こども体験展示室（写真提供：三重県総合博物館（MieMu））', '基本展示室（大杉谷）（写真提供：三重県総合博物館（MieMu））'], note: '高校生以下無料。三重の自然と歴史・文化の展示に加え、未就学児も楽しく三重を感じられるこども体験展示室が嬉しい。' },
     { name: 'ラウンドワンスタジアム みえ・川越IC店', category: 'indoor', place: 'indoor', ages: ['2-3', '4-6'], city: '川越町', budget: 'mid', note: 'エアポリンやボールプール、スライダーがそろう全天候型。きょうだいで思い切り体を動かせる。' },
   ],
   shiga: [

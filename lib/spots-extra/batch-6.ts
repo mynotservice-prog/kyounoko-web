@@ -66,7 +66,7 @@ export const SPOTS_EXTRA_6: Partial<Record<AreaSlug, Spot[]>> = {
       summerCool: true,
       waterPlay: true, },
     { name: '平川動物公園', category: 'zoo', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: '鹿児島市', note: 'コアラやホワイトタイガーが人気の動物公園。水族館との共通券もありお得。', budget: 'low' },
-    { name: '鹿児島市立科学館', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '鹿児島市', note: '宇宙や科学技術を学べる科学館。ドーム型のプラネタリウム「宇宙劇場」も。', budget: 'low',
+    { name: '鹿児島市立科学館', stationNote: '鹿児島市電', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '鹿児島市', note: '宇宙や科学技術を学べる科学館。ドーム型のプラネタリウム「宇宙劇場」も。', budget: 'low',
       summerCool: true, },
     { name: '鹿児島県立吉野公園', category: 'park', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: '鹿児島市', note: '約30haの緑豊かな県立公園。入園無料でピクニックや外遊びにおすすめ。', budget: 'free' },
     { name: '鹿児島市中央公園', category: 'park', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: '鹿児島市', note: '市中心部の公園。芝生広場や霧の噴水、夏は水遊びスポットとして賑わう。', budget: 'free',
