@@ -603,9 +603,9 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
       kidsChair: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       // 2026-10-01: 9/04の「掲載なし」は誤り。公式メニューは店舗を選ぶと表示される仕組みで、
       // 店舗別メニュー41店舗すべてにお子様メニュー4品の掲載を確認（価格は店舗により2通り）。
-      kidsMenu: V(true, 'お子様メニュー4品（460〜750円・小学生以下。価格は店舗による）', {
+      kidsMenu: V(true, 'お子様メニュー4品（460〜850円・税込・小学生以下。価格は店舗により3通り。4品の掲載がない店もある。2026年12月22日時点の公式の店舗別メニュー）', {
         sourceUrl: 'https://www.ootoya.com/menu_list/index/142928',
-        verifiedAt: '2026-10-01',
+        verifiedAt: '2026-12-22',
       }),
       kidsCutlery: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       diaperTable: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
@@ -630,10 +630,10 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
       stepFree: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       zashiki: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       kidsChair: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
-      // 2026-10-02: 公式「グッズ情報」に現行のキッズセット掲載なし。「あり」とは書けない
-      kidsMenu: V('partial', '公式サイトに現行のキッズセット掲載なし（店頭で確認）', {
-        sourceUrl: 'https://www.misterdonut.jp/m_menu/goods/',
-        verifiedAt: '2026-10-02',
+      // 2026-12-22: 常設のキッズメニューは公式に無い。数量限定の「お子様グッズセット」は公式ニュースリリース（2026/10/20）の案内のみで、公式グッズ情報ページには載っていない。販売中とは断定しない
+      kidsMenu: V('partial', '常設のキッズメニューは公式に記載なし。2026年10月20日付の公式ニュースリリースで、11月4日から数量限定の「お子様グッズセット」（テイクアウト1,180円・イートイン1,191円・4歳以上対象・なくなり次第終了）を案内（現在の販売状況は店頭で確認）', {
+        sourceUrl: 'https://www.misterdonut.jp/businessinfo/news_release/pdf/nr_261020_01.pdf',
+        verifiedAt: '2026-12-22',
       }),
       kidsCutlery: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       diaperTable: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
@@ -642,7 +642,7 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
     },
     extras: [
       { label: 'イートイン席', value: '公式店舗検索にイートインの項目なし（店舗へ確認）' },
-      { label: 'おもちゃ／グッズ付き', value: '公式に記載なし（店舗へ確認）' },
+      { label: 'おもちゃ／グッズ付き', value: '常設のおもちゃ付きは公式に記載なし。期間限定のグッズ付きセット（お子様グッズセットのつよいこグラス（大）など）を2026年10月20日付の公式ニュースリリースで案内（2026年11月4日〜なくなり次第終了。現在の販売状況は店舗へ確認）' },
       { label: 'もちもち系の窒息注意', value: '⚠ ポン・デ・リング等は小さくちぎって少量から' },
       { label: '低アレルゲン商品', value: '公式に記載なし（店舗へ確認）' },
     ],
@@ -702,7 +702,7 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
       { label: 'イートイン席', value: '△ 店舗による（テイクアウト中心の店もあり）' },
       { label: 'おもちゃ／おまけ付き', value: '公式に記載なし（店舗へ確認）' },
       { label: '骨なしメニュー', value: '◎ 骨なしケンタッキー・カーネルクリスピー・ナゲット' },
-      { label: '低アレルゲンチキンセット', value: '公式に記載なし（店舗へ確認）' },
+      { label: '低アレルゲン対応メニュー', value: '現在は販売していません（公式FAQ・2026年12月23日確認）' },
     ],
   },
   {
@@ -1273,8 +1273,8 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
       allergenInfo: V(true, 'アレルゲン一覧を公式・店舗で用意。低アレルゲンおこさまハンバーグあり', { sourceUrl: 'https://www.bigboyjapan.co.jp/faq/', verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
     },
     extras: [
-      { label: 'ベビーフード', value: '165円（税抜150円）。離乳食を忘れても店で買える。運営者の訪問では未開封のまま提供された（ロイヤルホストのように器へ移して温めた状態では出てこない）' },
-      { label: 'キッズ手ごねハンバーグ', value: '539円（ビッグボーイダイニングの価格）' },
+      { label: '和風ベビーランチ', value: '税込330円（税抜300円。しらすの雑炊、彩り野菜の汁椀）。ビッグボーイ・ビッグボーイダイニングのおこさまメニュー（2026年12月24日 公式で確認。「ベビーフード」165円はヴィクトリアステーションのメニュー）。対象年齢の記載はありません' },
+      { label: 'キッズ手ごねハンバーグ', value: '539円（単品・税込。ビッグボーイ・ビッグボーイダイニングとも同額）' },
       { label: 'キッズチーズ手ごねハンバーグ', value: '649円（同上）' },
       { label: 'キッズパンケーキ／うどん／スパゲティ', value: '各429円（同上）' },
       { label: '低アレルゲンおこさまハンバーグ', value: '539円（同上）' },
@@ -1420,8 +1420,8 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
     items: {
       stepFree: V('partial', '店舗による（公式店舗ページでスロープ表示は92店中45店）', { sourceUrl: 'https://stores.choushimaru.co.jp/', verifiedAt: '2026-09-11' }),
       boxSeat: V('partial', '一部店舗のみ（佐倉店の公式店舗ページにファミリーシート（BOX席）表示）', { sourceUrl: 'https://stores.choushimaru.co.jp/138', verifiedAt: '2026-09-11' }),
-      kidsMenu: V(true, 'カロリー・アレルゲン一覧表にキッズ5カンにぎり・おこさまセットを掲載', { sourceUrl: 'https://www.choushimaru.co.jp/pdf/cho_calorie.pdf', verifiedAt: '2026-09-11' }),
-      allergenInfo: V(true, 'カロリー・アレルゲン一覧表（28品目・PDF）', { sourceUrl: 'https://www.choushimaru.co.jp/pdf/cho_calorie.pdf', verifiedAt: '2026-09-11' }),
+      kidsMenu: V(true, 'カロリー・アレルゲン一覧表（2026年12月1日作成）にキッズ軍艦3貫・おこさまセットを掲載', { sourceUrl: 'https://www.choushimaru.co.jp/pdf/cho_calorie.pdf', verifiedAt: '2026-12-22' }),
+      allergenInfo: V(true, 'カロリー・アレルゲン一覧表（特定原材料等29品目・PDF・2026年12月1日作成）', { sourceUrl: 'https://www.choushimaru.co.jp/pdf/cho_calorie.pdf', verifiedAt: '2026-12-22' }),
     },
     extras: [
       { label: '温め・お湯', value: '△（粉ミルク用のお湯対応店舗も・店舗差）' },
@@ -1721,8 +1721,8 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
     verifiedMethod: '公式サイト・店舗公開情報の照合',
     surveyOnly: true,
     items: {
-      kidsMenu: V(true, '公式アレルゲン表に（温）お子さまうどん・（冷）お子さまぶっかけうどん・お子さまカレーの単品とセット。ららぽーとTOKYO-BAY店限定はおこさま肉うどん・おこさまきつねうどん', { sourceUrl: 'https://www.sukesanudon.com/wp/wp-content/uploads/2026/09/260903AWGMallergy.pdf', verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
-      allergenInfo: V(true, '特定原材料8品目を表示（2026年秋冬グランドメニュー）', { sourceUrl: 'https://www.sukesanudon.com/wp/wp-content/uploads/2026/09/260903AWGMallergy.pdf', verifiedAt: '2026-09-11' }),
+      kidsMenu: V(true, '公式アレルゲン表（2026年12月7日時点）に（温）お子さまうどん・（冷）お子さまぶっかけうどん・お子さまカレー・お子さま海老天うどんの単品とセット。ららぽーとTOKYO-BAY店限定はおこさま肉うどん・おこさまきつねうどん・お子さま大海老天うどん', { sourceUrl: 'https://www.sukesanudon.com/files/uploads/GM-Allergen.pdf', verifiedAt: '2026-12-22', method: 'official-site', scope: 'brand' }),
+      allergenInfo: V(true, '特定原材料8品目を表示（2026年秋冬グランドメニュー・2026年12月7日時点）', { sourceUrl: 'https://www.sukesanudon.com/files/uploads/GM-Allergen.pdf', verifiedAt: '2026-12-22' }),
     },
     extras: [
       { label: 'カウンター席', value: '✓' },
@@ -1752,13 +1752,13 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
   {
     key: 'tenya',
     name: '天丼てんや',
-    officialUrl: 'https://www.tenya.co.jp/',
+    officialUrl: 'https://www.tenya.jp/',
     koryakuSlug: 'tenya-baby-chair',
     verifiedAt: '2026-09-11',
     verifiedMethod: '公式サイト・店舗公開情報の照合',
     surveyOnly: true,
     items: {
-      allergenInfo: V(true, '店内メニューのカロリー・アレルギー一覧PDF', { sourceUrl: 'https://www.tenya.co.jp/pdf/allergen-shop.pdf', verifiedAt: '2026-09-11' }),
+      allergenInfo: V(true, '店内メニューのカロリー・アレルギー一覧PDF', { sourceUrl: 'https://www.tenya.jp/product_infomation/upfiles/allergen-shop.pdf', verifiedAt: '2026-12-22' }),
     },
   },
   {
@@ -2057,7 +2057,7 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
     verifiedMethod: '公式サイト・店舗公開情報の照合',
     surveyOnly: true,
     items: {
-      allergenInfo: V(true, 'アレルゲン一覧（PDF）', { sourceUrl: 'https://www.arclandservice.co.jp/karayama/wp-content/uploads/sites/12/2026/08/allergy-260828.pdf', verifiedAt: '2026-09-25' }),
+      allergenInfo: V(true, 'アレルゲン一覧（PDF）', { sourceUrl: 'https://www.arclandservice.co.jp/karayama/wp-content/uploads/sites/12/2026/11/20261120_karayama_tantan_allergy.pdf', verifiedAt: '2026-12-22' }),
     },
   },
   {
