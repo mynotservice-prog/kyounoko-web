@@ -59,7 +59,6 @@ import { UpcomingEventsNearby } from '@/components/event/UpcomingEventsNearby';
 import { getVenueAnnualEvents } from '@/lib/annual-events';
 import { VenueAnnualEvents } from '@/components/event/VenueAnnualEvents';
 import { buildSpotDayPlan, DAY_PLAN_OVERRIDE_BY_SLUG, resolveSpotStationSlug } from '@/lib/spot-day-plan';
-import { spotHref } from '@/lib/spot-href';
 import { EventDayPlanSection } from '@/components/event/EventDayPlanSection';
 import { getAreaName } from '@/lib/area';
 import { getTempClosure } from '@/lib/spot-temp-closed';
@@ -1063,7 +1062,7 @@ export default async function SpotPage({ params }: Props) {
               {nearbySpots.map((x, i) => {
                 const v = spotToV2(x.spot, i);
                 return (
-                  <Link key={x.slug} href={spotHref(x.slug)} className="sv3-nb">
+                  <Link key={x.slug} href={`/spot/${x.slug}`} className="sv3-nb">
                     <span className="sv3-nb-img">
                       <V2Img src={v.img} seed={x.slug} alt={x.spot.name} />
                     </span>
