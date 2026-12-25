@@ -533,12 +533,6 @@
       "note": "便4・採点12本の1つ"
     },
     {
-      "slug": "reitou-shokuhin-ranking",
-      "rule": "rank",
-      "until": "2027-01-31",
-      "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
-    },
-    {
       "slug": "ringer-hut-kodzure-koryaku",
       "rule": "rank",
       "until": "2026-12-10",
