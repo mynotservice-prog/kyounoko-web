@@ -32,6 +32,7 @@ import { EventDayPlanSection } from '@/components/event/EventDayPlanSection';
 import { getAreaName } from '@/lib/area';
 import { isSpotAvailableNow } from '@/lib/spot-temp-closed';
 import { INDEXABLE_ROBOTS } from '@/lib/robots-meta';
+import { imageNote, ldImage, ogImageAlt } from '@/lib/image-provenance';
 
 export const revalidate = 86400;
 
@@ -62,7 +63,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: ev.lede,
       url: `https://kyounoko.jp/event/${slug}`,
       type: 'article',
-      images: [{ url: eventHeroImage(ev), width: 1200, height: 630 }],
+      images: [{ url: eventHeroImage(ev), width: 1200, height: 630, ...ogImageAlt(eventHeroImage(ev)) }],
     },
   };
 }
@@ -175,9 +176,11 @@ export default async function EventPage({ params }: Props) {
     },
     offers: eventOffer,
     image: [
-      eventHeroImage(ev).startsWith('http')
-        ? eventHeroImage(ev)
-        : `https://kyounoko.jp${eventHeroImage(ev)}`,
+      ldImage(
+        eventHeroImage(ev).startsWith('http')
+          ? eventHeroImage(ev)
+          : `https://kyounoko.jp${eventHeroImage(ev)}`,
+      ),
     ],
     url: `https://kyounoko.jp/event/${slug}`,
     isFamilyFriendly: true,
@@ -255,6 +258,10 @@ export default async function EventPage({ params }: Props) {
                 alt={ev.title}
                 priority
               />
+              {/* イメージ画像は実際の会場・イベントの写真ではないので注記する（lib/image-provenance.ts） */}
+              {imageNote(eventHeroImage(ev)) && (
+                <span className="ev3-hero-credit">{imageNote(eventHeroImage(ev))}</span>
+              )}
             </div>
           </div>
 
