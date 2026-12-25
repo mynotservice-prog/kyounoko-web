@@ -2,7 +2,7 @@
 slug: junior-seat-2-3sai-hikaku-15
 title: 2歳からのチャイルドシート・ジュニアシート、おすすめは兼用型｜7製品を公式値で比較
 metaDescription: >-
-  2歳でチャイルドシートが窮屈になったら次は何？ジュニアシートに替える身長の目安と、身長76cm・15か月ごろから使える兼用型5製品、100cmから使う2製品を、メーカー公式の数値と国の安全評価で比べます。
+  2歳でチャイルドシートが窮屈になったら次は何？ジュニアシートに替える身長の目安と、身長76cm以上かつ生後15か月を過ぎてから使える兼用型5製品、100cmから使う2製品を、メーカー公式の数値で比べ、国の安全評価があるものは結果も載せました。
 publishedAt: '2026-05-12'
 updatedAt: '2027-01-08'
 category: yakudatsu
@@ -17,19 +17,23 @@ quickInfo:
   weather:
     - any
   durationMin: 10
-  budget: medium
+  budget: high
 area: all
+hideRankingDisclosure: true
 lede: >-
-  2歳になって、いまのチャイルドシートが窮屈。次に何を買えばいいかを、国の区分とメーカー公式の数値で整理しました。
+  2歳でいまのシートが窮屈なら、次の一台は「幼児・学童兼用」が候補です。今回の5製品は身長76cm以上・生後15か月を過ぎてから使え、学童用に切り替えて身長150cmまで使えます。先に、いまのシートの上限を確かめてください。
 legacyHero: /hero-ai/cat-stroller-01.webp
 ---
 
-## 2歳の次の一台は「幼児・学童兼用」から
+## 結論｜2歳の次の一台は「幼児・学童兼用」から
 
-2〜3歳で買い替えて長く使うなら、「幼児・学童兼用」を選びます。身長76cm・生後15か月ごろから使え、成長すると学童用に切り替えられるタイプです（区分は[国土交通省のパンフレット](https://www.mlit.go.jp/jidosha/anzen/02assessment/data/pamphlet_child_r8.pdf)の20ページ）。
-学童用（ジュニアシート）に替えるのは、子どもの身長・体重が製品の下限に届いてからです。今回の学童用2製品は身長100cmからです。
-6歳を過ぎても、身長150cmになるまでは使います（[こども家庭庁](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-5)）。
-いまのシートがまだ身長・体重の上限内かは、取扱説明書と本体の表示で先に確かめてください。
+**2〜3歳で買い替えて長く使うなら、「幼児・学童兼用」を選びます。** 身長76cm以上で、しかも生後15か月を過ぎてから使え、成長すると学童用に切り替えられるタイプです（区分は[国土交通省のパンフレット](https://www.mlit.go.jp/jidosha/anzen/02assessment/data/pamphlet_child_r8.pdf)の20ページ）。
+
+- いまのシートが身長・体重の上限内で、説明書の「使わない条件」にも当たらなければ、そのまま使えます。
+- 5製品のうち、国の評価が「優」だったのは、ジョイトリップ アドバンス ISOFIXとフォームフィット ネクストです。
+- ISOFIXの金具がない車で幼児用に使えるのは、エレベートR129だけです（国の評価は「推奨せず」）。
+- 学童用（ジュニアシート）に替えるのは、子どもの身長・体重が製品の下限に届いてからです。今回の学童用2製品は身長100cmからです。
+- 6歳を過ぎても、身長150cmになるまでは使います（[こども家庭庁](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-5)）。
 
 ## 身長・体重の早見表
 
@@ -49,16 +53,17 @@ legacyHero: /hero-ai/cat-stroller-01.webp
 
 | 製品 | 身長・体重 | 年齢の目安 | 車への固定 | 重さ | 価格 | 国の評価 |
 |---|---|---|---|---|---|---|
-| [コンビ ジョイトリップ アドバンス ISOFIX](https://www.combi.co.jp/store/carseat/joytrip/g/g114992/) | 76〜150cm | 15か月〜12才頃 | ISOFIX | 7.3kg | 46,200円 | 優・19/25 |
-| [アップリカ フォームフィット ネクスト AB](https://www.aprica.jp/products/childseat/detail/child_junior/formfit_next_ab/) | 76〜150cm | 15か月〜 | ISOFIX | 13.0kg | 49,500円 | 優・24/25 ※1 |
-| [アップリカ リライド AC](https://www.aprica.jp/products/childseat/detail/child_junior/reride_ac/) | 76〜150cm | 15か月〜 | ISOFIX | 7.7kg | 39,600円 | 載っていない ※2 |
-| [サイベックス パラス G2](https://www.cybex-online.com/en/jp/p/cs-go-pallas-g2.html) | 76〜150cm・9〜50kg | 15か月〜12歳頃 | ISOFIX | 8.9kg | [44,000円](https://prtimes.jp/main/html/rd/p/000000015.000135228.html) ※3 | 良・18/25 |
+| [コンビ ジョイトリップ アドバンス ISOFIX](https://www.combi.co.jp/store/carseat/joytrip/g/g114992/) | 76〜150cm | 15か月〜12才頃 | ISOFIX＋トップテザー | 7.3kg | 46,200円 | 優・19/25 |
+| [アップリカ フォームフィット ネクスト](https://www.aprica.jp/products/childseat/detail/child_junior/formfit_next/) | 76〜150cm | 15か月〜 | ISOFIX | 13.0kg | 46,200円 | 優・24/25 ※1 |
+| [アップリカ リライド AC](https://www.aprica.jp/products/childseat/detail/child_junior/reride_ac/) | 76〜150cm | 15か月〜 | ISOFIX＋トップテザー | 7.7kg | 39,600円 | 載っていない ※2 |
+| [サイベックス パラス G2](https://www.cybex-online.com/en/jp/p/cs-go-pallas-g2.html) | 76〜150cm・9〜50kg | 15か月〜12歳頃 | ISOFIX＋トップテザー | 8.9kg | [44,000円](https://prtimes.jp/main/html/rd/p/000000015.000135228.html) ※3 | 良・18/25 |
 | [Joie エレベートR129](https://www.katoji.co.jp/products-detail_4109.html) | 76〜150cm・9〜36kg | 15か月〜12歳頃 | シートベルト | 5.3kg | 21,780円 | 推奨せず・17/25 ※4 |
 
+- 5製品とも、身長76cmを超えていても、生後15か月になるまでは使えません。
 - 体を押さえる方法は、ジョイトリップ・フォームフィット・リライド・エレベートが肩ベルトなど（ハーネス）、パラス G2が前に置くクッション（インパクトシールド）です。
-- 「ISOFIX」は幼児用の使い方での固定です。アップリカの2製品は、学童用の使い方に切り替えた後はシートベルトでも固定できます（[アップリカの比較表](https://www.aprica.jp/products/childseat/comparison/JR_comparison.pdf)）。パラス G2も切り替え後は車のシートベルトを使います（[公式](https://www.cybex-online.com/en/jp/p/cs-go-pallas-g2.html)）。
-- 国の評価の「優」は前面衝突試験の4項目がすべて◎、「推奨せず」は×が1つでもあった場合です。
-- ※1 パンフレットの掲載名は「フォームフィット ネクスト」で、末尾の「AB」はありません。公式ページの発売は2026年7月で、パンフレット（2026年3月）より後です。同じ型かどうかは公式に記載を確認できませんでした。
+- 「ISOFIX」は幼児用の使い方での固定です。アップリカの2製品は、学童用の使い方に切り替えた後はシートベルトでも固定できます（[アップリカの製品一覧](https://www.aprica.jp/products/childseat/list/)の比較表）。パラス G2も切り替え後は車のシートベルトを使います（[公式](https://www.cybex-online.com/en/jp/p/cs-go-pallas-g2.html)）。ジョイトリップも、学童用では車によってシートベルトだけの固定になります（[コンビ](https://www.combi.co.jp/store/pages/childseat_search.aspx)）。
+- 国の評価の「優」は前面衝突試験の4項目がすべて◎、「推奨せず」は×が1つでもあった場合です。「推奨せず」は使用不可という意味ではなく、安全基準には適合しています（[パンフレット](https://www.mlit.go.jp/jidosha/anzen/02assessment/data/pamphlet_child_r8.pdf)の14ページ）。
+- ※1 2024年9月発売の型の評価です。後から出た「[フォームフィット ネクスト AB](https://www.aprica.jp/products/childseat/detail/child_junior/formfit_next_ab/)」（2026年7月発売・49,500円）は、国の評価に載っていません。使える身長・体重と重さは同じです（[アップリカの製品一覧](https://www.aprica.jp/products/childseat/list/)の新旧比較表）。
 - ※2 パンフレットに載っているのは「リライドAB」（優・23/25）で、ACの評価ではありません。
 - ※3 2025年3月の[発売時の発表](https://prtimes.jp/main/html/rd/p/000000015.000135228.html)の価格です。公式サイトには後継の「パラス G3」も載っています（[発表の価格は45,100円](https://prtimes.jp/main/html/rd/p/000000029.000135228.html)）。G3はパンフレットの評価の対象に載っていません。
 - ※4 前面衝突試験の「頭部の移動量」が×でした（パンフレット8ページ）。
@@ -83,27 +88,27 @@ ISOFIXは、専用の金具で座席に固定する方法です。シートベ�
 
 2012年7月以降新たに市販されている乗用車（定員10人未満）には、ISOFIX用の金具が必ず付いています。それより前の車にも付いている車種があります。金具があっても全部の製品が付くわけではないので、メーカーの車種別適合表で確かめます（同パンフレット17・18ページ）。
 
-パラス G2は、インパクトシールドを使う間はISOFIXの金具がある車でしか使えません（[公式](https://www.cybex-online.com/en/jp/p/cs-go-pallas-g2.html)）。
+表で「ISOFIX」と書いた4製品は、幼児用の使い方の間、ISOFIXの金具がない車では使えません。ジョイトリップ・リライド AC・パラス G2は、背もたれの上から伸ばすベルト（トップテザー）を掛ける金具も要ります（[コンビ](https://www.combi.co.jp/store/pages/childseat_search.aspx)・[アップリカ](https://www.aprica.jp/products/childseat/detail/child_junior/reride_ac/)・[サイベックス](https://www.cybex-online.com/en/jp/p/cs-go-pallas-g2.html)の公式）。
 
 ### ハーネスからシートベルトに替わる身長
 
-兼用型5製品はいずれも、幼児用の使い方は身長105cmまで、学童用の使い方は100cmからです。幼児用の使い方には体重の上限もあります。
+兼用型5製品はいずれも、幼児用の使い方は身長105cmまで、学童用の使い方は100cmからです。エレベートR129は体重15kg以上も条件です。幼児用の使い方には体重の上限もあります。
 
 | 製品 | 幼児用の使い方の上限 |
 |---|---|
 | [ジョイトリップ](https://www.combi.co.jp/store/carseat/joytrip/g/g114992/) | 105cm・20kg |
-| [フォームフィット ネクスト AB](https://www.aprica.jp/products/childseat/detail/child_junior/formfit_next_ab/) | 105cm・19.5kg |
+| [フォームフィット ネクスト](https://www.aprica.jp/products/childseat/detail/child_junior/formfit_next/) | 105cm・19.5kg |
 | [リライド AC](https://www.aprica.jp/products/childseat/detail/child_junior/reride_ac/) | 105cm・22kg |
 | [パラス G2](https://www.cybex-online.com/en/jp/p/cs-go-pallas-g2.html) | 105cm・21kg |
 | [エレベートR129](https://www.katoji.co.jp/products-detail_4109.html) | 105cm・21.5kg |
 
-エレベートR129は、学童用の使い方にした後、ハーネスの使い方には戻せません（[公式](https://www.katoji.co.jp/products-detail_4109.html)）。下のきょうだいに回す予定があるなら確認してください。
+エレベートR129は、学童用の使い方にした後、ハーネスの使い方には戻せません（[公式](https://www.katoji.co.jp/products-detail_4109.html)）。下の子に回す予定があるなら確認してください。
 
 ### 重さ
 
 7製品の重さは3.2kgから13.0kgまであります。車を乗り換えて使うことが多い家庭は、表の「重さ」も見てください。
 
-## 親が迷いやすいこと
+## よくある質問
 
 ### Q. 2歳や3歳でジュニアシートはだめ？
 
@@ -122,7 +127,7 @@ ISOFIXは、専用の金具で座席に固定する方法です。シートベ�
 
 ### Q. 助手席に付けてもいい？
 
-製品の注意書きに従います。助手席はエアバッグが開くと子どもに衝撃が加わり大変危険なので、後部座席で使いましょう（[国土交通省のQ&A](https://renrakuda.mlit.go.jp/renrakuda/childfaq.html)のQ7）。
+製品の注意書きに従います。助手席はエアバッグが開くと子どもに衝撃が加わり大変危険なので、後部座席で使いましょう（[国土交通省のQ&A](https://renrakuda.mlit.go.jp/renrakuda/childfaq.html)のQ7）。エアバッグのある助手席に後ろ向きで付けるのは、国が「絶対にやめましょう」としています（[パンフレット](https://www.mlit.go.jp/jidosha/anzen/02assessment/data/pamphlet_child_r8.pdf)の17ページ）。
 
 ### Q. タクシーでもチャイルドシートは必要？
 
@@ -135,8 +140,8 @@ ISOFIXは、専用の金具で座席に固定する方法です。シートベ�
 ## 買う前に自分で確かめる3つ
 
 1. 子どもの身長と体重を測る。
-2. いまのシートの取扱説明書か本体の表示で、身長・体重の上限を見る。超えていなければ、そのまま使えます。
-3. 車の後部座席にISOFIXの金具があるかを車の取扱説明書で確かめ、買う製品のメーカーの車種別適合表で車名を引く。
+2. いまのシートの取扱説明書か本体の表示で、身長・体重の上限を見る。上限内でも、肩がいちばん高い肩ベルトの位置を超えるなど、説明書の「使わない条件」に当たれば替えどきです。
+3. 車の後部座席にISOFIXの金具と、トップテザーを掛ける金具があるかを車の取扱説明書で確かめ、買う製品のメーカーの車種別適合表で車名を引く。
 
 ## 商品を探す｜チャイルドシート・ジュニアシート
 

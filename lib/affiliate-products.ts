@@ -417,7 +417,7 @@ const PRODUCTS: AffiliateProduct[] = [
     provider: 'rakuten',
     href: 'https://item.rakuten.co.jp/combi/joytrip-advance-isofix-sa/',
     title: 'コンビ ジョイトリップ アドバンス ISOFIX',
-    subtitle: '身長76cm・15か月ごろから12歳ごろまで。R129適合・丸洗いOK',
+    subtitle: '身長76cm以上かつ生後15か月以上、12歳ごろまで。R129適合・丸洗いOK',
     price: '¥39,800前後',
   },
   {
@@ -426,7 +426,7 @@ const PRODUCTS: AffiliateProduct[] = [
     provider: 'rakuten',
     href: 'https://item.rakuten.co.jp/netbaby/405734/',
     title: 'アップリカ フォームフィット ネクスト',
-    subtitle: '身長76cm・15か月ごろから150cmまで。ISOFIX・R129適合',
+    subtitle: '身長76cm以上かつ生後15か月以上、150cmまで。ISOFIX・R129適合',
     price: '¥38,700前後',
   },
   {
@@ -435,7 +435,7 @@ const PRODUCTS: AffiliateProduct[] = [
     provider: 'rakuten',
     href: 'https://item.rakuten.co.jp/natural-living/u713898/',
     title: 'サイベックス ソリューション G2',
-    subtitle: '身長100〜150cm・3歳ごろから。R129適合・3年保証',
+    subtitle: '身長100〜150cm・3歳ごろから。R129適合',
     price: '¥29,700前後',
   },
   {
