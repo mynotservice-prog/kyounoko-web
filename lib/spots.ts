@@ -1424,6 +1424,8 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       crowdLevel: { weekday: 'low', holiday: 'high' },
       hiddenTip: 'ドームシアター（プラネタリウム的）は別料金、当日整理券。平日午前が狙い目',
       summerCool: true,
+      imageNoCrop: [0, 1],
+      imageNote: '2枚目の写真：展示「ぼくとみんなとそしてきみ―未来をつくりだすちから」',
     },
     {
       name: 'ベビーパーク KIDS PARK（複数）', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3'], city: '複数', note: '0-3歳特化の屋内遊び場', budget: 'mid',
