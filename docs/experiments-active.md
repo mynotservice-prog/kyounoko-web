@@ -2060,6 +2060,7 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 ### 題の問いに冒頭で答える直し3本（作業 2026-12-25・反映日は公開後に記入）
 - **何を**: `yayoiken-kodzure-koryaku`・`mos-burger-kodzure-koryaku`・`costco-kodzure-koryaku` の冒頭文に、本文にある確かめた答えを移した。コストコの確かめられない2つの記述を外し、やよい軒に出典欄を足した。題は変えていない。`updatedAt` を上げた。
 - **どの実験の・どの群に**: `yayoiken-kodzure-koryaku` は判定済みの実験2の対照で凍結の一覧に名前が残っている。`mos-burger-kodzure-koryaku`・`costco-kodzure-koryaku` は判定済みの便の記事。3本とも実験55の比較の群から外して読む。
+- **描画で変わるもの**: `updatedAt` を上げるため、記事下の「関連する記事」が約30ページで入れ替わる。実験48の処置 `hakone-yuryo-kodzure-kashikiri`・`kinokogari-kanto-kodzure`・`takuhai-shoku-5sha-hikaku-2026` と対照 `marukame-rinyushoku-mochikomi` を含む。実験49の記事も6本入るため、実験49の期間（〜2027-01-02）の後に出す。実験48は、この4本を含めた値と外した値を併記する。
 - **直していないもの**: `sushiro-kodzure-koryaku` は実験55の面（2026-12-12 改稿）のため触らない。
 
 ### 実験7の処置群 `/spot/-l2px`（国営昭和記念公園）の本文から、営業終了したプールの「毎年開催」表示を削除（2026-09-26）— 事実修正

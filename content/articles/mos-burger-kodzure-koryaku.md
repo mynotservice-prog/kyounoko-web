@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-05-22'
-updatedAt: '2026-12-26'
+updatedAt: '2027-01-03'
 hero: "https://nwzch5rk8bhdnraw.public.blob.vercel-storage.com/articles/mos-burger-kodzure-koryaku-mrn258tf.jpg"
 heroAlt: モスバーガーのテーブル席で、子ども向けのワイワイセットのバーガーとポテトを取り分けている家族の様子（イラスト）
 area: all
@@ -46,7 +46,7 @@ youtubeSearch: モスバーガー 子連れ モスワイワイセット 低ア�
 - [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」（こども家庭庁掲載）](https://www.cfa.go.jp/policies/boshihoken/junyuu/)
 - [消費者庁「食品による子供の窒息事故」](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/210127_1.pdf)
 
-**最終更新日**：2026年5月22日。本ページは家族の利用体験と公開情報の要約を中心にまとめており、医療や栄養の最終判断は**かかりつけ医・管理栄養士・保健師**にご相談ください。
+本ページは家族の利用体験と公開情報の要約を中心にまとめており、医療や栄養の最終判断は**かかりつけ医・管理栄養士・保健師**にご相談ください。
 
 ## モスバーガーが子連れに向く3つの理由
 
