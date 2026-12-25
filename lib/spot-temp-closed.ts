@@ -28,12 +28,6 @@ export type TempClosure = {
 };
 
 export const SPOT_TEMP_CLOSED: Record<string, TempClosure> = {
-  直方谷尾美術館: {
-    from: '2026-12-07',
-    to: '2027-01-23',
-    note: '展示入替と年末年始のため休館しています（2026年12月7日〜2027年1月23日。公式のカレンダーの表示）。再開後も、耐震上の問題で本館は休館中で、開いているのは新館だけです。',
-    source: 'https://yumenity.com/nogata-tanio-art-museum/',
-  },
   ヤンマーミュージアム: {
     from: '2026-12-07',
     to: '2027-01-02',
@@ -57,6 +51,12 @@ export const SPOT_TEMP_CLOSED: Record<string, TempClosure> = {
     to: '2027-04-22',
     note: '施設整備のため全館休館します（2026年10月1日〜2027年4月22日）。再開日は公式サイトでご確認ください。',
     source: 'https://www.miraikan.jst.go.jp/',
+  },
+  直方谷尾美術館: {
+    from: '2026-12-07',
+    to: '2027-01-23',
+    note: '展示入替と年末年始のため休館しています（2026年12月7日〜2027年1月23日。公式のカレンダーの表示）。再開後も、耐震上の問題で本館は休館中で、開いているのは新館だけです。',
+    source: 'https://yumenity.com/nogata-tanio-art-museum/',
   },
 };
 
