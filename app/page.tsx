@@ -104,7 +104,7 @@ export default async function HomePage() {
 
   // 人気スポット: /ranking と同じ getSpotRanking() を使い、トップの順位と
   // /ranking の順位がズレないようにする。上位5件を表示し、6〜10位は折りたたみ（目的別ランキングと同じ形）。
-  // getSpotRanking は公式写真枠で limit まで埋まった後に GA4 枠が1件足すことがあるので、ここで10件に切る。
+  // 並びは直近7日の閲覧数の多い順（記録が無いときだけ、公式写真のあるスポットと定番で埋まる）。
   const spotRanking = (await getSpotRanking({ limit: 10 })).slice(0, 10);
   const topPr = getTopPr();
   const spotRows: KkRowItem[] = spotRanking.map((x, i) => {
