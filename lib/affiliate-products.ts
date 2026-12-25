@@ -426,7 +426,7 @@ const PRODUCTS: AffiliateProduct[] = [
     provider: 'rakuten',
     href: 'https://item.rakuten.co.jp/netbaby/405734/',
     title: 'アップリカ フォームフィット ネクスト',
-    subtitle: '成長に合わせてフィットするISOFIX。R129適合・150cmまで',
+    subtitle: '身長76cm・15か月ごろから150cmまで。ISOFIX・R129適合',
     price: '¥38,700前後',
   },
   {
@@ -435,7 +435,7 @@ const PRODUCTS: AffiliateProduct[] = [
     provider: 'rakuten',
     href: 'https://item.rakuten.co.jp/natural-living/u713898/',
     title: 'サイベックス ソリューション G2',
-    subtitle: 'R129適合・150cmまで使えるISOFIX。通気メッシュ・3年保証',
+    subtitle: '身長100〜150cm・3歳ごろから。R129適合・3年保証',
     price: '¥29,700前後',
   },
   {
