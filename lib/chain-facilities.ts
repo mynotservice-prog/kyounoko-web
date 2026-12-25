@@ -326,10 +326,10 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
       allergenInfo: V(true, 'アレルゲン情報ページと店内タッチパネルで確認できる', { sourceUrl: 'https://www.hama-sushi.co.jp/menu/allergen/', verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
     },
     extras: [
-      { label: 'はまっこ3点セット', value: '460円（税込506円）／うどん・ポテト（ミニ）・専用コイン付き' },
-      { label: 'はまっこラーメンセット', value: '400円（税込440円）／専用コイン付き' },
-      { label: 'はまっこうどんセット', value: '360円（税込396円）／専用コイン付き' },
-      { label: 'はまっこポテトセット', value: '290円（税込319円）／ミニサイズ・専用コイン付き' },
+      { label: 'はまっこ3点セット', value: '460円（税込506円）／うどん（そばと同じ調理器具を使用）・ポテト（ミニ）・選べるドリンク・専用コイン付き' },
+      { label: 'はまっこラーメンセット', value: '400円（税込440円）／選べるドリンク・専用コイン付き（そばと同じ調理器具を使用）' },
+      { label: 'はまっこうどんセット', value: '360円（税込396円）／選べるドリンク・専用コイン付き（そばと同じ調理器具を使用）' },
+      { label: 'はまっこポテトセット', value: '290円（税込319円）／ミニサイズ・選べるドリンク・専用コイン付き' },
       { label: 'はまっこセットの対象年齢', value: '公式に「お子様から大人までどなたでもご注文いただけます」。持ち帰り不可（「対象年齢：3歳以上」はカプセルトイの景品の表示）' },
       { label: '専用コイン', value: 'コイン1枚で店内のカプセルトイを1回。持ち帰り不可・当日使用。景品は店舗により異なる' },
       { label: '価格の注意', value: '店舗により価格が異なる場合あり' },
@@ -409,9 +409,9 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
       zashiki: V(false, '公式店舗検索で「座敷(大・小) あり／小上がり(畳席) あり」の表示 0/154店（2026-09-11集計）', { sourceUrl: 'https://store-info.skylark.co.jp/', verifiedAt: '2026-09-11', stores: 0, storesTotal: 154, method: 'official-store-search', scope: 'store-count' }),
       boxSeat: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       kidsChair: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
-      kidsMenu: V(true, 'おこさまメニュー（税込494円〜・小学生以下・10:30〜）', {
+      kidsMenu: V(true, 'おこさまメニュー（税込494円〜・小学生以下・朝6:00〜10:30と10:30以降の両方）', {
         sourceUrl: 'https://www.skylark.co.jp/jonathan/menu/menu_category.html?cid=191',
-        verifiedAt: '2026-10-01',
+        verifiedAt: '2026-12-24',
       }),
       kidsCutlery: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       diaperTable: V('partial', '公式店舗検索で「おむつ替え台あり」の表示 145/154店（2026-09-11集計）', { sourceUrl: 'https://store-info.skylark.co.jp/', verifiedAt: '2026-09-11', stores: 145, storesTotal: 154, method: 'official-store-search', scope: 'store-count' }),
