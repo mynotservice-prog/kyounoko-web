@@ -69,6 +69,15 @@ function normSub(raw) {
  */
 const UNCONFIRMED = { value: '未確認' };
 const CORRECTIONS = {
+  bigboy: {
+    reason: '2026-12-24 再照合: 公式キッズメニューの「ベビーフード ¥150（税込¥165）」が無くなり、「和風ベビーランチ しらすの雑炊、彩り野菜の汁椀 ¥300（税込¥330）」が載っている。販売の明記は続いているので値は明記ありのまま、文言と出典を差し替え（ページに対象月齢や「離乳食」の語は無い）。',
+    quote: '和風ベビーランチ しらすの雑炊、彩り野菜の汁椀 ¥300（税込¥330）［キッズメニュー・2026-12-24確認］。同じ運営のヴィクトリアステーションのおこさまメニューにはベビーフード ¥150（税込¥165）［2026-12-24確認］',
+    sourceUrl: 'https://www.bigboyjapan.co.jp/menu/kids',
+    checkedAt: '2026-12-24',
+    cells: {
+      hanbai: { value: '明記あり', note: '和風ベビーランチ（しらすの雑炊、彩り野菜の汁椀）¥300（税込¥330）。対象月齢・「離乳食」の語はページに無い（2026-12-24確認）' },
+    },
+  },
   uobei: {
     reason: '2026-10-24 再照合: 運営元の元気寿司グループ公式FAQ「飲食物の持ち込みは可能ですか？」に「なお、乳幼児のミルクや離乳食についてはお持ち込みいただけます。」と明記。9/25 は uobei.info だけを見て「記載なし」としていた（genkisushi 側に接続できなかった）。',
     quote: '飲食物のお持ち込みはお断りさせていただいております。なお、乳幼児のミルクや離乳食についてはお持ち込みいただけます。',
@@ -145,7 +154,7 @@ const ADDITIONS = [
       mochikomi: { value: '明記OK', note: '「※一部の店舗を除く」の注記つき（キッズチェア・オムツ交換台と共通の注記）' },
       atatame: { value: '記載なし', note: '同ページ・すかいらーくグループFAQに温めの記載なし' },
       oyu: { value: '記載なし', note: '同ページ・すかいらーくグループFAQに調乳用のお湯の記載なし' },
-      hanbai: { value: '未照合' },
+      hanbai: { value: '記載なし', note: '2026-12-24 照合: 同ページ・ガストのメニューデータ（/gusto/menu/json/）・すかいらーくFAQ検索（離乳食・ベビーフード）に販売・提供の記載なし' },
     },
   },
   {
@@ -163,7 +172,7 @@ const ADDITIONS = [
   },
   {
     key: 'dennys', name: 'デニーズ',
-    quote: '乳児向けベビーフード しらすの雑炊（生後7～8ヶ月頃）300円（税込330円）［おこさまメニュー。持ち込みの記載なし］',
+    quote: '乳児向けベビーフード おかゆ しらすとにんじん（生後7～8ヶ月）300円（税込330円）［おこさまメニュー・2026-12-24確認。持ち込みの記載なし］',
     sourceUrl: 'https://www.dennys.jp/service/',
     positiveControl: 'https://www.dennys.jp/menu/kids/ （おこさまメニューに乳児向けベビーフードを掲載）',
     checkedAt: SURVEY_DATE,
@@ -171,7 +180,7 @@ const ADDITIONS = [
       mochikomi: { value: '記載なし', sourceUrl: 'https://www.dennys.jp/service/' },
       atatame: { value: '記載なし', sourceUrl: 'https://www.dennys.jp/service/' },
       oyu: { value: '記載なし', sourceUrl: 'https://www.dennys.jp/service/' },
-      hanbai: { value: '明記あり', sourceUrl: 'https://www.dennys.jp/menu/kids/', note: '乳児向けベビーフード しらすの雑炊（生後7～8ヶ月頃）' },
+      hanbai: { value: '明記あり', sourceUrl: 'https://www.dennys.jp/menu/kids/', note: '乳児向けベビーフード おかゆ しらすとにんじん（生後7～8ヶ月）・2026-12-24確認（2026-09〜10月時点は「しらすの雑炊（生後7～8ヶ月頃）」）' },
     },
   },
   {
