@@ -27,7 +27,14 @@ export function TopAreaTiles({ chips }: { chips: AreaChip[] }) {
         {AREA_TILES.map((a) => (
           <Link key={a.href} href={a.href} className="kk-tile">
             <span className="kk-tile-img">
-              <V2Img src={a.img} seed={a.href} alt={`${a.t}駅周辺`} />
+              <picture className="tv3-picture">
+                <source
+                  type="image/avif"
+                  srcSet={`${a.img.replace('.webp', '-384.avif')} 384w, ${a.img.replace('.webp', '-640.avif')} 640w`}
+                  sizes="(max-width: 899px) 120px, 360px"
+                />
+                <V2Img src={a.img} seed={a.href} alt={`${a.t}駅周辺`} />
+              </picture>
             </span>
             <span className="kk-tile-label">{a.t}</span>
           </Link>
