@@ -130,6 +130,6 @@ A. お食い初め膳は3日前までの店が多いです。広島 なだ万の
 
 ## 出典
 
-> 出典：なだ万公式「レストラン一覧・予約」（https://www.nadaman.co.jp/pages/restaurants ）と、各店の「お祝い・顔合わせに」ページ（https://www.nadaman.co.jp/pages/restaurant_（店）_menu_celebration-family-gathering ）、ランチ・ディナー・個室のメニューページ。各ページへのリンクは早見表の出典欄にあります｜確認日 2026年12月8日
+> 出典：なだ万公式「レストラン一覧・予約」（https://www.nadaman.co.jp/pages/restaurants ）と、各店の「お祝い・顔合わせに」ページ（例：https://www.nadaman.co.jp/pages/restaurant_sazankaso_menu_celebration-family-gathering ）、ランチ・ディナー・個室のメニューページ。各ページへのリンクは早見表の出典欄にあります｜確認日 2026年12月8日
 
 ※本記事は2026年12月8日になだ万公式サイトの各店舗ページを確認して作成しました。料金・内容・予約の締切は変わることがあります。仙台 なだ万は2026年11月1日に価格を改定したと告知しています。予約の前に、必ず各店の公式ページか電話で確認してください。
