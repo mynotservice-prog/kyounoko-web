@@ -18,6 +18,8 @@ import { SPOTS_EXTRA_5 } from './batch-5';
 import { SPOTS_EXTRA_6 } from './batch-6';
 import { SPOTS_EXTRA_7 } from './batch-7';
 import { SPOTS_EXTRA_8 } from './batch-8';
+// 2026-12 掲載依頼に応じた施設（京都文化博物館）
+import { SPOTS_EXTRA_OUTREACH_2026_12_KYOTO_BUNPAKU } from './outreach-2026-12-kyoto-bunpaku';
 import { SPOTS_EXTRA_10 } from './batch-10-shinagawa';
 // 2026-11-27 関東のいちご狩り農園5件（定期便 12/04 第1便）
 import { SPOTS_EXTRA_ICHIGO_2026 } from './batch-11-ichigo';
@@ -43,6 +45,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_6,
   SPOTS_EXTRA_7,
   SPOTS_EXTRA_8,
+  SPOTS_EXTRA_OUTREACH_2026_12_KYOTO_BUNPAKU,
   SPOTS_EXTRA_10,
   SPOTS_EXTRA_ICHIGO_2026,
   SPOTS_EXTRA_OUTREACH_2026_12_A,
@@ -60,7 +63,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
 /** 都道府県 slug → 追加スポット配列。全バッチを結合したもの。 */
 export const SPOTS_EXTRA: Partial<Record<AreaSlug, Spot[]>> = (() => {
   const merged: Partial<Record<AreaSlug, Spot[]>> = {};
-  for (const batch of BATCHES) {
+  for (const batch of [...BATCHES, ...SPOTS_EXTRA_OUTREACH_2027_01B]) {
     for (const [area, list] of Object.entries(batch) as [AreaSlug, Spot[]][]) {
       if (!list) continue;
       merged[area] = [...(merged[area] ?? []), ...list];
@@ -68,3 +71,6 @@ export const SPOTS_EXTRA: Partial<Record<AreaSlug, Spot[]>> = (() => {
   }
   return merged;
 })();
+
+// 1施設1ファイルの置き場所（2つ目）。ほかの変更案と同じ行を触らないよう、読み込みはファイルの末尾に置く。
+import { SPOTS_EXTRA_OUTREACH_2027_01B } from './outreach-2027-01b';
