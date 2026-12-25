@@ -217,7 +217,7 @@ A. **0〜3歳は1〜2時間**、**4〜6歳は2〜3時間**が目安。乳幼児�
 
 水遊びで体力を使ったあとは、涼しい室内でゆっくりごはんを。[子連れOKファミレス10選（サイゼ・ガスト・ジョナサン比較）](/article/kodzure-famires-15sen)や、公園で食べられる[子連れ向けテイクアウト・デリ10選](/article/kodzure-deli-takeout-10)もあわせてどうぞ。
 
-出典：練馬区「水遊びができる公園」（令和8年度 主な水遊び施設一覧・土木部維持保全担当課／2026年7月10日更新）（公式の掲載は終了）、東京都公園協会「光が丘公園」<https://www.tokyo-park.or.jp/park/hikarigaoka/>・「大泉中央公園」<https://www.tokyo-park.or.jp/park/oizumi-chuo/>・「石神井公園」<https://www.tokyo-park.or.jp/park/shakujii/>、公園の名称・所在地は東京都オープンデータカタログ「練馬区 都市公園・都立公園一覧」<https://www.opendata.metro.tokyo.lg.jp/nerima/131202_nerimaku_toshitoritukouen.csv>（いずれも2026年8月20日確認）。
+出典：練馬区「水遊びができる公園」（令和8年度 主な水遊び施設一覧・土木部維持保全担当課／2026年7月10日更新）（2026年12月25日時点で、このページは開けなくなっています）、東京都公園協会「光が丘公園」<https://www.tokyo-park.or.jp/park/hikarigaoka/>・「大泉中央公園」<https://www.tokyo-park.or.jp/park/oizumi-chuo/>・「石神井公園」<https://www.tokyo-park.or.jp/park/shakujii/>、公園の名称・所在地は東京都オープンデータカタログ「練馬区 都市公園・都立公園一覧」<https://www.opendata.metro.tokyo.lg.jp/nerima/131202_nerimaku_toshitoritukouen.csv>（いずれも2026年8月20日確認）。
 
 ## 関連記事
 

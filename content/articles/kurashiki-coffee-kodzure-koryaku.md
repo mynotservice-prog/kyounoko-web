@@ -166,7 +166,7 @@ A. サンマルクグループの「アレルゲン検索・原産地表示サ�
 - 倉式珈琲店公式 店舗ごとのメニューページ（47店分。例：大阪鶴見店のドリンク https://www.saint-marc-hd.com/kurashiki/shop/1/menu/category/kc-drink/ ）｜確認日 2026年9月27日 — 税込価格
 - 倉式珈琲店公式「メニュー」（https://www.saint-marc-hd.com/kurashiki/menu/ ）｜確認日 2026年9月27日 — メニューの分類、「商品の価格は各店舗のメニューページよりご確認いただけます」、アレルゲンの相談は各店舗へ
 - 倉式珈琲店公式「ドリンク」（https://www.saint-marc-hd.com/kurashiki/menu/category/kc-drink/ ）｜確認日 2026年9月27日 — 「表記はすべて税込価格」「メニューの内容・価格・販売時間は店舗により異なる場合がございます」
-- 倉式珈琲店公式 お知らせ「イオンモール京都桂川店『まちのおしごと体験』開催！」（公式の掲載は終了）｜確認日 2026年9月27日
+- 倉式珈琲店公式 お知らせ「イオンモール京都桂川店『まちのおしごと体験』開催！」（2026年12月25日時点で、このページは開けなくなっています）｜確認日 2026年9月27日
 - サンマルクグループ アレルゲン検索・原産地表示サイト「倉式珈琲店」（https://www.saint-marc-hd.jp/allergy_check/brand/12-B-A/ ）｜確認日 2026年9月27日 — 各商品ページ（例：果汁100%オレンジジュース https://www.saint-marc-hd.jp/allergy_check/brand/12-B-A/detail/53106/ 、カスタードプリン https://www.saint-marc-hd.jp/allergy_check/brand/12-B-A/detail/72008/ ）
 - 厚生労働省「なくそう！望まない受動喫煙。」（https://jyudokitsuen.mhlw.go.jp/ ）｜確認日 2026年9月27日 — 喫煙できる場所への20歳未満の立入禁止
 - コメダ珈琲店 公式店舗検索（https://www.komeda.co.jp/shop/ ）・むさしの森珈琲（すかいらーくグループ店舗検索 https://store-info.skylark.co.jp/ ）・上島珈琲店 公式店舗検索（https://shop.ufs.co.jp/ufs/spot/list?category=01 ）・タリーズコーヒー 公式店舗検索（https://shop.tullys.co.jp/ ）｜集計日 2026年9月11日 — 比較表の店舗数（きょうのこ調べ）

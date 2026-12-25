@@ -153,7 +153,7 @@ lede: >-
 
 レストランの南館7Fと授乳室の南館4Fは同じ館です。キッズナビのページでは、南館と北館の水景の近くを、食後に子どもと休憩できる場所として紹介しています。
 
-> 出典：グランフロント大阪公式のキッズナビ・サービス案内・営業時間と館内案内・各店舗ページ（和食 たちばな／心斎橋 にし家／Rojiura Curry SAMURAI.／おぼん食堂 16／BANG BANG BANG。2026年11月11日確認・当時のページは掲載終了）。現在は[ショップ・レストラン検索](https://www.grandfront-osaka.jp/two-way/shop/?maincat=restaurant)と[フロアマップ](https://www.grandfront-osaka.jp/two-way/floor.html)で確認してください。
+> 出典：グランフロント大阪公式のキッズナビ・サービス案内・営業時間と館内案内・各店舗ページ（和食 たちばな／心斎橋 にし家／Rojiura Curry SAMURAI.／おぼん食堂 16／BANG BANG BANG。2026年11月11日確認）。ショップ＆レストランの公式サイトは、緊急のセキュリティ対策で2026年12月19日から停止しています（2026年12月25日確認）。その間は、公式の[カフェ・レストランの一覧](https://www.grandfront-osaka.jp/two-way/shop/?maincat=restaurant)と[フロアマップ](https://www.grandfront-osaka.jp/two-way/floor.html)で、キッズメニューとベビーカーの印を確かめられます。
 
 ## 4. ファミレス・チェーン
 

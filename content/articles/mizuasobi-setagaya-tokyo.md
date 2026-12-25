@@ -208,7 +208,7 @@ A. **0〜3歳は1〜2時間**、**4〜6歳は2〜3時間**が目安。乳幼児�
 
 水遊びで体力を使ったあとは、涼しい室内でゆっくりごはんを。[子連れOKファミレス10選（サイゼ・ガスト・ジョナサン比較）](/article/kodzure-famires-15sen)や、公園で食べられる[子連れ向けテイクアウト・デリ10選](/article/kodzure-deli-takeout-10)もあわせてどうぞ。
 
-出典：東京都公園協会「駒沢オリンピック公園」およびジャブジャブ池利用案内（駒沢オリンピック公園管理所）<https://www.tokyo-park.or.jp/park/komazawa-olympic/>、東京都公園協会「砧公園」<https://www.tokyo-park.or.jp/park/kinuta/>、世田谷区「水辺のある公園」<https://www.city.setagaya.lg.jp/02075/9197.html>、世田谷区「公園プールの夏季オープン」（公式の掲載は終了）、公園の名称・所在地は東京都オープンデータカタログ「世田谷区 都市公園・都立公園一覧」<https://www.opendata.metro.tokyo.lg.jp/setagaya/131121_setagayaku_toshitoritukouen.csv>（いずれも2026年8月20日確認）。
+出典：東京都公園協会「駒沢オリンピック公園」およびジャブジャブ池利用案内（駒沢オリンピック公園管理所）<https://www.tokyo-park.or.jp/park/komazawa-olympic/>、東京都公園協会「砧公園」<https://www.tokyo-park.or.jp/park/kinuta/>、世田谷区「水辺のある公園」<https://www.city.setagaya.lg.jp/02075/9197.html>、世田谷区「公園プールの夏季オープン」（2026年12月25日時点で、このページは開けなくなっています）、公園の名称・所在地は東京都オープンデータカタログ「世田谷区 都市公園・都立公園一覧」<https://www.opendata.metro.tokyo.lg.jp/setagaya/131121_setagayaku_toshitoritukouen.csv>（いずれも2026年8月20日確認）。
 
 ## 関連記事
 

@@ -159,7 +159,7 @@ A. 一定の効果はありますが、砂糖入りなら虫歯リスクは変�
 
 - 厚生労働省「食品に含まれるカフェインの過剰摂取についてQ&A」（https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000170477.html ）｜確認日 2026年9月4日 — カナダ保健省の目安：4〜6歳の子供は最大45mg/日、7〜9歳は最大62.5mg/日、10〜12歳は最大85mg/日、健康に悪影響が生じない一日当たりの摂取許容量は日本においても国際的にも設定されていない
 - 農林水産省「カフェインの過剰摂取について」（https://www.maff.go.jp/j/syouan/seisaku/risk_analysis/priority/hazard_chem/caffeine.html ）｜確認日 2026年9月4日 — 各国のカフェイン摂取目安（カナダ 18歳未満 2.5mg/kg体重/日、欧州 子供 3mg/kg体重/日）
-- 消費者庁「食品による子どもの窒息・誤嚥(ごえん)事故に注意!」（当時のページは掲載終了）／子ども安全メール Vol.644「硬い豆やナッツ類をはじめとする食品での窒息や誤嚥に注意」（https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20240122/）｜確認日 2026年9月4日 — 硬い豆やナッツ類等は5歳以下の子どもには食べさせない
+- 消費者庁「食品による子どもの窒息・誤嚥(ごえん)事故に注意!」（当時のページは2026年12月25日時点で開けなくなっています）／子ども安全メール Vol.644「硬い豆やナッツ類をはじめとする食品での窒息や誤嚥に注意」（https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20240122/ ・2026年12月25日確認）｜確認日 2026年9月4日 — 硬い豆やナッツ類等は5歳以下の子どもには食べさせない
 - 消費者庁「食物アレルギー表示に関する情報」（https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/ ）｜確認日 2026年9月4日 — くるみ（2023年3月）・カシューナッツ（2026年4月1日）を特定原材料に追加、アーモンドは特定原材料に準ずるもの
 - 厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」（こども家庭庁掲載PDF https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/ff38becb-bbd1-41f3-a95e-3a22ddac09d8/8ad42093/20230401_policies_boshihoken_123.pdf ）｜確認日 2026年9月4日 — 調味料は薄味で、食物アレルギーが疑われる症状は自己判断せず医師の診断に基づいて進める
 

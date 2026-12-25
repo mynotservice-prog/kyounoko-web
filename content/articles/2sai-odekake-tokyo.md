@@ -277,7 +277,7 @@ A. この記事の中で室内なのは、サンリオピューロランド、�
 
 確認日はすべて2026年10月23日です。
 
-- サンリオピューロランド：[パスポート](https://www.puroland.jp/passport/)／[ふわふわキッズランド](https://www.puroland.jp/ride-amusement/fuwafuwa/)／[シナモロールの小さな大冒険](https://www.puroland.jp/ride-amusement/cinnamon_adventure/)／ボートライド ホラーバージョン（2026年の期間限定・公式の掲載は終了）／[小さなお子様連れのお客様へ](https://www.puroland.jp/guide/baby/)／[ベビーセンター](https://www.puroland.jp/guide/babycenter/)／[よくある質問](https://www.puroland.jp/qa/)
+- サンリオピューロランド：[パスポート](https://www.puroland.jp/passport/)／[ふわふわキッズランド](https://www.puroland.jp/ride-amusement/fuwafuwa/)／[シナモロールの小さな大冒険](https://www.puroland.jp/ride-amusement/cinnamon_adventure/)／ボートライド ホラーバージョン（2026年の期間限定・2026年12月25日時点でこのページは開けなくなっています）／[小さなお子様連れのお客様へ](https://www.puroland.jp/guide/baby/)／[ベビーセンター](https://www.puroland.jp/guide/babycenter/)／[よくある質問](https://www.puroland.jp/qa/)
 - すみだ水族館：[料金](https://www.sumida-aquarium.com/about/price/)／[よくある質問](https://www.sumida-aquarium.com/faq/)／[ご利用サポート](https://www.sumida-aquarium.com/about/support/)／[アクセス](https://www.sumida-aquarium.com/about/access/)
 - よみうりランド：[料金](https://www.yomiuriland.com/charge/)／[小さなお子さま向け](https://www.yomiuriland.com/page/enjoy_new03/)／[アトラクション](https://www.yomiuriland.com/attraction/)／[アトラクションの注意事項](https://www.yomiuriland.com/page/attraction_precaution/)／[FAQ 料金](https://yldfaq.yomiuri.co.jp/yomiurilandfaq/yldfaq/10)／[FAQ ベビールーム](https://yldfaq.yomiuri.co.jp/yomiurilandfaq/yldfaq/02)／[FAQ ベビーカー](https://yldfaq.yomiuri.co.jp/yomiurilandfaq/yldfaq/06)／[交通アクセス](https://www.yomiuriland.com/traffic/)／[園内外施設](https://www.yomiuriland.com/page/institution/)
 - キドキド よみうりランド店：[店舗ページ](https://kidokid.bornelund.co.jp/yomiuriland/)
