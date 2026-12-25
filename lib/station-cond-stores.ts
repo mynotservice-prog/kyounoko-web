@@ -221,7 +221,8 @@ export function getConditionStores(stationSlug: string, condition: string): Cond
     if (condition === 'yakiniku' && (r.genre === 'yakiniku' || r.genre === 'korean')) pushIndie({ ...r, genre: g });
     if (condition === 'private-room' && r.privateRoom) pushIndie({ ...r, genre: g }, '個室あり（店の掲載）');
     if (condition === 'rainy') {
-      const b = buildingOfAddress(stationSlug, r.address);
+      // 建物の公式の店の一覧で確かめた店（台帳の stores の「hotpepper|店名」）と、住所の語で結ぶ
+      const b = buildingOfStore(stationSlug, 'hotpepper', r.name) ?? buildingOfAddress(stationSlug, r.address);
       if (b) pushIndie({ ...r, genre: g }, buildingEvidence(b), 'building');
     }
   }
