@@ -2454,4 +2454,4 @@ A1の運用はこの前提の上で見直すこと。
 - **凍結面への影響**: `tullys-coffee-kodzure-koryaku`・`yayoiken-kodzure-koryaku` へのリンクは行と文言が変わる。カフェの記事から `okashi-tezukuri-oyatsu-kodomo`、持ち帰り寿司の記事から `rinyuushoku-frozen-gekkabetsu` への描画時の自動リンクが1本ずつ無くなる。
 - **関連記事の並び（2027-01-20 時点の試算）**: 38ページの「関連する記事」が入れ替わる。うち実験48の処置12・対照5、実験49の処置7・対照3（どちらも判定の後）。
 - **判定での扱い**: 上の凍結面をこの日より後の窓で読むときは、被リンクの変化を併記する。
-- **リンク文の訂正**: `kodzure-cafe-anzen-kanzen-guide`・`sanmarc-cafe-kodzure-koryaku`・`ueshima-coffee-kodzure-koryaku` の、無くなった採点を指すリンク1本ずつの文言を直した（リンク先・本数は同じ）。
+- **リンク文の訂正**: `kodzure-cafe-anzen-kanzen-guide`・`sanmarc-cafe-kodzure-koryaku`・`ueshima-coffee-kodzure-koryaku` の、無くなった採点を指すリンク1本ずつの文言を直した（リンク先・本数は同じ）。実験49（判定窓 2027-01-02 まで）の処置 `doutor-kodzure-koryaku` も同じ直しを1本入れた（反映は窓の後）。
