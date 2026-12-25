@@ -22,13 +22,13 @@ lede: >-
 legacyHero: /hero/baby-01.webp
 ---
 
-[著者: ながみー（編集長）](/authors/nagamy)・最終更新 2026年5月
+[著者: ながみー（編集長）](/authors/nagamy)
 
 > **このページの使い方**：0歳児の悩みを6つのカテゴリに整理しました。気になる項目から読んでください。各セクションの詳細記事リンクから、より深い情報にアクセスできます。
 
 ## 0歳児の育児｜月齢別マップ
 
-### 0〜3ヶ月：新生児期（生まれたて）
+### 0〜3ヶ月：生まれたて（新生児と呼ぶのは生後28日まで）
 
 体重・身長が急成長する時期。**寝る・飲む・泣く** の繰り返しが基本です。
 
@@ -148,9 +148,9 @@ legacyHero: /hero/baby-01.webp
 
 0歳児の主な予防接種：
 
-- 生後2ヶ月：ロタウイルス、B型肝炎、ヒブ、肺炎球菌、四種混合（第1回目）
-- 生後3ヶ月：四種混合（第2回目）など
-- 生後4ヶ月：四種混合（第3回目）など
+- 生後2ヶ月：ロタウイルス（1回目は生後14週6日まで）、B型肝炎、肺炎球菌、五種混合（ヒブを含む・1回目）
+- 生後3ヶ月：五種混合（2回目）など
+- 生後4ヶ月：五種混合（3回目）など
 - 生後5〜8ヶ月：BCG
 - 生後6ヶ月〜：インフルエンザ（冬）
 
@@ -169,7 +169,7 @@ legacyHero: /hero/baby-01.webp
 
 **Q. 母乳が足りているか不安**
 
-A. 体重増加（月500g以上）と機嫌、おしっこの回数（1日6回以上）で判断。心配なら助産師・小児科で相談を。
+A. 体重の増え方と機嫌、おしっこの回数で判断。1か月健診では、退院してからの増え方が1日平均25gより少ないと、授乳の回数や飲ませ方を見直します。心配なら助産師・小児科で相談を。
 
 **Q. 抱っこじゃないと寝ない**
 
@@ -218,7 +218,7 @@ A. 体力・経済状況・保育園確保の3つで判断。0歳児クラスの
 
 ### 2. 親も休む
 
-「赤ちゃんと一緒に寝る」「家事は手を抜く」「頼れるものに頼る」が3原則。
+「赤ちゃんが寝たら親も自分の寝床で休む」「家事は手を抜く」「頼れるものに頼る」が3原則。赤ちゃんは、同じ部屋の別の寝床に寝かせます。
 
 ### 3. 比較しない
 
@@ -238,6 +238,8 @@ A. 体力・経済状況・保育園確保の3つで判断。0歳児クラスの
 - [1歳で歩かない 心配？](/article/1sai-arukanai-itsumade)
 - [子どもが喋らない 心配は何歳から？](/article/kodomo-shaberu-itsukara)
 - [子どもの睡眠時間目安](/article/kodomo-suiminji-mokuyasu)
+
+寝かせ方・予防接種の時期・体重の増え方は、2026年12月に次の公的な資料と照らして直しました：[厚生労働省「5種混合ワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/dpt-ipv-hib/index.html)、[こども家庭庁「赤ちゃんが安全に眠れるように」](https://www.cfa.go.jp/policies/boshihoken/kenkou/sids)、[日本救急医療財団「救急蘇生法の指針2025（市民用）」](https://qqzaidan.jp/wp-content/uploads/2026/09/shishin2025_shimin_teisei_0910.pdf)、[厚生労働省「ロタウイルスワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/rota/index.html)、[厚生労働省「B型肝炎ワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/hepatitis-b/index.html)。
 
 ## 関連ピラーページ
 

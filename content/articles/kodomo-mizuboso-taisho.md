@@ -25,7 +25,7 @@ lede: >-
 legacyHero: /hero/baby-02.webp
 ---
 
-[著者: ながみー（編集長）](/authors/nagamy)・最終更新 2026年5月
+[著者: ながみー（編集長）](/authors/nagamy)
 
 > 本記事は一般的な情報提供であり、医療的アドバイスではありません。気になる症状がある場合は、必ず小児科にご相談ください。
 
@@ -114,7 +114,7 @@ legacyHero: /hero/baby-02.webp
 
 ## 予防策｜ワクチンが最強
 
-水痘ワクチンは定期接種で **2回（1歳・3歳に各1回）** が標準。
+水痘ワクチンは定期接種で **2回**。1回目は生後12〜15か月、2回目は3か月以上あけて（標準は6〜12か月後）。無料で受けられるのは **3歳の誕生日の前日まで** です。
 
 - 1回接種で発症予防効果は約80%
 - 2回接種で発症予防効果は約95%、重症化予防はほぼ100%
@@ -145,6 +145,8 @@ legacyHero: /hero/baby-02.webp
 - 迷ったら #8000、高熱＋ぐったりは #7119
 
 定期接種をしっかり受けて、流行時にも慌てない準備を。
+
+水痘ワクチンの時期と無料の期限は、2026年12月に次の公的な資料と照らして直しました：[厚生労働省「水痘ワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/chickenpox/index.html)、[厚生労働省「1歳頃に受ける予防接種」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/years-1.html)。
 
 ## 関連記事
 
