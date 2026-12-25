@@ -97,6 +97,7 @@ export const metadata: Metadata = {
     icon: [
       { url: '/icons/favicon-32.png', sizes: '32x32', type: 'image/png' },
       { url: '/favicon.ico', sizes: '32x32' },
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
     ],
     apple: [
       { url: '/icons/apple-touch-icon-180.png', sizes: '180x180' },
@@ -166,7 +167,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               '@type': 'WebSite',
               '@id': 'https://kyounoko.jp/#website',
               name: 'きょうのこ',
-              alternateName: 'kyounoko',
+              // 望む順。どれも実際に使っている呼び名（URL・公式SNSの表示名）
+              alternateName: ['kyounoko', 'きょうのこ｜東京0〜6歳 子連れおでかけ・イベント'],
               url: 'https://kyounoko.jp',
               inLanguage: 'ja',
               description:
@@ -196,7 +198,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               alternateName: ['kyounoko', 'きょうのこ｜子育ての「今日どうする」'],
               url: 'https://kyounoko.jp',
               slogan: '子育て家庭の「今日どうする？」を3分で決める',
-              description: '0〜6歳の子を育てる家庭向けに、毎日の「今日どうする？」を3分で決められる意思決定支援サイト。条件に合う1つの答えを返すTodayFinder、首都圏・関西・名古屋・福岡・仙台の620駅の子連れOK店データベース、750本以上の実用記事、運営者が実際に子連れで訪問した一次情報レポートを提供。',
+              description: '0〜6歳の子を育てる家庭向けの、子連れのおでかけ・外食の情報サイト。年齢・駅・天気を選んで1日の流れを組めるツール、駅ごとの子連れ向けのお店の情報、施設の情報と記事を公開しています。',
               // 公式SNS等 — Google のエンティティ認識（指名検索）を強化する sameAs。
               // note は高ドメイン権威 + プロフィール名「きょうのこ」+ 各記事から本サイトへ
               // バックリンクしており、新規ブランドのエンティティ確立に最も効く信号源。
@@ -208,9 +210,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               logo: {
                 '@type': 'ImageObject',
                 '@id': 'https://kyounoko.jp/#logo',
-                url: 'https://kyounoko.jp/img/ogp-default-v2.webp',
-                width: 1200,
-                height: 630,
+                url: 'https://kyounoko.jp/icons/icon-512.png',
+                width: 512,
+                height: 512,
                 caption: 'きょうのこ',
               },
               image: { '@id': 'https://kyounoko.jp/#logo' },
