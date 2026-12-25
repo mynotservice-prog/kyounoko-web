@@ -1632,6 +1632,7 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - 実験48 への影響: 処置の `1sai-hankou-ki`・`kodomo-donaru-taisho` の「次に読む」のリンク先の1本。リンク先は同じで、題が変わるためリンクの文言が変わる。判定ではこの2本の 2026-12-29 以降を併記する。
 - 描画層の変化（check-frozen）: 本文から「おやつ」の語が無くなり、この記事から `okashi-tezukuri-oyatsu-kodomo`（実験26 対23の処置・判定済み）への本文キーワード自動リンク1本が消える。
 - 関連記事の欄（relsim・作業日のデータで now=2026-12-29）: 3本が入れ替わる（`2sai-kanshaku-koekake-top10`・`hoikuen-sougei-jitan`・`tsuyu-obento-itamanai-kufuu-7`）。
+- 実験49 への影響: 入れ替わる欄のうち `hoikuen-sougei-jitan` は対照。2026-12-29 に出すと判定窓（〜2027-01-02）の中で欄の1本が変わる。2027-01-03 以降に出せば判定窓には入らない。
 
 ### `bamiyan-yoji-drinkbar` の記録のない体験の節を外す（作業 2026-12-08・反映日は社長承認後に記入）— 実験2（判定済み）の処置 `bamiyan-kodzure-koryaku` へのリンクの周辺文
 - **何を**: `bamiyan-yoji-drinkbar` の節「体験メモ｜2歳児と4歳児で行く場合」（見出しと、書き手の家族の人数・注文・金額の目安の段落）を外した。その段落にあった `bamiyan-kodzure-koryaku` へのリンクは、残した案内の1文（前の節の末尾）に移した。`bamiyan-kodzure-koryaku` 自体は変えない。
