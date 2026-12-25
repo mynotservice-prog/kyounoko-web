@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-05-20'
-updatedAt: '2027-01-05'
+updatedAt: '2027-01-18'
 hideRankingDisclosure: true
 area: all
 lede: >-
@@ -32,25 +32,28 @@ heroAlt: ロードサイドの牛丼チェーン店で家族3〜4人がボック
 
 | 項目 | すき家 | なか卯 | 吉野家 | 松屋 |
 |---|---|---|---|---|
-| お子様向けメニュー | すきすきセット（牛丼・カレー・とりそぼろ丼） | お子様セット（お子様親子丼など） | ミニ牛丼セット・ミニカレーセット（各税込437円） | おこさま牛めし・カレーわくわくセット（各480円） |
-| 扱う店舗 | 一部の店舗は扱いなし | 店舗により異なる | 店舗による（公式の店舗検索で絞り込める） | 公式に記載なし（店舗へ確認） |
-| お子様メニューの持ち帰り | 持ち帰りの表示あり | 持ち帰りの表示あり | 一部の店舗で可 | 公式に記載なし（店舗へ確認） |
-| アレルゲン情報の公開 | あり | あり（PDF） | あり（PDF） | あり |
+| お子様向けメニュー | すきすきセット（牛丼・カレー・とりそぼろ丼、各税込500円） | お子様セット（親子丼・カレー丼は税込480円、うどん2種は税込450円） | ミニ牛丼セット・ミニカレーセット（各税込437円・持ち帰りは税込429円） | おこさま牛めし・カレーわくわくセット（各480円） |
+| 扱う店舗 | 一部の店舗は扱いなし | 店舗により異なる | 店舗による（公式の店舗検索で絞り込める） | 店舗により異なる |
+| お子様メニューの持ち帰り | 持ち帰りの表示あり | 持ち帰りの表示あり | テイクアウト可の表示あり（セットの販売は一部店舗） | 持ち帰りの表示あり |
+| アレルゲン情報の公開 | あり（PDF） | あり（PDF） | あり（PDF） | あり |
 
-表は2026年12月25日に各社の公式サイトで確かめた内容です。「公式に記載なし（店舗へ確認）」は、公式のよくある質問・店舗検索・持ち帰りやお子様向けのページなどを見ても記載が見つからなかったという意味で、「ない」という意味ではありません。価格や扱いは店舗や時期で変わります。
+表は2026年12月25日に各社の公式サイトで確かめた内容です。価格や扱いは店舗や時期で変わります。
 
 ## 読むときの注意
 
+- すき家のすきすきセットはカットりんご付きです。[公式のメニューページ](https://www.sukiya.jp/menu/in/kids/600100/index.html)は、小さなお子様に与える場合はのどに詰まらせないよう注意を呼びかけています。
 - なか卯の公式のアレルゲン一覧には「うどんとそばを同じ調理器具（湯）で茹でております」と書かれています。そばのアレルギーがある子にうどんを頼むときは注意してください。
+- なか卯は「揚げ物は同一の揚げ油を使用して調理しております」と書いています。[吉野家](https://www.yoshinoya.com/pdf/allergy/)と[松屋](https://www.matsuyafoods.co.jp/matsuya/safety/allergen.html)も、調理中にアレルギー物質が混入する可能性を案内しています。
 - 子ども用いす、取り皿、ベビーカーのまま入れるか、離乳食の持ち込みは、4社とも上の出典ページで記載を確認できなかったため、表から外しました。必要なときは店舗に聞いてください。
 - すき家の一部のメニューは持ち帰りできないと案内されています。
+- 吉野家のミニカレーセットも[公式のページ](https://www.yoshinoya.com/menu/kids/mini-curry-set/)に「テイクアウト可」の表示があります。
 
 ## 出典（公式サイト）
 
-- すき家：[すき家「お子様向けラインナップ」](https://www.sukiya.jp/menu/in/kids/)・[すき家「よくあるご質問」](https://www.sukiya.jp/faq.html)
+- すき家：[すき家「すきすきセット（牛丼）」](https://www.sukiya.jp/menu/in/kids/600100/index.html)・[すき家「よくあるご質問」](https://www.sukiya.jp/faq.html)・[すき家「お子様向けラインナップ」](https://www.sukiya.jp/menu/in/kids/)・[すき家「アレルゲン情報（PDF）」](https://images.zensho.co.jp/materials/sukiya/allergen/allergen.pdf)
 - なか卯：[なか卯「お子様」](https://www.nakau.co.jp/jp/menu/category/5.html)・[なか卯「アレルゲン情報（PDF）」](https://images.zensho.co.jp/materials/nakau/allergen/allergen.pdf)
-- 吉野家：[吉野家「お子様メニュー」](https://www.yoshinoya.com/menu/kids/)・[吉野家 店舗検索](https://stores.yoshinoya.com/yoshinoya/)・[吉野家「アレルゲン情報（PDF）」](https://www.yoshinoya.com/pdf/allergy/)
-- 松屋：[松屋「おこさまメニュー」](https://www.matsuyafoods.co.jp/matsuya/menu/okosama/index.html)・[松屋「特定原材料（アレルギー）情報」](https://www.matsuyafoods.co.jp/matsuya/safety/allergen.html)
+- 吉野家：[吉野家「ミニ牛丼セット」](https://www.yoshinoya.com/menu/kids/mini-gyudon-set/)・[吉野家 店舗検索](https://stores.yoshinoya.com/yoshinoya/)・[吉野家「アレルゲン情報（PDF）」](https://www.yoshinoya.com/pdf/allergy/)
+- 松屋：[松屋「おこさまメニュー」](https://www.matsuyafoods.co.jp/matsuya/menu/okosama/index.html)・[松屋「おこさまカレーわくわくセット」](https://www.matsuyafoods.co.jp/matsuya/menu/okosama/okosama_goods_curry_hp_261222.html)・[松屋「おこさま牛めしわくわくセット」](https://www.matsuyafoods.co.jp/matsuya/menu/okosama/okosama_goods_gyu_hp_261222.html)・[松屋「特定原材料（アレルギー）情報」](https://www.matsuyafoods.co.jp/matsuya/safety/allergen.html)
 
 確認日はすべて2026年12月25日です。
 
@@ -60,20 +63,11 @@ heroAlt: ロードサイドの牛丼チェーン店で家族3〜4人がボック
 - 食物アレルギーがある子は、注文の前に公式のアレルゲン情報を確かめ、主治医の指示に従ってください。初めて食べる食材を外食で試すのは避けてください
 - 熱い料理や飲み物は、子どもの手が届かない場所に置いてください
 
-## この記事から外したもの
-
-以前の版にあった次の内容は、根拠の記録や公式の確認が取れないため外しました。
-
-- 各チェーンの点数（5軸の採点）、順位、年齢別の1位
-- 「我が家では」「実際に使った」などの体験の記述と、利用した割合
-- 公式の記載や確認の記録がない、座席の広さ、ベビーカーの入りやすさ、店の雰囲気の説明
-- 公式で確かめていない価格
-
 ## よくある質問
 
 ### Q. お子様向けメニューがある牛丼チェーンはどこですか？
 
-A. 4社とも公式サイトにお子様向けのメニューがあります。すき家となか卯は、店舗によって扱いが異なると案内しています。
+A. 4社とも公式サイトにお子様向けのメニューがあります。4社とも、店舗によって扱いが異なります（吉野家は販売が一部の店舗）。
 
 ### Q. うどんを子どもに頼んでも大丈夫ですか？
 
