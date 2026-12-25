@@ -144,9 +144,9 @@ youtubeSearch: テイクアウト 弁当 子連れ 食中毒 保冷 持ち歩き
 
 **完成弁当タイプ（受け取って待ち時間ゼロ）**：ネット注文・アプリで店頭待ちを消せるのが武器。のり弁・揚げ物の取り分けと持ち歩きの食中毒に注意。→ [ほっともっとの子連れ攻略](/article/hottomotto-kodzure-koryaku)
 
-**量り売り・惣菜タイプ（離乳食〜幼児食期に強い）**：薄味のおかずを少量だけ組めて取り分け自由度No.1。イートインのある店も。→ [オリジン弁当の子連れ攻略](/article/origin-bento-kodzure-koryaku)
+**量り売り・惣菜タイプ（離乳食〜幼児食期に強い）**：薄味のおかずを少量だけ組めて取り分けやすいのが特徴。イートインのある店も。→ [オリジン弁当の子連れ攻略](/article/origin-bento-kodzure-koryaku)
 
-**横断で比較したい**：4社をスコアで採点。年齢ステージ別の1位もわかる。→ [テイクアウト弁当チェーン子連れランキング4社](/article/bento-takeout-chain-kodzure-4sha)
+**横断で比較したい**：4社をまとめて比べる記事です。→ [テイクアウト弁当チェーン子連れランキング4社](/article/bento-takeout-chain-kodzure-4sha)
 
 **公園で食べたい・ピクニックに使いたい**：温度管理と取り分けやすさで選ぶ。→ [ピクニック×テイクアウトに使えるチェーン店20選](/article/picnic-takeout-chain-20)／[子連れ向けテイクアウト・デリ10選](/article/kodzure-deli-takeout-10)
 
@@ -213,7 +213,7 @@ A. 屋外は手を清潔にしにくく、子どもが動き回りやすいの�
 
 **テイクアウト・お弁当・お店選び**
 
-- [テイクアウト弁当チェーン子連れランキング4社](/article/bento-takeout-chain-kodzure-4sha)（ほっともっと・オリジンなど5軸スコアで採点）
+- [テイクアウト弁当チェーン子連れランキング4社](/article/bento-takeout-chain-kodzure-4sha)（ほっともっと・オリジンなど）
 - [ほっともっとの子連れ攻略](/article/hottomotto-kodzure-koryaku)（ネット注文で待ち時間ゼロが武器）
 - [オリジン弁当の子連れ攻略](/article/origin-bento-kodzure-koryaku)（量り売りで離乳食期に強い）
 - [ピクニック×テイクアウトに使えるチェーン店20選](/article/picnic-takeout-chain-20)
