@@ -1812,6 +1812,12 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - **関連記事欄の確認**: 凍結slug 106面（frozen-check の94＋FROZEN_TARGET_SLUGS のみの12）の「関連する記事」欄を、公開前（10/24 22:35 の本番ビルド）と公開後で比べた。**新記事はどの凍結面の欄にも入っていない**（入ったのは非凍結の兄弟記事 木曽路・ばんどう太郎・かごの屋・サガミ・とんでん・味の民芸のお食い初め6本）。
 - **欄が変わった凍結面（6面・新記事とは無関係の入れ替わり）**: `machida-shoten-kodzure-koryaku`（toraji→kamukura）、`kamukura-kodzure-koryaku`（yamaokaya→benitora-gyozabo）、`hanaya-yohei-kodzure-koryaku`（実験19の処置・nemuro-hanamaru→ootoya）、`washoku-sato-kodzure-koryaku`（実験19の対照・shichirinbo→ootoya）、`toraji-kodzure-koryaku`・`tokyo-fuwafuwa-park-20`（実験26 対24の対照）は並び順だけ。日付で毎日再生成される欄の変動（記録「関連記事欄の入れ替わり」参照）とみられる。判定時は欄の変動として併記する。
 
+### ココス・ガスト・魚べい・びっくりドンキーの細かい事実訂正（作業 2026-12-24・反映日は社長承認後に記入）— 実験2処置（判定済み）・実験49処置1本・対照1本・実験50対照1本・実験55
+- **何を**: 公式（2026-12-24 取得）に合わせた。ココスのドリンクバーは3歳以下無料・離乳食の月齢・マグネット無しの価格、ガストの離乳食の持ち込みは公式に「OK」（一部の店舗を除く）・現行の品名、魚べいの運営会社、びっくりドンキーの授乳・離乳の支援ガイドの切れたリンク。
+- **どの実験の・どの群に**: 実験2（判定済み・登録だけ残る） `cocos-kids-menu`・`bikkuri-donkey-kodzure-koryaku`、実験49処置 `gusto-kodzure-koryaku`、実験49対照 `cocos-kodzure-koryaku`、実験50対照 `gusto-kids-menu`、実験55 `uobei-kodzure-koryaku`。
+- **広告・リンク**: 本文の内部リンクの増減0・題・見出し・updatedAt は変えていない。段落の増減はごくわずか。
+- **判定での扱い**: 反映日が判定窓の中なら、該当の記事の反映日以降を交絡として併記し、外した値も並べて読む。窓の後なら影響なし。実験2は影響なし。
+
 ### IKEA の記事の公式訂正（2026-10-24・社長指示「IKEAの記事に残っている公式情報との不一致を修正」）— 実験26（R1b）対17の対照に及ぶ
 - **何を**: IKEA の5本（`ikea-restaurant-kodzure-koryaku`・`ikea-smaland`・`ikea-omutsu`・`ikea-baby-chair`・`ikea-stroller`）を IKEA 日本の公式と照合し、98か所を訂正。ほかに IKEA に触れる3本（`bebycar-ok-cafe-15`・`kodzure-restaurant-erabikata-kanzen-guide`・`rinyuushoku-mochikomi-ok-tokyo-15`）の同じ誤りを5か所訂正。
 - **公式と逆だったもの**: 「離乳食の無料提供」（公式は「ベビーフードの無料提供」を店舗在庫限りで終了と告知）、スモーランドの対象「3〜10歳」（公式は満4歳以上満11歳未満・おむつを使わず自分でトイレに行けること）、キッズメニュー「100円〜」と公式に無い品名（公式は12歳以下限定でキッズカレー200円〜・IKEA Tokyo-Bay のメニューで確認）、原宿・新宿を現存店として掲載（公式は2025-08-29に営業終了を発表）、おむつは「販売なし・持参」（公式は紙おむつを無料で用意）、授乳室は「カーテン区切り」（公式は個室）、アンティロープの対象「9〜36ヶ月」（公式は6〜36カ月・ひとりでお座りできてから）。題を変えた記事: `ikea-restaurant-kodzure-koryaku`・`ikea-omutsu`・`ikea-baby-chair`（updatedAt は据え置き）。
