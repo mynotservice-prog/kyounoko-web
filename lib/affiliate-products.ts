@@ -417,7 +417,7 @@ const PRODUCTS: AffiliateProduct[] = [
     provider: 'rakuten',
     href: 'https://item.rakuten.co.jp/combi/joytrip-advance-isofix-sa/',
     title: 'コンビ ジョイトリップ アドバンス ISOFIX',
-    subtitle: '1歳から12歳まで使えるロングユース。R129適合・丸洗いOK',
+    subtitle: '身長76cm・15か月ごろから12歳ごろまで。R129適合・丸洗いOK',
     price: '¥39,800前後',
   },
   {
