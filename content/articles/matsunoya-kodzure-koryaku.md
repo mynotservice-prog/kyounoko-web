@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-09-25T00:00:00.000Z'
-updatedAt: '2026-12-29'
+updatedAt: '2027-01-03'
 hero: /img/scenes/meal-17.webp
 heroAlt: 明るい部屋の木の丸テーブルで、ごはん・汁物・おかずの皿を囲み、箸を持った男の子と両親が笑顔で食事をしている様子（イメージ）
 area: all

@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-09-25T00:00:00.000Z'
-updatedAt: '2026-12-29'
+updatedAt: '2027-01-03'
 hero: /img/scenes/kaiten-01.webp
 heroAlt: 回転レーンの上をカバー付きの皿に載ったまぐろ・サーモン・玉子・いくら軍艦の寿司が流れ、奥に寿司の写真が並ぶ注文用タッチパネルが置かれた回転寿司店のカウンター（イメージ）
 area: all
@@ -161,7 +161,11 @@ A. 公式トップページによると、EPARKでは事前の席予約は受け
   - きしめん・鶏の唐揚げ・枝豆など（2026年12月25日時点で、このページは開けなくなっています）
   - スイーツ・ソフトドリンク（2026年12月25日時点で、このページは開けなくなっています）
   - イオンモール岡崎店の190円の皿（2026年12月25日時点で、このページは開けなくなっています）
-- コムライン公式 お品書き画像（2026年12月11日からの冬メニュー・190円の皿）（https://www.comline.co.jp/totomaru/menu/img/20261211_winter-menu02.png ）｜確認日 2026年12月25日 — わさびぬき お子様三貫（玉子・えび・いなり）190円（税込209円）
+- コムライン公式 お品書き画像（2026年12月11日からの冬メニュー）｜確認日 2026年12月25日
+  - 130円・170円の皿（https://www.comline.co.jp/totomaru/menu/img/20261211_winter-menu01.png ）
+  - 190円の皿（https://www.comline.co.jp/totomaru/menu/img/20261211_winter-menu02.png ） — わさびぬき お子様三貫（玉子・えび・いなり）190円（税込209円）
+  - きしめん・鶏の唐揚げ・枝豆など（https://www.comline.co.jp/totomaru/menu/img/20261211_winter-menu03.png ）
+  - スイーツ・ソフトドリンク（https://www.comline.co.jp/totomaru/menu/img/20261211_winter-menu04.png ）
 - コムライン公式「魚魚丸 アレルゲン表示一覧」（https://www.comline.co.jp/totomaru/menu/totomaru-allergen_Information_list-20250912.pdf ）｜確認日 2026年9月27日 — 2025年9月12日更新、品目ごとのアレルゲン、注意事項
 - コムライン公式「コムライン店舗一覧」（https://www.comline.co.jp/list.html ）｜確認日 2026年9月27日 — 魚魚丸28店（愛知24・岐阜1・静岡3）・金の魚魚丸1店の店名・電話番号・住所
 - スシロー 公式店舗検索（https://www.akindo-sushiro.co.jp/shop/?mode=service ）・かっぱ寿司 公式店舗検索（https://www.kappasushi.jp/shop2/ ）・はま寿司 公式店舗検索（https://maps.hama-sushi.co.jp/jp/address.html ）｜集計日 2026年9月11日 — 設備の店舗数（きょうのこ調べ）
