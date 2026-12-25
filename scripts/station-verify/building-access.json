@@ -5917,5 +5917,204 @@
    "https://shapo.jrtk.jp/koiwa/",
    "https://shapo.jrtk.jp/koiwa/shop/access.jsp"
   ]
+ },
+ "tokyo-midtown": {
+  "name": "東京ミッドタウン",
+  "officialName": "東京ミッドタウン",
+  "officialUrl": "https://www.tokyo-midtown.com/jp/",
+  "nearStations": [
+   "roppongi"
+  ],
+  "storesInLedger": 1,
+  "directAccess": {
+   "verdict": "確認済み",
+   "value": "yes",
+   "evidence": "「六本木駅」8番出口より直結",
+   "source": "https://www.tokyo-midtown.com/jp/access/public-transport/",
+   "checkedAt": "2026-12-25",
+   "stations": [
+    "「六本木駅」8番出口より直結"
+   ]
+  },
+  "facilities": {},
+  "looked": [
+   "https://www.tokyo-midtown.com/jp/",
+   "https://www.tokyo-midtown.com/jp/access/public-transport/",
+   "https://www.tokyo-midtown.com/jp/restaurants/"
+  ]
+ },
+ "shibuya-mark-city": {
+  "name": "渋谷マークシティ",
+  "officialName": "渋谷マークシティ",
+  "officialUrl": "https://www.s-markcity.co.jp/",
+  "nearStations": [
+   "shibuya"
+  ],
+  "storesInLedger": 4,
+  "directAccess": {
+   "verdict": "確認済み",
+   "value": "yes",
+   "evidence": "渋谷マークシティは京王井の頭線「渋谷」駅に直結しています。",
+   "source": "https://www.s-markcity.co.jp/access/",
+   "checkedAt": "2026-12-25",
+   "stations": [
+    "渋谷マークシティは京王井の頭線「渋谷」駅に直結しています。"
+   ]
+  },
+  "facilities": {},
+  "looked": [
+   "https://www.s-markcity.co.jp/",
+   "https://www.s-markcity.co.jp/access/",
+   "https://www.s-markcity.co.jp/shop-restaurant/"
+  ]
+ },
+ "shibuya-scramble-square": {
+  "name": "渋谷スクランブルスクエア",
+  "officialName": "渋谷スクランブルスクエア",
+  "officialUrl": "https://www.shibuya-scramble-square.com/",
+  "nearStations": [
+   "shibuya"
+  ],
+  "storesInLedger": 3,
+  "directAccess": {
+   "verdict": "確認済み",
+   "value": "yes",
+   "evidence": "渋谷駅直結・直上",
+   "source": "https://www.shibuya-scramble-square.com/access/",
+   "checkedAt": "2026-12-25",
+   "stations": [
+    "渋谷駅直結・直上"
+   ]
+  },
+  "facilities": {},
+  "looked": [
+   "https://www.shibuya-scramble-square.com/",
+   "https://www.shibuya-scramble-square.com/access/",
+   "https://www.shibuya-scramble-square.com/shops_restaurants/index.html?category=restaurant"
+  ]
+ },
+ "shibuya-hikarie": {
+  "name": "渋谷ヒカリエ",
+  "officialName": "渋谷ヒカリエ",
+  "officialUrl": "https://www.hikarie.jp/",
+  "nearStations": [
+   "shibuya"
+  ],
+  "storesInLedger": 0,
+  "directAccess": {
+   "verdict": "確認済み",
+   "value": "yes",
+   "evidence": "東京メトロ銀座線「渋谷駅」と1階で直結",
+   "source": "https://www.hikarie.jp/access/",
+   "checkedAt": "2026-12-25",
+   "stations": [
+    "東京メトロ銀座線「渋谷駅」と1階で直結"
+   ]
+  },
+  "facilities": {},
+  "looked": [
+   "https://www.hikarie.jp/",
+   "https://www.hikarie.jp/access/",
+   "https://www.hikarie.jp/cafe_restaurant/",
+   "https://www.hikarie.jp/floorguide/floormap/?floor=6f"
+  ]
+ },
+ "asakusa-ekimise": {
+  "name": "EKIMISE（浅草）",
+  "officialName": "EKIMISE",
+  "officialUrl": "https://www.ekimise.jp/",
+  "nearStations": [
+   "asakusa"
+  ],
+  "storesInLedger": 1,
+  "directAccess": {
+   "verdict": "確認済み",
+   "value": "yes",
+   "evidence": "東武スカイツリーライン「浅草駅」直結",
+   "source": "https://www.ekimise.jp/",
+   "checkedAt": "2026-12-25",
+   "stations": [
+    "東武スカイツリーライン「浅草駅」直結"
+   ]
+  },
+  "facilities": {},
+  "looked": [
+   "https://www.ekimise.jp/"
+  ]
+ },
+ "gotanda-tokyu-square": {
+  "name": "五反田東急スクエア",
+  "officialName": "五反田東急スクエア",
+  "officialUrl": "https://www.gotanda-tokyu-square.com/",
+  "nearStations": [
+   "gotanda"
+  ],
+  "storesInLedger": 3,
+  "directAccess": {
+   "verdict": "確認済み",
+   "value": "yes",
+   "evidence": "東急池上線五反田駅直結 ／ JR山手線五反田駅直結",
+   "source": "https://www.gotanda-tokyu-square.com/access/",
+   "checkedAt": "2026-12-25",
+   "stations": [
+    "東急池上線五反田駅直結 ／ JR山手線五反田駅直結"
+   ]
+  },
+  "facilities": {},
+  "looked": [
+   "https://www.gotanda-tokyu-square.com/",
+   "https://www.gotanda-tokyu-square.com/access/",
+   "https://www.gotanda-tokyu-square.com/gourmet/index.html"
+  ]
+ },
+ "osaki-new-city": {
+  "name": "大崎ニューシティ",
+  "officialName": "大崎ニューシティ",
+  "officialUrl": "https://ohsaki-nc.jp/",
+  "nearStations": [
+   "osaki"
+  ],
+  "storesInLedger": 9,
+  "directAccess": {
+   "verdict": "確認済み",
+   "value": "yes",
+   "evidence": "北改札口を出て右、東口よりO歩道橋より直結",
+   "source": "https://ohsaki-nc.jp/access.html",
+   "checkedAt": "2026-12-25",
+   "stations": [
+    "北改札口を出て右、東口よりO歩道橋より直結"
+   ]
+  },
+  "facilities": {},
+  "looked": [
+   "https://ohsaki-nc.jp/",
+   "https://ohsaki-nc.jp/access.html",
+   "https://ohsaki-nc.jp/shop/food"
+  ]
+ },
+ "metro-m-korakuen": {
+  "name": "メトロ・エム後楽園",
+  "officialName": "メトロ・エム後楽園",
+  "officialUrl": "https://www.metropro-sc.jp/metro-m-korakuen/",
+  "nearStations": [
+   "korakuen"
+  ],
+  "storesInLedger": 2,
+  "directAccess": {
+   "verdict": "確認済み",
+   "value": "yes",
+   "evidence": "東京メトロ丸ノ内線/南北線　「後楽園」駅直結",
+   "source": "https://www.metro-pro.jp/enterprise/commerce/metrom_korakuen/",
+   "checkedAt": "2026-12-25",
+   "stations": [
+    "東京メトロ丸ノ内線/南北線　「後楽園」駅直結"
+   ]
+  },
+  "facilities": {},
+  "looked": [
+   "https://www.metropro-sc.jp/metro-m-korakuen/",
+   "https://www.metro-pro.jp/enterprise/commerce/metrom_korakuen/",
+   "https://www.metropro-sc.jp/metro-m-korakuen/shop/gourmet/"
+  ]
  }
 }
