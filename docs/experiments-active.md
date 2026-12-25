@@ -2009,6 +2009,11 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 （mikangari / mogitori / fureai-nouen）と比較基準 `imohori-kanto-kodzure` へのリンク本数は変えていない
 （imohori-kanto-kodzure は従来どおり特集の先頭に残っているだけ）。
 
+### 題の問いに冒頭で答える直し3本（作業 2026-12-25・反映日は公開後に記入）
+- **何を**: `yayoiken-kodzure-koryaku`・`mos-burger-kodzure-koryaku`・`costco-kodzure-koryaku` の冒頭文に、本文にある確かめた答えを移した。コストコの確かめられない2つの記述を外し、やよい軒に出典欄を足した。題は変えていない。`updatedAt` を上げた。
+- **どの実験の・どの群に**: `yayoiken-kodzure-koryaku` は判定済みの実験2の対照で凍結の一覧に名前が残っている。`mos-burger-kodzure-koryaku`・`costco-kodzure-koryaku` は判定済みの便の記事。3本とも実験55の比較の群から外して読む。
+- **直していないもの**: `sushiro-kodzure-koryaku` は実験55の面（2026-12-12 改稿）のため触らない。
+
 ### `yakiniku-5chain-kodomo-2026` の事実訂正で凍結面リンクの周辺文が変わった（2026-10-02）— **本数は不変**
 
 焼肉5チェーン比較の事実訂正（安安・カルビ大将の子ども料金、焼肉きんぐの設備を公式の記載に置換）で、
