@@ -118,7 +118,7 @@ legacyHero: /hero/baby-01.webp
 - [0歳の育児完全マップ](/article/0sai-ikuji-kanzen-map)
 - [1〜2歳の育児完全マップ](/article/1-2sai-ikuji-kanzen-map)
 - [イヤイヤ期とは｜完全ガイド](/article/iyaiya-ki-toha-kanzen-guide)
-- [2歳かんしゃく声かけTOP10](/article/2sai-kanshaku-koekake-top10)
+- [2歳のかんしゃくと声かけ](/article/2sai-kanshaku-koekake-top10)
 
 ---
 
