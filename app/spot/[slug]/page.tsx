@@ -489,6 +489,7 @@ export default async function SpotPage({ params }: Props) {
   const parking = spot.parking && spot.parking.exists !== 'unknown' ? spot.parking : null;
   const officialHost = (() => {
     if (!spot.officialUrl) return null;
+    if (spot.displayLabels?.officialUrl) return spot.displayLabels.officialUrl;
     try {
       return new URL(spot.officialUrl).hostname.replace(/^www\./, '');
     } catch {
@@ -497,7 +498,9 @@ export default async function SpotPage({ params }: Props) {
   })();
   const spotHours = getSpotHours(spot.name);
   const infoRows: KkInfoRow[] = [
-    { icon: 'age', label: '対象年齢', value: spot.agesLabel ?? spot.ages.map((a) => AGE_LABEL[a]).join('・') },
+    ...(spot.displayLabels?.hideAges
+      ? []
+      : [{ icon: 'age' as const, label: '対象年齢', value: spot.agesLabel ?? spot.ages.map((a) => AGE_LABEL[a]).join('・') }]),
     { icon: 'yen', label: '料金の目安', value: budgetLabel },
     // 営業時間・喫煙は値があるときだけ（2026-10-27 追加。既存データには無い＝既存ページは不変）
     ...(spot.businessHours ? [{ icon: 'clock' as const, label: '営業時間', value: spot.businessHours }] : []),
@@ -580,8 +583,8 @@ export default async function SpotPage({ params }: Props) {
         [
           ['大人', spot.pricing.adult],
           ['子ども', spot.pricing.child],
-          ['小学生', spot.pricing.elementary],
-          ['幼児', spot.pricing.preschool],
+          [spot.displayLabels?.elementary ?? '小学生', spot.pricing.elementary],
+          [spot.displayLabels?.preschool ?? '幼児', spot.pricing.preschool],
           ['乳児', spot.pricing.infant],
         ] as Array<[string, string | undefined]>
       )
@@ -729,10 +732,10 @@ export default async function SpotPage({ params }: Props) {
             元からある「運営者のひとこと」に戻した（社長指示）。文は段落に割って読みやすくする。 */}
         {spot.hiddenTip && (
           <div className="kk-sec sv3-sec">
-            <div className="sv3-lab">運営者のひとこと</div>
+            <div className="sv3-lab">{spot.displayLabels?.hiddenTip ?? '運営者のひとこと'}</div>
             <div className="sv3-voice sv3-measure">
-              {toParagraphs(spot.hiddenTip).map((p, i) => (
-                <p key={i}>{p}</p>
+              {(spot.displayLabels?.hiddenTipParagraphs ?? toParagraphs(spot.hiddenTip)).map((p, i) => (
+                <p key={i} style={spot.displayLabels?.hiddenTipParagraphs ? { whiteSpace: 'pre-line' } : undefined}>{p}</p>
               ))}
             </div>
           </div>

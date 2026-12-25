@@ -147,6 +147,20 @@ export type Spot = {
   preVisitNote?: string;
   /** 「対象年齢」の表示をスポット単位で差し替える（例: '0歳〜12歳'）。絞り込みやタグは ages のまま */
   agesLabel?: string;
+  /** 施設ページの見出し・表示名をスポット単位で差し替える（施設の希望があるときだけ。未指定なら共通の表示） */
+  displayLabels?: {
+    /** 基本情報の「対象年齢」の行を出さない */
+    hideAges?: boolean;
+    /** 「運営者のひとこと」の見出し */
+    hiddenTip?: string;
+    /** 「運営者のひとこと」の段落の区切り（未指定なら2文ずつの自動の区切り）。つなげると hiddenTip と同じ文になること */
+    hiddenTipParagraphs?: string[];
+    /** 料金詳細の「小学生」「幼児」の見出し */
+    elementary?: string;
+    preschool?: string;
+    /** 公式サイトの表示（未指定ならURLのホスト名から www を外して出す） */
+    officialUrl?: string;
+  };
   /** 「料金の目安」の表示をスポット単位で差し替える（例: '〜1,500円'）。絞り込みは budget のまま */
   budgetLabel?: string;
   /**
