@@ -2007,6 +2007,8 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 ### 焼肉きんぐの個室の事実訂正（作業 2026-12-25・反映日は公開後に記入）— 実験48の対照と処置を含む
 - **何を**: 公式のよくある質問（https://www.yakiniku-king.jp/contact/ ）は「個室はございません」と答えている。`yakiniku-king-koshitsu`・`yakiniku-king-kodzure-koryaku`・`yakiniku-5chain-kodomo-2026`・`kodzure-yakiniku-shabu-7`・`yakiniku-king-time-system` と `lib/chain-facilities.ts` の焼肉きんぐの席の2行を合わせた。題は変えていない。`updatedAt` は5本とも上げた。
 - **どの実験の・どの群に**: 実験48の対照 `yakiniku-king-koshitsu`、実験48の処置 `kodzure-yakiniku-shabu-7`・`yakiniku-king-time-system`（どれも事実の訂正。「次に読む」の割り付けとリンク先は変えていない）。`yakiniku-king-kodzure-koryaku`・`yakiniku-5chain-kodomo-2026` は実験51・55の比較の群から外して読む。
+- **あわせて直したもの**: `yakiniku-king-kids-menu`（実験10の対照・判定済み）の「座敷席や半個室がある店舗もあり」の1文を外した。`kodzure-yakiniku-stroller-tokyo-20`（実験55の処置・#568）の、焼肉きんぐの個室とベビーカーのまま使える席を公式の答えに合わせた（題・見出し・`updatedAt` は変えていない）。
+- **描画で変わるもの**: `yakiniku-king-koshitsu` の検索結果用の説明文。見出しの語（koshitsu の H2 1つとよくある質問の問い3つ・5chain 1つ・shabu-7 1つ。並びと数は同じ）。`updatedAt` を上げるため、記事下の「関連する記事」が7記事で入れ替わる（実験48の処置 `hakone-yuryo-kodzure-kashikiri`、実験49の処置 `shabushabu-yakiniku-buffet-3chain`・`shokutaku-iyaiya-kodomo-taisaku`・`mugi-aleergi-meal-kodomo` を含む）。`yakiniku-king-koshitsu` から `rinyuushoku-frozen-gekkabetsu` への本文の自動リンクが1本消える。
 - **直していないもの**: 実験49の判定前のため `shabushabu-yakiniku-buffet-3chain`（処置）の「家族個室」の1文と、`koshitsu-kodzure-lunch`（対照）の焼肉きんぐの個室を「公式に記載なし」とする記述は、判定を読んだ後（2027-01-03以降）に直す。
 - **判定での扱い**: 実験48は上の3本を含めた値と外した値を併記する。
 - **凍結面へのリンク**: `kodzure-yakiniku-shabu-7` の `yakiniku-king-kodomo-ryokin` へのリンクがある段落は、同じ段落の個室の文を直したので周辺文が変わった（リンク先と文言は同じ）。
