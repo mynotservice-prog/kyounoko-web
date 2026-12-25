@@ -32,6 +32,43 @@ export type EventCategory =
   | 'show'          // ショー・人形劇
   | 'other';
 
+/** 出典つきの事実1件（去年の記録などで使う）。出典の本文で確かめたことだけを書く。 */
+export type EventSourcedFact = {
+  /** 見出し（例: '来場者数' '混雑' '開催日'） */
+  label: string;
+  /** 本文。出典に書いてあることだけ。推測・言い換えで数字を変えない */
+  text: string;
+  /** 出典のURL（主催者・施設・自治体の公式、または報道） */
+  sourceUrl: string;
+  /** 出典の表示名（例: '主催者の開催報告' '横浜市消防局'） */
+  sourceLabel: string;
+  /** 出典を開いて確かめた日（YYYY-MM-DD） */
+  checkedAt: string;
+};
+
+/**
+ * 前回までの開催の記録（2026-12-13 追加）。出典つきで確かめた事実だけを入れる。
+ * 毎年の行事で、前回の来場者数・混雑・待ち時間・整理券・売り切れ・天候による変更などを、
+ * 出典つきで回ごとに積む。年をまたいで同じページに積むので、2年目からは他に無い台帳になる。
+ */
+export type EventPastRecord = {
+  /** 何回目・何年の開催か（例: '2026年' '2025-2026シーズン'） */
+  edition: string;
+  facts: EventSourcedFact[];
+};
+
+/**
+ * 主催者に直接たずねて得た回答（公式ページに書いていない子連れの事実）。
+ * 主催者の返信に書かれたことだけを載せる。返信の無い項目は埋めない。
+ */
+export type EventOrganizerAnswers = {
+  /** 回答を受け取った日（YYYY-MM-DD） */
+  answeredAt: string;
+  /** 回答者の表示名（団体名・部署名まで。個人名は出さない） */
+  organizer: string;
+  items: { label: string; text: string }[];
+};
+
 export type EventEntry = {
   /** URL slug（英数 + ハイフン） */
   slug: string;
@@ -87,6 +124,10 @@ export type EventEntry = {
    * 毎年開く行事は、前回行ったときの記録を次回の回に残す（何年の訪問かを visitAge に書く）。
    */
   kidReport?: KidReport;
+  /** 前回までの開催の記録（出典つき） */
+  pastRecords?: EventPastRecord[];
+  /** 主催者への問い合わせの回答 */
+  organizerAnswers?: EventOrganizerAnswers;
 };
 
 /**
@@ -409,6 +450,19 @@ const BASE_EVENTS: EventEntry[] = [
     hero: '/hero-ai/cat-nature-03.webp',
     tags: ['花', '春', '屋外'],
     note: '西武秩父駅から徒歩20分。坂道なのでベビーカーは要注意。【2027年の開催日程は公式未発表。発表され次第、翌年日付へ繰り上げ予定】',
+    recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '2026年は4月3日（金）〜5月6日（水）の8時〜17時に開かれました。', sourceUrl: 'https://www.chichibuji.gr.jp/shiba2026/', sourceLabel: '秩父観光協会', checkedAt: '2026-12-13' },
+          { label: '入園料', text: '開花の状況を踏まえ、5月1日（金）から芝桜の丘の入園料が無料になりました。', sourceUrl: 'https://www.chichibuji.gr.jp/shiba2026/', sourceLabel: '秩父観光協会', checkedAt: '2026-12-13' },
+          { label: '混雑', text: '芝桜の対策期間中は園内と周辺道路が大変混雑するとして、公共交通機関での来場が案内されていました。', sourceUrl: 'https://www.chichibuji.gr.jp/shiba2026/', sourceLabel: '秩父観光協会', checkedAt: '2026-12-13' },
+          { label: '駐車場・交通規制', text: '羊山公園の駐車場は約300台分で、4月3日〜5月7日は公園内で交通規制などの対策が行われました。', sourceUrl: 'https://www.chichibuji.gr.jp/shiba2026/', sourceLabel: '秩父観光協会', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'saitama-aqua-paradise',
@@ -684,6 +738,17 @@ const BASE_EVENTS: EventEntry[] = [
     recurring: 'annual',
     note: '毎年6/30〜7/2の固定日開催（大阪三大夏祭りの先陣）。2026-09-26 に公式 festival.htm を確認したところ、掲載は2026年開催分（愛染娘2026・6月30日〜7月2日）までで、2027年の開催日は公式に記載を確認できませんでした。この日付は例年の開催日の目安です。開催が近づいたら公式 festival.htm で最終確認。',
     datesUnverified: true,
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '日程', text: '2026年の愛染まつりは、6月30日(火)、7月1日(水)、7月2日(木)の3日間と案内されました。', sourceUrl: 'https://www.aizendo.com/festival.htm', sourceLabel: '勝鬘院 愛染堂', checkedAt: '2026-12-13' },
+          { label: '宝恵かごパレード', text: '2026年の宝恵かごパレードは、初日の6月30日の正午から行う予定と案内されました。', sourceUrl: 'https://www.aizendo.com/festival.htm', sourceLabel: '勝鬘院 愛染堂', checkedAt: '2026-12-13' },
+          { label: 'ご開帳', text: '2026年は、愛染明王の特別御開帳が6月30日から7月2日の3日間と案内されました。', sourceUrl: 'https://www.aizendo.com/festival.htm', sourceLabel: '勝鬘院 愛染堂', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'tenjin-matsuri-2026',
@@ -971,6 +1036,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['テーマパーク', '水遊び', '夏'],
     note: '2026-09-26 に公式の2026年特設ページ（https://www.legoland.jp/operation/seasonal-events/summer/2026/）を確認。公式は「コンテンツによって開催期間が異なります」としており、シャクササイズは7/10(金)〜9/13(日)（9/6以降は土・日のみ）、スプラッシュ・パッドのオープン期間は5/30(土)〜9/27(日)、ウォーター・メイズⅡは「開催期間を終了いたしました」と表示。あわせて「まだまだびしょぬれかくご！」として2026/9/1(火)〜9/27(日)の期間も案内されています。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: 'ショー', text: '「シャクササイズ」は7月10日から9月13日まで開催され、9月6日以降は土・日のみの開催でした。', sourceUrl: 'https://www.legoland.jp/operation/seasonal-events/summer/2026/', sourceLabel: 'レゴランド・ジャパン・リゾート公式', checkedAt: '2026-12-13' },
+          { label: '水あそび', text: '水あそびエリア「スプラッシュ・パッド」は水深10cmで、小さな子どもでも安心と案内されていました。', sourceUrl: 'https://www.legoland.jp/operation/seasonal-events/summer/2026/', sourceLabel: 'レゴランド・ジャパン・リゾート公式', checkedAt: '2026-12-13' },
+          { label: '予約', text: '「スプラッシュ・パッド」は当日事前予約制で、30分ごとの入れ替え制でした。', sourceUrl: 'https://www.legoland.jp/operation/seasonal-events/summer/2026/', sourceLabel: 'レゴランド・ジャパン・リゾート公式', checkedAt: '2026-12-13' },
+          { label: '予約', text: '「スプラッシュ・パッド」の予約は、当日8時からウェブサイトで受け付けていました。', sourceUrl: 'https://www.legoland.jp/operation/seasonal-events/summer/2026/', sourceLabel: 'レゴランド・ジャパン・リゾート公式', checkedAt: '2026-12-13' },
+          { label: '持ち物・年齢', text: '「スプラッシュ・パッド」は水着の着用が必須で、スライダーは102cm以上が対象でした。', sourceUrl: 'https://www.legoland.jp/operation/seasonal-events/summer/2026/', sourceLabel: 'レゴランド・ジャパン・リゾート公式', checkedAt: '2026-12-13' },
+          { label: '料金', text: '予約が埋まっていても、対象商品とあわせて入場確約権（1人500円）を買えば入場できる仕組みでした。', sourceUrl: 'https://www.legoland.jp/operation/seasonal-events/summer/2026/', sourceLabel: 'レゴランド・ジャパン・リゾート公式', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'otaru-ushio-matsuri-2026',
@@ -1138,6 +1217,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', '屋外', '冬', 'リフト'],
     note: '公式の「2026-2027シーズン営業のお知らせ」で会期は2026年11月14日(土)〜2027年5月9日(日)、4月5日以降は土日祝のみの営業と案内されています（2026年8月27日に公式で確認）。点灯時間・料金は公式の「営業時間・料金」で確認してください。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025-2026',
+        facts: [
+          { label: '営業期間', text: '2025-2026は2025年11月15日(土)から2026年5月10日(日)までと案内されました。', sourceUrl: 'https://web.archive.org/web/20251102141718/https://www.sagamiko-resort.jp/illumillion/', sourceLabel: 'さがみ湖リゾート 公式（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '4月以降', text: '4月6日(月)以降は土日祝日のみ営業と案内されました。', sourceUrl: 'https://web.archive.org/web/20251102141718/https://www.sagamiko-resort.jp/illumillion/', sourceLabel: 'さがみ湖リゾート 公式（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '点灯式', text: '2025年11月15日17時から点灯式を開催すると案内されました。', sourceUrl: 'https://web.archive.org/web/20251102141718/https://www.sagamiko-resort.jp/illumillion/', sourceLabel: 'さがみ湖リゾート 公式（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '規模', text: '関東最大級となる600万球のイルミネーションと案内されました。', sourceUrl: 'https://web.archive.org/web/20251102141718/https://www.sagamiko-resort.jp/illumillion/', sourceLabel: 'さがみ湖リゾート 公式（保存ページ）', checkedAt: '2026-12-13' },
+          { label: 'オトイルミ', text: '音楽と映像のショー「オトイルミ」は、点灯後15分に1回開催と案内されました。', sourceUrl: 'https://web.archive.org/web/20251102141718/https://www.sagamiko-resort.jp/illumillion/', sourceLabel: 'さがみ湖リゾート 公式（保存ページ）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'sapporo-autumn-fest-2026',
@@ -1189,6 +1281,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['祭り', '屋外', '無料', '秋'],
     note: '2026年10月22日(木)、京都御所を12:00出発〜平安神宮14:30着（雨天の場合は翌23日に順延）。京都市公式観光サイトで2026年8月31日に確認。有料観覧席は京都御苑・御池通・神宮道に設けられます。行列は約2時間かかるので、通過する時間帯だけを狙うのが子連れ向きです。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '日程・雨天', text: '2026年は10月22日（木）に行われ、雨天の場合は翌23日に順延と案内されていました。', sourceUrl: 'https://ja.kyoto.travel/event/single.php?event_id=7049', sourceLabel: '京都市観光協会 公式サイト（京都観光Navi）', checkedAt: '2026-12-13' },
+          { label: '巡行時刻', text: '行列は京都御所を12時に出発し、烏丸御池に12時50分、平安神宮に14時30分に着く予定と案内されていました。', sourceUrl: 'https://ja.kyoto.travel/event/single.php?event_id=7049', sourceLabel: '京都市観光協会 公式サイト（京都観光Navi）', checkedAt: '2026-12-13' },
+          { label: '規模', text: '行列は総勢2,000名で、馬70頭、牛2頭、馬車、牛車なども含むと案内されていました。', sourceUrl: 'https://ja.kyoto.travel/event/single.php?event_id=7049', sourceLabel: '京都市観光協会 公式サイト（京都観光Navi）', checkedAt: '2026-12-13' },
+          { label: '観覧席', text: '有料観覧席が京都御苑、御池通、神宮道に設けられると案内されていました。', sourceUrl: 'https://ja.kyoto.travel/event/single.php?event_id=7049', sourceLabel: '京都市観光協会 公式サイト（京都観光Navi）', checkedAt: '2026-12-13' },
+          { label: '観覧席の販売', text: '有料観覧席の通常販売は2026年9月8日（火）10時からと案内されていました。', sourceUrl: 'https://ja.kyoto.travel/event/single.php?event_id=7049', sourceLabel: '京都市観光協会 公式サイト（京都観光Navi）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'nabana-no-sato-illumination-2026',
@@ -1254,6 +1359,16 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', '冬', '江の島', '夜'],
     note: '公式ページに「2026年12月1日（火）〜2027年2月28日（日）」と会期が掲載されています（2026-09-07確認）。点灯時間・料金は「詳細は随時更新します」の状態で2026-2027シーズン分は未掲載のため、公式で確認してください。島内は坂と階段が多く、エスカー（有料）の利用可否をあらかじめ確認しておくと安心です。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025-2026シーズン',
+        facts: [
+          { label: '受賞', text: '2025年11月に国際イルミネーションアワードの部門賞を受け、「日本三大イルミネーション」に初めて認定されたと運営が発表しました。', sourceUrl: 'https://enoshima-seacandle.com/information/post-3503/', sourceLabel: '江の島シーキャンドル（江ノ島電鉄）', checkedAt: '2026-12-13' },
+          { label: '会期の終わり', text: '前回は2026年2月28日までの開催でした。', sourceUrl: 'https://enoshima-seacandle.com/information/post-3503/', sourceLabel: '江の島シーキャンドル（江ノ島電鉄）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'showa-kinen-cosmos-2026',
@@ -1267,6 +1382,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['コスモス', '公園', '秋', '花'],
     note: '公式イベントページに「9月12日（土）～10月25日（日）」と会期が明記されています（2026-09-07確認）。無料入園日は10月24日(土)・25日(日)、9月21日(月祝)は65歳以上限定。会場は花の丘・原っぱ南花畑ほか。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '開花時期', text: '秋のブーケガーデン（原っぱ南花畑）は20品種20万本、開花は8月下旬から10月下旬と紹介されています。', sourceUrl: 'https://www.showakinen-koen.jp/cosmos-festival/', sourceLabel: '国営昭和記念公園 公式サイト', checkedAt: '2026-12-13' },
+          { label: 'シャボン玉', text: 'シャボン玉のフォトジェニックタイムは各日10時30分から30分間と12時から30分間の2回と告知されました。', sourceUrl: 'https://www.showakinen-koen.jp/cosmos-festival/', sourceLabel: '国営昭和記念公園 公式サイト', checkedAt: '2026-12-13' },
+          { label: '参加料金', text: 'シャボン玉のフォトジェニックタイムの参加は無料で、入園料と駐車料は別と案内されています。', sourceUrl: 'https://www.showakinen-koen.jp/cosmos-festival/', sourceLabel: '国営昭和記念公園 公式サイト', checkedAt: '2026-12-13' },
+          { label: '注意', text: '花の見頃は変化するため、最新の開花状況は公式で確認するよう案内されています。', sourceUrl: 'https://www.showakinen-koen.jp/cosmos-festival/', sourceLabel: '国営昭和記念公園 公式サイト', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'wb-studio-tour-dark-arts-2026',
@@ -1280,6 +1407,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['ハロウィン', '屋内', '雨でもOK'],
     note: '公式ページに「開催期間: 2026年9月10日(木)～11月8日(日)」と明記（2026-09-07確認）。公式の説明どおり「死喰い人に占拠され、闇の魔術が渦巻く」演出で、通常より暗く不気味な方向の装飾になります。未就学児には刺激が強い場面がある前提で計画してください。10月27・28・29日限定のホグワーツディナーもあります。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '2026年9月10日（木）から11月8日（日）の開催と掲載されています。', sourceUrl: 'https://www.wbstudiotour.jp/dark-arts/', sourceLabel: 'ワーナー ブラザース スタジオツアー東京 公式サイト', checkedAt: '2026-12-13' },
+          { label: '夜の特別プログラム', text: 'ハロウィーン期間限定のナイトツアーが初開催と告知されました。', sourceUrl: 'https://www.wbstudiotour.jp/dark-arts/', sourceLabel: 'ワーナー ブラザース スタジオツアー東京 公式サイト', checkedAt: '2026-12-13' },
+          { label: '子ども向け', text: 'ワンドコンバットレッスンを修了した参加者に、限定デザインの缶バッジが贈られると告知されました。', sourceUrl: 'https://www.wbstudiotour.jp/dark-arts/', sourceLabel: 'ワーナー ブラザース スタジオツアー東京 公式サイト', checkedAt: '2026-12-13' },
+          { label: '貸切レッスン', text: 'ワンドコンバットレッスンは、参加者限定の貸切レッスンを体験する内容と紹介されています。', sourceUrl: 'https://www.wbstudiotour.jp/dark-arts/', sourceLabel: 'ワーナー ブラザース スタジオツアー東京 公式サイト', checkedAt: '2026-12-13' },
+          { label: 'ディナー', text: 'ホグワーツディナーは3日間限定のディナーイベントと告知されました。', sourceUrl: 'https://www.wbstudiotour.jp/dark-arts/', sourceLabel: 'ワーナー ブラザース スタジオツアー東京 公式サイト', checkedAt: '2026-12-13' },
+          { label: '注意', text: '死喰い人の出現時間は目安で、運営状況により予告なく変更となる場合があると案内されています。', sourceUrl: 'https://www.wbstudiotour.jp/dark-arts/', sourceLabel: 'ワーナー ブラザース スタジオツアー東京 公式サイト', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'aquapark-shinagawa-momiji-2026',
@@ -1293,6 +1434,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['水族館', '紅葉', '屋内', '駅近'],
     note: '公式特設ページに「開催期間 2026年9月12日(土)～11月8日(日)」と明記（2026-09-07確認）。追加料金なしで水族館入場料に含まれます。デイ版のドルフィンパフォーマンス「Autumn Dolphin Festa」は幼児でも楽しめますが、夜のプログラムは暗所演出が強めです。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '2026年9月12日（土）から11月8日（日）の開催と発表されました。', sourceUrl: 'https://www.aqua-park.jp/20260903_release_momiji.pdf', sourceLabel: 'マクセル アクアパーク品川（報道資料）', checkedAt: '2026-12-13' },
+          { label: '営業時間', text: '9月12日から18日と9月24日以降は10時から20時（最終入場19時）、9月19日から23日は9時開館と発表されました。', sourceUrl: 'https://www.aqua-park.jp/20260903_release_momiji.pdf', sourceLabel: 'マクセル アクアパーク品川（報道資料）', checkedAt: '2026-12-13' },
+          { label: '入場料', text: '入場券は、おとな2,800円、小・中学生1,300円、幼児（4才以上）800円と発表されました。', sourceUrl: 'https://www.aqua-park.jp/20260903_release_momiji.pdf', sourceLabel: 'マクセル アクアパーク品川（報道資料）', checkedAt: '2026-12-13' },
+          { label: 'ドルフィンパフォーマンス', text: '夜のパフォーマンス「月華紅葉」は、10月1日以降17時30分と19時の2回と発表されました。', sourceUrl: 'https://www.aqua-park.jp/20260903_release_momiji.pdf', sourceLabel: 'マクセル アクアパーク品川（報道資料）', checkedAt: '2026-12-13' },
+          { label: '混雑日の予約席', text: '混雑日でも待たずに見られる予約席付きのリザーブプランが、9月19日から22日を対象に販売されると発表されました。', sourceUrl: 'https://www.aqua-park.jp/20260903_release_momiji.pdf', sourceLabel: 'マクセル アクアパーク品川（報道資料）', checkedAt: '2026-12-13' },
+          { label: '乳幼児', text: '3才以下のお子さまは無料で、同伴者のお膝の上での鑑賞をお願いしていると案内されています。', sourceUrl: 'https://www.aqua-park.jp/20260903_release_momiji.pdf', sourceLabel: 'マクセル アクアパーク品川（報道資料）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'shinagawa-aquarium-eric-carle-2026',
@@ -1318,6 +1473,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['動物園', '昆虫', '屋内', '雨でもOK'],
     note: '公式に「期間 2026年9月10日（木）～23日（水・祝） ※9月16日（水）は休園」「時間 9時30分～16時30分」「場所 昆虫園本館1階」と明記（2026-09-07確認）。公式の注意として、この会期中は「虫とふれあいコーナー」が休止になります。ベビーカーは1台1日500円で貸出がありますが、昆虫生態園・コアラ館などベビーカーを持ち込めない施設があります。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '2026年9月10日（木）から23日（水・祝）の開催と告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/tama/news/12747/index.html', sourceLabel: '東京ズーネット（多摩動物公園）', checkedAt: '2026-12-13' },
+          { label: '休園日', text: '期間中の9月16日（水）は休園と告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/tama/news/12747/index.html', sourceLabel: '東京ズーネット（多摩動物公園）', checkedAt: '2026-12-13' },
+          { label: '時間', text: '時間は9時30分から16時30分と告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/tama/news/12747/index.html', sourceLabel: '東京ズーネット（多摩動物公園）', checkedAt: '2026-12-13' },
+          { label: '場所', text: '会場は昆虫園本館1階と告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/tama/news/12747/index.html', sourceLabel: '東京ズーネット（多摩動物公園）', checkedAt: '2026-12-13' },
+          { label: '注意', text: '開催期間中は「虫とふれあいコーナー」がお休みと案内されています。', sourceUrl: 'https://www.tokyo-zoo.net/tama/news/12747/index.html', sourceLabel: '東京ズーネット（多摩動物公園）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'kodomonokuni-aki-wakuwaku-2026',
@@ -1343,19 +1511,6 @@ const BASE_EVENTS: EventEntry[] = [
     officialUrl: 'https://www.kodomonokuni.org/event_topics/detail.html?id=61',
     tags: ['公園', 'ウォークラリー', 'ベビーカーOK', '屋外'],
     note: '公式に「販売期間：9月5日(土)～11月29日(日)」「受付時間：開園～14時（ゴールは16時まで）」と明記（2026-09-07確認）。受付は正面入口案内所、ゴール時に景品あり。10月14日(木)〜11月1日(月)は樹木伐採で外周道路が一部通行止めになり、一部ポイントが使えません。',
-    recurring: 'annual',
-  },
-  {
-    slug: 'yokohama-anpanman-halloween-2026',
-    title: '横浜アンパンマンこどもミュージアム ハロウィーンシールラリー',
-    lede: 'こどもチケットで入館した子が対象のシールラリー。おばけのポーズでスタッフを驚かせてミニシールを5枚集める遊びで、1〜3歳でも成立するハロウィン企画です。',
-    category: 'seasonal',
-    startDate: '2026-09-14', endDate: '2026-10-31',
-    venue: '横浜アンパンマンこどもミュージアム', area: 'kanagawa', city: '横浜市西区',
-    ageLabel: '1〜6歳', price: 'シールラリーは追加料金なし（2・3Fミュージアム入館料 1歳以上2,200円〜2,800円）',
-    officialUrl: 'https://www.yokohama-anpanman.jp/news/article/92wo6bhzkvmxwvxp.html',
-    tags: ['ハロウィン', '屋内', '雨でもOK', 'アンパンマン'],
-    note: '公式に「配布期間：2026年9月14日（月）～10月31日（土）」「配布場所：2F ミュージアム入口」「引換場所：3F インフォメーション」と明記（2026-09-07確認）。対象はこどもチケットで入館した子で、チケット1枚につき台紙1枚、なくなり次第終了。入館は日時指定WEBチケットの事前購入が必要です。2・3Fミュージアムの最終入館は16:00。',
     recurring: 'annual',
   },
   {
@@ -1409,6 +1564,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['コスモス', '公園', '迷路', '屋外'],
     note: '公式に「日程：10月1日(木) ～10月31日(土)」と明記（2026-09-07確認）。同期間に園内のハロウィン装飾も実施されます。10月第4日曜は船橋市民の無料開放デー。園内はポニー乗馬100円などアクティビティの単価が安く、コスモスめいろは歩ける幼児から楽しめます。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '2026年のコスモスまつりは10月1日から10月31日に園内で開かれました。', sourceUrl: 'https://www.park-funabashi.or.jp/and/aevents/event_cosmosmaturi.html', sourceLabel: '船橋市公園協会（ふなばしアンデルセン公園公式）', checkedAt: '2026-12-13' },
+          { label: 'コスモスの規模', text: '園内が約10万株のコスモスで彩られると案内されました。', sourceUrl: 'https://www.park-funabashi.or.jp/and/aevents/event_cosmosmaturi.html', sourceLabel: '船橋市公園協会（ふなばしアンデルセン公園公式）', checkedAt: '2026-12-13' },
+          { label: 'コスモスめいろ', text: 'メルヘンの丘ゾーンに、広さ約600平方メートルのコスモスめいろがオープンすると案内されました。', sourceUrl: 'https://www.park-funabashi.or.jp/and/aevents/event_cosmosmaturi.html', sourceLabel: '船橋市公園協会（ふなばしアンデルセン公園公式）', checkedAt: '2026-12-13' },
+          { label: '開園時間', text: '開園時間は9時30分から16時で、時期によっては17時までと案内されました。', sourceUrl: 'https://www.park-funabashi.or.jp/and/aevents/event_cosmosmaturi.html', sourceLabel: '船橋市公園協会（ふなばしアンデルセン公園公式）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'motherfarm-shasei-2026',
@@ -1461,6 +1628,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['コキア', 'ライトアップ', '夜', '公園'],
     note: '公式に「開催期間は、2026年9月18日金曜日から27日日曜日までです。時間は17時から21時30分まで。点灯時間は17時30分から21時15分までです。」と明記（2026-09-07確認）。最終入園は20時30分、西駐車場への入庫は20時20分まで。9月26日(土)・27日(日)は全員入園料無料（観覧料は必要）。荒天中止で払い戻しなしと公式に明記されています。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '規模', text: 'メイン会場のみはらしの丘では、約4万本のコキアを音と光で演出すると案内されました。', sourceUrl: 'https://web.archive.org/web/20260924133239/https://www.hitachikaihin.jp/event/kochialightup/kochialightup2026.html', sourceLabel: '国営ひたち海浜公園 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '演出', text: 'みはらしの丘では約270台のライトを使い、音と光を合わせた演出が行われました。', sourceUrl: 'https://web.archive.org/web/20260924133239/https://www.hitachikaihin.jp/event/kochialightup/kochialightup2026.html', sourceLabel: '国営ひたち海浜公園 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '期間', text: 'この時期だけの10日間の特別なライトアップと案内されました。', sourceUrl: 'https://web.archive.org/web/20260924133239/https://www.hitachikaihin.jp/event/kochialightup/kochialightup2026.html', sourceLabel: '国営ひたち海浜公園 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '所要時間', text: '音と光の演出は1セット約50分と案内されました。', sourceUrl: 'https://web.archive.org/web/20260924133239/https://www.hitachikaihin.jp/event/kochialightup/kochialightup2026.html', sourceLabel: '国営ひたち海浜公園 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'hitachi-umihana-sotoasobi-2026',
@@ -1474,6 +1653,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['公園', '体験', '屋外', '週末'],
     note: '公式に「日時 11月7日（土曜日）・11月8日（日曜日）10時00分から15時30分 ※雨天中止」と明記（2026-09-07確認）。公式が「子どもから大人まで」と対象を書いています。雨天中止の2日間限定なので、前日に開催可否を確認してください。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年の「海・花そとあそび」は、11月8日・9日の2日間、「食」と「体験」をテーマに開催すると告知されました。', sourceUrl: 'https://www.hitachikaihin.jp/data/doc_library/1762333133_doc_0.pdf', sourceLabel: '国営ひたち海浜公園（2025年11月5日付プレスリリース）', checkedAt: '2026-12-13' },
+          { label: '規模', text: '県内の事業者や団体などが出展する6つのエリアに分かれ、計49プログラムが出展すると告知されました。', sourceUrl: 'https://www.hitachikaihin.jp/data/doc_library/1762333133_doc_0.pdf', sourceLabel: '国営ひたち海浜公園（2025年11月5日付プレスリリース）', checkedAt: '2026-12-13' },
+          { label: '食べもの', text: '大草原周辺の「はらっぱキッチン」にキッチンカー約20台が集結すると告知されました。', sourceUrl: 'https://www.hitachikaihin.jp/data/doc_library/1762333133_doc_0.pdf', sourceLabel: '国営ひたち海浜公園（2025年11月5日付プレスリリース）', checkedAt: '2026-12-13' },
+          { label: '体験内容', text: '大草原周辺では「秋の乗馬体験」や、高所作業車で公園を上空から眺める「空中散歩」が登場すると告知されました。', sourceUrl: 'https://www.hitachikaihin.jp/data/doc_library/1762333133_doc_0.pdf', sourceLabel: '国営ひたち海浜公園（2025年11月5日付プレスリリース）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'aquaworld-oarai-halloween-2026',
@@ -1487,6 +1678,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['水族館', 'ハロウィン', '屋内', '雨でもOK'],
     note: '公式に「開催期間 2026年10月1日(木)～10月31日(土)」と明記（2026-09-07確認）。10月31日(土)のみ無料のハロウィンクラフト体験（9:30〜11:00／14:00〜15:30、材料がなくなり次第終了）。土曜夜の「NIGHT AQUAWORLD ハロウィンバージョン」は完全入替制の別チケットで、日中からの滞在はできません。公式が「9月〜10月の平日は遠足団体により混雑が予想されます」と案内しています。ベビーカー無料貸出（3階総合案内）、個室ベビーケアルーム2か所あり。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: 'ハロウィンアクアワールド2026は2026年10月1日から31日までの開催でした。', sourceUrl: 'https://web.archive.org/web/20261009144152/https://www.aquaworld-oarai.com/2026/08/31/halloweenaqua2026/', sourceLabel: 'アクアワールド茨城県大洗水族館 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: 'ナイト', text: '10月の土曜日5日間に、ハロウィン版の「NIGHT AQUAWORLD」が開かれました。', sourceUrl: 'https://web.archive.org/web/20261009144152/https://www.aquaworld-oarai.com/2026/08/31/halloweenaqua2026/', sourceLabel: 'アクアワールド茨城県大洗水族館 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: 'ナイトの時間', text: '「NIGHT AQUAWORLD」は17時45分から20時まで（最終入場19時）でした。', sourceUrl: 'https://web.archive.org/web/20261009144152/https://www.aquaworld-oarai.com/2026/08/31/halloweenaqua2026/', sourceLabel: 'アクアワールド茨城県大洗水族館 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: 'チケット', text: 'ナイトのチケットはWEBチケットのみの販売でした。', sourceUrl: 'https://web.archive.org/web/20261009144152/https://www.aquaworld-oarai.com/2026/08/31/halloweenaqua2026/', sourceLabel: 'アクアワールド茨城県大洗水族館 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '完売', text: '10月10日分のナイトのチケットは完売しました。', sourceUrl: 'https://web.archive.org/web/20261009144152/https://www.aquaworld-oarai.com/2026/08/31/halloweenaqua2026/', sourceLabel: 'アクアワールド茨城県大洗水族館 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: 'クラフト', text: '10月31日にボランティアクラブによるハロウィンクラフト体験があり、体験は無料でした。', sourceUrl: 'https://web.archive.org/web/20261009144152/https://www.aquaworld-oarai.com/2026/08/31/halloweenaqua2026/', sourceLabel: 'アクアワールド茨城県大洗水族館 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'saitama-kodomo-zoo-nightzoo-2026',
@@ -1513,6 +1718,15 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['遊園地', 'ハロウィン', '屋外', '芋掘り'],
     note: '公式のお知らせに「むさしの村deハロウィン(10/1(木)～11/3(火祝))」と明記（2026-09-07確認）。同じお知らせに、さつまいも掘り（9/19(土)〜）、縁日広場（9/19(土)〜11/21(日)の土日祝）、はたらく車大集合！（10/24(土)・25(日)）、わくわくファーム大収穫祭イベント（11/14(土)・15(日)）も掲載されています。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: 'むさしの村deハロウィンは、10月1日から11月3日の開催と2026年8月29日に告知されました。', sourceUrl: 'https://www.musashinomura.co.jp/news/2026autumnevent/', sourceLabel: 'むさしの村（公式）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'tobuzoo-musashinomura-rally-2026',
@@ -1527,18 +1741,6 @@ const BASE_EVENTS: EventEntry[] = [
     note: '東武動物公園の公式ニュースリリース（2026年9月1日付）に「開催期間：2026年10月1日（木）～2027年3月31日（水）」「【参加条件】3歳以上の方からご参加いただけます。スマートフォンアプリ「furari」のダウンロード、使用が必須となります。」と明記（2026-09-07確認）。対象アトラクションは東武動物公園のエマさんのチーズ風車とカード迷路ぐるり森大冒険。景品は両園あわせて10,000枚限定で、期間中でもなくなり次第終了、参加はひとり1回のみです。',
   },
   {
-    slug: 'gunma-shizenshi-dinosaur-2026',
-    title: '群馬県立自然史博物館 企画展「北米ジュラ紀の恐竜たち」（後期）',
-    lede: '開館30周年記念の恐竜企画展の後期。9月19日から12月上旬までと会期が長く、中学生以下は無料。ベビーカー貸出と授乳室があり、雨の日の逃げ場としても使えます。',
-    category: 'other',
-    startDate: '2026-09-19', endDate: '2026-12-06',
-    venue: '群馬県立自然史博物館', area: 'gunma', city: '富岡市',
-    ageLabel: '2歳〜小学生', price: '一般1,300円・大学高専高校生600円・中学生以下無料',
-    officialUrl: 'https://www.gmnh.pref.gunma.jp/event/id11471/',
-    tags: ['博物館', '恐竜', '屋内', '雨でもOK'],
-    note: '公式に「2026年7月18日(土)～9月13日(日)、9月19日(土)～12月6日(日)」「※9/15(火)～9/18(金)は展示入替のため観覧できません」と明記（2026-09-07確認）。前期は終了済みで、後期は9月19日からです。開館は9:30〜17:00（最終入館16:30）、休館日は毎週月曜（祝日の場合は翌日）と年末年始。公式に「ベビーケアルーム・おむつ台を備えています」「車いす、ベビーカー貸出を行っております（台数には限りがあります）」と記載があります。',
-  },
-  {
     slug: 'tonami-yumenotaira-cosmos-2026',
     title: 'となみ夢の平コスモスウォッチング',
     lede: 'スキー場の斜面を5品種100万本のコスモスが埋める10日間。未就学児は入場無料で、コスモスでできた大迷路と山頂のカフェが子連れの目的になります。',
@@ -1550,6 +1752,22 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['コスモス', '迷路', '屋外', '秋'],
     note: '砺波市公式に「2026年10月09日（金曜日）〜 2026年10月18日（日曜日）」「09時00分〜17時00分」「最終入場は16時30分まで」と明記（2026-09-07確認）。リフトは土日祝のみ9:00〜16:00の運行で往復 大人600円・子ども300円。会場はスキー場のため傾斜があります。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期・時間', text: '2026年10月9日から18日の9時から17時で、最終入場は16時30分までと案内されていました。', sourceUrl: 'https://www.city.tonami.lg.jp/kanko/event/564p/', sourceLabel: '砺波市 公式サイト', checkedAt: '2026-12-13' },
+          { label: '時間', text: '開催時間は09時00分から17時00分と案内されていました。', sourceUrl: 'https://www.city.tonami.lg.jp/kanko/event/564p/', sourceLabel: '砺波市 公式サイト', checkedAt: '2026-12-13' },
+          { label: '料金', text: '入場料は大人（高校生以上）500円、小中学生100円と案内されていました。', sourceUrl: 'https://www.city.tonami.lg.jp/kanko/event/564p/', sourceLabel: '砺波市 公式サイト', checkedAt: '2026-12-13' },
+          { label: 'リフト', text: 'リフトは往復で大人（高校生以上）600円、子ども（小・中学生）300円で、土日祝日のみ運行と案内されていました。', sourceUrl: 'https://www.city.tonami.lg.jp/kanko/event/564p/', sourceLabel: '砺波市 公式サイト', checkedAt: '2026-12-13' },
+          { label: '雨天', text: 'リフトは天候などにより中止となる場合があると案内されていました。', sourceUrl: 'https://www.city.tonami.lg.jp/kanko/event/564p/', sourceLabel: '砺波市 公式サイト', checkedAt: '2026-12-13' },
+          { label: '子ども向け', text: 'コスモスでできた大迷路が用意されると案内されていました。', sourceUrl: 'https://www.city.tonami.lg.jp/kanko/event/564p/', sourceLabel: '砺波市 公式サイト', checkedAt: '2026-12-13' },
+          { label: '交通', text: '市道の通行止めのため、三谷交差点（雄神大橋方面）からの来場が呼びかけられていました。', sourceUrl: 'https://www.city.tonami.lg.jp/kanko/event/564p/', sourceLabel: '砺波市 公式サイト', checkedAt: '2026-12-13' },
+          { label: 'アクセス', text: 'カーナビは夢の平コスモス荘（0763-37-2323）を目的地に設定するよう案内されていました。', sourceUrl: 'https://www.city.tonami.lg.jp/kanko/event/564p/', sourceLabel: '砺波市 公式サイト', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'yokokan-teien-autumn-lightup-2026',
@@ -1576,6 +1794,16 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['動物園', 'まつり', '屋外', '週末'],
     note: '須坂市公式の年間スケジュール（2026年度）に「秋の動物園まつり 10月31日（土曜日）、11月1日（日曜日）」と明記（2026-09-07確認）。開園は9:00〜16:45（券売は16:00まで）、休園日は月曜（祝日の場合は翌日）。同じスケジュールに「カピバラ温泉 11月1日（日曜日）～2月28日（日曜日）」「秋の企画展 9月1日（火曜日）から」も掲載されています。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '開催日', text: '秋の動物園まつりは2026年10月31日（土）と11月1日（日）に開催される予定と、年間スケジュールで告知されました。', sourceUrl: 'https://www.city.suzaka.nagano.jp/suzaka_zoo/info/699.html', sourceLabel: '須坂市動物園（須坂市公式）', checkedAt: '2026-12-13' },
+          { label: '入園料', text: '仮装して来園した人は入園料が無料になると告知されました。', sourceUrl: 'https://www.city.suzaka.nagano.jp/suzaka_zoo/info/699.html', sourceLabel: '須坂市動物園（須坂市公式）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'rokko-meets-art-2026',
@@ -1589,6 +1817,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['アート', '屋外', '山', '長期開催'],
     note: '公式に「2026年8月29日（土）〜11月29日（日）」「会期中無休。ただし六甲山サイレンスリゾートは毎週月曜休業」と明記（2026-09-07確認）。夜間企画「ひかりの森〜夜の芸術散歩〜」は2026年9月19日(土)〜11月29日(日)の土日祝限定17:00〜20:00。パスポートは会場ごとに入場処理をするため複数日に分けて使えます。公式FAQに「六甲山上は坂道や階段が多く、会場や場所によって困難な場合があります」との記載があるので、ベビーカーより抱っこ紐向きです。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '会期は2026年8月29日から11月29日までで、開場時間は10時から17時です（会場により一部異なります）。', sourceUrl: 'https://rokkomeetsart.jp/about/', sourceLabel: '神戸六甲ミーツ・アート 公式', checkedAt: '2026-12-13' },
+          { label: '休業', text: '会期中は無休ですが、六甲山サイレンスリゾートは毎週月曜が休業でした。', sourceUrl: 'https://rokkomeetsart.jp/about/', sourceLabel: '神戸六甲ミーツ・アート 公式', checkedAt: '2026-12-13' },
+          { label: '子ども向け', text: '自然の中で子どもたちが現代アートに親しめるワークショップ等を行う方針と案内されていました。', sourceUrl: 'https://rokkomeetsart.jp/about/', sourceLabel: '神戸六甲ミーツ・アート 公式', checkedAt: '2026-12-13' },
+          { label: '交通', text: '六甲ケーブル下駅から六甲ケーブルに乗ると、約10分で山上に着くと案内されていました。', sourceUrl: 'https://rokkomeetsart.jp/about/', sourceLabel: '神戸六甲ミーツ・アート 公式', checkedAt: '2026-12-13' },
+          { label: '規模', text: '国内外で活躍する約60組のアーティストが作品を紹介すると案内されていました。', sourceUrl: 'https://rokkomeetsart.jp/about/', sourceLabel: '神戸六甲ミーツ・アート 公式', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'port-island-science-festival-2026',
@@ -1602,6 +1843,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['科学館', '体験', '無料', '屋内'],
     note: '公式トピックス（2026年9月4日掲載）に「10月31日(土)・11月1日(日)」「10:00～17:00」「無料　※ドームシアター(プラネタリウム)は有料です」と明記（2026-09-07確認）。大学・企業・公的機関 約20団体の科学体験ブースが出ます。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年（第8回）',
+        facts: [
+          { label: '日時', text: '第8回は2026年10月31日（土）と11月1日（日）の10時から17時に開催されました。', sourceUrl: 'https://www.kobe-kagakukan.jp/topics/archives/522', sourceLabel: 'バンドー神戸青少年科学館（公式）', checkedAt: '2026-12-13' },
+          { label: '会場', text: '会場はバンドー神戸青少年科学館の北館4階特別展示室などでした。', sourceUrl: 'https://www.kobe-kagakukan.jp/topics/archives/522', sourceLabel: 'バンドー神戸青少年科学館（公式）', checkedAt: '2026-12-13' },
+          { label: '料金', text: '入場・参加は無料で、ドームシアター（プラネタリウム）は有料とされていました。', sourceUrl: 'https://www.kobe-kagakukan.jp/topics/archives/522', sourceLabel: 'バンドー神戸青少年科学館（公式）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'adventure-world-pingu-2026',
@@ -1640,6 +1892,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['水族館', '夕方', '屋内', '秋'],
     note: '公式ニュースに「期間：2026年8月31日（月）～9月30日（水）」「9：00〜日没10分後まで（最終入館は17：30）」と明記（2026-09-07確認）。公式に「イルカサンセットプログラムの実施はなし」との注記があります。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '延長営業は2026年8月31日から9月30日までの期間で実施されました。', sourceUrl: 'https://shikoku-aquarium.jp/news/archive/1519/', sourceLabel: '四国水族館 公式', checkedAt: '2026-12-13' },
+          { label: '時間', text: '延長営業の営業時間は9時から日没10分後までで、最終入館は17時30分でした。', sourceUrl: 'https://shikoku-aquarium.jp/news/archive/1519/', sourceLabel: '四国水族館 公式', checkedAt: '2026-12-13' },
+          { label: '通常営業', text: '通常の営業時間は9時から18時まで（最終入館17時30分）です。', sourceUrl: 'https://shikoku-aquarium.jp/news/archive/1519/', sourceLabel: '四国水族館 公式', checkedAt: '2026-12-13' },
+          { label: '注意', text: '期間中、イルカサンセットプログラムは実施されませんでした。', sourceUrl: 'https://shikoku-aquarium.jp/news/archive/1519/', sourceLabel: '四国水族館 公式', checkedAt: '2026-12-13' },
+          { label: '回数', text: '2021年から続く延長営業で、2026年で6年目でした。', sourceUrl: 'https://shikoku-aquarium.jp/news/archive/1519/', sourceLabel: '四国水族館 公式', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'hiroshima-castle-otsukimi-night-2026',
@@ -1653,6 +1918,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['お月見', '夜', '無料', '体験'],
     note: '公式に「２０２６年９月２５日（金）・２６日（土）」「両日とも １７：００～２０：００（１９：３０入館受付終了）」「無料」と明記（2026-09-07確認）。投扇興遊び、スタンプラリー、衣装体験、天体望遠鏡での月の観察（25日のみ）、飲食ブースがあります。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '時間', text: '2026年9月25日・26日の両日、17時から20時まで開館を延長しました（19時30分入館受付終了）。', sourceUrl: 'https://hiroshimacastle.jp/2910', sourceLabel: '広島城 公式', checkedAt: '2026-12-13' },
+          { label: '対象', text: 'どなたでも参加でき、小学生以下は保護者同伴でした。', sourceUrl: 'https://hiroshimacastle.jp/2910', sourceLabel: '広島城 公式', checkedAt: '2026-12-13' },
+          { label: '月の観察', text: '天体望遠鏡による月の観察は18時30分からで、25日のみでした。', sourceUrl: 'https://hiroshimacastle.jp/2910', sourceLabel: '広島城 公式', checkedAt: '2026-12-13' },
+          { label: '雨天', text: '25日が雨の場合は26日に順延し、26日も雨の場合は中止でした。', sourceUrl: 'https://hiroshimacastle.jp/2910', sourceLabel: '広島城 公式', checkedAt: '2026-12-13' },
+          { label: '持ち物', text: '足元が暗いため、なるべく懐中電灯の持参が呼びかけられました。', sourceUrl: 'https://hiroshimacastle.jp/2910', sourceLabel: '広島城 公式', checkedAt: '2026-12-13' },
+          { label: '体験', text: 'かぶと・陣羽織の着付け体験があり、雨の場合は屋内で実施でした。', sourceUrl: 'https://hiroshimacastle.jp/2910', sourceLabel: '広島城 公式', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'matsue-suitouro-2026',
@@ -1666,6 +1945,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['ライトアップ', '夜', '城', '週末'],
     note: '公式に「2026年9月26日(土)～10月18日(日)の土・日・祝日に開催(9/26, 27, 10/3, 4, 10, 11, 12, 17, 18の9日間)」「18時から21時まで」と明記（2026-09-07確認）。土日祝限定の9日間です。城周辺の暗い園路を歩いて回るので、ベビーカーより抱っこ紐が向きます。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '2026年9月26日から10月18日までの土・日・祝日に開催されると案内されました。', sourceUrl: 'https://www.suitouro.jp/', sourceLabel: '松江水燈路（松江ライトアップキャラバン） 公式', checkedAt: '2026-12-13' },
+          { label: '時間', text: '点灯の時間は18時から21時までと案内されました。', sourceUrl: 'https://www.suitouro.jp/', sourceLabel: '松江水燈路（松江ライトアップキャラバン） 公式', checkedAt: '2026-12-13' },
+          { label: '交通規制', text: '土・日・祝日は駐車場・無料シャトルバスの交通規制があり、17時50分から21時20分と案内されました。', sourceUrl: 'https://www.suitouro.jp/', sourceLabel: '松江水燈路（松江ライトアップキャラバン） 公式', checkedAt: '2026-12-13' },
+          { label: '点灯式', text: '点灯式は9月26日18時から18時10分と案内されました。', sourceUrl: 'https://www.suitouro.jp/event', sourceLabel: '松江水燈路（松江ライトアップキャラバン） 公式', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'tosa-hojosai-kochi-2026',
@@ -1691,6 +1982,16 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['気球', 'まつり', '屋外', '秋'],
     note: '公式の大会概要に「2026年10月30日（金）～11月3日（火・祝）の5日間」と明記（2026-09-07確認）。スケジュールに「バルーンファンタジア（キャラクターバルーン）10月30日（金）～11月3日（火・祝）9:00」「10月31日（土）～11月3日（火・祝）18:00 夜間係留」とあります。7:00の競技フライトは早朝すぎるので、子連れなら9:00枠か15:00枠が現実的です。河川敷なのでベビーカーより抱っこ紐が無難。10月28日・29日の公式練習日は河川敷駐車場とJRバルーンさが駅が利用できません。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: 'バルーン競技は2026年10月30日（金）から11月3日（火・祝）の5日間でした。', sourceUrl: 'https://www.sibf.jp/2026/outline/', sourceLabel: '佐賀バルーンフェスタ組織委員会（公式）', checkedAt: '2026-12-13' },
+          { label: '参加機数', text: '参加機数は合計123機とされていました。', sourceUrl: 'https://www.sibf.jp/2026/outline/', sourceLabel: '佐賀バルーンフェスタ組織委員会（公式）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'fujisaki-hachimangu-reitaisai-2026',
@@ -1704,6 +2005,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['まつり', '神社', '屋外', '秋'],
     note: '公式に「9月13日（日）午前9時30分 総代清祓、午前10時 第一日祭」「9月20日（日）神幸式ー随兵行列」「午前6時 本宮 御発輦」「午前8時半 御旅所 御着輦」「午後4時 本宮 御還幸」「9月21日（月・敬老の日）午前零時 宮遷式、午前11時 奉賽祭」と明記（2026-09-07確認）。飾馬と大人数の勢子が至近を通るので、幼児を沿道の前列に立たせるのは避けてください。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '令和8年（2026年）',
+        facts: [
+          { label: '日程', text: '令和8年の例大祭の行事日程は予定として公表されていました。', sourceUrl: 'https://fujisakigu.or.jp/reitaisai/info/', sourceLabel: '藤崎八旛宮 公式', checkedAt: '2026-12-13' },
+          { label: '神幸式', text: '神幸式（随兵行列）は9月20日に行われる予定と案内されていました。', sourceUrl: 'https://fujisakigu.or.jp/reitaisai/info/', sourceLabel: '藤崎八旛宮 公式', checkedAt: '2026-12-13' },
+          { label: '変更', text: '日程や時間は変更になる場合があると案内されていました。', sourceUrl: 'https://fujisakigu.or.jp/reitaisai/info/', sourceLabel: '藤崎八旛宮 公式', checkedAt: '2026-12-13' },
+          { label: '開門時間', text: '楼門の開門時間は、4月1日から10月15日が5時30分から18時と案内されています。', sourceUrl: 'https://fujisakigu.or.jp/reitaisai/info/', sourceLabel: '藤崎八旛宮 公式', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'kagoshima-ohara-matsuri-2026',
@@ -1717,6 +2030,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['まつり', '踊り', '屋外', '秋'],
     note: '鹿児島市公式観光サイトに「2026年11月2日（月）～2026年11月３日（火・祝）」「11月2日（月）【夜まつり】 18：50～20：30」「11月3日（火・祝）【本まつり】10：20～15：25」と明記（2026-09-07確認）。11月2日の夜まつりは20時30分終了で乳幼児には遅めです。会場が市電通り沿いなので、市電での出入りがしやすいのが利点。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年（第75回）',
+        facts: [
+          { label: '日程', text: 'おはら祭は毎年11月2日・3日に天文館周辺で行われ、2026年は11月2日（月）と3日（火・祝）でした。', sourceUrl: 'https://www.kagoshima-yokanavi.jp/event/10001', sourceLabel: 'かごしま市観光ナビ（鹿児島市公式観光サイト）', checkedAt: '2026-12-13' },
+          { label: '規模', text: '約1万8千人の踊り手による南九州最大の祭りと紹介されています。', sourceUrl: 'https://www.kagoshima-yokanavi.jp/event/10001', sourceLabel: 'かごしま市観光ナビ（鹿児島市公式観光サイト）', checkedAt: '2026-12-13' },
+          { label: '花電車', text: 'おはら祭の前日まで、ライトアップした花電車が運行されました。', sourceUrl: 'https://www.kagoshima-yokanavi.jp/event/10001', sourceLabel: 'かごしま市観光ナビ（鹿児島市公式観光サイト）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'naha-otsunahiki-2026',
@@ -1832,6 +2156,21 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['動物園', 'フェス', '屋外', '秋'],
     note: '公式サイトに「【2026年】今年も開催！IWAYAMA HELLO FESTIVAL !!【10/17（土）〜18（日）】」と掲載（2026-09-14確認）。時間は公式に未掲載。キャンプ（1組5,000円）・ナイトツアー（5,000円）は別料金。個別の出展内容は前年分と区別しにくいため、公式で最新を確認してください。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '日程', text: '2026年は10月17日（土）・18日（日）の開催と告知されました。', sourceUrl: 'https://iwayama-hello-fes.com/', sourceLabel: 'IWAYAMA HELLO FESTIVAL 公式サイト', checkedAt: '2026-12-13' },
+          { label: '子ども向け', text: 'どうぶつ運動会と獣医さんのお仕事体験は17日9：30から16：30で、参加申込は不要と告知されました。', sourceUrl: 'https://iwayama-hello-fes.com/', sourceLabel: 'IWAYAMA HELLO FESTIVAL 公式サイト', checkedAt: '2026-12-13' },
+          { label: '申込', text: 'どうぶつ運動会と獣医さんのお仕事体験は参加申込不要と告知されました。', sourceUrl: 'https://iwayama-hello-fes.com/', sourceLabel: 'IWAYAMA HELLO FESTIVAL 公式サイト', checkedAt: '2026-12-13' },
+          { label: '観察会', text: '昆虫博士と生き物観察会は17日・18日の13：30から14：30、トンボ池周辺で、申込不要と告知されました。', sourceUrl: 'https://iwayama-hello-fes.com/', sourceLabel: 'IWAYAMA HELLO FESTIVAL 公式サイト', checkedAt: '2026-12-13' },
+          { label: '料金・年齢', text: '温度計付きコンパス作りは参加費1,100円で、対象は3歳以上と告知されました。', sourceUrl: 'https://iwayama-hello-fes.com/', sourceLabel: 'IWAYAMA HELLO FESTIVAL 公式サイト', checkedAt: '2026-12-13' },
+          { label: '年齢', text: '温度計付きコンパス作りは、未就学児は保護者の同伴が必要と告知されました。', sourceUrl: 'https://iwayama-hello-fes.com/', sourceLabel: 'IWAYAMA HELLO FESTIVAL 公式サイト', checkedAt: '2026-12-13' },
+          { label: '予約', text: 'ZOOMO NATURE RUNは18日限定で、予約受付数に限りがあると告知されました。', sourceUrl: 'https://iwayama-hello-fes.com/', sourceLabel: 'IWAYAMA HELLO FESTIVAL 公式サイト', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'sendai-science-museum-kinoko-2026',
@@ -1858,6 +2197,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['動物園', 'パレード', '屋外', '秋'],
     note: '秋田市公式の動物園ページ（更新日 令和8年9月9日）と令和8年の年間スケジュールに10月4日開催と掲載（2026-09-14確認）。どうぶつパレード・記念撮影会は11:00〜11:40。午後の観察プログラムは各15組先着で13:15から整理券配布。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '日程', text: '2026年10月4日（日曜日）に開催すると告知されました。', sourceUrl: 'https://www.city.akita.lg.jp/zoo/news/1008854/1053026.html', sourceLabel: '秋田市（大森山動物園）公式サイト', checkedAt: '2026-12-13' },
+          { label: '時間', text: 'どうぶつパレードと記念撮影会は11時から11時40分までと告知されました。', sourceUrl: 'https://www.city.akita.lg.jp/zoo/news/1008854/1053026.html', sourceLabel: '秋田市（大森山動物園）公式サイト', checkedAt: '2026-12-13' },
+          { label: '雨天', text: '雨天時は大屋根広場で記念撮影会のみ実施と告知されました。', sourceUrl: 'https://www.city.akita.lg.jp/zoo/news/1008854/1053026.html', sourceLabel: '秋田市（大森山動物園）公式サイト', checkedAt: '2026-12-13' },
+          { label: '整理券', text: '食欲の秋の体験は13時30分から14時までで、13時15分から各展示場で整理券を配布すると告知されました。', sourceUrl: 'https://www.city.akita.lg.jp/zoo/news/1008854/1053026.html', sourceLabel: '秋田市（大森山動物園）公式サイト', checkedAt: '2026-12-13' },
+          { label: '定員', text: '食欲の秋の体験の定員は各15組（先着）と告知されました。', sourceUrl: 'https://www.city.akita.lg.jp/zoo/news/1008854/1053026.html', sourceLabel: '秋田市（大森山動物園）公式サイト', checkedAt: '2026-12-13' },
+          { label: '注意', text: '動物の体調などにより、内容を変更または中止する場合があると告知されました。', sourceUrl: 'https://www.city.akita.lg.jp/zoo/news/1008854/1053026.html', sourceLabel: '秋田市（大森山動物園）公式サイト', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'yamagata-imonikai-festival-2026',
@@ -1871,6 +2224,21 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['まつり', 'グルメ', '屋外', '秋'],
     note: '山形市公式サイトに「令和8年9月20日（日曜日）」と掲載（2026-09-14確認）。整理券配布は8:30〜、配食は9:20頃〜。河川敷会場のため、ベビーカーより抱っこ紐が動きやすいです。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年（第38回）',
+        facts: [
+          { label: '日時・雨天', text: '2026年9月20日に開催され、雨天決行（荒天の場合は中止の場合あり）でした。', sourceUrl: 'https://imoni-fes.jp/event_guide/', sourceLabel: '日本一の芋煮会フェスティバル協議会 公式', checkedAt: '2026-12-13' },
+          { label: '整理券', text: '整理券の配布は8時30分から始まり、なくなり次第終了でした。', sourceUrl: 'https://imoni-fes.jp/event_guide/', sourceLabel: '日本一の芋煮会フェスティバル協議会 公式', checkedAt: '2026-12-13' },
+          { label: '配食数', text: '配食数量は約30,000食（予定）と案内されていました。', sourceUrl: 'https://imoni-fes.jp/event_guide/', sourceLabel: '日本一の芋煮会フェスティバル協議会 公式', checkedAt: '2026-12-13' },
+          { label: '協賛', text: '整理券は、当日は700円以上の協賛または協賛チケット1枚で1枚と交換でした。', sourceUrl: 'https://imoni-fes.jp/event_guide/', sourceLabel: '日本一の芋煮会フェスティバル協議会 公式', checkedAt: '2026-12-13' },
+          { label: '駐車場', text: '会場付近に駐車場はなく、指定駐車場からシャトルバスを使う案内でした。', sourceUrl: 'https://imoni-fes.jp/event_guide/place_access/', sourceLabel: '日本一の芋煮会フェスティバル協議会 公式', checkedAt: '2026-12-13' },
+          { label: 'シャトルバス', text: '有料シャトルバスは片道、高校生以上300円・小中学生100円・未就学児は無料でした。', sourceUrl: 'https://imoni-fes.jp/event_guide/place_access/', sourceLabel: '日本一の芋煮会フェスティバル協議会 公式', checkedAt: '2026-12-13' },
+          { label: '子ども向け', text: '会場では、かわとぴあの降雨体験ができるなどの同時開催イベントがありました。', sourceUrl: 'https://imoni-fes.jp/2026/09/30/3846/', sourceLabel: '日本一の芋煮会フェスティバル協議会 公式', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'aquamarine-halloween-2026',
@@ -1884,6 +2252,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['ハロウィン', '水族館', '仮装', '室内'],
     note: '公式イベントページに「2026年10月31日（土）」と掲載（2026-09-14確認）。ボディペイントシールと衣装撮影は13:00〜14:20（なくなり次第終了）、キャラクター「ごんべえ」との撮影会は15:00〜。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '日程', text: 'アクアマリンハロウィーンは2026年10月31日（土）の1日のみの開催でした。', sourceUrl: 'https://www.aquamarine.or.jp/events/halloween2026/', sourceLabel: 'アクアマリンふくしま（公式）', checkedAt: '2026-12-13' },
+          { label: 'ボディペイントシール', text: 'ボディペイントシールは13時から14時20分で、無料、なくなり次第終了とされていました。', sourceUrl: 'https://www.aquamarine.or.jp/events/halloween2026/', sourceLabel: 'アクアマリンふくしま（公式）', checkedAt: '2026-12-13' },
+          { label: 'シールの条件', text: 'シールは1人1枚で、その場でつける人が対象でした。', sourceUrl: 'https://www.aquamarine.or.jp/events/halloween2026/', sourceLabel: 'アクアマリンふくしま（公式）', checkedAt: '2026-12-13' },
+          { label: '衣装・小物', text: '衣装や小物の貸し出しは数に限りがあるとされていました。', sourceUrl: 'https://www.aquamarine.or.jp/events/halloween2026/', sourceLabel: 'アクアマリンふくしま（公式）', checkedAt: '2026-12-13' },
+          { label: 'ごんべえと撮影会', text: 'ごんべえとの撮影会は14時50分集合、15時から約15分間でした。', sourceUrl: 'https://www.aquamarine.or.jp/events/halloween2026/', sourceLabel: 'アクアマリンふくしま（公式）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'aquamarine-sanma-school-festival-2026',
@@ -1897,6 +2278,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['水族館', '体験', '室内', '秋'],
     note: '公式イベントページに「2026年9月21日（月・祝）～10月18日（日）」と掲載（2026-09-14確認）。バックヤードツアーは9/21・22、お魚タッチは10/10〜12、試食会は10/10・11の12:00〜（先着100名）、サンマ美食道場は10/18。毎日開催ではありません。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '「学園祭」は2026年9月21日から10月18日までの開催でした。', sourceUrl: 'https://www.aquamarine.or.jp/events/sanma-schoolfestival/', sourceLabel: 'アクアマリンふくしま 公式', checkedAt: '2026-12-13' },
+          { label: 'アンコウ汁', text: '10月10日・11日の12時から、先着100名にアンコウ汁がふるまわれました。', sourceUrl: 'https://www.aquamarine.or.jp/events/sanma-schoolfestival/', sourceLabel: 'アクアマリンふくしま 公式', checkedAt: '2026-12-13' },
+          { label: '整理券', text: 'アンコウ汁の整理券は9時から11時30分まで配布し、無料でした。', sourceUrl: 'https://www.aquamarine.or.jp/events/sanma-schoolfestival/', sourceLabel: 'アクアマリンふくしま 公式', checkedAt: '2026-12-13' },
+          { label: '美食道場', text: '10月18日の「サンマ美食道場」は各回6名で、参加費は1名500円（現金のみ）でした。', sourceUrl: 'https://www.aquamarine.or.jp/events/sanma-schoolfestival/', sourceLabel: 'アクアマリンふくしま 公式', checkedAt: '2026-12-13' },
+          { label: '炭火焼き', text: 'サンマの炭火焼は10月18日の11時30分から数量限定で、1尾500円（現金のみ）でした。', sourceUrl: 'https://www.aquamarine.or.jp/events/sanma-schoolfestival/', sourceLabel: 'アクアマリンふくしま 公式', checkedAt: '2026-12-13' },
+          { label: 'お魚タッチ', text: '「ふくしまのお魚タッチ」は10月10日〜12日の10時30分と13時30分から、参加費は無料でした。', sourceUrl: 'https://www.aquamarine.or.jp/events/sanma-schoolfestival/', sourceLabel: 'アクアマリンふくしま 公式', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'fujiq-thomasland-halloween-2026',
@@ -1910,6 +2305,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['ハロウィン', 'トーマス', 'テーマパーク', '仮装'],
     note: '公式イベントページに「2026年9月12日(土)～11月1日(日)」と掲載（2026-09-14確認）。ハロウィン版ダンスショーは9/19〜23・10/10〜12・10/31・11/1、仮装パレードは10/31の11:00〜、トリック・オア・トリートは10/31・11/1。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '開催期間は2026年9月12日から11月1日までと告知されました。', sourceUrl: 'https://web.archive.org/web/20260904132423/https://www.fujiq.jp/event/thomasland_halloween2026.html', sourceLabel: '富士急ハイランド 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: 'ショー', text: 'ダンスショー「トーマスランド PLAY ON!」のハロウィン版が、トーマスモニュメント前で行われると告知されました。', sourceUrl: 'https://web.archive.org/web/20260904132423/https://www.fujiq.jp/event/thomasland_halloween2026.html', sourceLabel: '富士急ハイランド 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '仮装パレード', text: '10月31日11時から、小学生以下のお子様が主役の仮装パレードを開催すると告知されました。', sourceUrl: 'https://web.archive.org/web/20260904132423/https://www.fujiq.jp/event/thomasland_halloween2026.html', sourceLabel: '富士急ハイランド 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '対象', text: '仮装パレードの対象は小学生以下のお子様と告知されました。', sourceUrl: 'https://web.archive.org/web/20260904132423/https://www.fujiq.jp/event/thomasland_halloween2026.html', sourceLabel: '富士急ハイランド 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: 'ビンゴ', text: 'ビンゴの景品の缶バッジは無料で、なくなり次第イベント終了と告知されました。', sourceUrl: 'https://web.archive.org/web/20260904132423/https://www.fujiq.jp/event/thomasland_halloween2026.html', sourceLabel: '富士急ハイランド 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'fuefukigawa-budou-fes-2026',
@@ -1923,6 +2331,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['ぶどう', '味覚狩り', '屋外', '秋'],
     note: '公式イベントページ「ぶどうフェスin笛吹川フルーツ公園2026」に「9月19日（土）～23日（水・祝）」と掲載（2026-09-14確認）。10:00〜16:00。ぶどうパフェ作り1組1,000円、ふわふわ遊具15分500円、魚のつかみ取り1組2,500円。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期・時間', text: 'ぶどうフェスは9月19日から23日までの開催で、開催時間は10時から16時でした。', sourceUrl: 'https://fuefukigawafp.co.jp/event/%e3%81%b6%e3%81%a9%e3%81%86%e3%83%95%e3%82%a7%e3%82%b9in%e7%ac%9b%e5%90%b9%e5%b7%9d%e3%83%95%e3%83%ab%e3%83%bc%e3%83%84%e5%85%ac%e5%9c%922026/', sourceLabel: '山梨県笛吹川フルーツ公園 公式', checkedAt: '2026-12-13' },
+          { label: '訳ありぶどう', text: '訳ありシャインマスカットは650g前後で1,000円、なくなり次第終了でした。', sourceUrl: 'https://fuefukigawafp.co.jp/event/%e3%81%b6%e3%81%a9%e3%81%86%e3%83%95%e3%82%a7%e3%82%b9in%e7%ac%9b%e5%90%b9%e5%b7%9d%e3%83%95%e3%83%ab%e3%83%bc%e3%83%84%e5%85%ac%e5%9c%922026/', sourceLabel: '山梨県笛吹川フルーツ公園 公式', checkedAt: '2026-12-13' },
+          { label: '収穫体験の料金', text: 'ぶどうの収穫体験は1組2,000円で、シャインマスカット2房を収穫できました。', sourceUrl: 'https://fuefukigawafp.co.jp/event/%e3%81%b6%e3%81%a9%e3%81%86%e3%83%95%e3%82%a7%e3%82%b9in%e7%ac%9b%e5%90%b9%e5%b7%9d%e3%83%95%e3%83%ab%e3%83%bc%e3%83%84%e5%85%ac%e5%9c%922026/', sourceLabel: '山梨県笛吹川フルーツ公園 公式', checkedAt: '2026-12-13' },
+          { label: '収穫体験の申込', text: '収穫体験は事前Web申込制でした。', sourceUrl: 'https://fuefukigawafp.co.jp/event/%e3%81%b6%e3%81%a9%e3%81%86%e3%83%95%e3%82%a7%e3%82%b9in%e7%ac%9b%e5%90%b9%e5%b7%9d%e3%83%95%e3%83%ab%e3%83%bc%e3%83%84%e5%85%ac%e5%9c%922026/', sourceLabel: '山梨県笛吹川フルーツ公園 公式', checkedAt: '2026-12-13' },
+          { label: '収穫体験の雨天', text: '収穫体験は雨天でも開催され、雨具の持参をお願いしていました。', sourceUrl: 'https://fuefukigawafp.co.jp/event/%e3%81%b6%e3%81%a9%e3%81%86%e3%83%95%e3%82%a7%e3%82%b9in%e7%ac%9b%e5%90%b9%e5%b7%9d%e3%83%95%e3%83%ab%e3%83%bc%e3%83%84%e5%85%ac%e5%9c%922026/', sourceLabel: '山梨県笛吹川フルーツ公園 公式', checkedAt: '2026-12-13' },
+          { label: '満員', text: '収穫体験は追加分も満員になったと案内されました。', sourceUrl: 'https://fuefukigawafp.co.jp/event/%e3%81%b6%e3%81%a9%e3%81%86%e3%83%95%e3%82%a7%e3%82%b9in%e7%ac%9b%e5%90%b9%e5%b7%9d%e3%83%95%e3%83%ab%e3%83%bc%e3%83%84%e5%85%ac%e5%9c%922026/', sourceLabel: '山梨県笛吹川フルーツ公園 公式', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'oasispark-autumn-festival-2026',
@@ -1938,18 +2360,6 @@ const BASE_EVENTS: EventEntry[] = [
     recurring: 'annual',
   },
   {
-    slug: 'aquatotto-sugoizo-ikimono-power-2026',
-    title: 'アクア・トトぎふ 企画展「すごいぞ！生きもののパワー」',
-    lede: 'かむ力やスピード、視力など、生きものの「超」能力を約15種で紹介する淡水魚水族館の企画展。ワニガメやピラニア、ビーバーが登場し、12月まで続くので秋のおでかけ先として使いやすい室内展示です。',
-    category: 'other',
-    startDate: '2026-07-18', endDate: '2026-12-13',
-    venue: '世界淡水魚園水族館 アクア・トトぎふ', area: 'gifu', city: '各務原市',
-    ageLabel: '0歳〜', price: '入館料のみ',
-    officialUrl: 'https://aquatotto.com/info_list/info_list-39276/',
-    tags: ['水族館', '企画展', '室内', '雨の日OK'],
-    note: '公式お知らせに「2026年7月18日（土）～12月13日（日）」と掲載（2026-09-14確認）。連動ワークショップ「いきものかばんをつくろう！」は9/27までの土日祝10:00〜16:00・1,000円（入館料別）。',
-  },
-  {
     slug: 'legoland-halloween-party-2026',
     title: 'レゴランドでハロウィンパーティー',
     lede: 'デュプロブロック約6.2万個でつくる巨大パンプキンなど、フォトスポットが増えるレゴランドの秋。お菓子をもらえるキャンディ・ハントや未就学児向けステージがあり、仮装した小さな子が主役になれます。',
@@ -1961,6 +2371,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['ハロウィン', 'テーマパーク', '仮装', '秋'],
     note: '公式ページ「レゴランドでハロウィンパーティー2026」に開催期間「10月2日(金)～11月3日(火・祝)」と掲載（2026-09-14確認・曜日は2026年と一致）。キャンディ・ハントは前半10/2〜10/17、後半10/18〜11/3。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '装飾', text: 'デュプロ ブロック約6.2万個で作られたジャイアントパンプキンが飾られました。', sourceUrl: 'https://www.legoland.jp/operation/seasonal-events/halloween/2026/', sourceLabel: 'レゴランド・ジャパン・リゾート公式', checkedAt: '2026-12-13' },
+          { label: 'ミニフィギュア', text: 'ミニフィギュア・トレードは前半が10月2日から17日、後半が10月18日から11月3日でした。', sourceUrl: 'https://www.legoland.jp/operation/seasonal-events/halloween/2026/', sourceLabel: 'レゴランド・ジャパン・リゾート公式', checkedAt: '2026-12-13' },
+          { label: 'ミニフィギュア', text: 'ミニフィギュアは各日数量限定で、なくなり次第終了でした。', sourceUrl: 'https://www.legoland.jp/operation/seasonal-events/halloween/2026/', sourceLabel: 'レゴランド・ジャパン・リゾート公式', checkedAt: '2026-12-13' },
+          { label: 'キャンディ・ハント', text: 'キャンディ・ハントへの参加には、入場時に渡される参加用紙が必要でした。', sourceUrl: 'https://www.legoland.jp/operation/seasonal-events/halloween/2026/', sourceLabel: 'レゴランド・ジャパン・リゾート公式', checkedAt: '2026-12-13' },
+          { label: '保護者同伴', text: 'キャンディ・ハントは、小学生以下のお子様はアレルゲンを確認できる保護者の同伴が必要でした。', sourceUrl: 'https://www.legoland.jp/operation/seasonal-events/halloween/2026/', sourceLabel: 'レゴランド・ジャパン・リゾート公式', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'tottori-sand-museum-spain-2026',
@@ -2011,6 +2434,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['科学館', '実験', '室内', '雨の日OK'],
     note: '公式イベントページに「令和8年9月19日（土）、20日（日）9：30～16：00」と掲載（2026-09-14確認）。整理券は午前と午後の2回配布。2026-09-26 時点では開催後のため公式イベントページは404（削除済み）で、2027年の開催情報は公式で未確認です。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '令和8年（2026年）',
+        facts: [
+          { label: '日時', text: '令和8年9月19日・20日の9時30分から16時と発表されました。', sourceUrl: 'https://web.archive.org/web/20260807105503/https://cosmoland.miyabunkyo.com/event-info/science_festival2026/', sourceLabel: '宮崎科学技術館 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '参加費', text: '参加は宮崎科学技術館の入館料のみで、大人550円・子ども210円（3歳以下は無料）と発表されました。', sourceUrl: 'https://web.archive.org/web/20260807105503/https://cosmoland.miyabunkyo.com/event-info/science_festival2026/', sourceLabel: '宮崎科学技術館 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '体験', text: '各ブースの体験はすべて無料と発表されました。', sourceUrl: 'https://web.archive.org/web/20260807105503/https://cosmoland.miyabunkyo.com/event-info/science_festival2026/', sourceLabel: '宮崎科学技術館 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: 'プラネタリウム', text: 'プラネタリウムの利用には別途料金が必要と発表されました。', sourceUrl: 'https://web.archive.org/web/20260807105503/https://cosmoland.miyabunkyo.com/event-info/science_festival2026/', sourceLabel: '宮崎科学技術館 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   // ── 2026-09-21 週次 ───────────────────────────────────────────────────
   {
@@ -2025,6 +2460,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['ハロウィン', '池袋', '屋内', '雨でもOK'],
     note: '公式特設ページと運営の株式会社サンシャインシティのリリース（2026年9月17日配信）に「10月1日（木）〜10月31日（土）」と掲載（2026-09-21確認）。トリックオアトリート大作戦とハロウィン縁日はアルパ1F南入口前広場で11:00〜16:00。おばけのカード図鑑は館内各所をめぐるラリーで、サンシャイン水族館・てんぼうパーク・古代オリエント博物館の当日入場券またはアクアリウムクラブ会員証を見せるとキャンディBOX用のリボンがもらえます。水族館・展望台・博物館に入る場合はそれぞれの入場料が必要です。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '2026年10月1日（木）から10月31日（土）の開催と発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000001158.000020364.html', sourceLabel: '株式会社サンシャインシティ（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: 'お菓子配布日', text: 'お菓子の詰め合わせの配布日は10月17日、18日、24日、25日、30日、31日と発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000001158.000020364.html', sourceLabel: '株式会社サンシャインシティ（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '配布時間', text: '配布は各日11時から16時で、期間中お一人様1回までと発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000001158.000020364.html', sourceLabel: '株式会社サンシャインシティ（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '予約', text: '事前予約や準備は不要で、来館するだけで参加できると案内されています。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000001158.000020364.html', sourceLabel: '株式会社サンシャインシティ（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '入場料', text: '古代オリエント博物館などはカード図鑑ラリーの対象でも別途入場料が必要と案内されています。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000001158.000020364.html', sourceLabel: '株式会社サンシャインシティ（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: 'コンサート', text: '10月31日には仮装したアーティストによるコンサートが開かれると発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000001158.000020364.html', sourceLabel: '株式会社サンシャインシティ（PR TIMES）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'hitachi-kaihin-kochia-carnival-2026',
@@ -2038,6 +2487,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['コキア', '公園', '秋', '屋外'],
     note: '公式イベントページに「2026年9月18日金曜日から11月3日火曜日まで」と掲載（2026-09-21確認）。運営の一般財団法人公園財団も9月16日に同じ会期を発表。期間中の主な催しは健康スポーツフェスティバル9/27、いばらき都市緑化フェスティバル10/11、海浜陶芸まつり10/17〜18、ボランティアまつり10/24、吹奏楽カーニバル10/25、海・花そとあそび11/7〜8。紅葉は公式予想で10月15日頃が見頃です。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: 'テーマ', text: 'コキア植栽20年目の秋のイベントとして「20年目のもっと特別な秋。」と案内されました。', sourceUrl: 'https://web.archive.org/web/20261007112554/https://www.hitachikaihin.jp/event/kochiacarnival2026/kochia.html', sourceLabel: '国営ひたち海浜公園 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '9/27', text: '9月27日（日）10時から15時、水のステージ周辺で健康体験イベントが開催されると案内されました。', sourceUrl: 'https://web.archive.org/web/20261007112554/https://www.hitachikaihin.jp/event/kochiacarnival2026/kochia.html', sourceLabel: '国営ひたち海浜公園 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '10/17-18', text: '10月17日・18日の10時から16時、みはらしの里周辺で陶芸にまつわるイベントが開催されると案内されました。', sourceUrl: 'https://web.archive.org/web/20261007112554/https://www.hitachikaihin.jp/event/kochiacarnival2026/kochia.html', sourceLabel: '国営ひたち海浜公園 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '10/25', text: '10月25日の10時から15時40分、水のステージで吹奏楽の演奏会とパレードが開催されると案内されました。', sourceUrl: 'https://web.archive.org/web/20261007112554/https://www.hitachikaihin.jp/event/kochiacarnival2026/kochia.html', sourceLabel: '国営ひたち海浜公園 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '11/7-8', text: '11月7日・8日の10時から15時30分、大草原・バーベキュー広場でアウトドアイベントが開催されると案内されました。', sourceUrl: 'https://web.archive.org/web/20261007112554/https://www.hitachikaihin.jp/event/kochiacarnival2026/kochia.html', sourceLabel: '国営ひたち海浜公園 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'nara-shika-tsunokiri-2026',
@@ -2051,6 +2513,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['鹿', '奈良公園', '伝統行事', '屋外'],
     note: '奈良の鹿愛護会の公式ページに「2026年概要 11月7日(土)・8日(日)」と掲載（2026-09-21確認）。11:45〜15:00（開場11:15・最終入場14:30）、12:30から30分おきに5回の完全入れ替え制です。公式が「全席立見」「バリアフリーではありません」と明記しているので、ベビーカーや歩き始めの子連れは事前に想定を。三脚不可・ペット同伴不可、小雨決行で荒天中止。駐車場はなく、JR・近鉄奈良駅からバス「春日大社表参道」下車徒歩約7分。例年10月開催でしたが2025年から11月に変わっています。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年の古式「鹿の角きり」は、例年の10月ではなく11月8日（土）・9日（日）に行うと案内されました。', sourceUrl: 'https://web.archive.org/web/20251219230948/https://naradeer.com/event/tsunokiri.html', sourceLabel: '奈良の鹿愛護会 公式サイト（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '時間', text: '開催時間は11時45分から15時（開場11時15分、最終入場14時30分）と案内されました。', sourceUrl: 'https://web.archive.org/web/20251219230948/https://naradeer.com/event/tsunokiri.html', sourceLabel: '奈良の鹿愛護会 公式サイト（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '料金', text: '観覧料は当日券のみで、大人（中学生以上）1,000円、こども（小学生）500円と案内されました。', sourceUrl: 'https://web.archive.org/web/20251219230948/https://naradeer.com/event/tsunokiri.html', sourceLabel: '奈良の鹿愛護会 公式サイト（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '雨天・観覧のきまり', text: '小雨決行・荒天中止で、完全入れ替え制・全て立見席と案内されました。', sourceUrl: 'https://web.archive.org/web/20251219230948/https://naradeer.com/event/tsunokiri.html', sourceLabel: '奈良の鹿愛護会 公式サイト（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '駐車場・アクセス', text: '駐車場はなく、近隣の有料駐車場を利用するよう案内されました。', sourceUrl: 'https://web.archive.org/web/20251219230948/https://naradeer.com/event/tsunokiri.html', sourceLabel: '奈良の鹿愛護会 公式サイト（保存ページ）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'suma-seaworld-halloween-2026',
@@ -2064,6 +2539,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['水族館', 'ハロウィン', '屋内', '雨でもOK'],
     note: '公式お知らせ（2026年9月16日付）に「2026年10月1日(木)〜10月31日(土)」と掲載（2026-09-21確認）。子ども向けにはジャック・オー・ランタンに見立てたオムライス「kidsトリックオアトリート」がブルーオーシャンのブッフェ内に登場。10月の土日祝は対象4店舗の仮装キャストに「トリック・オア・トリート」と声をかけると限定ステッカーがもらえます。ブルーオーシャンは横幅21mのアクリル越しにシャチを見られる1階290席のブッフェ（11:00〜17:00）。レストランはいずれも入館した人のみ利用できます。クリスマス・冬の企画はこの時点で未発表です。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '期間', text: '2026年10月1日から31日まで、各レストランにハロウィン限定メニューが登場すると発表されました。', sourceUrl: 'https://www.kobesuma-seaworld.jp/news/10273/', sourceLabel: '神戸須磨シーワールド 公式', checkedAt: '2026-12-13' },
+          { label: 'ステッカー', text: '10月の土・日・祝日限定で、仮装したキャストに「トリック・オア・トリート」と声をかけるとステッカーがもらえると発表されました。', sourceUrl: 'https://www.kobesuma-seaworld.jp/news/10273/', sourceLabel: '神戸須磨シーワールド 公式', checkedAt: '2026-12-13' },
+          { label: '子ども向けメニュー', text: 'ブッフェに、ジャック・オー・ランタンに見立てたオムライス「kidsトリックオアトリート」が登場すると発表されました。', sourceUrl: 'https://www.kobesuma-seaworld.jp/news/10273/', sourceLabel: '神戸須磨シーワールド 公式', checkedAt: '2026-12-13' },
+          { label: '席数', text: 'ブッフェレストラン「ブルーオーシャン オルカスタディアム」は290席と発表されました。', sourceUrl: 'https://www.kobesuma-seaworld.jp/news/10273/', sourceLabel: '神戸須磨シーワールド 公式', checkedAt: '2026-12-13' },
+          { label: '利用条件', text: 'レストランは水族館に入館した客のみ利用できると発表されました。', sourceUrl: 'https://www.kobesuma-seaworld.jp/news/10273/', sourceLabel: '神戸須磨シーワールド 公式', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
 
   {
@@ -2105,6 +2593,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['サンリオ', 'ハロウィン', 'パレード', '屋外'],
     note: '公式トピックス（掲載日2026年7月23日）に「開催期間:2026年9月18日(金)〜11月10日(火)」と明記（2026-09-21確認）。昼のライブショーは平日11:00〜ハーモニービレッジで定員約90名の当日先着。ショー会場は緑の線より後ろがベビーカー可エリアと公式にルール化されています。10:00〜10:30にスタッフへ「Trick or Treat!」と声をかけるとカードがもらえます（各日200枚限定）。夜のショーは10月11日・10月31日・11月1日など日が限られます。パスポート料金は公式が2区分を併記するだけで内訳を書いていないため、購入前に公式で確認してください。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: 'ショー参加', text: 'ハロウィーンライブショーの時間は、平日は16時から、土日祝は15時15分からと案内されました。', sourceUrl: 'https://www.harmonyland.jp/sp/halloween2026', sourceLabel: 'サンリオキャラクターパーク ハーモニーランド 公式', checkedAt: '2026-12-13' },
+          { label: 'ダイコウシン', text: '新ショーに参加するには当日先着で受付し、定員は約90名と案内されました。', sourceUrl: 'https://www.harmonyland.jp/sp/halloween2026', sourceLabel: 'サンリオキャラクターパーク ハーモニーランド 公式', checkedAt: '2026-12-13' },
+          { label: '仮装', text: 'ハーモニーランドでは毎日仮装で楽しめると案内されました。', sourceUrl: 'https://www.harmonyland.jp/sp/halloween2026', sourceLabel: 'サンリオキャラクターパーク ハーモニーランド 公式', checkedAt: '2026-12-13' },
+          { label: '最前列', text: 'プラザステージの最前列有料券は、ショー開始30分前から数量限定で販売すると案内されました。', sourceUrl: 'https://www.harmonyland.jp/sp/halloween2026', sourceLabel: 'サンリオキャラクターパーク ハーモニーランド 公式', checkedAt: '2026-12-13' },
+          { label: 'グリーティング', text: 'ファンスタジオのキャラクターグリーティングは有料・事前予約制と案内されました。', sourceUrl: 'https://www.harmonyland.jp/sp/halloween2026', sourceLabel: 'サンリオキャラクターパーク ハーモニーランド 公式', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'uminaka-halloween-photo-2026',
@@ -2118,6 +2619,15 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['ハロウィン', '公園', '写真', '屋外'],
     note: '公式イベントページに「10月3日(土)〜11月15日(日)」と掲載（2026-09-21確認）。設置場所は西口園内マップ看板前・カナール・フラワーミュージアム・動物の森・Play Cafeの5か所で、Play Cafeのみ10月31日まで。同じ期間にデジタルスタンプラリー「ハロウィンフォトハント」も動いています。10月4日と10月25日は秋の都市緑化月間の無料入園日。11月1日から閉園が17:00に早まります。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '園内のフラワーミュージアムでは、10月3日から11月15日までハロウィン装飾が登場すると案内されていました。', sourceUrl: 'https://uminaka-park.jp/flower-festival2026/', sourceLabel: '海の中道海浜公園（国営公園）公式サイト', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'uminaka-animal-nakayoshi-2026',
@@ -2131,6 +2641,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['動物', 'ふれあい', '公園', '屋外'],
     note: '公式イベントページに「10月3日（土）〜11月8日（日）※期間中の土日祝」「11時00分〜16時00分」「動物の森（ふれあい広場）」「無料」と掲載（2026-09-21確認）。開くのは期間中の土日祝だけです。動物の体調によって時間や展示動物が変わること、混雑時は入場制限をすること、雨天中止であることも公式に明記されています。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '10月3日（土）から11月8日（日）の土日祝に実施されると案内されていました。', sourceUrl: 'https://uminaka-park.jp/event/animal/post_401.html', sourceLabel: '海の中道海浜公園（国営公園）公式サイト', checkedAt: '2026-12-13' },
+          { label: '時間', text: '時間は11時から16時まで、場所は動物の森（ふれあい広場）と案内されていました。', sourceUrl: 'https://uminaka-park.jp/event/animal/post_401.html', sourceLabel: '海の中道海浜公園（国営公園）公式サイト', checkedAt: '2026-12-13' },
+          { label: '混雑', text: '混雑時は入場制限を行う場合があると案内されていました。', sourceUrl: 'https://uminaka-park.jp/event/animal/post_401.html', sourceLabel: '海の中道海浜公園（国営公園）公式サイト', checkedAt: '2026-12-13' },
+          { label: '内容', text: 'リクガメやミニブタなどの動物と自由に触れ合える広場と案内されていました。', sourceUrl: 'https://uminaka-park.jp/event/animal/post_401.html', sourceLabel: '海の中道海浜公園（国営公園）公式サイト', checkedAt: '2026-12-13' },
+          { label: '注意', text: '動物の体調により、時間や展示する動物が変更になる場合があると案内されていました。', sourceUrl: 'https://uminaka-park.jp/event/animal/post_401.html', sourceLabel: '海の中道海浜公園（国営公園）公式サイト', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'uminaka-takoage-festival-2026',
@@ -2244,6 +2767,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', '冬', '東京駅', '夜'],
     note: '公式（丸の内ドットコム／三菱地所2026年9月17日付リリース）に「2026年11月12日（木）～2027年2月14日（日）」「開催場所 丸の内仲通り」と明記（2026-09-22確認）。同リリースに「今年で25回目を迎える」とあり毎年開催の行事です。点灯時間は16:00〜23:00（11/12は点灯式のため開始時刻が異なり、12月中は24:00まで点灯。11/27〜12/25は行幸通りのイルミネーションも点灯）と公式LPに掲載（2026-11-06確認）。主催は丸の内イルミネーション実行委員会。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '点灯時間', text: '12月は16時から24時まで点灯と発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000002.000163832.html', sourceLabel: '三菱地所株式会社（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '規模', text: '取付樹木は約250本の予定と発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000002.000163832.html', sourceLabel: '三菱地所株式会社（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '電球数', text: '電球は約77.5万球のシャンパンゴールド色LEDの予定と発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000002.000163832.html', sourceLabel: '三菱地所株式会社（PR TIMES）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'marunouchi-bright-holiday-2026',
@@ -2269,6 +2803,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['水族館', '無料', '記念日', '室内'],
     note: '公式ニュース（2026年9月10日付）に「10月10日（土）から12日（月・祝）の3日間行います」「開園記念日の10月10日（土）は例年どおり無料開園日です！」と明記（2026-09-22確認）。開園記念日（10月10日＝マグロの日）にちなむ毎年の行事ですが、「All About MAGURO」というテーマ名は2026年固有です。期間中の個別プログラムは、マグロでBINGO（10/10〜12）、ミニ企画展示「マグロのぞき」（10/1〜10/31・ただし10/10は閉鎖）、マグロラボ（10/11〜12）、スペシャルガイドツアー「マグロ裏側探検」（10/11〜12・抽選各回10名・小学生以上）、マグロウルトラクイズ（10/11〜12）、ミュージカル「ホヌ・バイ・ザ・シー」（10/10〜12）。公式URLは2026年3月のリニューアルで /zoo/kasai/ から /kasai/ に変わっています（旧URLは301）。休園日は水曜。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '2026年10月10日（土）から12日（月・祝）の開催と告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/kasai/news/12632/index.html', sourceLabel: '東京ズーネット（葛西臨海水族園）', checkedAt: '2026-12-13' },
+          { label: '配布数', text: '「マグロでBINGO」は各日先着3,000名と告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/kasai/news/12632/index.html', sourceLabel: '東京ズーネット（葛西臨海水族園）', checkedAt: '2026-12-13' },
+          { label: '配布時間', text: '「マグロでBINGO」は9時30分から17時で、配布は16時までと告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/kasai/news/12632/index.html', sourceLabel: '東京ズーネット（葛西臨海水族園）', checkedAt: '2026-12-13' },
+          { label: '抽選', text: 'マグロ裏側探検は小学生以上、各回10名の抽選制と告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/kasai/news/12632/index.html', sourceLabel: '東京ズーネット（葛西臨海水族園）', checkedAt: '2026-12-13' },
+          { label: '混雑', text: '10月10日は混雑が予想されるため、一部の展示コーナーが閉鎖されると告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/kasai/news/12632/index.html', sourceLabel: '東京ズーネット（葛西臨海水族園）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'inokashira-zoo-aki-no-yonaga-2026',
@@ -2282,6 +2829,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['動物園', '夜', '秋', 'ライトアップ'],
     note: '公式ニュース（2026年9月17日付）に「実施日　2026年11月7日（土）、8日（日）　各日20時まで開園時間を延長（入園は19時まで）」と明記（2026-09-22確認）。同ページに「今年も、夜ならではの動物ガイドのほか…」とあり毎年の行事です。動物園（本園）と水生物園の両園が対象。個別プログラムは彫刻ガイド「ちょっとナイト・ミュージアム」（11/7 18:45〜）、こもれび前コンサート「ちょっと秋風そよぐ演奏会」（11/8）、飼育係のいきものガイド・夜編（両日・時間未発表）。休園日は月曜。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '日程', text: '2026年11月7日（土）と8日（日）の開催と告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/inokashira/news/12657/index.html', sourceLabel: '東京ズーネット（井の頭自然文化園）', checkedAt: '2026-12-13' },
+          { label: '開園延長', text: '各日20時まで開園時間を延長し、入園は19時までと告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/inokashira/news/12657/index.html', sourceLabel: '東京ズーネット（井の頭自然文化園）', checkedAt: '2026-12-13' },
+          { label: '園内の移動', text: '動物園と水生物園を行き来できるのは19時までと案内されています。', sourceUrl: 'https://www.tokyo-zoo.net/inokashira/news/12657/index.html', sourceLabel: '東京ズーネット（井の頭自然文化園）', checkedAt: '2026-12-13' },
+          { label: '駐車場', text: '駐車場はなく、近隣の駐車場か公共交通機関の利用が案内されています。', sourceUrl: 'https://www.tokyo-zoo.net/inokashira/news/12657/index.html', sourceLabel: '東京ズーネット（井の頭自然文化園）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'inokashira-zoo-shima-no-ikimono-haku-2026',
@@ -2295,6 +2854,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['動物園', '学べる', '体験', '週末'],
     note: '公式ニュース（2026年9月14日付）に「日時　2026年10月17日（土） 10時～16時／10月18日（日） 10時～15時」「場所　メイン会場　動物園（本園）芝生広場」と明記（2026-09-22確認）。同ページに「例年、「ヤマネコ祭」として対馬、小笠原諸島、奄美大島の野生動物の保全に関わる団体が一堂に会し」とあり、従来のヤマネコ祭を改称した毎年の行事です。プログラムは島のいきものスタンプラリー（両日・先着1000名）、島トーク（対馬・西表島＝10/17、小笠原・奄美＝10/18）、ヤマネコのぬりえ教室（10/17 13:30〜14:30・先着100名）、ヤマネコにだいへんしん！（両日・各日300名）、ヤマネコおはなし会（10/18 11時〜）、保全団体の展示ブース。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '時間', text: '10月17日は10時から16時、18日は10時から15時と告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/inokashira/news/12951/index.html', sourceLabel: '東京ズーネット（井の頭自然文化園）', checkedAt: '2026-12-13' },
+          { label: 'スタンプラリー', text: 'スタンプラリーは先着1000名と告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/inokashira/news/12951/index.html', sourceLabel: '東京ズーネット（井の頭自然文化園）', checkedAt: '2026-12-13' },
+          { label: 'ぬりえ教室', text: 'ヤマネコのぬりえ教室は10月17日13時30分から、先着100名と告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/inokashira/news/12951/index.html', sourceLabel: '東京ズーネット（井の頭自然文化園）', checkedAt: '2026-12-13' },
+          { label: '事前募集', text: 'お絵描きのワークショップは事前募集制で、応募者多数の場合は抽選と告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/inokashira/news/12951/index.html', sourceLabel: '東京ズーネット（井の頭自然文化園）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'inokashira-zoo-seibow-ijinden-2026',
@@ -2320,6 +2891,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['動物園', '無料', 'イベント', '秋'],
     note: '運営（公益財団法人ハーモニィセンター）の公式お知らせに「開催日は１１月１５日（日）です。※悪天候の場合は１２月６日（日）に延期となります」と明記（2026-09-22確認）。同ページに「年に一度の動物園のビッグイベント」とあり毎年の行事です。プログラムの詳細は後日発表とされています。園は入園無料で、休園日は月曜（祝日の場合は翌日）・12月29日〜1月3日・2月の第3火曜。開園時間は3〜11月が10:00〜16:30、12〜2月は10:00〜16:00。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '日程', text: '開催日は11月15日（日）と告知されました。', sourceUrl: 'https://itabashi-park-zoo.com/cat_main/%EF%BC%92%EF%BC%90%EF%BC%92%EF%BC%96%E5%B9%B4%E3%80%80ZOO%E3%83%91%E3%83%BC%E3%82%AF%E3%83%95%E3%82%A7%E3%82%B9%E3%82%BF%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/', sourceLabel: '板橋区立こども動物園', checkedAt: '2026-12-13' },
+          { label: '悪天候', text: '悪天候の場合は12月6日（日）に延期と告知されました。', sourceUrl: 'https://itabashi-park-zoo.com/cat_main/%EF%BC%92%EF%BC%90%EF%BC%92%EF%BC%96%E5%B9%B4%E3%80%80ZOO%E3%83%91%E3%83%BC%E3%82%AF%E3%83%95%E3%82%A7%E3%82%B9%E3%82%BF%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/', sourceLabel: '板橋区立こども動物園', checkedAt: '2026-12-13' },
+          { label: '乗馬', text: 'ポニー乗馬は2歳から小学6年生が対象と告知されました。', sourceUrl: 'https://itabashi-park-zoo.com/cat_main/%EF%BC%92%EF%BC%90%EF%BC%92%EF%BC%96%E5%B9%B4%E3%80%80ZOO%E3%83%91%E3%83%BC%E3%82%AF%E3%83%95%E3%82%A7%E3%82%B9%E3%82%BF%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/', sourceLabel: '板橋区立こども動物園', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'edogawa-shizen-zoo-aigo-shukan-2026',
@@ -2346,6 +2928,21 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['ライトアップ', '夜', '城', '秋'],
     note: '熊本城公式お知らせ（2026年9月9日付）に「10月2日（金）から11月1日（日）まで、熊本城特別公開エリアの開園時間を延長し、特別なライトアップを実施します。」「城あかり　10月2日（金）～11月1日（日）」と明記（2026-09-22確認）。正式名称は「令和８年熊本地震復興事業　秋のくまもとお城まつり～いざ、前へ～」。期間中の単日イベントとして「熊本城　太鼓・箏・茶の和み」（10月3日・城彩苑）と「熊本城流鏑馬」（11月3日・二の丸芝生広場）があります。入園券は事前購入が推奨されています。なお旧細川刑部邸の紅葉ライトアップと「名月観賞の夕べ」は、公式イベント一覧で「復旧工事のため休止中」と表示されています。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期・時間', text: '2026年10月2日(金)から11月1日(日)の18:00～21:00（最終入園20:00）と案内されていました。', sourceUrl: 'https://kumamoto-guide.jp/events/detail/1236', sourceLabel: '熊本市（観光政策課）の観光サイト「熊本市観光ガイド」', checkedAt: '2026-12-13' },
+          { label: '会期・時間', text: '夜間公開の利用可能時間は18:00から21:00で、最終入園は20:00と案内されていました。', sourceUrl: 'https://kumamoto-guide.jp/events/detail/1236', sourceLabel: '熊本市（観光政策課）の観光サイト「熊本市観光ガイド」', checkedAt: '2026-12-13' },
+          { label: '料金', text: '熊本城特別公開エリアの入園料が必要で、高校生以上800円、小中学生300円と案内されていました。', sourceUrl: 'https://kumamoto-guide.jp/events/detail/1236', sourceLabel: '熊本市（観光政策課）の観光サイト「熊本市観光ガイド」', checkedAt: '2026-12-13' },
+          { label: '料金', text: '熊本市内の小中学生と65歳以上の方は無料と案内されていました。', sourceUrl: 'https://kumamoto-guide.jp/events/detail/1236', sourceLabel: '熊本市（観光政策課）の観光サイト「熊本市観光ガイド」', checkedAt: '2026-12-13' },
+          { label: '混雑', text: '混雑時は安全確保のため入園に一部制限がかかると案内されていました。', sourceUrl: 'https://kumamoto-guide.jp/events/detail/1236', sourceLabel: '熊本市（観光政策課）の観光サイト「熊本市観光ガイド」', checkedAt: '2026-12-13' },
+          { label: '混雑・交通', text: '入園券の事前購入と公共交通機関の利用が呼びかけられていました。', sourceUrl: 'https://kumamoto-guide.jp/events/detail/1236', sourceLabel: '熊本市（観光政策課）の観光サイト「熊本市観光ガイド」', checkedAt: '2026-12-13' },
+          { label: '内容', text: '天守閣前広場などで、プロジェクションマッピングやレーザー、サーチライト、竹あかりによる光の演出を実施すると告知されました。', sourceUrl: 'https://kumamoto-guide.jp/events/detail/1236', sourceLabel: '熊本市（観光政策課）の観光サイト「熊本市観光ガイド」', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'greenland-halloween-2026',
@@ -2359,18 +2956,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['遊園地', 'ハロウィン', '秋', '仮装'],
     note: '公式の2026年ハロウィン特設ページに「開催期間 : 2026/10/1  ~11/3」と明記（2026-09-22確認）。毎年開催の行事です。',
     recurring: 'annual',
-  },
-  {
-    slug: 'kumamoto-museum-futatsu-no-kumamotojo-2026',
-    title: '熊本博物館 秋季企画展「二つの「くまもと城」―豊臣の衝撃、戦国肥後の終焉―」',
-    lede: '戦国期の熊本の城をたどる企画展。12月頭まで開いている屋内展示で、市内の小中学生は観覧無料です。関連イベントに子ども向けと明記されたものもあります。',
-    category: 'other',
-    startDate: '2026-10-03', endDate: '2026-12-06',
-    venue: '熊本博物館', area: 'kumamoto', city: '熊本市中央区',
-    ageLabel: '小学生〜', price: '大人400円・高大生300円・中学生以下200円（熊本市内の小中学生、65歳以上、障害者手帳をお持ちの方は無料）',
-    officialUrl: 'https://kumamoto-city-museum.jp/exhibition/245/2079',
-    tags: ['博物館', '企画展', '室内', '雨でもOK'],
-    note: '公式展覧会ページに「【会　期】令和８（２０２６）年１０月３日（土）～１２月６日（日）　休館日：月曜日（月曜祝日の場合は翌日火曜日）」と明記（2026-09-22確認）。会場は当館2階 特別展示室。単発の企画展で毎年の行事ではありません。関連イベントはギャラリートーク（10/17・11/3・11/14）、ジオラマ解説（10/18）、シンポジウム（11/7）、現地案内（11/28）、バスツアー（11/29）。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: 'グリーンランドハロウィンの開催期間は2026年10月1日から11月3日でした。', sourceUrl: 'https://web.archive.org/web/20261003190646/https://www.greenland.co.jp/park/halloween2026/', sourceLabel: 'グリーンランド 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '仮装', text: 'アトラクションは仮装のまま利用できました。', sourceUrl: 'https://web.archive.org/web/20261003190646/https://www.greenland.co.jp/park/halloween2026/', sourceLabel: 'グリーンランド 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '飲食', text: '仮装のまま園内の飲食店を利用できました。', sourceUrl: 'https://web.archive.org/web/20261003190646/https://www.greenland.co.jp/park/halloween2026/', sourceLabel: 'グリーンランド 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '持込禁止', text: '自転車やローラーブレードなど、乗ることができるものは持ち込み禁止でした。', sourceUrl: 'https://web.archive.org/web/20261003190646/https://www.greenland.co.jp/park/halloween2026/', sourceLabel: 'グリーンランド 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'motherfarm-halloween-2026',
@@ -2410,6 +3007,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['花火', 'ハロウィン', '夜', '屋外'],
     note: '公式に「2026年10月24日（土）16：30～20：00 ◇花火打上げ 18：00～」「大人2,500円 小中学生500円 未就学児無料」と明記（2026-09-28確認）。雨天決行、強風や豪雨の場合は10月25日（日）に延期または中止。主催は長岡花火財団・越後公園管理センター。チケットはコンビニ等での前売りのみです。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期・時間', text: '2026年10月24日（土）の16時30分から20時までの開催でした。', sourceUrl: 'https://echigo-park.jp/イベント/19974/', sourceLabel: '国営越後丘陵公園（公式）', checkedAt: '2026-12-13' },
+          { label: '花火', text: '花火の打ち上げは18時から約30分の予定とされていました。', sourceUrl: 'https://echigo-park.jp/イベント/19974/', sourceLabel: '国営越後丘陵公園（公式）', checkedAt: '2026-12-13' },
+          { label: '料金', text: '料金は大人2,500円、小中学生500円、未就学児は無料でした。', sourceUrl: 'https://echigo-park.jp/イベント/19974/', sourceLabel: '国営越後丘陵公園（公式）', checkedAt: '2026-12-13' },
+          { label: '先着', text: 'チケットは予定枚数に達し次第終了とされていました。', sourceUrl: 'https://echigo-park.jp/イベント/19974/', sourceLabel: '国営越後丘陵公園（公式）', checkedAt: '2026-12-13' },
+          { label: '雨天', text: '雨天決行で、強風や豪雨の場合は10月25日（日）に延期または中止とされていました。', sourceUrl: 'https://echigo-park.jp/イベント/19974/', sourceLabel: '国営越後丘陵公園（公式）', checkedAt: '2026-12-13' },
+          { label: '駐車場', text: '駐車料金は無料ですが入場券の提示が必要で、開演直前は混雑が予想されると案内されていました。', sourceUrl: 'https://echigo-park.jp/イベント/19974/', sourceLabel: '国営越後丘陵公園（公式）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'echigo-park-doboku-festival-2026',
@@ -2423,6 +3034,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['はたらく車', '体験', '無料', '屋外'],
     note: '公式に「2026年10月4日（日） 9：30～16：30」「雨天時 決行」「10月4日（日）は入園無料日（駐車料は有料）です」と明記（2026-09-28確認）。会場は緑の千畳敷と花と緑の館。「建設現場で働く車」の試乗や機械の操作体験、屋内で土木のパネル展示があります。体験ごとの料金は公式に記載がありません。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '日時・場所', text: '2026年10月4日（日）の9：30から16：30、緑の千畳敷と花と緑の館で開催と案内されていました。', sourceUrl: 'https://echigo-park.jp/%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88/7535/', sourceLabel: '国営越後丘陵公園 公式サイト', checkedAt: '2026-12-13' },
+          { label: '回', text: '2026年は第36回の土木フェスティバルでした。', sourceUrl: 'https://echigo-park.jp/%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88/7535/', sourceLabel: '国営越後丘陵公園 公式サイト', checkedAt: '2026-12-13' },
+          { label: '内容', text: '建設現場で働く車の試乗や機械の操作体験ができると案内されていました。', sourceUrl: 'https://echigo-park.jp/%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88/7535/', sourceLabel: '国営越後丘陵公園 公式サイト', checkedAt: '2026-12-13' },
+          { label: '料金', text: '10月4日は入園無料日で、駐車料は有料と案内されていました。', sourceUrl: 'https://echigo-park.jp/%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88/7535/', sourceLabel: '国営越後丘陵公園 公式サイト', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'marinepia-ikimono-miwakeru-2026',
@@ -2461,6 +3084,16 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['ハロウィン', '動物園', 'フォトスポット', '屋外'],
     note: '公式の「池田動物園のハロウィンイベント2026」ページに「ハロウィンフォトスポット（9/1～10/31）」「9月6日から10月31日までの限定販売」と明記（2026-09-28確認）。ページ掲載の写真は昨年の飾りつけで、ほかの催しは「続報をお待ちください」の段階です。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '限定メニュー', text: '9月6日から10月31日まで、ハイエナに仮装したハロウィン限定のソフトクリームが販売されました。', sourceUrl: 'https://ikedazoo.jp/news/kasou/', sourceLabel: '池田動物園 公式', checkedAt: '2026-12-13' },
+          { label: '味', text: 'ハロウィン限定ソフトクリームの味は、好きな味を自由に選べました。', sourceUrl: 'https://ikedazoo.jp/news/kasou/', sourceLabel: '池田動物園 公式', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'okayama-korakuen-gensou-teien-autumn-2026',
@@ -2499,6 +3132,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['こどもまつり', '体験', '無料', '屋外'],
     note: '公式に「10月4日（日） 10：00〜14：00」「観覧無料／飲食・体験有料」と明記（2026-09-28確認）。会場は園内の「里山の駅 庄原 ふらり」（最寄は第5駐車場）、主催は庄原市こどもまつり実行委員会。会場での入園料の扱いは公式に記載がありません。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年（第23回）',
+        facts: [
+          { label: '日時', text: '10月4日（日）の10：00から14：00と案内されていました。', sourceUrl: 'https://www.bihokupark.jp/special/act/event/other-event/3226', sourceLabel: '国営備北丘陵公園 公式サイト', checkedAt: '2026-12-13' },
+          { label: '場所', text: '会場は里山の駅 庄原 ふらりで、最寄りの駐車場は第5駐車場と案内されていました。', sourceUrl: 'https://www.bihokupark.jp/special/act/event/other-event/3226', sourceLabel: '国営備北丘陵公園 公式サイト', checkedAt: '2026-12-13' },
+          { label: '料金', text: '観覧は無料、飲食と体験は有料と案内されていました。', sourceUrl: 'https://www.bihokupark.jp/special/act/event/other-event/3226', sourceLabel: '国営備北丘陵公園 公式サイト', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'phoenix-zoo-twilight-watcher-2026',
@@ -2525,6 +3169,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['祭り', '行列', '秋祭り', '屋外'],
     note: '宮崎商工会議所の告知に「御神幸行列 令和８年１０月３１日（土）１３：００～１６：３０頃」「令和８年１１月　１日（日）１３：００～１６：００頃」と明記（2026-09-28確認）。順路は宮﨑神宮～江平～橘通り～中村通り～大淀御旅所。10月31日17:45～21:00は高千穂通りで「神武さま広場」（内容は調整中）。交通規制図は準備中です。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年（令和8年度）',
+        facts: [
+          { label: '御神幸行列', text: '御神幸行列は2026年10月31日（土）の13時から16時30分ごろと告知されました。', sourceUrl: 'https://www.miyazaki-cci.or.jp/miyazaki/2026/09/15/r8jimmu-festival/', sourceLabel: '宮崎商工会議所（公式）', checkedAt: '2026-12-13' },
+          { label: '経路', text: '行列は宮﨑神宮から江平、橘通り、中村通りを通り、大淀御旅所へ向かうと告知されました。', sourceUrl: 'https://www.miyazaki-cci.or.jp/miyazaki/2026/09/15/r8jimmu-festival/', sourceLabel: '宮崎商工会議所（公式）', checkedAt: '2026-12-13' },
+          { label: '神武さま広場', text: '神武さま広場は10月31日（土）の17時45分から21時、高千穂通りで開催と告知されました。', sourceUrl: 'https://www.miyazaki-cci.or.jp/miyazaki/2026/09/15/r8jimmu-festival/', sourceLabel: '宮崎商工会議所（公式）', checkedAt: '2026-12-13' },
+          { label: '交通規制', text: '行列と神武さま広場の開催に伴い、交通規制が行われると告知されました。', sourceUrl: 'https://www.miyazaki-cci.or.jp/miyazaki/2026/09/15/r8jimmu-festival/', sourceLabel: '宮崎商工会議所（公式）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   // ── 2026-10-05 週次メンテ: ウォッチ会場の発表分（公式で会期を確認） ──────────
   {
@@ -2539,6 +3195,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['紅葉', 'ライトアップ', '夜', '屋外'],
     note: '公式「秋の夜散歩2026」に「2026年10月29日(木) - 11月29日(日)」「点灯時間 16：30〜20：30（最終入園20：30・閉園21：00）」と明記（2026-10-05確認）。会場はかたらいのイチョウ並木・日本庭園・カナール。日本庭園の観賞券に公園入園料は含まれません。同じページに前年以前の文が一部残っているので、夜間のバスや催しの時刻は来園前に公式で確認を。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '2026年10月29日（木）から11月29日（日）の開催と掲載されています。', sourceUrl: 'https://www.showakinen-koen.jp/autumn-night-walk/', sourceLabel: '国営昭和記念公園 公式サイト', checkedAt: '2026-12-13' },
+          { label: '点灯時間', text: '点灯は16時30分から20時30分で、最終入園20時30分、閉園21時と掲載されています。', sourceUrl: 'https://www.showakinen-koen.jp/autumn-night-walk/', sourceLabel: '国営昭和記念公園 公式サイト', checkedAt: '2026-12-13' },
+          { label: '未就学児', text: '未就学児は無料で、観賞券は不要と掲載されています。', sourceUrl: 'https://www.showakinen-koen.jp/autumn-night-walk/', sourceLabel: '国営昭和記念公園 公式サイト', checkedAt: '2026-12-13' },
+          { label: '雨天', text: '雨天時もライトアップは実施され、雨天による払い戻しはないと案内されています。', sourceUrl: 'https://www.showakinen-koen.jp/autumn-night-walk/', sourceLabel: '国営昭和記念公園 公式サイト', checkedAt: '2026-12-13' },
+          { label: '混雑', text: '繁忙期は周辺道路が大変混雑するため、公共交通機関での来園が案内されています。', sourceUrl: 'https://www.showakinen-koen.jp/autumn-night-walk/', sourceLabel: '国営昭和記念公園 公式サイト', checkedAt: '2026-12-13' },
+          { label: '夜間の自転車', text: '夜間は自転車を利用できないと案内されています。', sourceUrl: 'https://www.showakinen-koen.jp/autumn-night-walk/', sourceLabel: '国営昭和記念公園 公式サイト', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'rikugien-niwamomiji-night-2026',
@@ -2552,6 +3222,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['紅葉', 'ライトアップ', '夜', '庭園'],
     note: '公式に「令和 8 年 11 月 25 日(水)～12 月 6 日(日) 18時～20時30分（最終入園は19時30分まで）」「17時に一度閉園し、18時から夜間特別観賞のため再開園します」と明記（2026-10-05確認）。1日あたりの販売数に限りがあります。チケットの発売日は未発表で、決まり次第公式に載ります。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '時間', text: '夜間特別観賞は18時から20時30分で、最終入園は19時30分でした（2026年11月25日から12月6日）。', sourceUrl: 'https://www.tokyo-park.or.jp/park/rikugien/news/2026/rikugiengardens.html', sourceLabel: '東京都公園協会（六義園公式）', checkedAt: '2026-12-13' },
+          { label: '閉園と再開園', text: '17時にいったん閉園し、18時から夜間特別観賞のために再開園する案内でした。', sourceUrl: 'https://www.tokyo-park.or.jp/park/rikugien/news/2026/rikugiengardens.html', sourceLabel: '東京都公園協会（六義園公式）', checkedAt: '2026-12-13' },
+          { label: '料金', text: '前売券は1,000円（オンラインのみ）、当日券は1,200円（オンラインと正門窓口）、小学生以下は無料と案内されました。', sourceUrl: 'https://www.tokyo-park.or.jp/park/rikugien/news/2026/rikugiengardens.html', sourceLabel: '東京都公園協会（六義園公式）', checkedAt: '2026-12-13' },
+          { label: '優先レーン', text: 'オンラインで購入すると優先レーンから入場できると案内されました。', sourceUrl: 'https://www.tokyo-park.or.jp/park/rikugien/news/2026/rikugiengardens.html', sourceLabel: '東京都公園協会（六義園公式）', checkedAt: '2026-12-13' },
+          { label: '販売枚数の上限', text: '混雑防止のため、チケットの販売枚数には1日あたりの上限がありました。', sourceUrl: 'https://www.tokyo-park.or.jp/park/rikugien/news/2026/rikugiengardens.html', sourceLabel: '東京都公園協会（六義園公式）', checkedAt: '2026-12-13' },
+          { label: '当日券の販売', text: '窓口の当日券は、夜間入園時間の18時から19時30分に正門窓口で現金のみの販売と案内されました。', sourceUrl: 'https://www.tokyo-park.or.jp/park/rikugien/news/2026/rikugiengardens.html', sourceLabel: '東京都公園協会（六義園公式）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'tokyo-christmas-market-shintoyosu-2026',
@@ -2641,6 +3325,16 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', 'クリスマス', '冬', '夜'],
     note: '森ビルの2026年9月30日付リリース「CHRISTMAS HILLS 2026」に「日程：11月5日（木）～12月25日（金）時間：17:00～22:00」と明記（2026-10-05確認）。初日は点灯開始時間が異なる場合があり、混雑状況によっても変わります。特設サイトの詳細は10月22日公開予定です。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '日程と時間', text: '2025年11月4日（火）から12月25日（木）の17時から23時と発表されました。', sourceUrl: 'https://www.mori.co.jp/press/release/20250930_1/', sourceLabel: '森ビル株式会社（ニュースリリース）', checkedAt: '2026-12-13' },
+          { label: '場所', text: '場所は六本木けやき坂通りなど六本木ヒルズ施設内と発表されました。', sourceUrl: 'https://www.mori.co.jp/press/release/20250930_1/', sourceLabel: '森ビル株式会社（ニュースリリース）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'roppongi-hills-christmas-market-2026',
@@ -2654,6 +3348,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['クリスマス', 'マーケット', '冬'],
     note: '森ビルの2026年9月30日付リリースに「10店舗が並び」「日程：11月21日（土）～12月25日（金）時間：11:00～21:00場所：大屋根プラザ」と明記（2026-10-05確認）。出店の内訳は特設サイトで10月22日に公開予定です。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '六本木ヒルズのクリスマス企画全体（けやき坂イルミネーションなどを含む）は、2025年11月4日から12月25日の17時から23時と告知されました。クリスマスマーケット単体の時間ではありません。', sourceUrl: 'https://www.mori.co.jp/press/release/20250930_1/', sourceLabel: '森ビル（六本木ヒルズ運営）プレスリリース', checkedAt: '2026-12-13' },
+          { label: '内容', text: '大屋根プラザでは本場ドイツのクリスマスを再現した毎年恒例のクリスマスマーケットを開催すると告知されました。', sourceUrl: 'https://www.mori.co.jp/press/release/20250930_1/', sourceLabel: '森ビル（六本木ヒルズ運営）プレスリリース', checkedAt: '2026-12-13' },
+          { label: 'イルミネーション', text: 'けやき坂のイルミネーションは約400mの並木道をLED約93万灯が彩ると告知されました。', sourceUrl: 'https://www.mori.co.jp/press/release/20250930_1/', sourceLabel: '森ビル（六本木ヒルズ運営）プレスリリース', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'skytree-town-halloween-2026',
@@ -2667,6 +3372,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['ハロウィン', '仮装', 'パレード', '秋'],
     note: '公式に「2026年10月1日 ～ 2026年10月31日」と明記（2026-10-05確認）。2026年9月29日付のリリースによると、ハロウィンファミリーパレードは10月31日（土）の10：30と14：30開始で、仮装して1階ソラマチひろばに集合。雨天・荒天時は内容の変更または中止、参加人数を制限する場合があります。お菓子の配布は同日10：00からで、なくなり次第終了です。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '日程', text: 'ハロウィンファミリーパレードとスタンプラリーは2026年10月31日の開催と告知されました。', sourceUrl: 'https://www.tokyo-solamachi.jp/event_campaign/20261027.pdf?v=20261027', sourceLabel: '東京ソラマチ（東京スカイツリータウン）', checkedAt: '2026-12-13' },
+          { label: 'パレード', text: 'パレードは1階のソラマチひろばを出発し、ソラマチ商店街を通ると告知されました。', sourceUrl: 'https://www.tokyo-solamachi.jp/event_campaign/20261027.pdf?v=20261027', sourceLabel: '東京ソラマチ（東京スカイツリータウン）', checkedAt: '2026-12-13' },
+          { label: '受付時間', text: 'スタンプラリーの受付と引換は11時から16時と告知されました。', sourceUrl: 'https://www.tokyo-solamachi.jp/event_campaign/20261027.pdf?v=20261027', sourceLabel: '東京ソラマチ（東京スカイツリータウン）', checkedAt: '2026-12-13' },
+          { label: 'ペット', text: 'ハロウィンスタンプラリーはペットの参加もできると告知されました。', sourceUrl: 'https://www.tokyo-solamachi.jp/event_campaign/20261027.pdf?v=20261027', sourceLabel: '東京ソラマチ（東京スカイツリータウン）', checkedAt: '2026-12-13' },
+          { label: '対象', text: 'TRICK or TREAT フェアは小学生以下限定と告知されました。', sourceUrl: 'https://www.tokyo-solamachi.jp/event_campaign/20261027.pdf?v=20261027', sourceLabel: '東京ソラマチ（東京スカイツリータウン）', checkedAt: '2026-12-13' },
+          { label: '注意', text: 'TRICK or TREAT フェアのお菓子は各店舗お1人様1回限りと案内されています。', sourceUrl: 'https://www.tokyo-solamachi.jp/event_campaign/20261027.pdf?v=20261027', sourceLabel: '東京ソラマチ（東京スカイツリータウン）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'seibuen-haikara-halloween-2026',
@@ -2680,6 +3399,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['ハロウィン', '仮装', 'パレード', '遊園地'],
     note: '公式に「2026年10月3日（土） ～ 31日（土）」「本イベント期間中は仮装ＯＫ！」と明記（2026-10-05確認）。パレードの時間はこのページに書かれておらず、当日のショースケジュールで確認します。顔を覆い隠す仮装やメイク、裸足などは禁止です。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年は9月16日(火)から11月3日(月)までの開催でした。', sourceUrl: 'https://www.seibuen-amusement-park.jp/guide/halloween/index.html', sourceLabel: '西武園ゆうえんち 公式', checkedAt: '2026-12-13' },
+          { label: '内容', text: 'ゲスト参加型のパレード「ハイカラ・ハロウィンパレード」を、夕日の丘商店街で開催しました。', sourceUrl: 'https://www.seibuen-amusement-park.jp/guide/halloween/index.html', sourceLabel: '西武園ゆうえんち 公式', checkedAt: '2026-12-13' },
+          { label: '更衣室', text: '富士見ルーム(「富士見天望塔」入口前)が更衣室として開放されました。', sourceUrl: 'https://www.seibuen-amusement-park.jp/guide/halloween/index.html', sourceLabel: '西武園ゆうえんち 公式', checkedAt: '2026-12-13' },
+          { label: '更衣室の時間', text: '更衣室の利用は、開園時間から閉園時間までと案内されました。', sourceUrl: 'https://www.seibuen-amusement-park.jp/guide/halloween/index.html', sourceLabel: '西武園ゆうえんち 公式', checkedAt: '2026-12-13' },
+          { label: 'グッズ', text: 'ハロウィン限定グッズは「駄菓子 夢見堂」で販売されました。', sourceUrl: 'https://www.seibuen-amusement-park.jp/guide/halloween/index.html', sourceLabel: '西武園ゆうえんち 公式', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'seibuen-autumn-rose-festa-2026',
@@ -2693,6 +3425,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['バラ', '花', '秋', '遊園地'],
     note: '公式に「2026年10月26日(月)～11月23日(月･祝)」と明記（2026-10-05確認）。バラ摘み体験は11月21日(土)・22日(日)・23日(月･祝)で定員5名、ガイドツアーは期間中の日曜11：35～（約30分間）で定員10名。演奏会・撮影会の時間は後日発表です。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年は10月17日(金)から11月16日(日)までの開催でした。', sourceUrl: 'https://www.seibuen-amusement-park.jp/event/rosefesta2025autumn/index.html', sourceLabel: '西武園ゆうえんち 公式', checkedAt: '2026-12-13' },
+          { label: '推しバラ総選挙', text: '約150品種のバラから推しのバラを選んで投票するイベントがありました。', sourceUrl: 'https://www.seibuen-amusement-park.jp/event/rosefesta2025autumn/index.html', sourceLabel: '西武園ゆうえんち 公式', checkedAt: '2026-12-13' },
+          { label: 'ガイドツアー', text: 'バラエン専属ガーデナーによるガイドツアーは、11時30分から約30分、無料で参加できました。', sourceUrl: 'https://www.seibuen-amusement-park.jp/event/rosefesta2025autumn/index.html', sourceLabel: '西武園ゆうえんち 公式', checkedAt: '2026-12-13' },
+          { label: 'ガイドツアーの時間', text: 'ガイドツアーは11時30分からの約30分で、ウェルカムローズタワー前に集合でした。', sourceUrl: 'https://www.seibuen-amusement-park.jp/event/rosefesta2025autumn/index.html', sourceLabel: '西武園ゆうえんち 公式', checkedAt: '2026-12-13' },
+          { label: 'チケット', text: '60歳以上向けの「大人のローズチケット」は2,900円でした。', sourceUrl: 'https://www.seibuen-amusement-park.jp/event/rosefesta2025autumn/index.html', sourceLabel: '西武園ゆうえんち 公式', checkedAt: '2026-12-13' },
+          { label: '開花', text: 'バラエン全体は2025年11月14日時点で5分咲きと案内されました。', sourceUrl: 'https://www.seibuen-amusement-park.jp/event/rosefesta2025autumn/index.html', sourceLabel: '西武園ゆうえんち 公式', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
 
   // ── 2026-10-05 週次メンテ: 未カバーだった北海道・石川・香川 ──────────────
@@ -2708,6 +3454,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['動物園', '作品展', '絵画', '室内'],
     note: '公式（更新日：2026年8月26日）に「10月24日（土曜日）～11月23日（月曜日）」、会場は動物園センター内情報ホール、「入賞作品8点」と明記（2026-10-05確認）。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年（第53回）',
+        facts: [
+          { label: '展示期間・会場', text: '入賞作品は2026年10月24日（土）から11月23日（月）まで、動物園センター内の情報ホールで展示されると発表されました。', sourceUrl: 'https://www.city.sapporo.jp/zoo/04event/r8/081025doubutugatennji.html', sourceLabel: '札幌市円山動物園（札幌市公式）', checkedAt: '2026-12-13' },
+          { label: '応募・入賞数', text: '応募作品305点の中から入賞作品8点が選ばれたと発表されました。', sourceUrl: 'https://www.city.sapporo.jp/zoo/04event/r8/081025doubutugatennji.html', sourceLabel: '札幌市円山動物園（札幌市公式）', checkedAt: '2026-12-13' },
+          { label: '表彰式', text: '表彰式は10月25日（日）11時から11時30分に情報ホールで行われると発表されました。', sourceUrl: 'https://www.city.sapporo.jp/zoo/04event/r8/081025doubutugatennji.html', sourceLabel: '札幌市円山動物園（札幌市公式）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'takino-kouyou-matsuri-2026',
@@ -2721,6 +3478,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['紅葉', 'コキア', '公園', '屋外'],
     note: '公式「たきの紅葉まつり2026」に「10月3日(土)～11月10日(火)」、時間9：00～17：00、場所は園内全域、料金無料、事前申込不要と明記（2026-10-05確認）。オータムマルシェは10/17（土）・10/18（日）の10：30～15：00です。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '2026年は10月3日(土)から11月10日(火)の開催と案内されていました。', sourceUrl: 'https://takinopark.com/event/kouyoumatsuri/', sourceLabel: '国営滝野すずらん丘陵公園 公式サイト', checkedAt: '2026-12-13' },
+          { label: '時間', text: '時間は9：00から17：00と案内されていました。', sourceUrl: 'https://takinopark.com/event/kouyoumatsuri/', sourceLabel: '国営滝野すずらん丘陵公園 公式サイト', checkedAt: '2026-12-13' },
+          { label: 'コキア', text: 'コキアは3品種計4,300株が植えられ、紅葉の見頃は10月中旬から下旬と案内されていました。', sourceUrl: 'https://takinopark.com/event/kouyoumatsuri/', sourceLabel: '国営滝野すずらん丘陵公園 公式サイト', checkedAt: '2026-12-13' },
+          { label: 'ハロウィン', text: '園内のハロウィン展示は、強風などで休止する場合があると案内されていました。', sourceUrl: 'https://takinopark.com/event/kouyoumatsuri/', sourceLabel: '国営滝野すずらん丘陵公園 公式サイト', checkedAt: '2026-12-13' },
+          { label: '虹', text: 'アシリベツの滝の虹は10月の晴天日の朝に限られ、必ず見られるとは限らないと案内されていました。', sourceUrl: 'https://takinopark.com/event/kouyoumatsuri/', sourceLabel: '国営滝野すずらん丘陵公園 公式サイト', checkedAt: '2026-12-13' },
+          { label: 'アクセス', text: 'アシリベツの滝へは渓流口駐車場から片道徒歩30分と案内されていました。', sourceUrl: 'https://takinopark.com/event/kouyoumatsuri/', sourceLabel: '国営滝野すずらん丘陵公園 公式サイト', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'munich-christmas-market-sapporo-2026',
@@ -2734,6 +3505,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['クリスマス', 'マーケット', '冬', '屋外'],
     note: '公式に「2026年11月20日（金）～12月25日（金）」、営業時間11:00～21:00、会場は大通公園1丁目・2丁目と明記（2026-10-05確認）。出店一覧は前年の内容が残っているため、店舗や定休日は直前に公式で確認を。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年のミュンヘン・クリスマス市は11月21日から12月25日までと案内されました。', sourceUrl: 'https://web.archive.org/web/20251223204428/https://www.sapporo.travel/white-illumination/event/munich/', sourceLabel: 'さっぽろホワイトイルミネーション実行委員会・札幌観光協会（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '営業時間', text: '営業時間は11時から21時で、ラストオーダーは20時45分と案内されました。', sourceUrl: 'https://web.archive.org/web/20251223204428/https://www.sapporo.travel/white-illumination/event/munich/', sourceLabel: 'さっぽろホワイトイルミネーション実行委員会・札幌観光協会（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '会場', text: '会場は大通公園2丁目と案内されました。', sourceUrl: 'https://web.archive.org/web/20251223204428/https://www.sapporo.travel/white-illumination/event/munich/', sourceLabel: 'さっぽろホワイトイルミネーション実行委員会・札幌観光協会（保存ページ）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'sapporo-white-illumination-2026',
@@ -2747,6 +3529,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', '冬', '夜', '屋外'],
     note: '公式の大通会場ページに「2026年11月20日（金）～12月25日（金）」「※12月23日～25日の期間のみ24：00まで点灯いたします。」と明記（2026-10-05確認）。駅前通会場は2027年2月11日（木）までと別ページにあります。中島公園会場は未発表です。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '第45回（2025年）',
+        facts: [
+          { label: '会期', text: '第45回の大通会場は2025年11月21日から12月25日までと案内されました。', sourceUrl: 'https://web.archive.org/web/20260207053540/https://www.sapporo.travel/white-illumination/event/illumination/odori/', sourceLabel: 'さっぽろホワイトイルミネーション実行委員会・札幌観光協会（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '時間', text: '開催時間は16時30分から22時で、12月23日から25日のみ24時まで点灯と案内されました。', sourceUrl: 'https://web.archive.org/web/20260207053540/https://www.sapporo.travel/white-illumination/event/illumination/odori/', sourceLabel: 'さっぽろホワイトイルミネーション実行委員会・札幌観光協会（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '開催回', text: '2025年は今回で45回目を迎えると案内されました。', sourceUrl: 'https://web.archive.org/web/20260207053540/https://www.sapporo.travel/white-illumination/event/illumination/odori/', sourceLabel: 'さっぽろホワイトイルミネーション実行委員会・札幌観光協会（保存ページ）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'ishikawa-zoo-night-zoo-october-2026',
@@ -2773,6 +3566,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['ライトアップ', '紅葉', '夜', '庭園'],
     note: '石川県観光連盟のページに「11月7日(土)、14日(土)、15日(日)、21日(土)、22日(日)、28日(土)、29日(日)」「ライトアップ時間中は無料」と明記（2026-10-05確認）。毎日ではなく、この7日間だけです。11月は18:00～21:00（最終入園20:45）。荒天等で中止・変更になる場合があります。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年は10月18日・25日、11月1日・2日・8日・15日・22日・23日・29日の計9日間に開催すると案内されました。', sourceUrl: 'https://web.archive.org/web/20251009040919/https://www.hot-ishikawa.jp/event/detail_22163.html', sourceLabel: '石川県観光公式サイト ほっと石川旅ねっと（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '時間', text: '開催時間は18時から20時45分で、閉園は21時と案内されました。', sourceUrl: 'https://web.archive.org/web/20251009040919/https://www.hot-ishikawa.jp/event/detail_22163.html', sourceLabel: '石川県観光公式サイト ほっと石川旅ねっと（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '料金', text: 'ライトアップの実施時間中は入園無料と案内されました。', sourceUrl: 'https://web.archive.org/web/20251009040919/https://www.hot-ishikawa.jp/event/detail_22163.html', sourceLabel: '石川県観光公式サイト ほっと石川旅ねっと（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '演奏会', text: '兼六園の内橋亭で、各回約15分の演奏会を18時15分と19時からの2回実施すると案内されました。', sourceUrl: 'https://web.archive.org/web/20251009040919/https://www.hot-ishikawa.jp/event/detail_22163.html', sourceLabel: '石川県観光公式サイト ほっと石川旅ねっと（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '混雑への配慮', text: '混雑緩和のため、園内や橋の上で三脚を使った撮影は控えるよう案内されました。', sourceUrl: 'https://web.archive.org/web/20251009040919/https://www.hot-ishikawa.jp/event/detail_22163.html', sourceLabel: '石川県観光公式サイト ほっと石川旅ねっと（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '駐車場', text: '専用駐車場はなく、近隣の有料駐車場の利用が案内されました。', sourceUrl: 'https://web.archive.org/web/20251009040919/https://www.hot-ishikawa.jp/event/detail_22163.html', sourceLabel: '石川県観光公式サイト ほっと石川旅ねっと（保存ページ）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'reoma-winter-illumination-2026',
@@ -2799,6 +3606,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['ハロウィン', 'テーマパーク', '仮装', 'パレード'],
     note: '公式トップのイベント一覧に「レオマでハッピーハロウィン2026 開催日 2026年10月1日（木） 〜 2026年11月1日（日）」と明記（2026-10-05確認）。詳細ページでは、合言葉の企画が10/3～10/31、キャンディーのプレゼントが10月31日（土）と11月1日（日）の2日間です。仮装にはルールがあります。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '仮装', text: '園内は仮装もOKと案内されました。', sourceUrl: 'https://web.archive.org/web/20261002012104/https://www.newreomaworld.com/event/2026-4/', sourceLabel: 'NEWレオマワールド 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: 'お菓子', text: '10月31日・11月1日の2日間限定で、キャラクターに「トリック・オア・トリート！」と声をかけるとプレゼントがあると案内されました。', sourceUrl: 'https://web.archive.org/web/20261002012104/https://www.newreomaworld.com/event/2026-4/', sourceLabel: 'NEWレオマワールド 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '手作り体験', text: 'マジカルストリート内の「手作り工房」で、有料の手作り体験ができると案内されました。', sourceUrl: 'https://web.archive.org/web/20261002012104/https://www.newreomaworld.com/event/2026-4/', sourceLabel: 'NEWレオマワールド 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: 'パレード', text: 'いつものパレードがハロウィンバージョンになると案内されました。', sourceUrl: 'https://web.archive.org/web/20261002012104/https://www.newreomaworld.com/event/2026-4/', sourceLabel: 'NEWレオマワールド 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+          { label: 'カフェ', text: 'ホラーハウス横の「マジカルカフェ」は土日祝のみの営業と案内されました。', sourceUrl: 'https://web.archive.org/web/20261002012104/https://www.newreomaworld.com/event/2026-4/', sourceLabel: 'NEWレオマワールド 公式ページ（保存ページ）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'shikoku-aquarium-life-in-blue-2026',
@@ -2824,6 +3644,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', '冬', '夜', '公園'],
     note: '公式のお知らせ（2026年9月8日付）に「イベント期間中（令和8年11月21日（土）～令和9年1月11日（月祝））の土日祝日、および繁忙期」「普通車2,000円、大型車2,000円、二輪車500円」と明記（2026-10-05確認）。これは駐車料金の変更の告知で、点灯時間・休園日・内容は未掲載です。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025-2026年',
+        facts: [
+          { label: '会期', text: '2025年11月29日から2026年1月12日までの37日間開催されました。', sourceUrl: 'https://sanukimannopark.jp/wp-content/uploads/2026/03/8edbf94131597df4f8c0a4fdee9f2bc0.pdf', sourceLabel: '国営讃岐まんのう公園（2026年1月16日付プレスリリース）', checkedAt: '2026-12-13' },
+          { label: '来園者数', text: 'イベント期間中の来園者数は208,268人で、過去最多でした。', sourceUrl: 'https://sanukimannopark.jp/wp-content/uploads/2026/03/8edbf94131597df4f8c0a4fdee9f2bc0.pdf', sourceLabel: '国営讃岐まんのう公園（2026年1月16日付プレスリリース）', checkedAt: '2026-12-13' },
+          { label: '渋滞・混雑', text: '公園周辺道路で渋滞や混雑が発生したと公式に報告されています。', sourceUrl: 'https://sanukimannopark.jp/wp-content/uploads/2026/03/8edbf94131597df4f8c0a4fdee9f2bc0.pdf', sourceLabel: '国営讃岐まんのう公園（2026年1月16日付プレスリリース）', checkedAt: '2026-12-13' },
+          { label: '電球数', text: 'LED電球65万球やスポット照明などで、約3万2千平方メートルの園内を装飾しました。', sourceUrl: 'https://sanukimannopark.jp/wp-content/uploads/2026/03/8edbf94131597df4f8c0a4fdee9f2bc0.pdf', sourceLabel: '国営讃岐まんのう公園（2026年1月16日付プレスリリース）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'ritsurin-garden-autumn-lightup-2026',
@@ -2837,6 +3669,16 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['ライトアップ', '紅葉', '夜', '庭園'],
     note: '栗林公園公式（2026.09.28掲載）に「令和８年１１月２０日(金曜日)～１１月２９日(日曜日) 17時～21時」と明記（2026-10-05確認）。夜間和船の予約は11月1日13時に受付開始。詳細は10月下旬ごろに公式で発表されます。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年の秋のライトアップは25回目で、令和7年11月21日から11月30日まで開催すると発表されました。', sourceUrl: 'https://www.pref.kagawa.lg.jp/ritsurin/event/250715autumnlightup.html', sourceLabel: '香川県（栗林公園観光事務所）', checkedAt: '2026-12-13' },
+          { label: '入園者数', text: '令和7年の昼夜入園者数は66,800人で、秋の最高と香川県の資料に記載されています。', sourceUrl: 'https://www.pref.kagawa.lg.jp/ritsurin/r8a_kekka.html', sourceLabel: '香川県（栗林公園観光事務所）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'oga-aquarium-gao-night-halloween-2026',
@@ -2850,6 +3692,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['夜の水族館', '水族館', 'ハロウィン', '室内'],
     note: '公式（2026/09/24掲載）に「開催日 2026年10月24日(土)、31日(土)」「夜の水族館 営業時間 18：00～21：00（最終入館20：00）」と明記（2026-10-05確認）。開催はこの2日だけです。17：00～18：00は切替時間で館内に入れません。天候のほか、実施24時間前以降に周辺でクマの目撃情報があった場合も中止になり、可否は前日正午時点で公式の「お知らせ」に出ます。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '開催日・時間', text: '夜の水族館は2026年10月24日（土）と31日（土）に、18時から21時（最終入館20時）で開催されました。', sourceUrl: 'https://www.gao-aqua.jp/event/52490.html', sourceLabel: '男鹿水族館GAO（公式）', checkedAt: '2026-12-13' },
+          { label: '料金', text: '日中から入館券を持っている人は、追加料金なしで夜の水族館を観覧できるとされていました。', sourceUrl: 'https://www.gao-aqua.jp/event/52490.html', sourceLabel: '男鹿水族館GAO（公式）', checkedAt: '2026-12-13' },
+          { label: '缶バッジ作り体験', text: '缶バッジ作り体験は参加料金300円（税込）で、2階GAOっこひろばで17時30分から受付と案内されていました。', sourceUrl: 'https://www.gao-aqua.jp/event/52490.html', sourceLabel: '男鹿水族館GAO（公式）', checkedAt: '2026-12-13' },
+          { label: '中止の判断', text: '天候による開催の可否は、当日正午時点で判断してホームページで案内するとされていました。', sourceUrl: 'https://www.gao-aqua.jp/event/52490.html', sourceLabel: '男鹿水族館GAO（公式）', checkedAt: '2026-12-13' },
+          { label: 'クマの目撃', text: '実施24時間前以降に戸賀・入道崎・温泉郷地区でクマの目撃情報があった場合は中止とされていました。', sourceUrl: 'https://www.gao-aqua.jp/event/52490.html', sourceLabel: '男鹿水族館GAO（公式）', checkedAt: '2026-12-13' },
+          { label: '10月31日の駐車場', text: '10月31日は予定どおり開催され、各駐車場から徒歩で移動するため雨具や防寒対策、懐中電灯の準備が案内されました。', sourceUrl: 'https://www.gao-aqua.jp/event/52490.html', sourceLabel: '男鹿水族館GAO（公式）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'takaosan-momiji-matsuri-2026',
@@ -2863,6 +3719,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['紅葉', 'ケーブルカー', '屋外', '秋'],
     note: '八王子観光コンベンション協会の公式ページに「日時 2026年10月24日(土)～12月13日(日)」「場所 高尾山」と明記（2026-10-12確認）。同じ会期表記がくじ引き・インスタキャンペーンの欄にも出て計3か所で一致し、曜日も2026年のカレンダーと一致します。会場は高尾山ケーブルカー清滝駅前広場。公式に「例年の紅葉の見頃は、11月中旬から12月上旬です。」とあります。料金・入場料の記載はページ上にありません。紅葉のライトアップについては、高尾登山電鉄の公式サイトに2026年の告知がまだ出ていません。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: 'エコバッグ', text: '先着300名にエコバッグが配られると案内されました。', sourceUrl: 'https://www.hkc.or.jp/takaosan/momiji_fes/img/momiji_guidebook_2025.pdf', sourceLabel: '八王子観光コンベンション協会（もみじまつりガイドブック）', checkedAt: '2026-12-13' },
+          { label: '配布日時', text: 'エコバッグは11月の毎週土曜日10時からと案内されました。', sourceUrl: 'https://www.hkc.or.jp/takaosan/momiji_fes/img/momiji_guidebook_2025.pdf', sourceLabel: '八王子観光コンベンション協会（もみじまつりガイドブック）', checkedAt: '2026-12-13' },
+          { label: '配布場所', text: '配布場所は清滝駅前広場と案内されました。', sourceUrl: 'https://www.hkc.or.jp/takaosan/momiji_fes/img/momiji_guidebook_2025.pdf', sourceLabel: '八王子観光コンベンション協会（もみじまつりガイドブック）', checkedAt: '2026-12-13' },
+          { label: 'インスタ企画', text: '高尾山の写真を投稿すると抽選で30名に賞品が当たる企画が案内されました。', sourceUrl: 'https://www.hkc.or.jp/takaosan/momiji_fes/img/momiji_guidebook_2025.pdf', sourceLabel: '八王子観光コンベンション協会（もみじまつりガイドブック）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'midtown-christmas-2026',
@@ -2876,6 +3744,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', 'クリスマス', '屋外', '無料'],
     note: '公式お知らせ（掲載日 2026/10/9）に「2026年11月26日(木)から12月25日(金)の期間、「MIDTOWN CHRISTMAS 2026（ミッドタウン クリスマス）」を開催いたします」と明記（2026-10-12確認。公式プレスリリースPDF pressrelease_261007.pdf でも同じ会期）。メインの「MIDWINTER LIGHTS」は17:00〜23:00・無料でミッドタウン・ガーデン、しゃぼん玉演出は公式に「12月20日（日）までの期間限定」。高さ約8.5mの本物のもみの木「THE DREAMING TREE」も同期間・無料。約34万球の「光の散歩道」は公式に「※光の散歩道は2027年2月23日（火・祝）まで」とあり会期が長めです。昨年より2週間ほど遅い11月26日からの開催です。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: 'MIDTOWN CHRISTMAS 2025は2025年11月13日から12月25日の開催と告知されました。', sourceUrl: 'https://www.tokyo-midtown.com/jp/news/7681/', sourceLabel: '東京ミッドタウン（プレスリリース）', checkedAt: '2026-12-13' },
+          { label: '館内の企画', text: '館内では約1,600体のサンタが集うサンタツリーなどが予定と告知されました。', sourceUrl: 'https://www.tokyo-midtown.com/jp/news/7681/', sourceLabel: '東京ミッドタウン（プレスリリース）', checkedAt: '2026-12-13' },
+          { label: 'ガーデンの演出', text: 'ミッドタウン・ガーデンではしゃぼん玉と雪の演出が楽しめるイルミネーションが登場すると告知されました。', sourceUrl: 'https://www.tokyo-midtown.com/jp/news/7681/', sourceLabel: '東京ミッドタウン（プレスリリース）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'midtown-ice-rink-2026',
@@ -2889,6 +3768,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['スケート', '冬', '屋外', '年末年始'],
     note: '公式プレスリリースPDF（pressrelease_261007.pdf・発行2026年10月7日）に「【期間】2026年12月5日（土）～2027年2月23日（火・祝）」「大人（高校生以上）／2,000円、ホリデー期間※：2,300円」「小人（中学生以下）／1,400円、ホリデー期間※：1,700円」「※ホリデー期間：2026年12月12日(土)～2027年1月3日(日)」「【貸靴料】500円」「リンクサイズ 20m × 42m（840㎡）」と明記（2026-10-12確認）。会場は公式表記で「東京ミッドタウン 芝生広場」。営業は11:00〜21:00（受付20:00まで）、2027年1月1日は休館日のためクローズ。今年で18回目。リンクの公式サイトは「11月12日（木）に公開予定」とされています。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025-2026シーズン',
+        facts: [
+          { label: '会期', text: '2025年11月21日（金）から2026年2月23日（月・祝）まで、芝生広場で開かれました（2026年1月1日は休館）。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000075.000061176.html', sourceLabel: '協賛社のプレスリリース（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '営業時間', text: '11:00〜21:00（受付は20:00まで）でした。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000075.000061176.html', sourceLabel: '協賛社のプレスリリース（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '料金', text: '滑走料は大人（高校生以上）2,000円・小人（中学生以下）1,400円で、ホリデー期間（2025年12月13日〜2026年1月4日）は大人2,300円・小人1,700円でした。貸靴は500円、付き添いの入場は300円でした。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000075.000061176.html', sourceLabel: '協賛社のプレスリリース（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '子ども向け', text: 'そりの貸出（20分500円）があり、平日11:00〜18:00（最終受付17:40）でした。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000075.000061176.html', sourceLabel: '協賛社のプレスリリース（PR TIMES）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'seibuen-awaodori-2026',
@@ -2940,6 +3831,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['カピバラ', '動物園', '冬', '温泉'],
     note: '公式に「2026年11月21日(土)より2027年4月4日(日)まで、“伊豆の冬の風物詩”としておなじみの「元祖カピバラの露天風呂」を開催いたします。」と明記（2026-10-12確認。お知らせ日付は2026.09.10）。開催回数は公式に「◆平日は1日1回開催 ①13時30分～14時30分 ◆土日祝、2026年12月22日（火）～2027年1月11日（月・祝）、3月23日（火）～4月4日（日）は、1日2回開催 ①10時30分～11時30分 ②13時30分～14時30分」。初日は「お風呂開き！カピバラの草カット」で10時30分から。公式に「冬至時期の恒例となっている「カピバラのゆず湯」が30周年を迎えます」「2026年は当園でカピバラの飼育が始まって60周年」とあります。入園料は公式のインフォメーションページの表記で、露天風呂そのものの追加料金については公式に記載がありません。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025-2026年',
+        facts: [
+          { label: '会期', text: '2025-2026年は2025年11月22日から2026年4月5日まで開催すると発表されました。', sourceUrl: 'https://izushaboten.com/news/%E4%BC%8A%E8%B1%86%E3%81%AE%E5%86%AC%E3%81%AE%E9%A2%A8%E7%89%A9%E8%A9%A9-%E3%80%8C%E5%85%83%E7%A5%96%E3%82%AB%E3%83%94%E3%83%90%E3%83%A9%E3%81%AE%E9%9C%B2%E5%A4%A9%E9%A2%A8%E5%91%82/', sourceLabel: '伊豆シャボテン動物公園', checkedAt: '2026-12-13' },
+          { label: '平日の時間', text: 'イベント期間中の平日は13時30分からの1日1回と発表されました。', sourceUrl: 'https://izushaboten.com/news/%E4%BC%8A%E8%B1%86%E3%81%AE%E5%86%AC%E3%81%AE%E9%A2%A8%E7%89%A9%E8%A9%A9-%E3%80%8C%E5%85%83%E7%A5%96%E3%82%AB%E3%83%94%E3%83%90%E3%83%A9%E3%81%AE%E9%9C%B2%E5%A4%A9%E9%A2%A8%E5%91%82/', sourceLabel: '伊豆シャボテン動物公園', checkedAt: '2026-12-13' },
+          { label: '休日の時間', text: '土日祝と冬休み・春休みの期間は、10時30分からと13時30分からの1日2回と発表されました。', sourceUrl: 'https://izushaboten.com/news/%E4%BC%8A%E8%B1%86%E3%81%AE%E5%86%AC%E3%81%AE%E9%A2%A8%E7%89%A9%E8%A9%A9-%E3%80%8C%E5%85%83%E7%A5%96%E3%82%AB%E3%83%94%E3%83%90%E3%83%A9%E3%81%AE%E9%9C%B2%E5%A4%A9%E9%A2%A8%E5%91%82/', sourceLabel: '伊豆シャボテン動物公園', checkedAt: '2026-12-13' },
+          { label: '初日', text: '初日の11月22日は10時30分から「お風呂開き！カピバラの草カット」を行うと発表されました。', sourceUrl: 'https://izushaboten.com/news/%E4%BC%8A%E8%B1%86%E3%81%AE%E5%86%AC%E3%81%AE%E9%A2%A8%E7%89%A9%E8%A9%A9-%E3%80%8C%E5%85%83%E7%A5%96%E3%82%AB%E3%83%94%E3%83%90%E3%83%A9%E3%81%AE%E9%9C%B2%E5%A4%A9%E9%A2%A8%E5%91%82/', sourceLabel: '伊豆シャボテン動物公園', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'atami-bairin-momiji-matsuri-2026',
@@ -2953,6 +3856,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['紅葉', 'ライトアップ', '足湯', '無料'],
     note: '熱海市観光協会の公式サイトのイベント基本情報に「開催期間 2026年11/14～12/6」「開催時間 ライトアップ（期間中毎日）16:30～21:00」「会場名 熱海梅園」と明記（2026-10-12確認）。料金は「入園無料」。公式に「もみじまつり期間中は、毎年恒例の足湯開設、熱海梅園もみじまつりフォトコンテスト、「もみじライトアップ」等を実施予定です」「早咲きの梅は11月中旬あたりから開花が始まるので、紅葉と梅が同時に見られることも。」とあります。駐車場は公式に「梅園前100台」「普通車300円・二輪車＆自転車100円」で、開設は「■11/14～12/6 （平日）9:00～17:00 （土日祝）8:30～17:00」。今季は団体バス用の無料駐車場がない旨の注意書きがあります。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '第39回（2025年）',
+        facts: [
+          { label: 'ライトアップ', text: '期間中は毎日16時30分から21時まで園内でライトアップを実施すると案内されました。', sourceUrl: 'https://web.archive.org/web/20251207153705/https://www.ataminews.gr.jp/event/148/', sourceLabel: '熱海市観光協会 あたみニュース（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '足湯', text: '期間中は毎日10時から16時まで、園内の「韓国庭園」近くで足湯を開設すると案内されました。', sourceUrl: 'https://web.archive.org/web/20251207153705/https://www.ataminews.gr.jp/event/148/', sourceLabel: '熱海市観光協会 あたみニュース（保存ページ）', checkedAt: '2026-12-13' },
+          { label: 'ジャズ演奏', text: '期間中の日曜は11時・12時・13時の3回、中央広場でジャズ演奏（各回約30分）を行うと案内されました。', sourceUrl: 'https://web.archive.org/web/20251207153705/https://www.ataminews.gr.jp/event/148/', sourceLabel: '熱海市観光協会 あたみニュース（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '甘酒無料サービス', text: '期間中の土日祝は10時から、先着300名分の甘酒無料サービスを行うと案内されました。', sourceUrl: 'https://web.archive.org/web/20251207153705/https://www.ataminews.gr.jp/event/148/', sourceLabel: '熱海市観光協会 あたみニュース（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '混雑・駐車場', text: '梅園周辺の混雑が予想されるため公共交通機関の利用が呼びかけられ、団体バス用の無料駐車場はないと案内されました。', sourceUrl: 'https://web.archive.org/web/20251207153705/https://www.ataminews.gr.jp/event/148/', sourceLabel: '熱海市観光協会 あたみニュース（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '紅葉の状況', text: '2025年の紅葉は、11月29日に見頃（落葉あり）、12月6日にピーク過ぎと記録されています。', sourceUrl: 'https://web.archive.org/web/20251207153705/https://www.ataminews.gr.jp/event/148/', sourceLabel: '熱海市観光協会 あたみニュース（保存ページ）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'suma-seaworld-penguin-walk-2026',
@@ -2978,6 +3895,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', 'クリスマス', 'クリスマスマーケット', '雨でもOK'],
     note: '公式プレスリリース（2026.10.14）に「２０２６年１１月５日（木）～１２月２５日（金）の期間、「東京スカイツリータウン®ドリームクリスマス２０２６」を開催します。」と明記（2026-10-26確認）。クリスマスマーケットは「絵本の中のクリスマスマーケットｉｎ 東京スカイツリータウン® ２０２６」として4階スカイアリーナで開かれます。点灯時間・マーケットの料金はこのリリースには書かれていないので、行く前に公式の詳細ページで確かめてください。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '期間', text: '2025年11月1日（土）から12月25日（木）の開催と発表されました。', sourceUrl: 'https://www.tokyo-skytree.jp/press/post/681/', sourceLabel: '東京スカイツリー 公式サイト（プレスリリース）', checkedAt: '2026-12-13' },
+          { label: 'イルミネーション', text: 'イルミネーションは11月6日から始まり、約53万球が彩ると発表されました。', sourceUrl: 'https://www.tokyo-skytree.jp/press/post/681/', sourceLabel: '東京スカイツリー 公式サイト（プレスリリース）', checkedAt: '2026-12-13' },
+          { label: 'プロジェクションマッピング', text: '4階スカイアリーナの壁面でプロジェクションマッピングが上映されると発表されました。', sourceUrl: 'https://www.tokyo-skytree.jp/press/post/681/', sourceLabel: '東京スカイツリー 公式サイト（プレスリリース）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'shinagawa-aquarium-colorful-christmas-2026',
@@ -3016,18 +3944,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['水族館', 'チンアナゴ', 'フォトスポット', '京都駅周辺'],
     note: '公式お知らせに期間「2026年11月1日（日）～11月15日（日）」と明記（2026-10-26確認）。11月11日は「午前11時11分」からごはんの時間があり、生きものの状況によって中止になる場合があります。企画単体の料金の記載はなく、入館料が必要です。',
     recurring: 'annual',
-  },
-  {
-    slug: 'sahimel-murakami-yasunari-gengaten-2026',
-    title: '三瓶自然館サヒメル 村上康成原画展「絵本で感じる、もりと、かぜと、わたし」',
-    lede: '自然を描く絵本作家・村上康成さんの原画展。剥製や標本の多い自然館で絵本の原画を見られるので、絵本好きの未就学児から楽しめます。入館料は小中高生250円と手ごろで、三瓶山のドライブと組み合わせやすい企画です。',
-    category: 'other',
-    startDate: '2026-10-24', endDate: '2026-12-06',
-    venue: '島根県立三瓶自然館サヒメル', area: 'shimane', city: '大田市',
-    ageLabel: '0歳〜小学生', price: '入館料（大人500円・小中高生250円）',
-    officialUrl: 'https://www.nature-sanbe.jp/sahimel/event/6747',
-    tags: ['絵本', '原画展', '博物館', '雨でもOK'],
-    note: '公式に会期「2026年10月24 – 12月6日」と明記（2026-10-26確認）。開館時間は「9:30～17:00（入館は16:30まで）」、休館日は「毎週火曜日（祝日の場合は翌日）」です。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '特別展の会期', text: '2025年は10月16日（木）から12月1日（月）まで、特別展「極めて!チンアナゴ」が開催されました。', sourceUrl: 'https://www.kyoto-aquarium.com/news/details/7482.html', sourceLabel: '京都水族館（公式）', checkedAt: '2026-12-13' },
+          { label: 'ごはんの時間', text: 'チンアナゴの日の11月11日、午前11時11分に「チンアナゴのごはんの時間」が開催されると発表されました。', sourceUrl: 'https://www.kyoto-aquarium.com/news/details/7482.html', sourceLabel: '京都水族館（公式）', checkedAt: '2026-12-13' },
+          { label: '神経衰弱大会', text: '神経衰弱大会は2025年11月11日（火）10時20分から11時05分（予定）と発表されました。', sourceUrl: 'https://www.kyoto-aquarium.com/news/details/7482.html', sourceLabel: '京都水族館（公式）', checkedAt: '2026-12-13' },
+          { label: '保護者の同伴', text: '「〇〇を極めて!チンアナゴ」は小学生以下は保護者の同伴が必要とされていました。', sourceUrl: 'https://www.kyoto-aquarium.com/news/details/7482.html', sourceLabel: '京都水族館（公式）', checkedAt: '2026-12-13' },
+          { label: '抽選', text: '「〇〇を極めて!チンアナゴ」は応募多数の場合は抽選とされていました。', sourceUrl: 'https://www.kyoto-aquarium.com/news/details/7482.html', sourceLabel: '京都水族館（公式）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'sahimel-susuki-meiro-2026',
@@ -3041,6 +3970,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['迷路', 'ススキ', '外遊び', '無料'],
     note: '公式に会期「2026年10月10 – 11月3日」、場所は「三瓶山北の原（三瓶自然館裏手）」と明記（2026-10-26確認）。公式に「初級、中級は小さなお子さんから楽しめます」とあります。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期・場所', text: '2026年10月10日から11月3日まで、三瓶山北の原（三瓶自然館裏手）で開催され、無料と案内されていました。', sourceUrl: 'https://www.nature-sanbe.jp/sahimel/event/7330', sourceLabel: '島根県立三瓶自然館サヒメル 公式サイト', checkedAt: '2026-12-13' },
+          { label: '内容', text: 'サヒメルスタッフ手作りの迷路で、初級・中級・上級の3コースがあると案内されていました。', sourceUrl: 'https://www.nature-sanbe.jp/sahimel/event/7330', sourceLabel: '島根県立三瓶自然館サヒメル 公式サイト', checkedAt: '2026-12-13' },
+          { label: '子ども向け', text: '初級と中級は小さなお子さんから楽しめると案内されていました。', sourceUrl: 'https://www.nature-sanbe.jp/sahimel/event/7330', sourceLabel: '島根県立三瓶自然館サヒメル 公式サイト', checkedAt: '2026-12-13' },
+          { label: '注意', text: '上級コースは背の高いススキで迷わないよう注意と案内されていました。', sourceUrl: 'https://www.nature-sanbe.jp/sahimel/event/7330', sourceLabel: '島根県立三瓶自然館サヒメル 公式サイト', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'aquas-aquart-exhibition-2026',
@@ -3054,6 +3995,16 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['水族館', 'アート', 'ペンギン', '雨でもOK'],
     note: '島根県の報道発表に作品展示「11月25日（水）〜12月14日（月）」、会場「ペンギン館ほか」と明記（2026-10-26確認）。展示の料金は発表に書かれていないため、入館料については公式でご確認ください。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年は、アクアートの参加者作品が2025年11月26日(水)から12月15日(月)まで展示されました。', sourceUrl: 'https://aquas.or.jp/newstopics/post-18095/', sourceLabel: '島根県立しまね海洋館アクアス', checkedAt: '2026-12-13' },
+          { label: 'アクアートとは', text: 'アクアートは、アクアスの休館日を利用して行われたイベントで、参加者の作品が展示されたと案内されています。', sourceUrl: 'https://aquas.or.jp/newstopics/post-18095/', sourceLabel: '島根県立しまね海洋館アクアス', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'kaikyokan-hahaha-exhibit-2026',
@@ -3079,6 +4030,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['ハロウィン', '水族館', 'フォトスポット', '仮装'],
     note: '公式に期間「令和8年10月1日（木）～10月31日（土）」と明記（2026-10-26確認）。限定クッキー「海響館毒図鑑COOKIES」は1000個限定です。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '令和8年（2026年）',
+        facts: [
+          { label: '会期', text: '「海響館 de ハロウィン」は令和8年10月1日から31日までと告知されました。', sourceUrl: 'https://www.kaikyokan.com/cms/cp_event/https-www-kaikyokan-com-cms-cp_event-halloween2026/', sourceLabel: '下関市立しものせき水族館「海響館」 公式', checkedAt: '2026-12-13' },
+          { label: '場所', text: '開催場所は2階セントラルホール、とれとれタンク、3階関門海峡水槽と告知されました。', sourceUrl: 'https://www.kaikyokan.com/cms/cp_event/https-www-kaikyokan-com-cms-cp_event-halloween2026/', sourceLabel: '下関市立しものせき水族館「海響館」 公式', checkedAt: '2026-12-13' },
+          { label: '特別展示', text: '今年の特別展示は「毒」をもつ生き物に注目すると告知されました。', sourceUrl: 'https://www.kaikyokan.com/cms/cp_event/https-www-kaikyokan-com-cms-cp_event-halloween2026/', sourceLabel: '下関市立しものせき水族館「海響館」 公式', checkedAt: '2026-12-13' },
+          { label: 'フォトスポット', text: '水槽を背景にしたフォトスポットがあり、衣装の貸し出しもあると告知されました。', sourceUrl: 'https://www.kaikyokan.com/cms/cp_event/https-www-kaikyokan-com-cms-cp_event-halloween2026/', sourceLabel: '下関市立しものせき水族館「海響館」 公式', checkedAt: '2026-12-13' },
+          { label: '限定商品', text: '「海響館毒図鑑COOKIES」は10月1日から限定1000個で販売すると告知されました。', sourceUrl: 'https://www.kaikyokan.com/cms/cp_event/https-www-kaikyokan-com-cms-cp_event-halloween2026/', sourceLabel: '下関市立しものせき水族館「海響館」 公式', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'tokiwa-park-chokoku-lightup-2026',
@@ -3095,7 +4059,7 @@ const BASE_EVENTS: EventEntry[] = [
   {
     slug: 'southeast-botanical-illumination-2026',
     title: '沖縄南国イルミネーション2026-2027（東南植物楽園）',
-    lede: '植物園の夜を光で彩る、翌年5月まで続く長期のイルミ。今季は海をイメージした「ひかりの海」が加わり、音楽に合わせたレーザーショーもあります。3歳以下は無料。12月19日以降は料金が変わる期間があるので出発前に確認を。',
+    lede: '植物園の夜を光で彩る、2027年5月23日まで続く長期の沖縄南国イルミネーション。今季は海をイメージした「ひかりの海」が加わり、音楽に合わせたレーザーショーもあります。3歳以下は無料。12月19日（土）～2027年1月3日（日）、1月9日（土）～11日（月）は料金が異なります。',
     category: 'illumination',
     startDate: '2026-10-24', endDate: '2027-05-23',
     venue: '東南植物楽園', area: 'okinawa', city: '沖縄市',
@@ -3117,18 +4081,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['動物園', 'ナイトズー', 'ヒーローショー', '秋'],
     note: '公式に期間「2026年11月1日（日）～30日（月）」と明記（2026-10-26確認）。ヒーローショーは11/1と11/8の「①11:00 ②14:00」で観覧無料です。ナイトズーの割引は窓口の当日券だけで、11/29までです。',
     recurring: 'annual',
-  },
-  {
-    slug: 'churaumi-hoyaboya-caravan-2026',
-    title: 'ホヤぼーや全国ステージキャラバン in 沖縄美ら海水族館',
-    lede: '宮城県気仙沼市の観光キャラクター「ホヤぼーや」が美ら海水族館のステージに登場します。気仙沼が水揚げ日本一を誇るサメの映像展示もあり、ジンベエザメと見くらべると楽しい2日間だけの企画です。',
-    category: 'show',
-    startDate: '2026-12-05', endDate: '2026-12-06',
-    venue: '沖縄美ら海水族館', area: 'okinawa', city: '本部町',
-    ageLabel: '0歳〜小学生',
-    officialUrl: 'https://churaumi.okinawa/topics/1789370131/',
-    tags: ['水族館', 'キャラクター', 'ステージ', 'サメ'],
-    note: '公式に「2026年12月5日（土）・6日（日）9:00～18:00」、会場は4階の海人ゲート・イベントホールと掲載（2026-10-26確認）。ステージの細かい内容は決まり次第公式で発表されます。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '2026年11月1日（日）から30日（月）に開催されました。', sourceUrl: 'https://www.okzm.jp/event/5373/', sourceLabel: '沖縄こどもの国（公式）', checkedAt: '2026-12-13' },
+          { label: 'NIGHT ZOO入園半額', text: 'NIGHT ZOOは17時以降、16歳以上の入園料が通常1,000円のところ500円と案内されていました。', sourceUrl: 'https://www.okzm.jp/event/5373/', sourceLabel: '沖縄こどもの国（公式）', checkedAt: '2026-12-13' },
+          { label: 'NIGHT ZOOの時間', text: 'NIGHT ZOOの入園半額は11月1日から29日の土日祝、17時から21時（最終入園20時）でした。', sourceUrl: 'https://www.okzm.jp/event/5373/', sourceLabel: '沖縄こどもの国（公式）', checkedAt: '2026-12-13' },
+          { label: '沖縄市民無料デー', text: '11月23日（月・勤労感謝の日）は、沖縄市在住の人の入園料が無料と案内されていました。', sourceUrl: 'https://www.okzm.jp/event/5373/', sourceLabel: '沖縄こどもの国（公式）', checkedAt: '2026-12-13' },
+          { label: '混雑', text: '11月23日は大変混雑が予想されるため、公共機関の利用が案内されていました。', sourceUrl: 'https://www.okzm.jp/event/5373/', sourceLabel: '沖縄こどもの国（公式）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'hakkeijima-hanabi-symphonia-november-2026',
@@ -3155,6 +4120,21 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['紅葉', 'ライトアップ', '菊まつり', 'ちびっ子新幹線'],
     note: '弘前観光コンベンション協会の特設ページに会期「2026年10月30日(金)～11月8日(日)」と明記（2026-10-26確認）。ちびっ子新幹線は期間中毎日9:00〜16:00で無料です。紅葉の特別ライトアップは10月30日から11月中旬の16:00〜21:00で、まつりの閉幕後もしばらく続きます。',
     recurring: 'annual',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '会期は2026年10月30日（金）から11月8日（日）の10日間でした。', sourceUrl: 'https://www.hirosaki-kanko.or.jp/edit.html?id=cat02_autumn_momiji', sourceLabel: '弘前観光コンベンション協会（公式）', checkedAt: '2026-12-13' },
+          { label: '弘前城植物園の入園料', text: '弘前城植物園の入園料（個人）は大人320円、小人100円でした。', sourceUrl: 'https://www.hirosaki-kanko.or.jp/edit.html?id=cat02_autumn_momiji', sourceLabel: '弘前観光コンベンション協会（公式）', checkedAt: '2026-12-13' },
+          { label: 'ライトアップ', text: '紅葉のライトアップは16時から21時で、11月15日（日）までの延長が決まったと案内されました。', sourceUrl: 'https://www.hirosaki-kanko.or.jp/edit.html?id=cat02_autumn_momiji', sourceLabel: '弘前観光コンベンション協会（公式）', checkedAt: '2026-12-13' },
+          { label: 'プロジェクションマッピング', text: '期間中は毎日17時30分からプロジェクションマッピングも行われると案内されていました。', sourceUrl: 'https://www.hirosaki-kanko.or.jp/edit.html?id=cat02_autumn_momiji', sourceLabel: '弘前観光コンベンション協会（公式）', checkedAt: '2026-12-13' },
+          { label: '古木・名木鑑賞ツアー', text: '11月3日（火・祝）10時から11時30分の古木・名木鑑賞ツアーは無料で、定員30名の先着順でした。', sourceUrl: 'https://www.hirosaki-kanko.or.jp/edit.html?id=cat02_autumn_momiji', sourceLabel: '弘前観光コンベンション協会（公式）', checkedAt: '2026-12-13' },
+          { label: '駐車場', text: '弘南鉄道の沿線9か所に無料駐車場が設定され、利用できると案内されていました。', sourceUrl: 'https://www.hirosaki-kanko.or.jp/edit.html?id=cat02_autumn_momiji', sourceLabel: '弘前観光コンベンション協会（公式）', checkedAt: '2026-12-13' },
+          { label: '雨天・悪天候', text: '屋外イベントのため、悪天候の場合は中止になることがあると案内されていました。', sourceUrl: 'https://www.hirosaki-kanko.or.jp/edit.html?id=cat02_autumn_momiji', sourceLabel: '弘前観光コンベンション協会（公式）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'koiwai-winter-lights-2026',
@@ -3287,6 +4267,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', '冬', '長野駅'],
     recurring: 'annual',
     note: '長野市公式に「2026年11月14日（土曜日）～2027年2月14日（日曜日）」「17時00分～22時00分」と明記（2026-11-02確認）。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025-2026',
+        facts: [
+          { label: '期間・時間', text: '表参道のイルミネーションは2025年11月15日から2026年2月23日まで、17時から22時に点灯しました。', sourceUrl: 'https://www.city.nagano.nagano.jp/n150800/kanko/p006154.html', sourceLabel: '長野市公式ホームページ', checkedAt: '2026-12-13' },
+          { label: '点灯時間', text: '点灯時間は17時から22時でした。', sourceUrl: 'https://www.city.nagano.nagano.jp/n150800/kanko/p006154.html', sourceLabel: '長野市公式ホームページ', checkedAt: '2026-12-13' },
+          { label: '点灯式', text: '点灯式は2025年11月15日16時30分から、ながの東急百貨店前広場で行われました。', sourceUrl: 'https://www.city.nagano.nagano.jp/n150800/kanko/p006154.html', sourceLabel: '長野市公式ホームページ', checkedAt: '2026-12-13' },
+          { label: '子ども向け', text: '「こどものモール」は子どもがさまざまな体験を楽しめるマルシェイベントで、事前申し込みは不要でした。', sourceUrl: 'https://www.city.nagano.nagano.jp/n150800/kanko/p006154.html', sourceLabel: '長野市公式ホームページ', checkedAt: '2026-12-13' },
+          { label: '長野灯明まつり', text: '第二十三回長野灯明まつりは2026年2月20日から23日の18時から21時に開催されました。', sourceUrl: 'https://www.city.nagano.nagano.jp/n150800/kanko/p006154.html', sourceLabel: '長野市公式ホームページ', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'azumino-winter-illumination-2026',
@@ -3312,18 +4305,6 @@ const BASE_EVENTS: EventEntry[] = [
     note: '宮崎県公式観光サイトに「2026年11月14日（土）～2027年1月11日（月・祝）」「17：00～22：00」と明記（2026-11-02確認）。',
   },
   {
-    slug: 'mimata-chodakyo-lightup-2026',
-    title: '長田峡ライトアップ',
-    lede: '三股町の渓谷・長田峡の紅葉を、夜の光で照らし出す秋の企画です。昼とは違う景色を親子でゆっくり眺められ、入場は無料。点灯は夕方5時から夜8時までなので、夕食前後の短いお出かけにも向いています。',
-    category: 'illumination',
-    startDate: '2026-11-08', endDate: '2026-12-06',
-    venue: '長田峡', area: 'miyazaki', city: '三股町',
-    price: '無料',
-    officialUrl: 'https://www.kanko-miyazaki.jp/event/1961',
-    tags: ['紅葉', 'ライトアップ', '無料'],
-    note: '宮崎県公式観光サイトに「2026年11月8日（日）～12月6日（日）」「17:00～20:00」と明記（2026-11-02確認）。荒天時は中止の場合があります。',
-  },
-  {
     slug: 'saga-light-fantasy-2026',
     title: 'サガ・ライトファンタジー2026',
     lede: '佐賀市の中央大通りを光で彩る、佐賀の冬の定番イルミネーション。今年は翌年2月まで続く長い会期で、夜10時半まで点灯します。街なかの通りなので、夕食の行き帰りに親子で立ち寄りやすいのが魅力です。',
@@ -3346,17 +4327,6 @@ const BASE_EVENTS: EventEntry[] = [
     officialUrl: 'https://www.kagoshima-yokanavi.jp/event/20343',
     tags: ['イルミネーション', '庭園', '夜'],
     note: '鹿児島市公式観光サイトに「2026年10月31日～12月28日」「18：00～21：00（最終受付20：30）」と明記（2026-11-02確認）。',
-  },
-  {
-    slug: 'aquaworld-oarai-tomei-hyohon-2026',
-    title: '〈ガラスのなかの骨格〉美しき透明標本の世界（アクアワールド大洗）',
-    lede: '赤と青に染まった骨が透けて見える透明標本を、水族館の企画展示室で公開。館内の水槽には生きものと標本の写真を見比べられる解説パネルも並びます。泳ぐ姿と体のつくりを同時に観察でき、理科好きの子に向く企画です。',
-    category: 'seasonal',
-    startDate: '2026-10-01', endDate: '2026-12-06',
-    venue: 'アクアワールド茨城県大洗水族館', area: 'ibaraki', city: '東茨城郡大洗町',
-    officialUrl: 'https://www.aquaworld-oarai.com/2026/09/24/tomei-hyohon/',
-    tags: ['水族館', '企画展', '標本'],
-    note: '公式に2026年10月1日(木)〜12月6日(日)と明記（2026-11-02確認）。会場は4階の企画展示室ほかです。',
   },
   {
     slug: 'ibaraki-flowerpark-moonlight-rose-garden-2026',
@@ -3451,6 +4421,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['クリスマス', '水族館', '屋内'],
     recurring: 'annual',
     note: '公式に「設置期間：2026年11月7日（土）～12月28日（月）」と明記（2026-11-02確認）。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '設置期間', text: '2025年11月18日（火）から2026年1月12日（月）の設置と発表されました。', sourceUrl: 'https://www.sumida-aquarium.com/news/5601/', sourceLabel: 'すみだ水族館 公式サイト', checkedAt: '2026-12-13' },
+          { label: '設置場所', text: '設置場所は6階の特設スペースと発表されました。', sourceUrl: 'https://www.sumida-aquarium.com/news/5601/', sourceLabel: 'すみだ水族館 公式サイト', checkedAt: '2026-12-13' },
+          { label: 'クリスマスメニュー', text: '5階ペンギンカフェのクリスマス金魚サンデーは、2025年12月1日から25日の販売と発表されました。', sourceUrl: 'https://www.sumida-aquarium.com/news/5601/', sourceLabel: 'すみだ水族館 公式サイト', checkedAt: '2026-12-13' },
+          { label: '価格', text: 'クリスマス金魚サンデーの価格は900円（税込み）と発表されました。', sourceUrl: 'https://www.sumida-aquarium.com/news/5601/', sourceLabel: 'すみだ水族館 公式サイト', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'motherfarm-mother-illumi-2026',
@@ -3464,6 +4446,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', '動物', '夜'],
     recurring: 'annual',
     note: '公式に「2026/10/31▶2027/2/28の土日祝」と明記（2026-11-02確認）。連日開催ではありません。年末年始の開催日は公式で確認してください。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025-2026',
+        facts: [
+          { label: '開催日', text: '2025-2026は2025年11月1日から2026年3月1日の土日祝などに開催と案内されました。', sourceUrl: 'https://web.archive.org/web/20251031061055/https://www.motherfarm.co.jp/information/illumination2025/', sourceLabel: 'マザー牧場 公式（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '開催時間', text: '開催時間は16時から19時30分と案内されました。', sourceUrl: 'https://web.archive.org/web/20251031061055/https://www.motherfarm.co.jp/information/illumination2025/', sourceLabel: 'マザー牧場 公式（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '入場料', text: '16時以降の大人の入場料は900円(日中からの入場は1,800円)と案内されました。', sourceUrl: 'https://web.archive.org/web/20251031061055/https://www.motherfarm.co.jp/information/illumination2025/', sourceLabel: 'マザー牧場 公式（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '駐車料', text: '16時以降は駐車料無料(日中からの駐車料は1,000円)と案内されました。', sourceUrl: 'https://web.archive.org/web/20251031061055/https://www.motherfarm.co.jp/information/illumination2025/', sourceLabel: 'マザー牧場 公式（保存ページ）', checkedAt: '2026-12-13' },
+          { label: 'ひつじのエサやり', text: 'ひつじのエサやり体験は16時から18時で、エサ代200円、雨天中止と案内されました。', sourceUrl: 'https://web.archive.org/web/20251031061055/https://www.motherfarm.co.jp/information/illumination2025/', sourceLabel: 'マザー牧場 公式（保存ページ）', checkedAt: '2026-12-13' },
+          { label: 'ナイト遊園地', text: 'ナイト遊園地の乗り放題は2,100円で、16時から観覧車下チケット売り場で販売と案内されました。', sourceUrl: 'https://web.archive.org/web/20251031061055/https://www.motherfarm.co.jp/information/illumination2025/', sourceLabel: 'マザー牧場 公式（保存ページ）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'kobesuma-sumasea-christmas-2026',
@@ -3477,6 +4473,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['クリスマス', '水族館', 'シャチ'],
     recurring: 'annual',
     note: '公式に「2026年12月19日（土）～12月25日（金）の期間中」と明記（2026-11-02確認）。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年のスマシークリスマスのディナーブッフェは、2025年12月20日(土)から25日(木)の6日間と発表されました。', sourceUrl: 'https://www.kobesuma-seaworld.jp/news/7342/', sourceLabel: '神戸須磨シーワールド公式サイト', checkedAt: '2026-12-13' },
+          { label: '時間', text: '2025年のディナーブッフェは、18時開始と18時30分開始の2回制(80分制)と発表されました。', sourceUrl: 'https://www.kobesuma-seaworld.jp/news/7342/', sourceLabel: '神戸須磨シーワールド公式サイト', checkedAt: '2026-12-13' },
+          { label: '料金', text: '2025年のディナーブッフェのオーシャンエリアは、大人(中学生以上)12,000円(税込)と発表されました。', sourceUrl: 'https://www.kobesuma-seaworld.jp/news/7342/', sourceLabel: '神戸須磨シーワールド公式サイト', checkedAt: '2026-12-13' },
+          { label: '予約', text: '2025年のディナーブッフェは、12月1日(月)0時から予約開始と発表されました。', sourceUrl: 'https://www.kobesuma-seaworld.jp/news/7342/', sourceLabel: '神戸須磨シーワールド公式サイト', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'kobesuma-penguin-walk-2026',
@@ -3489,18 +4497,6 @@ const BASE_EVENTS: EventEntry[] = [
     officialUrl: 'https://www.kobesuma-seaworld.jp/news/10470/',
     tags: ['ペンギン', '水族館'],
     note: '公式に「2026年10月16日（金）から2027年3月31日（水）まで」と明記（2026-11-02確認）。会場はアクアライブ4階のロッキーテラスです。',
-  },
-  {
-    slug: 'seaparadise-hoshizora-cruise-dec-2026',
-    title: '星空観測クルージング 12月（横浜・八景島シーパラダイス）',
-    lede: 'はまぎん こども宇宙科学館の解説員の案内で、八景島周辺の海から冬の夜空を眺める約30分の船旅。短い乗船時間なので、星に興味が出てきた小学生の親子が試しやすい内容です。',
-    category: 'workshop',
-    startDate: '2026-12-13', endDate: '2026-12-13',
-    venue: '横浜・八景島シーパラダイス', area: 'kanagawa', city: '横浜市',
-    price: '小学生以上一律4,000円（未就学児は大人1名につき1名まで無料）',
-    officialUrl: 'https://www.seaparadise.co.jp/aquaresorts/event/13315/index.html',
-    tags: ['星空', 'クルーズ', '夜'],
-    note: '公式に「2026年12月13日(日)18：00集合」と明記（2026-11-02確認）。集合は八景島さん橋です。',
   },
   {
     slug: 'hakone-glass-crystal-tree-abete-2026',
@@ -3574,6 +4570,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', 'クリスマス', 'マルシェ', '冬', '夜'],
     recurring: 'annual',
     note: '公式特設ページに、イルミネーション「2026年11月14日(土)～2027年2月28日(日)」、クリスマスツリーと時計広場のマルシェ「2026年11月14日(土)～12月25日(金)」と明記（2026-11-09確認）。点灯16:00〜23:00（11/14のみ17:00から）、マルシェは平日17:00〜20:00・土日祝12:00〜20:00。雨天・強風時はマルシェ中止あり。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '期間', text: 'イルミネーションは2025年11月8日（土）から2026年3月1日（日）と発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000154.000016744.html', sourceLabel: '恵比寿ガーデンプレイス（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '点灯時間', text: '点灯は16時から23時で、11月8日のみ17時点灯予定と発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000154.000016744.html', sourceLabel: '恵比寿ガーデンプレイス（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: 'マルシェの時間', text: 'クリスマスマルシェは平日17時から20時、土日祝12時から20時と発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000154.000016744.html', sourceLabel: '恵比寿ガーデンプレイス（PR TIMES）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'hibiya-magic-time-illumination-2026',
@@ -3586,6 +4593,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', 'クリスマス', '冬', '夜', '駅近'],
     recurring: 'annual',
     note: '公式イベントページに「2026/11/12(木)～2027/2/28(日)」「点灯時間 16:00～23:00」と明記（2026-11-09確認）。ステップ広場のメインツリーは12月25日まで、日比谷仲通り・大階段上・6Fパークビューガーデンは2月28日まで。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '全体期間', text: '2025年11月13日（木）から2026年2月28日（土）の実施と掲載されています。', sourceUrl: 'https://www.hibiya.tokyo-midtown.com/jp/event/7174/', sourceLabel: '東京ミッドタウン日比谷 公式サイト', checkedAt: '2026-12-13' },
+          { label: '点灯時間', text: '点灯時間は16時から23時と掲載されています。', sourceUrl: 'https://www.hibiya.tokyo-midtown.com/jp/event/7174/', sourceLabel: '東京ミッドタウン日比谷 公式サイト', checkedAt: '2026-12-13' },
+          { label: 'メインツリー', text: '日比谷ステップ広場に高さ8メートルのメインツリーが登場すると掲載されています。', sourceUrl: 'https://www.hibiya.tokyo-midtown.com/jp/event/7174/', sourceLabel: '東京ミッドタウン日比谷 公式サイト', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'ariake-garden-winter-illuminations-2026',
@@ -3598,6 +4616,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', 'クリスマス', '冬', '夜', '屋上'],
     recurring: 'annual',
     note: '公式イベントページに期間「2026.10.31（土）～2027.2.28（日）」、点灯は11月と2月が17:00〜23:00、12〜1月が16:00〜23:00と明記（2026-11-09確認）。サンタとの写真撮影（12/21〜25・モール2F中央吹抜広場）は事前WEB申込制で、当日3,000円以上のお買い上げレシートが必要です（公式 /event/5080/）。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '点灯期間', text: '2025年10月17日（金）から2026年2月28日（土）の点灯と発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000387.000062100.html', sourceLabel: '住友不動産商業マネジメント（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '点灯式', text: '初日の点灯式は10月17日17時30分から18時30分と発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000387.000062100.html', sourceLabel: '住友不動産商業マネジメント（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '点灯式の雨天', text: '点灯式は雨天中止で、中止の場合は10月18日から点灯開始と発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000387.000062100.html', sourceLabel: '住友不動産商業マネジメント（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '参加費', text: '点灯式の参加費は無料と発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000387.000062100.html', sourceLabel: '住友不動産商業マネジメント（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '園児', text: '点灯式には近隣の園児を招待すると発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000387.000062100.html', sourceLabel: '住友不動産商業マネジメント（PR TIMES）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'futako-tamagawa-rise-christmas-illumination-2026',
@@ -3610,6 +4641,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', 'クリスマス', '冬', '夜', '駅近'],
     recurring: 'annual',
     note: '公式に、ガレリアのツリー「点灯期間：2026年11月7日（土）～12月25日（金）」、ウィンターイルミネーション「2026年11月7日（土）～2027年2月28日（日）」と明記（2026-11-09確認）。音と光の特別演出は16:00〜23:00の15分ごと。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: 'ツリーの点灯', text: 'ツリーは2025年11月8日から12月25日、16時から24時（最終演出23時45分）と発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000016.000162228.html', sourceLabel: '東急株式会社（二子玉川ライズ）（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: 'イルミネーション', text: 'ウィンターイルミネーションの点灯は2026年3月1日までと発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000016.000162228.html', sourceLabel: '東急株式会社（二子玉川ライズ）（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: 'スケートガーデン', text: 'スケートガーデンは2025年12月6日から2026年3月1日と発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000016.000162228.html', sourceLabel: '東急株式会社（二子玉川ライズ）（PR TIMES）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'futako-tamagawa-rise-skate-garden-2026',
@@ -3622,6 +4664,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['スケート', '冬', '屋外', '駅近'],
     recurring: 'annual',
     note: '公式に「2026.12.05 - 2027.02.28」、平日13:00〜19:00・土日祝11:00〜19:00（受付は18:30まで）と明記（2026-11-09確認）。手袋の着用が必須。料金は公式ページに未掲載（11/9時点）なので来場前に確認を。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025-2026シーズン',
+        facts: [
+          { label: '会期', text: '2025年12月6日（土）から2026年3月1日（日）まで、中央広場で開かれました（2026年1月1日は休業）。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000014.000162228.html', sourceLabel: '二子玉川ライズのプレスリリース（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '料金', text: '貸靴代込みで、大人2,200円・学生（中・高・大）2,000円・小学生1,700円・未就学児1,200円でした。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000014.000162228.html', sourceLabel: '二子玉川ライズのプレスリリース（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '人数制限', text: '定員は150名で、状況により人数制限をすると案内されていました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000014.000162228.html', sourceLabel: '二子玉川ライズのプレスリリース（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '未就学児向けの時間', text: '未就学児向けの「キッズタイム」は大人1,600円・未就学児600円（貸靴代込）で、「アシカそり」などの補助アイテムを無料で貸し出していました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000014.000162228.html', sourceLabel: '二子玉川ライズのプレスリリース（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: '親子教室', text: 'スケート未経験の子ども向けの「親子教室」がありました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000014.000162228.html', sourceLabel: '二子玉川ライズのプレスリリース（PR TIMES）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'puroland-christmas-2026',
@@ -3635,6 +4690,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['室内', '雨の日OK', 'キャラクター', 'クリスマス'],
     recurring: 'annual',
     note: '公式に「スイートスパークルイルミネーション」開催期間「2026/11/06 ～ 2026/12/25」、場所 ピューロビレッジ1F、所要時間 約10分と明記（2026-11-09確認）。ハローキティとキキ＆ララは音声のみの出演です。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '期間', text: '2025年11月7日（金）から12月25日（木）の開催と発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000471.000007643.html', sourceLabel: '株式会社サンリオエンターテイメント（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: 'フォトスポット', text: 'クリスマス期間限定でプレゼントボックスツリーのフォトスポットが登場すると発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000471.000007643.html', sourceLabel: '株式会社サンリオエンターテイメント（PR TIMES）', checkedAt: '2026-12-13' },
+          { label: 'アトラクション', text: 'ボートライドのアトラクションがクリスマス仕様になると発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000471.000007643.html', sourceLabel: '株式会社サンリオエンターテイメント（PR TIMES）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'green-springs-illumination-2026',
@@ -3647,6 +4713,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', '冬', '夜', '駅近'],
     recurring: 'annual',
     note: '公式に「会期：2026年11月1日(日)〜 2027年2月14日(日)※芝生広場のみ11月3日(火)～」と明記（2026-11-09確認）。サンサンロードの「2026 たちかわイルミネーション」（一般社団法人たちきたエリアマネジメント主催）は2026年11月1日〜2027年1月17日です。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年11月1日（土）から2026年2月15日（日）の開催と掲載されています。', sourceUrl: 'https://greensprings.jp/event/9469/', sourceLabel: 'GREEN SPRINGS 公式サイト', checkedAt: '2026-12-13' },
+          { label: '休止日', text: '2月8日は電気設備の法定点検日で除かれると案内されています。', sourceUrl: 'https://greensprings.jp/event/9469/', sourceLabel: 'GREEN SPRINGS 公式サイト', checkedAt: '2026-12-13' },
+          { label: 'マルシェ', text: '12月20日と21日にマルシェ、キッチンカー、ワークショップが開かれると案内されています。', sourceUrl: 'https://greensprings.jp/event/9469/', sourceLabel: 'GREEN SPRINGS 公式サイト', checkedAt: '2026-12-13' },
+          { label: '隣接のイルミネーション', text: '隣のサンサンロードの「2025 たちかわイルミネーション」は2026年1月18日までと案内されています。', sourceUrl: 'https://greensprings.jp/event/9469/', sourceLabel: 'GREEN SPRINGS 公式サイト', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'adachi-seibutsuen-yakan-hotaru-2026',
@@ -3673,6 +4751,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['雪あそび', 'クリスマス', 'イルミネーション', '花火', 'キャラクター'],
     recurring: 'annual',
     note: '公式プレスリリース（2026年10月30日）に「開催期間：2026年10月31日（土）～12月25日（金）」と明記（2026-11-09確認）。そりは無料貸し出し（持ち込み不可）。湖上花火は期間中の土日祝と11/11・12/24・12/25の18:15から。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年は11月1日(土)から12月25日(木)までの開催でした。', sourceUrl: 'https://metsa-hanno.com/event/40012/', sourceLabel: 'ムーミンバレーパーク（メッツァ）公式', checkedAt: '2026-12-13' },
+          { label: 'ショー', text: 'ムーミン屋敷前のショーは、平日18時45分、土日祝17時30分と19時の開催と案内されました。', sourceUrl: 'https://metsa-hanno.com/event/40012/', sourceLabel: 'ムーミンバレーパーク（メッツァ）公式', checkedAt: '2026-12-13' },
+          { label: 'ショーの長さ', text: 'ショーは各公演約15分間で、天候により変更や中止があると案内されました。', sourceUrl: 'https://metsa-hanno.com/event/40012/', sourceLabel: 'ムーミンバレーパーク（メッツァ）公式', checkedAt: '2026-12-13' },
+          { label: 'ツリー', text: 'ムーミン屋敷の前に約5mのもみの木が登場しました。', sourceUrl: 'https://metsa-hanno.com/event/40012/', sourceLabel: 'ムーミンバレーパーク（メッツァ）公式', checkedAt: '2026-12-13' },
+          { label: '花火', text: '12月24日・25日は湖上花火を18時から約5分間実施と案内され、小雨決行・強風荒天中止とされました。', sourceUrl: 'https://metsa-hanno.com/event/40012/', sourceLabel: 'ムーミンバレーパーク（メッツァ）公式', checkedAt: '2026-12-13' },
+          { label: 'アーケードゲーム', text: 'アーケードゲームの参加賞付きは1回700円で、なくなり次第終了と案内されました。', sourceUrl: 'https://metsa-hanno.com/event/40012/', sourceLabel: 'ムーミンバレーパーク（メッツァ）公式', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'seaparadise-christmas-2026',
@@ -3721,6 +4813,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['クリスマス', 'イルミネーション', 'パレード', '遊園地'],
     recurring: 'annual',
     note: '公式イベントページに「2026/11/26(木)-12/25(金)」と明記（2026-11-23確認）。パレードは13:00～、ショーは16:30～（18:00閉園の日は17:00～）。サンタとトナカイのお菓子プレゼントは12/12・13・19・20の12:00～。天候などで内容が変わる場合があります。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: 'パレード', text: '「ハイカラ・ウィンター・パレード」は2025年11月21日(金)から2026年3月15日(日)の開催と案内されました。', sourceUrl: 'https://www.seibuen-amusement-park.jp/event/nostalgic-christmas2025/index.html', sourceLabel: '西武園ゆうえんち 公式', checkedAt: '2026-12-13' },
+          { label: 'ブギウギ祭の時間', text: '「ブギウギ祭 クリスマスの奇跡」は11月は毎日16時30分から、12月は平日16時30分、土日17時からと案内されました。', sourceUrl: 'https://www.seibuen-amusement-park.jp/event/nostalgic-christmas2025/index.html', sourceLabel: '西武園ゆうえんち 公式', checkedAt: '2026-12-13' },
+          { label: 'サンタとトナカイ', text: '12月20日(土)・21日(日)の2日間、商店街にサンタとトナカイが来て、お菓子配りなどを実施すると案内されました。', sourceUrl: 'https://www.seibuen-amusement-park.jp/event/nostalgic-christmas2025/index.html', sourceLabel: '西武園ゆうえんち 公式', checkedAt: '2026-12-13' },
+          { label: '焚火喫茶', text: '「焚火喫茶」は2025年12月20日(土)から30日(火)、16時からと案内されました。', sourceUrl: 'https://www.seibuen-amusement-park.jp/event/nostalgic-christmas2025/index.html', sourceLabel: '西武園ゆうえんち 公式', checkedAt: '2026-12-13' },
+          { label: 'マシュマロ', text: '焚火喫茶では、売店で買ったマシュマロを好みの焼き加減で食べられると案内されました。', sourceUrl: 'https://www.seibuen-amusement-park.jp/event/nostalgic-christmas2025/index.html', sourceLabel: '西武園ゆうえんち 公式', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'hakata-hikari-no-machi-2026',
@@ -3770,6 +4875,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', 'クリスマス', '冬休み', '庭園'],
     recurring: 'annual',
     note: '公式に、2026年12月5日～31日は毎日、2027年1月9日～31日は土・日・祝のみ点灯と明記（2026-11-23確認）。ライトアップは17:00～20:30（最終入場20:00）です。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年のびわ湖大津館イルミネーションは、2025年12月6日(土)から2026年2月1日(日)までと発表されました。', sourceUrl: 'https://www.city.otsu.lg.jp/soshiki/001/1003/g/dekigoto/R7/73790.html', sourceLabel: '大津市', checkedAt: '2026-12-13' },
+          { label: '会場', text: '2025年の会場は、びわ湖大津館に隣接するイングリッシュガーデンと発表されました。', sourceUrl: 'https://www.city.otsu.lg.jp/soshiki/001/1003/g/dekigoto/R7/73790.html', sourceLabel: '大津市', checkedAt: '2026-12-13' },
+          { label: '規模', text: '2025年は、約15万個の電球で飾られると発表されました。', sourceUrl: 'https://www.city.otsu.lg.jp/soshiki/001/1003/g/dekigoto/R7/73790.html', sourceLabel: '大津市', checkedAt: '2026-12-13' },
+          { label: '内容', text: '2025年は、森・砂漠・氷・海の4つのゾーンに分けた「いきものの世界」がテーマと発表されました。', sourceUrl: 'https://www.city.otsu.lg.jp/soshiki/001/1003/g/dekigoto/R7/73790.html', sourceLabel: '大津市', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'light-parks-ehime-kodomonoshiro-2026',
@@ -3796,6 +4913,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', '動物園', 'クリスマス', '夜'],
     recurring: 'annual',
     note: '公式に開催日は2026年11月7日・14日・21日・22日・28日、12月5日・12日・19日と明記（2026-11-23確認）。点灯は17:00～20:30（入園は19:30まで）。連続開催ではないので日にちに注意してください。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '開催日', text: '2025年は11月1日・2日・3日・8日・15日・22日・29日と12月6日の8日間に開催すると告知されました。', sourceUrl: 'https://www.tobezoo.com/tobetopics/2025/09/048997.html', sourceLabel: '愛媛県立とべ動物園', checkedAt: '2026-12-13' },
+          { label: '時間', text: '点灯は17時から21時で、入園は19時30分までと告知されました。11月1日のみ18時から21時の点灯です。', sourceUrl: 'https://www.tobezoo.com/tobetopics/2025/09/048997.html', sourceLabel: '愛媛県立とべ動物園', checkedAt: '2026-12-13' },
+          { label: '料金', text: '通常の入園料でイルミネーションまで楽しめると告知されました。', sourceUrl: 'https://www.tobezoo.com/tobetopics/2025/09/048997.html', sourceLabel: '愛媛県立とべ動物園', checkedAt: '2026-12-13' },
+          { label: '17時以降の動物', text: '17時以降に見られる動物は一部のみで、スネークハウス、フラミンゴ、アシカ舎などに限られると告知されました。', sourceUrl: 'https://www.tobezoo.com/tobetopics/2025/09/048997.html', sourceLabel: '愛媛県立とべ動物園', checkedAt: '2026-12-13' },
+          { label: 'イルミネーションバス', text: '松山市内からとべ動物園までのイルミネーションバスは先着35名・事前予約制で、運賃は無料と告知されました。', sourceUrl: 'https://www.tobezoo.com/tobetopics/2025/09/048997.html', sourceLabel: '愛媛県立とべ動物園', checkedAt: '2026-12-13' },
+          { label: '点灯式', text: '11月1日の18時からオアシスガーデンで点灯式を行うと告知されました。', sourceUrl: 'https://www.tobezoo.com/tobetopics/2025/09/048997.html', sourceLabel: '愛媛県立とべ動物園', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'angelland-christmas-illumination-2026',
@@ -3808,6 +4939,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['クリスマス', 'イルミネーション', '科学館'],
     recurring: 'annual',
     note: '公式に「2026年11月22日(日)〜2026年12月25日(金)」（休館日を除く）、9:30～17:00と明記（2026-11-23確認）。未就学児は保護者の同伴が必要です。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年は11月23日から12月25日まで（休館日を除く）と案内されました。', sourceUrl: 'https://angelland.or.jp/modules/event/index.php?action=PageView&page_id=1252', sourceLabel: '福井県児童科学館（エンゼルランドふくい）', checkedAt: '2026-12-13' },
+          { label: '時間', text: '11月24日から12月25日は9時30分から17時までと案内されました。', sourceUrl: 'https://angelland.or.jp/modules/event/index.php?action=PageView&page_id=1252', sourceLabel: '福井県児童科学館（エンゼルランドふくい）', checkedAt: '2026-12-13' },
+          { label: '初日', text: '11月23日は点灯式終了後の14時30分から17時までと案内されました。', sourceUrl: 'https://angelland.or.jp/modules/event/index.php?action=PageView&page_id=1252', sourceLabel: '福井県児童科学館（エンゼルランドふくい）', checkedAt: '2026-12-13' },
+          { label: '会場', text: '会場はファンタジーエッグと案内されました。', sourceUrl: 'https://angelland.or.jp/modules/event/index.php?action=PageView&page_id=1252', sourceLabel: '福井県児童科学館（エンゼルランドふくい）', checkedAt: '2026-12-13' },
+          { label: '未就学児', text: '未就学児には保護者の同伴をお願いすると案内されました。', sourceUrl: 'https://angelland.or.jp/modules/event/index.php?action=PageView&page_id=1252', sourceLabel: '福井県児童科学館（エンゼルランドふくい）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'famirin-nishiyama-2026',
@@ -3820,6 +4964,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', '公園', '冬休み', '家族'],
     recurring: 'annual',
     note: '鯖江市公式に展示期間は「10月31日（土曜日）～ 令和9年1月15日（金曜日）」と明記（2026-11-23確認）。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '開催当日の参加者', text: '2026年10月31日の開催当日は、約60組の家族がツリーを飾ったと報告されました。', sourceUrl: 'https://www.city.sabae.fukui.jp/kosodate_kyoiku/shogaigakushu/oshirase/kyoikuhikari070930.html', sourceLabel: '鯖江市（公式）', checkedAt: '2026-12-13' },
+          { label: '雨天', text: '荒天の場合は11月1日（日）に延期とされていました。', sourceUrl: 'https://www.city.sabae.fukui.jp/kosodate_kyoiku/shogaigakushu/oshirase/kyoikuhikari070930.html', sourceLabel: '鯖江市（公式）', checkedAt: '2026-12-13' },
+          { label: '点灯式', text: 'イルミネーションの点灯式は午後5時30分からと案内されていました。', sourceUrl: 'https://www.city.sabae.fukui.jp/kosodate_kyoiku/shogaigakushu/oshirase/kyoikuhikari070930.html', sourceLabel: '鯖江市（公式）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'sendai-hikari-no-pageant-2026',
@@ -3832,6 +4987,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', 'クリスマス', '並木道', '夜'],
     recurring: 'annual',
     note: '公式に「１２月４日（金）～１２月２７日（日）２４日間」、点灯は日～木18:00～21:00・金土18:00～22:00（12月24日は22:00まで）と明記（2026-11-23確認）。周辺は混み合うため公共交通機関での来場が呼びかけられています。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年のSENDAI光のページェントは、12月5日(金)から12月28日(日)までの24日間と発表されました。', sourceUrl: 'https://sendaihikape.jp/press-release/press-release2025/', sourceLabel: 'SENDAI光のページェント公式サイト', checkedAt: '2026-12-13' },
+          { label: '点灯時間', text: '2025年の点灯時間は、月曜から木曜が19時から22時と発表されました。', sourceUrl: 'https://sendaihikape.jp/press-release/press-release2025/', sourceLabel: 'SENDAI光のページェント公式サイト', checkedAt: '2026-12-13' },
+          { label: '規模', text: '2025年は、約48万球のLEDを灯すと発表されました。', sourceUrl: 'https://sendaihikape.jp/press-release/press-release2025/', sourceLabel: 'SENDAI光のページェント公式サイト', checkedAt: '2026-12-13' },
+          { label: '点灯区間', text: '2025年の点灯区間は定禅寺通で、東側は仙台三越前から西側は定禅寺ガーデンヒルズ迎賓館前までと発表されました。', sourceUrl: 'https://sendaihikape.jp/press-release/press-release2025/', sourceLabel: 'SENDAI光のページェント公式サイト', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'uminomori-christmas-2026',
@@ -3844,6 +5011,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['水族館', 'クリスマス', 'イルカショー', '室内'],
     recurring: 'annual',
     note: '公式に期間「２０２６年１１月３０日（月）～１２月２５日（金）」と明記（2026-11-23確認）。夜のイベントは12月19日（年間パスポート所持者限定）と20日で、別料金・当日の窓口販売なしです。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年は、2025年11月28日(金)から12月25日(木)まで開催されると発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000852.000011571.html', sourceLabel: '横浜八景島(仙台うみの杜水族館の運営会社)のプレスリリース', checkedAt: '2026-12-13' },
+          { label: 'ショー', text: '2025年のクリスマス版ショーでは、毎年恒例のアシカのハンドベル演奏に加えて、イルカがコーラスで加わると発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000852.000011571.html', sourceLabel: '横浜八景島(仙台うみの杜水族館の運営会社)のプレスリリース', checkedAt: '2026-12-13' },
+          { label: 'オーナメント作り', text: '2025年のオーナメント作りは、11時から15時、500円(税込)と発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000852.000011571.html', sourceLabel: '横浜八景島(仙台うみの杜水族館の運営会社)のプレスリリース', checkedAt: '2026-12-13' },
+          { label: 'ペンギンパレード', text: '2025年のペンギンパレードは13時30分に行われ、12月20日から1月12日は10時30分の回も追加されると発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000852.000011571.html', sourceLabel: '横浜八景島(仙台うみの杜水族館の運営会社)のプレスリリース', checkedAt: '2026-12-13' },
+          { label: '写真撮影', text: '2025年は、ペンギンパレード終了後にオウサマペンギンとの記念撮影ができ、料金は1枚1,000円と発表されました。', sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000852.000011571.html', sourceLabel: '横浜八景島(仙台うみの杜水族館の運営会社)のプレスリリース', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'doitsunomori-winter-illumination-2026',
@@ -3882,6 +5062,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', '公園', '無料', 'ワークショップ'],
     recurring: 'annual',
     note: '公式に「2026年12月5日（土）～2027年2月28日（日）」と明記（2026-11-23確認）。点灯は17:00〜22:00。ワークショップとスタンプラリーは12月12日・1月9日・2月6日の3日間だけです。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年のガーデンイルミネーションIN西大寺は、2025年12月6日(土)から2026年2月28日(土)までと発表されました。', sourceUrl: 'https://www.city.okayama.jp/kurashi/0000076066.html', sourceLabel: '岡山市', checkedAt: '2026-12-13' },
+          { label: '点灯時間', text: '2025年の点灯時間は、午後5時から午後10時までと発表されました。', sourceUrl: 'https://www.city.okayama.jp/kurashi/0000076066.html', sourceLabel: '岡山市', checkedAt: '2026-12-13' },
+          { label: '会場', text: '2025年の会場は、西大寺緑花公園(百花プラザ)と発表されました。', sourceUrl: 'https://www.city.okayama.jp/kurashi/0000076066.html', sourceLabel: '岡山市', checkedAt: '2026-12-13' },
+          { label: '駐車場', text: '2025年は、公園駐車場のほかに東区役所の平面駐車場も用意すると発表されました。', sourceUrl: 'https://www.city.okayama.jp/kurashi/0000076066.html', sourceLabel: '岡山市', checkedAt: '2026-12-13' },
+          { label: '関連イベント', text: '2025年は、点灯式や「しゃぼん玉ナイト IN SAIDAIJI」が行われると発表されました。', sourceUrl: 'https://www.city.okayama.jp/kurashi/0000076066.html', sourceLabel: '岡山市', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'notojima-kobito-sagashi-2026',
@@ -3919,6 +5112,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', '体験型', '花', '冬休み'],
     recurring: 'annual',
     note: '公式に「2026/12/2（水）～2027/1/11（月・祝）」と明記（2026-11-23確認）。毎週火曜と12月30日〜1月1日は休園、12月29日は臨時営業です。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年のHARMONY OF LIGHTは、2025年12月5日(金)から2026年3月1日(日)までと発表されました。', sourceUrl: 'https://www.pref.gunma.jp/site/houdou/732388.html', sourceLabel: '群馬県の報道発表', checkedAt: '2026-12-13' },
+          { label: '時間', text: '2025年は、17時から20時30分までの開催と発表されました。', sourceUrl: 'https://www.pref.gunma.jp/site/houdou/732388.html', sourceLabel: '群馬県の報道発表', checkedAt: '2026-12-13' },
+          { label: '料金', text: '2025年は、12月5日以降の入園料が大人1,500円、小人(小中学生)500円、未就学児は無料と発表されました。', sourceUrl: 'https://www.pref.gunma.jp/site/houdou/732388.html', sourceLabel: '群馬県の報道発表', checkedAt: '2026-12-13' },
+          { label: '内容', text: '2025年は、光と音の体験型ナイトウォークとして発表されました。', sourceUrl: 'https://www.pref.gunma.jp/site/houdou/732388.html', sourceLabel: '群馬県の報道発表', checkedAt: '2026-12-13' },
+          { label: '休園日', text: '2025年は、毎週火曜日が休園日(12月30日を除く)と発表されました。', sourceUrl: 'https://www.pref.gunma.jp/site/houdou/732388.html', sourceLabel: '群馬県の報道発表', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'amakusa-romantic-fantasy-2026',
@@ -3931,6 +5137,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', '教会', '冬', '天草'],
     recurring: 'annual',
     note: '天草宝島観光協会の公式に「2026年11月22日〜2027年1月11日」と明記（2026-11-23確認）。会場ごとに期間が違い、大江会場は11月29日〜1月3日の17:30〜22:00です。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年のあまくさロマンティックファンタジーは、2025年11月23日(日)から2026年1月12日(月)までと案内されました。', sourceUrl: 'https://www.t-island.jp/event/2388', sourceLabel: '天草観光協会(熊本県天草観光ガイド)', checkedAt: '2026-12-13' },
+          { label: '雨天', text: '2025年の案内では、できるだけ雨や雪の日を避けて来場するよう呼びかけられました。', sourceUrl: 'https://www.t-island.jp/blog/28358', sourceLabel: '天草観光協会(熊本県天草観光ガイド)', checkedAt: '2026-12-13' },
+          { label: '会場ごとの時間', text: '2025年の案内では、会場ごとに開催期間と開催時間が異なると説明されました。', sourceUrl: 'https://www.t-island.jp/blog/28358', sourceLabel: '天草観光協会(熊本県天草観光ガイド)', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'kisosansen-fuyu-no-hikari-monogatari-2026',
@@ -3971,6 +5188,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['スケート', '冬', '屋外', 'みなとみらい'],
     recurring: 'annual',
     note: '赤レンガ倉庫公式に「開催日 2026年11月28日(土) ～ 2027年2月14日(日)」「2027年1月13日(水)は施設点検のため休場」と明記（2026-11-30確認）。料金は特設サイト（akarenga-artrink.yafjp.org）の2026年版。後期は2027年1月4日からで、平日13:00～19:00・土日祝11:00～20:00。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025-2026（『Left Turn』）',
+        facts: [
+          { label: '会期', text: '2025-2026は2025年11月29日(土)から2026年2月15日(日)までの開催でした。', sourceUrl: 'https://akarenga.yafjp.org/event/art_rink_2025_2026/', sourceLabel: '横浜赤レンガ倉庫1号館（横浜市芸術文化振興財団）公式', checkedAt: '2026-12-13' },
+          { label: '休場日', text: '2026年1月14日(水)は設備点検のため休場でした。', sourceUrl: 'https://akarenga.yafjp.org/event/art_rink_2025_2026/', sourceLabel: '横浜赤レンガ倉庫1号館（横浜市芸術文化振興財団）公式', checkedAt: '2026-12-13' },
+          { label: '前期の入場料', text: '前期の入場料は大人2000円、3歳から高校生1200円、付添観覧料300円で、貸靴料込みでした。', sourceUrl: 'https://akarenga.yafjp.org/event/art_rink_2025_2026/', sourceLabel: '横浜赤レンガ倉庫1号館（横浜市芸術文化振興財団）公式', checkedAt: '2026-12-13' },
+          { label: '前期の時間', text: '前期の時間は、平日13時から21時、土日11時から21時と案内されました。', sourceUrl: 'https://akarenga.yafjp.org/event/art_rink_2025_2026/', sourceLabel: '横浜赤レンガ倉庫1号館（横浜市芸術文化振興財団）公式', checkedAt: '2026-12-13' },
+          { label: '後期の入場料', text: '後期(2026年1月5日から)の大人の入場料は1700円と案内されました。', sourceUrl: 'https://akarenga.yafjp.org/event/art_rink_2025_2026/', sourceLabel: '横浜赤レンガ倉庫1号館（横浜市芸術文化振興財団）公式', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'akarenga-pandorobou-ten-2026',
@@ -3996,6 +5226,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['消防', '働く車', '防災体験', '無料'],
     recurring: 'annual',
     note: '公式に「2027.1.10(日) 午前10時00分～午後3時00分（予定）」「会場：横浜赤レンガ倉庫＆象の鼻パーク」と明記（2026-11-30確認）。主催は横浜市消防局・ラジオ日本。キッズスペース／赤ちゃん休憩室の案内ページあり。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年（1月11日）',
+        facts: [
+          { label: '開催（前回の告知）', text: '横浜消防出初式2026は、2026年1月11日（日）の10時から15時まで、小雨決行で開くと横浜市が発表しました。', sourceUrl: 'https://www.city.yokohama.lg.jp/city-info/koho-kocho/press/shobo/2025/1110dezome.files/0005_20251107.pdf', sourceLabel: '横浜市の記者発表資料（2025年11月10日）', checkedAt: '2026-12-13' },
+          { label: 'こども優先エリア', text: 'ステージの観客席に、小学生以下の子どもがいる家族を対象にした「こども優先エリア」（事前抽選）が設けられると告知されました。', sourceUrl: 'https://www.city.yokohama.lg.jp/city-info/koho-kocho/press/shobo/2025/1110dezome.files/0005_20251107.pdf', sourceLabel: '横浜市の記者発表資料（2025年11月10日）', checkedAt: '2026-12-13' },
+          { label: 'キッズスペース', text: '赤レンガ倉庫1号館3階に、子どもと室内で遊べるキッズスペースを拡充して設けると告知されました。', sourceUrl: 'https://www.city.yokohama.lg.jp/city-info/koho-kocho/press/shobo/2025/1110dezome.files/0005_20251107.pdf', sourceLabel: '横浜市の記者発表資料（2025年11月10日）', checkedAt: '2026-12-13' },
+          { label: '予約席', text: 'ふるさと納税の寄附者向けの「横浜消防応援席」は完全予約制と告知されました。', sourceUrl: 'https://www.city.yokohama.lg.jp/city-info/koho-kocho/press/shobo/2025/1110dezome.files/0005_20251107.pdf', sourceLabel: '横浜市の記者発表資料（2025年11月10日）', checkedAt: '2026-12-13' },
+          { label: 'ステージ', text: 'ステージの第二部に、パウ・パトロールのステージイベントが予定されていました。', sourceUrl: 'https://www.city.yokohama.lg.jp/city-info/koho-kocho/press/shobo/2025/1110dezome.files/0005_20251107.pdf', sourceLabel: '横浜市の記者発表資料（2025年11月10日）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'takino-snow-world-2026',
@@ -4021,6 +5264,16 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['水族館', 'クリスマス', 'ペンギン', '工作'],
     recurring: 'annual',
     note: '公式に「＜期間＞令和9年12月2日(水)～25日(金)※休館日除く」とあるが、掲載日2026年11月22日・本文「今年も」から令和8年（2026年）の誤記と判断し、月日だけ使用（2026-11-30確認）。福引の受付は各日16:00まで。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '期間', text: '2025年のクリスマス企画「サンタをさがせ」は、2025年12月1日(月)から12月25日(木)までと案内されました。', sourceUrl: 'https://aquas.or.jp/event/?month=2025-12', sourceLabel: '島根県立しまね海洋館アクアス', checkedAt: '2026-12-13' },
+          { label: '料金', text: '2025年の「サンタをさがせ」は参加費無料で、入館料は別に必要と案内されました。', sourceUrl: 'https://aquas.or.jp/event/?month=2025-12', sourceLabel: '島根県立しまね海洋館アクアス', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'aquas-oyako-tomaru-night-2027',
@@ -4096,6 +5349,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['雪まつり', '雪像', '冬', '祭り'],
     recurring: 'annual',
     note: '公式トップに「2027年」「2月4日(木)」「2月11日(木・祝)」と3会場の会期を表示（2026-11-30確認）。「2027さっぽろ雪まつりの情報は、順次更新予定」とあり、各会場の内容はまだ未発表。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年(第76回)',
+        facts: [
+          { label: '会期', text: '2026年のさっぽろ雪まつりは、2026年2月4日(水)から11日(水・祝)の8日間と発表されました。', sourceUrl: 'https://www.snowfes.com/news/917.html', sourceLabel: 'さっぽろ雪まつり実行委員会', checkedAt: '2026-12-13' },
+          { label: '大通会場', text: '2026年の大通会場は、西1丁目から西11丁目と発表されました。', sourceUrl: 'https://www.snowfes.com/news/917.html', sourceLabel: 'さっぽろ雪まつり実行委員会', checkedAt: '2026-12-13' },
+          { label: '雪像', text: '2026年は、大雪像5基を中心に展開する予定と発表されました。', sourceUrl: 'https://www.snowfes.com/news/917.html', sourceLabel: 'さっぽろ雪まつり実行委員会', checkedAt: '2026-12-13' },
+          { label: '足元', text: '2026年の開幕時には、会場内は足元が非常に滑りやすいと案内されました。', sourceUrl: 'https://www.snowfes.com/news/941.html', sourceLabel: 'さっぽろ雪まつり実行委員会', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'umami-kirameki-marche-christmas-2026',
@@ -4109,6 +5374,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', 'クリスマス', '公園', '無料'],
     recurring: 'annual',
     note: '奈良県公式に「2026年12月19日（土曜日）から2026年12月25日（金曜日）」と明記（2026-11-30確認）。点灯は日没後〜21時、イベントは15〜21時。同時開催の「第9回広陵クリスマスフェスタ」は広陵町主催。荒天時は中止の場合あり。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '日程', text: '2025年のきらめきマルシェin馬見クリスマスは、2025年12月20日(土)から12月25日(木)までと案内されました。', sourceUrl: 'https://www.pref.nara.lg.jp/n157/70604.html', sourceLabel: '奈良県', checkedAt: '2026-12-13' },
+          { label: '時間', text: '2025年のイベント開催時間は、15時から21時と案内されました。', sourceUrl: 'https://www.pref.nara.lg.jp/n157/70604.html', sourceLabel: '奈良県', checkedAt: '2026-12-13' },
+          { label: 'ペット', text: '2025年は、ペットを連れての入園はできないと案内されました。', sourceUrl: 'https://www.pref.nara.lg.jp/n157/70604.html', sourceLabel: '奈良県', checkedAt: '2026-12-13' },
+          { label: '駐車場', text: '2025年は、北駐車場と中央駐車場のみ21時30分まで開放すると案内されました。', sourceUrl: 'https://www.pref.nara.lg.jp/n157/70604.html', sourceLabel: '奈良県', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'wakakusa-yamayaki-2027',
@@ -4121,11 +5398,22 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['伝統行事', '花火', '奈良公園', '夜'],
     recurring: 'annual',
     note: '公式サイトの題名に「2027年1月23日（土）開催」と明記（2026-11-30確認）。花火18:15、点火18:30。有料観覧エリアあり（料金は未確認）。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '開催日', text: '2026年の若草山焼きは、令和8年1月24日(土)に行われると案内されました。', sourceUrl: 'https://www.pref.nara.lg.jp/n002/70472.html', sourceLabel: '奈良県', checkedAt: '2026-12-13' },
+          { label: '点火', text: '2026年は、18時30分に一斉点火すると案内されました。', sourceUrl: 'https://www.pref.nara.lg.jp/n002/70472.html', sourceLabel: '奈良県', checkedAt: '2026-12-13' },
+          { label: '荒天', text: '2026年は、荒天の場合は中止となり、払い戻しはないと案内されました。', sourceUrl: 'https://www.pref.nara.lg.jp/n002/70472.html', sourceLabel: '奈良県', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'thm-pokemon-kogei-ten-2026',
     title: '東北歴史博物館「ポケモン×工芸展－美とわざの大発見－」',
-    lede: '人間国宝を含む20名の工芸作家が、ポケモンを題材に陶磁や漆、金工などで作った作品を並べる展覧会。国内を巡回してきた展示で、宮城会場が最後です。未就学児は無料で、ポケモン好きの子と本物の工芸に触れる入口になります。',
+    lede: '人間国宝を含む20名のアーティストによる、ポケモンを題材にした陶磁や漆、金工などの作品展。国内を巡回してきた展示で、宮城会場が最後です。未就学児は無料です。',
     category: 'other',
     startDate: '2026-10-10', endDate: '2026-12-27',
     venue: '東北歴史博物館', area: 'miyagi', city: '多賀城市',
@@ -4147,6 +5435,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['博物館', '工作', '昔遊び', 'お正月'],
     recurring: 'annual',
     note: '公式に「「わくわく！冬こそ博物館」を令和8年12月22日（火曜日）から令和9年2月23日（火曜・祝日）まで実施します」と明記（2026-11-30確認）。ミニたこ作りは12/22〜1/24、ミニ屏風作りは2/9〜3/14、門松の展示は12/15〜1/31。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年度',
+        facts: [
+          { label: '期間', text: '2025年度の「わくわく！冬こそ博物館」は、12月23日(火)から令和8年3月22日(日)までと発表されました。', sourceUrl: 'https://www.city.sendai.jp/museum/kishahappyou/251216.html', sourceLabel: '仙台市博物館(仙台市の報道発表)', checkedAt: '2026-12-13' },
+          { label: '先着配布', text: '2025年度は、先着1,000名に伊達政宗所用の具足のペーパースタンドをプレゼントすると発表されました。', sourceUrl: 'https://www.city.sendai.jp/museum/kishahappyou/251216.html', sourceLabel: '仙台市博物館(仙台市の報道発表)', checkedAt: '2026-12-13' },
+          { label: '申込', text: '2025年度のプレイミュージアムイベントは、申し込み不要で、受け付けは16時までと発表されました。', sourceUrl: 'https://www.city.sendai.jp/museum/kishahappyou/251216.html', sourceLabel: '仙台市博物館(仙台市の報道発表)', checkedAt: '2026-12-13' },
+          { label: '観覧料', text: '2025年度の観覧料は、一般・大学生460円、高校生230円、小・中学生110円と発表されました。', sourceUrl: 'https://www.city.sendai.jp/museum/kishahappyou/251216.html', sourceLabel: '仙台市博物館(仙台市の報道発表)', checkedAt: '2026-12-13' },
+          { label: '開館時間', text: '2025年度の開館時間は9時から16時45分までで、入館は16時15分までと発表されました。', sourceUrl: 'https://www.city.sendai.jp/museum/kishahappyou/251216.html', sourceLabel: '仙台市博物館(仙台市の報道発表)', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'kyoto-aquarium-fuyu-attaka-2026',
@@ -4183,6 +5484,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['イルミネーション', '花火', 'フラワーパーク', '夜'],
     recurring: 'annual',
     note: '公式に「２０２６年１１月１4日（土）～２０２７年１月１１日（月祝）」と明記（2026-11-30確認）。点灯17:30〜21:00。休園日は12/1・8・15・31、1/5。冬花火は土日祝と12/24〜30、1/1〜3。夜間料金は公式イベントページに記載がなく未記載。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年は11月14日から2026年1月12日まで開催と案内されました。', sourceUrl: 'https://web.archive.org/web/2025/https://www.tottorihanakairou.or.jp/event/page/winter_irumineshon2025/', sourceLabel: 'とっとり花回廊 公式サイト（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '点灯時間', text: '点灯時間は17時30分から21時と案内されました。', sourceUrl: 'https://web.archive.org/web/2025/https://www.tottorihanakairou.or.jp/event/page/winter_irumineshon2025/', sourceLabel: 'とっとり花回廊 公式サイト（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '休園日', text: '期間中の休園日は12月2日、9日、16日と1月6日と案内されました。', sourceUrl: 'https://web.archive.org/web/2025/https://www.tottorihanakairou.or.jp/event/page/winter_irumineshon2025/', sourceLabel: 'とっとり花回廊 公式サイト（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '花火', text: '期間中の土日祝などに19時から約4分間、園内から約400発の花火が上がると案内されました（雨天決行・荒天中止）。', sourceUrl: 'https://web.archive.org/web/2025/https://www.tottorihanakairou.or.jp/event/page/winter_irumineshon2025/', sourceLabel: 'とっとり花回廊 公式サイト（保存ページ）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'warabekan-christmas-atelier-2026',
@@ -4246,6 +5559,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['水族館', 'お正月', 'ペンギン', '和太鼓'],
     recurring: 'annual',
     note: '公式に「2027年1月2日（土）［雨天中止］」（ペンギンのお出迎え）と明記（2026-11-30確認）。観察シートは各日先着5,000部（公式の日付表記に「202年」の誤植あり）。新春かさりん寄席1/2、寿太鼓1/3。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年（1月2日〜4日）',
+        facts: [
+          { label: 'おみくじ（前回の告知）', text: '「開運・かさりんみくじ」は1月2日〜4日の各日9時30分〜16時に、各日先着5,000部を配ると告知されました。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+          { label: '観察シート', text: '「おめでたい生き物」観察シートは各日先着2,000部で、なくなり次第終了と告知されました。ゴールの受付は10時から、配布は16時までです。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+          { label: '太鼓の体験', text: '1月3日の江戸川太鼓の演奏では、演奏のほかに太鼓を打つ体験ができると告知されました（雨天中止）。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+          { label: '寄席', text: '「新春かさりん寄席」は各回約80名の先着順と告知されました。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'tama-zoo-eto-hitsuji-2027',
@@ -4258,6 +5583,16 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['動物園', '干支', 'ヒツジ', '企画展'],
     recurring: 'annual',
     note: '公式に「2026年12月17日（木）～2027年2月23日（火・祝）」と明記（2026-11-30確認）。講演会は2027年1月9日、締切12/19。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年（午年）',
+        facts: [
+          { label: '会期', text: '午年の干支の企画展は、2025年12月18日（木）から2026年2月24日（火）まで、ウォッチングセンターで開かれる予定と発表されました。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+          { label: '内容', text: 'モウコノウマと家畜の馬を、解説パネルや動画で紹介する内容と発表されました。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'sorahaku-nichio-uchu-ten-2026',
@@ -4294,6 +5629,20 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['動物園', 'お正月', '干支', 'クイズラリー'],
     recurring: 'annual',
     note: '公式に「2027年は1月2日（土）から開園します」、クイズラリー「2027年1月2日（土）～2月14日（日）」と明記（2026-11-30確認）。干支フォトスポットは2026年12月8日〜2027年2月14日。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年（午年）',
+        facts: [
+          { label: '開園日', text: '年末年始の休みのあと、2026年は1月2日から開園すると告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/topic/topics_detail?kind=event&inst=ino&link_num=29429', sourceLabel: '東京動物園協会（東京ズーネット）', checkedAt: '2026-12-13' },
+          { label: 'クイズラリー', text: '干支クイズラリーは2026年1月2日から2月1日までと告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/topic/topics_detail?kind=event&inst=ino&link_num=29429', sourceLabel: '東京動物園協会（東京ズーネット）', checkedAt: '2026-12-13' },
+          { label: 'どうぶつおみくじ', text: '1月2日と3日の12時から、各日先着300名のどうぶつおみくじが予定と告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/topic/topics_detail?kind=event&inst=ino&link_num=29429', sourceLabel: '東京動物園協会（東京ズーネット）', checkedAt: '2026-12-13' },
+          { label: 'お正月の祝福芸能', text: '浅草雑芸団によるお正月パレードや玉すだれが、1月2日の11時から15時に予定され、荒天中止と告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/topic/topics_detail?kind=event&inst=ino&link_num=29429', sourceLabel: '東京動物園協会（東京ズーネット）', checkedAt: '2026-12-13' },
+          { label: '着ぐるみのお出迎え', text: '園長と着ぐるみの動物のお出迎えは、1月2日と3日の9時30分ごろから10時ごろで、着ぐるみは雨天中止と告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/topic/topics_detail?kind=event&inst=ino&link_num=29429', sourceLabel: '東京動物園協会（東京ズーネット）', checkedAt: '2026-12-13' },
+          { label: 'お正月遊び', text: 'ボランティアによるお正月遊びは1月2日の13時30分から14時30分で、先着100名と告知されました。', sourceUrl: 'https://www.tokyo-zoo.net/topic/topics_detail?kind=event&inst=ino&link_num=29429', sourceLabel: '東京動物園協会（東京ズーネット）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'tokyo-zoo-nazomeguri-2027',
@@ -4307,6 +5656,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['動物園', '謎解き', 'スタンプラリー', '冬休み'],
     recurring: 'annual',
     note: '公式に「2027年1月7日（木）～3月14日（日）」と明記（2026-11-30確認）。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年',
+        facts: [
+          { label: '会期', text: '2026年1月8日（木）から3月8日（日）まで、上野・多摩・井の頭・葛西の4園で開くと発表されました。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+          { label: '内容', text: 'スマートフォンを使う謎解きで、各園の謎を1つ解くごとにスタンプがもらえる形でした。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+          { label: '料金', text: '謎解きへの参加は無料で、入園料と通信料は自己負担と案内されました。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+          { label: '景品', text: 'スタンプを6個以上集めた人から抽選で、限定500名に刺繍バッグが当たる内容でした。', sourceUrl: 'https://www.metro.tokyo.lg.jp/information/press/2025/11/2025112726', sourceLabel: '東京都の報道発表（2025年11月27日）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'rb-tawada-hikarium-2026',
@@ -4334,6 +5695,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['動物園', '冬休み', 'お正月', '屋外'],
     recurring: 'annual',
     note: '公式に「開催期間 令和8年12月12日土から令和9年1月11日月祝まで」と明記（2026-12-07確認）。12/12・13は世界サルの日の特別イベント、12/12・19はウサギのブラッシング（先着5組・整理券）など日ごとに内容が異なり、動物の健康状態で中止の場合あり。同時期にビジターセンターで干支展「未」（令和8年12月8日〜令和9年1月11日、公式 naka.php?id=635）を開催。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年の冬の動物園まつりは、令和7年12月13日(土)から令和8年1月12日(月・祝)までと案内されました。', sourceUrl: 'https://www.nhdzoo.jp/event/naka.php?id=592', sourceLabel: '静岡市立日本平動物園', checkedAt: '2026-12-13' },
+          { label: '先行イベント', text: '2025年は、サルのイベントが12月6日(土)から先行して開催されると案内されました。', sourceUrl: 'https://www.nhdzoo.jp/event/naka.php?id=592', sourceLabel: '静岡市立日本平動物園', checkedAt: '2026-12-13' },
+          { label: '先着', text: '2025年12月14日のアザラシの特別お食事タイムは、先着50名で、アジがなくなり次第終了と案内されました。', sourceUrl: 'https://www.nhdzoo.jp/event/naka.php?id=592', sourceLabel: '静岡市立日本平動物園', checkedAt: '2026-12-13' },
+          { label: '抽選', text: '2025年1月10日のハイエナのエサやり体験は、13時40分に配り終えた後、その場で抽選を行うと案内されました。', sourceUrl: 'https://www.nhdzoo.jp/event/naka.php?id=592', sourceLabel: '静岡市立日本平動物園', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'enosui-eto-kazari-workshop-2027',
@@ -4384,6 +5757,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['公園', '外遊び', '冬休み', '屋外'],
     recurring: 'annual',
     note: '公式に「12/5(土)～2/28(日)」と明記（2026-12-05更新、2026-12-07確認。曜日は2026〜27年の暦と一致）。受付は正面入口案内所、受付は14時まで・ゴールは16時まで、ペグシル付き。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025-2026シーズン',
+        facts: [
+          { label: '会期', text: '2025年12月6日（土）から2026年3月1日（日）まで開かれました。', sourceUrl: 'https://www.welcome.city.yokohama.jp/eventinfo/ev_detail.php?bid=yw9153', sourceLabel: '横浜市観光情報', checkedAt: '2026-12-13' },
+          { label: '内容', text: '園内にかくされた文字を歩きながら探すゲームで、2種類から選べました。', sourceUrl: 'https://www.welcome.city.yokohama.jp/eventinfo/ev_detail.php?bid=yw9153', sourceLabel: '横浜市観光情報', checkedAt: '2026-12-13' },
+          { label: '参加費', text: '1枚100円（ささやかな景品つき）で、受付は正面入口案内所でした。', sourceUrl: 'https://www.welcome.city.yokohama.jp/eventinfo/ev_detail.php?bid=yw9153', sourceLabel: '横浜市観光情報', checkedAt: '2026-12-13' },
+          { label: '受付時間', text: '受付は開園から14:00まで、ゴールは16:00まででした。', sourceUrl: 'https://www.welcome.city.yokohama.jp/eventinfo/ev_detail.php?bid=yw9153', sourceLabel: '横浜市観光情報', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'kodomonokuni-fuyu-no-mori-takaramono-2026',
@@ -4433,6 +5818,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['公園', '花', 'お正月', '屋外'],
     recurring: 'annual',
     note: '公式に「日程:1月2日(土)~1月31日(日)」「約20種類4万株」「約1万株で作るチューリップ迷路」と明記（2026-12-03更新、2026-12-07確認。1/2が土曜なのは2027年と一致）。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2026年（冬）',
+        facts: [
+          { label: '規模', text: '前回の冬は約4万株を植え、20種類のチューリップが咲いたと船橋市が紹介しています。', sourceUrl: 'https://www.city.funabashi.lg.jp/funabashistyle/jp/past-topics/p066503.html', sourceLabel: '船橋市 FUNABASHI Style（2026年1月8日更新）', checkedAt: '2026-12-13' },
+          { label: 'チューリップ迷路', text: 'メルヘンの丘ゾーンに、約1万株で作られたチューリップ迷路がありました。', sourceUrl: 'https://www.city.funabashi.lg.jp/funabashistyle/jp/past-topics/p066503.html', sourceLabel: '船橋市 FUNABASHI Style（2026年1月8日更新）', checkedAt: '2026-12-13' },
+          { label: '見ごろ', text: '2026年1月8日時点で、1月末頃まで咲く見込みとされていました。', sourceUrl: 'https://www.city.funabashi.lg.jp/funabashistyle/jp/past-topics/p066503.html', sourceLabel: '船橋市 FUNABASHI Style（2026年1月8日更新）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'saitama-kodomo-zoo-capybara-onsen-2026',
@@ -4446,6 +5842,19 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['動物園', 'カピバラ', '冬休み', '屋外'],
     recurring: 'annual',
     note: '公式に「開催日 2026年12月1日(火曜)~2027年3月14日(日曜)」「実施時間 午後2時~4時」「事前申込不要」と明記（2026-12-07確認）。暖かい日やカピバラの気分によってはお風呂に入らないことがあると公式に注意書きあり。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年度（カピバラ温泉2025）',
+        facts: [
+          { label: '開催日', text: '2025年度は2025年12月2日(火)から2026年3月15日(日)までの開催でした。', sourceUrl: 'https://web.archive.org/web/20260123200708/https://parks.or.jp/sczoo/event/008/008233.html', sourceLabel: '埼玉県こども動物自然公園 公式（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '実施時間', text: '実施時間は午後2時から4時(カピバラが部屋に帰るまで)で、午後2時頃からお湯を入れ始めると案内されました。', sourceUrl: 'https://web.archive.org/web/20260123200708/https://parks.or.jp/sczoo/event/008/008233.html', sourceLabel: '埼玉県こども動物自然公園 公式（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '場所', text: '場所はカピバラ・ワラビー広場でした。', sourceUrl: 'https://web.archive.org/web/20260123200708/https://parks.or.jp/sczoo/event/008/008233.html', sourceLabel: '埼玉県こども動物自然公園 公式（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '入らない日', text: '暖かい日やカピバラの気分によっては、お風呂に入らないことがあると案内されました。', sourceUrl: 'https://web.archive.org/web/20260123200708/https://parks.or.jp/sczoo/event/008/008233.html', sourceLabel: '埼玉県こども動物自然公園 公式（保存ページ）', checkedAt: '2026-12-13' },
+          { label: '足湯体験', text: '足湯体験は期間中の土日祝日の午後2時30分から3時30分と案内されました。', sourceUrl: 'https://web.archive.org/web/20260123200708/https://parks.or.jp/sczoo/event/008/008233.html', sourceLabel: '埼玉県こども動物自然公園 公式（保存ページ）', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'showa-kinen-shogatsu-kazari-2026',
@@ -4485,6 +5894,17 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['水族館', 'クリスマス', 'お正月', '屋内', '雨でもOK'],
     recurring: 'annual',
     note: '公式に「2026年11月25日(水)から2027年1月11日(月・祝)まで、冬季イベント「HAPPY HOLIDAYS from NIFREL」を開催」と明記（2026-12-07確認）。生きものへのクリスマスプレゼントは12/24・25に実施（時間は公式ページ参照）。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '夜にふれる', text: '2025年は、12月19日(金)から25日(木)の18時から20時に、閉館後の夜間観察「夜にふれる」が開催されると告知されました。', sourceUrl: 'https://www.nifrel.jp/eventnews/2025/11/happy-holidays-from-nifrel.html', sourceLabel: 'ニフレル公式サイト', checkedAt: '2026-12-13' },
+          { label: '展示', text: '2025年は、生きもののぬいぐるみでつくる巨大アートツリーが登場すると告知されました。', sourceUrl: 'https://www.nifrel.jp/eventnews/2025/11/happy-holidays-from-nifrel.html', sourceLabel: 'ニフレル公式サイト', checkedAt: '2026-12-13' },
+          { label: '料金(カフェ)', text: '2025年のふわゆきドーナツは、単品650円、ドリンクセット950円と告知されました。', sourceUrl: 'https://www.nifrel.jp/eventnews/2025/11/happy-holidays-from-nifrel.html', sourceLabel: 'ニフレル公式サイト', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'nagoya-science-museum-hyogaki-ten-2026',
@@ -4534,6 +5954,16 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['動物園', 'お正月', '冬休み'],
     recurring: 'annual',
     note: '公式に「開催日 2026年12月10日(木曜日)から2027年1月12日(火曜日)」「費用 無料(入園料は別途かかります)」と明記（2026-12-07確認）。三が日の絵馬配布の欄は「1月1日(木曜日)から1月3日(土曜日)」と2027年の暦と曜日が合わないため、ここでは書いていない。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '令和7年度(2025年度)',
+        facts: [
+          { label: '写真撮影と特別ガイド', text: '令和7年度の干支展「午」では、ウマとの写真撮影と特別ガイドが12月13日と26日に開催されると案内されました。', sourceUrl: 'https://www.city.sapporo.jp/zoo/04event/r7/080110etoten.html', sourceLabel: '札幌市円山動物園', checkedAt: '2026-12-13' },
+          { label: '新年のお出迎え', text: '令和7年度の干支展「午」では、新年のウマのお出迎えが1月10日と11日に開催されると案内されました。', sourceUrl: 'https://www.city.sapporo.jp/zoo/04event/r7/080110etoten.html', sourceLabel: '札幌市円山動物園', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'churaumi-kasaneoshi-stamp-rally-2026',
@@ -4560,18 +5990,6 @@ const BASE_EVENTS: EventEntry[] = [
     note: '公式のお知らせに「展示期間:2026年12月2日(水)~12月27日(日)」と明記（2026-12-07確認）。同時期に第64回特別展「世界のナマズ展」も開催中。',
   },
   {
-    slug: 'tottori-kodomonokuni-christmas-challenge-2026',
-    title: '鳥取砂丘こどもの国 クリスマスチャレンジ！',
-    lede: '「あつまれ！！未来のサンタクロース！」をテーマに、子どもたちがサンタさんの仕事を手伝ってクリスマスを成功させる2日間の企画。プレゼントタワーなどのチャレンジが午前と午後に開かれます。',
-    category: 'seasonal',
-    startDate: '2026-12-12', endDate: '2026-12-13',
-    venue: '鳥取砂丘こどもの国', area: 'tottori', city: '鳥取市',
-    price: '入園料のみ（料金は公式サイトをご確認ください）',
-    officialUrl: 'https://kodomonokuni.tottori.jp/eventcalendar/20261112/5782/',
-    tags: ['公園', 'クリスマス', '体験'],
-    note: '公式に「イベント日程 2026.12.12(土)-2026.12.13(日)」「10:00~12:00、13:30~15:30」と明記（2026-12-07確認）。内容はサンタチャレンジ・サンタのプレゼントタワー・サンタさんのひみつのコトバなど。',
-  },
-  {
     slug: 'kaikyokan-christmas-2026',
     title: '海響館 de クリスマス',
     lede: '下関の水族館・海響館で毎年恒例のクリスマス企画。2階セントラルホールなどでクリスマスの展示が開かれ、関門海峡水槽のダイバートークには「サンタダイバー」が登場します。',
@@ -4583,6 +6001,18 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['水族館', 'クリスマス', '屋内', '雨でもOK'],
     recurring: 'annual',
     note: '公式に「期間 令和8年11月14日(土)~12月25日(金)」「開催場所 2階セントラルホール、とれとれタンク、3階関門海峡水槽」「毎年恒例」と明記（2026-12-07確認）。',
+    // 前回の記録（2026-12-13 出典の本文で照合済み）
+    pastRecords: [
+      {
+        edition: '2025年',
+        facts: [
+          { label: '会期', text: '2025年のクリスマス展示＆イベントは令和7年11月15日から12月25日までと案内されました。', sourceUrl: 'https://www.kaikyokan.com/cms/cp_event/2025christmas/', sourceLabel: '下関市立しものせき水族館「海響館」', checkedAt: '2026-12-13' },
+          { label: 'サンタダイバー', text: '3階「関門海峡」水槽のダイバートークに、サンタクロースに扮したダイバーが登場すると案内されました。', sourceUrl: 'https://www.kaikyokan.com/cms/cp_event/2025christmas/', sourceLabel: '下関市立しものせき水族館「海響館」', checkedAt: '2026-12-13' },
+          { label: '会場', text: '2階セントラルホールと2階とれとれタンクなど館内各所で展示すると案内されました。', sourceUrl: 'https://www.kaikyokan.com/cms/cp_event/2025christmas/', sourceLabel: '下関市立しものせき水族館「海響館」', checkedAt: '2026-12-13' },
+          { label: 'ツリー探し', text: '貝殻・海藻押し葉・ウニの殻で飾った館内3本のツリーを探せると案内されました。', sourceUrl: 'https://www.kaikyokan.com/cms/cp_event/2025christmas/', sourceLabel: '下関市立しものせき水族館「海響館」', checkedAt: '2026-12-13' },
+        ],
+      },
+    ],
   },
   {
     slug: 'fukushima-museum-aizu-no-umi-2027',
@@ -4669,6 +6099,643 @@ const BASE_EVENTS: EventEntry[] = [
     tags: ['水族館', 'イルカ', 'クリスマス', '屋内'],
     note: '公式に「【開催期間】令和8年12/12(土)~12/25(金)」「平日(3回)11:00、13:30、15:30 土日祝(4回)10:00、11:30、13:30、15:30」と明記（2026-12-07確認）。入館料は公式の料金ページ（/userguide/fee）で一般1,200円・こども（高校生以下）無料。',
   },
+  // ── 2026-12-14 週次: 東京の年末年始（公式・自治体・観光団体の本文で日付を照合済み） ──
+  {
+    slug: 'setagaya-boroichi-december',
+    title: '世田谷ボロ市（12月）',
+    lede: '440年以上続く世田谷の市。代官屋敷を中心にしたボロ市通りに骨董や日用品の露店がずらりと並び、各地の名産品を集めた物産展も同時に開かれます。12月と1月の15・16日の年2回で、通りを歩くだけでも年末らしい賑わいを味わえます。',
+    category: 'market',
+    startDate: '2026-12-15', endDate: '2026-12-16',
+    venue: 'ボロ市通り（世田谷代官屋敷周辺）', area: 'tokyo', city: '世田谷区',
+    officialUrl: 'https://www.city.setagaya.lg.jp/kuhou/oshirase20261125/p01.html',
+    tags: ['市', '露店', '年末', '屋外'],
+    recurring: 'annual',
+    note: '区報（2026-11-25号）に「12月15日（火曜日）・16日（水曜日）」「1月15日（金曜日）・16日（土曜日）」と明記（2026-12-14照合）。区の紹介ページ /02072/10108.html に「12月（15日・16日）と1月（15日・16日）の年2回」「ふるさと物産展」。1月分は setagaya-boroichi-january。',
+  },
+  {
+    slug: 'setagaya-boroichi-january',
+    title: '世田谷ボロ市（1月）',
+    lede: '12月に続いて開かれる、年明けの世田谷ボロ市。代官屋敷周辺のボロ市通りに骨董・古着・日用品の露店が並び、各地の名産品の物産展も同時に開かれます。2027年は16日が土曜日なので、子どもと出かけやすい回です。',
+    category: 'market',
+    startDate: '2027-01-15', endDate: '2027-01-16',
+    venue: 'ボロ市通り（世田谷代官屋敷周辺）', area: 'tokyo', city: '世田谷区',
+    officialUrl: 'https://www.city.setagaya.lg.jp/kuhou/oshirase20261125/p01.html',
+    tags: ['市', '露店', '新春', '屋外'],
+    recurring: 'annual',
+    note: '区報（2026-11-25号）に「1月15日（金曜日）・16日（土曜日）」と明記（2026-12-14照合）。',
+  },
+  {
+    slug: 'sensoji-hagoita-ichi',
+    title: '浅草寺 歳の市（羽子板市）2026',
+    lede: '浅草寺の境内に羽子板の露店が並ぶ年末の風物詩。今年は子どもの絵や手形で作る羽子板の体験があり、伝統工芸の実演・体験のブースも出ます。18日には和太鼓の演奏も。正月準備を兼ねて、年の瀬の浅草を親子で歩けます。',
+    category: 'market',
+    startDate: '2026-12-17', endDate: '2026-12-19',
+    venue: '浅草寺', area: 'tokyo', city: '台東区',
+    officialUrl: 'https://e-asakusa.jp/culture-experience/112545',
+    tags: ['羽子板', '年末', '伝統工芸', '屋外'],
+    recurring: 'annual',
+    note: '浅草観光連盟のページに「2026年12月17(木),18(金),19日(土)　10:00-19:30頃」「お絵かき羽子板、手形羽子板」と明記（2026-12-14照合）。東京観光財団 GO TOKYO（/jp/spot/ev152/）にも「2026年12月17日」。浅草寺の年中行事ページは年の記載なし（12月17日〜19日）。',
+  },
+  {
+    slug: 'tokyo-dezome',
+    title: '令和9年 東京消防出初式',
+    lede: '東京消防庁の新春恒例の行事。今回は会場が変わり、有明ガーデンの展示会場は受付なしで誰でも入れて、車両展示や起震車での地震体験、VRの防災体験ができます。はしご乗りや分列行進がある式典会場は事前応募の当選者のみです。',
+    category: 'other',
+    startDate: '2027-01-06', endDate: '2027-01-06',
+    venue: '有明ガーデン（展示会場）・東京臨海広域防災公園（式典会場）', area: 'tokyo', city: '江東区',
+    officialUrl: 'https://www.tfd.metro.tokyo.lg.jp/inf/dezome/',
+    tags: ['消防', '働く車', '防災体験', '新春'],
+    recurring: 'annual',
+    note: '公式に「令和9年1月6日(水)」、展示会場は「開始:10時00分 終了:15時00分」「有明ガーデン」「来場受付の必要はございません。(観覧自由)」、式典会場は「当選者のみご入場いただけます」と明記（2026-12-14照合）。式典・展示とも例年と会場が異なる。',
+  },
+  {
+    slug: 'tatemonoen-oshogatsu',
+    title: 'たてもの園でお正月（2027年）',
+    lede: '小金井公園の中にある江戸東京たてもの園の新春行事。農家の前で羽根つき遊びができ、3日は餅つきと餅つき歌も披露されます。縁起物の宝船絵の配布もあり、観覧は無料。昔の家並みの中で、子どもと昔ながらの正月遊びに触れられます。',
+    category: 'seasonal',
+    startDate: '2027-01-02', endDate: '2027-01-03',
+    venue: '江戸東京たてもの園', area: 'tokyo', city: '小金井市',
+    officialUrl: 'https://www.tatemonoen.jp/event/page/2027_newyear.php',
+    tags: ['お正月', '羽根つき', '餅つき', '無料'],
+    recurring: 'annual',
+    note: '公式に「2027年（令和9）1月2日（土）・3日（日）」と明記（2026-12-14照合）。羽根つき（両日10:00〜16:00）、餅つきと餅つき歌（1/3）、宝船絵の配布（なくなり次第終了）。「観覧無料」。',
+  },
+  {
+    slug: 'tokyo-teien-oshogatsu',
+    title: '年の初めは都立庭園でお正月（2027年）',
+    lede: '浜離宮恩賜庭園や六義園など都立の8庭園で開かれる新春の催し。各庭園で羽根つきや独楽回しのお正月遊びができ、浜離宮では放鷹術の実演や獅子舞も。正月飾りの展示もあり、冬の庭園散歩と一緒に楽しめます。',
+    category: 'seasonal',
+    startDate: '2027-01-02', endDate: '2027-01-03',
+    venue: '浜離宮恩賜庭園ほか都立8庭園', area: 'tokyo', city: '中央区ほか',
+    officialUrl: 'https://www.metro.tokyo.lg.jp/information/press/2026/11/2026112505',
+    tags: ['お正月', '庭園', '羽根つき', '獅子舞'],
+    recurring: 'annual',
+    note: '東京都の報道発表（2026-11-25）に「令和9年1月2日（土曜日）・3日（日曜日）」、放鷹術・獅子舞・羽根つき等と明記（2026-12-14照合）。対象は浜離宮・旧芝離宮・小石川後楽園・六義園・旧岩崎邸・清澄・旧古河・殿ヶ谷戸の8庭園。入園料の記載は発表本文になし。',
+  },
+  {
+    slug: 'tnm-hakubutsukan-ni-hatsumoude',
+    title: '東京国立博物館「博物館に初もうで」2027',
+    lede: '東京国立博物館の新年恒例の企画。干支をテーマにした特集展示や吉祥の作品が並び、1月1日〜3日は和太鼓や獅子舞の新春限定企画もあります。東博コレクション展は高校生以下と満18歳未満が無料なので、上野へ出かけるついでに立ち寄りやすい施設です。',
+    category: 'other',
+    startDate: '2027-01-01', endDate: '2027-01-31',
+    venue: '東京国立博物館', area: 'tokyo', city: '台東区',
+    price: '一般1,000円・大学生500円（高校生以下・満18歳未満は無料）',
+    officialUrl: 'https://www.tnm.jp/modules/r_event/index.php?controller=dtl&cid=5&id=11845',
+    tags: ['博物館', 'お正月', '干支', '上野'],
+    recurring: 'annual',
+    note: '公式に「2027年1月1日(金・祝)12時より開館し、恒例のお正月企画「博物館に初もうで」を開催」、1/1〜3に和太鼓・獅子舞、一般1,000円（高校生以下および満18歳未満は無料）と明記（2026-12-14照合）。トップの予告は「2027年1月1日（金）～2027年1月31日（日）」。休館日は公式で確認のこと。',
+  },
+  {
+    slug: 'setagaya-shinnen-kodomo-matsuri',
+    title: '世田谷区 第48回新年子どもまつり',
+    lede: '世田谷区の子ども向け新春イベント。交流自治体の十日町市松代から届く雪でかまくらや雪遊びのコーナーが作られ、手作りおもちゃの体験や屋台も並びます。今回から会場が区役所中庭広場と若林公園周辺に変わりました。車での来場はできません。',
+    category: 'seasonal',
+    startDate: '2027-01-10', endDate: '2027-01-10',
+    venue: '世田谷区役所中庭広場・若林公園周辺', area: 'tokyo', city: '世田谷区',
+    officialUrl: 'https://www.city.setagaya.lg.jp/02059/36618.html',
+    tags: ['雪遊び', 'かまくら', '子ども向け', '無料の区の行事'],
+    recurring: 'annual',
+    note: '公式に「令和9年(2027年)1月10日(日曜日)10時00分から…15時00分」「小雨決行・荒天中止」、雪は十日町市松代から提供、会場は区役所中庭広場・若林公園およびその周辺と明記（2026-12-14照合）。対象者欄は幼稚園児〜中学生とその保護者。料金の記載なし。',
+  },
+  {
+    slug: 'setagaya-kamiuma-mukashi-asobi',
+    title: '世田谷区 第54回新春子ども昔遊び体験会（駒沢小学校）',
+    lede: '青少年上馬地区委員会が毎年開く新春の昔遊びの会。駒沢小学校の校庭で、羽根つきやコマ、めんこ、けん玉、竹馬に挑戦でき、もちつき体験もあります。雨の日は体育館で行い、参加は無料です。',
+    category: 'workshop',
+    startDate: '2027-01-17', endDate: '2027-01-17',
+    venue: '世田谷区立駒沢小学校', area: 'tokyo', city: '世田谷区',
+    price: '無料',
+    officialUrl: 'https://www.city.setagaya.lg.jp/01012/36560.html',
+    tags: ['昔遊び', 'もちつき', '新春', '無料'],
+    recurring: 'annual',
+    note: '公式に「2027年1月17日（日曜日）」、会場は駒沢小学校、もちつき・けん玉等と明記（2026-12-14照合）。時間は10:00〜12:00（受付9:30）、雨天は体育館。',
+  },
+  {
+    slug: 'ichinoe-makkotei-oshogatsu',
+    title: '一之江抹香亭「お正月をたのしもう！」',
+    lede: '江戸川区の一之江抹香亭で開かれるお正月の催し。防災ひろばでけん玉や羽根つき、コマ回しの昔遊びができ、10日は日本舞踊、11日は箏の演奏会と体験会があります。参加は無料で、三連休の散歩がてら立ち寄れます。',
+    category: 'seasonal',
+    startDate: '2027-01-10', endDate: '2027-01-11',
+    venue: '一之江抹香亭', area: 'tokyo', city: '江戸川区',
+    price: '無料',
+    officialUrl: 'https://www.city.edogawa.tokyo.jp/event/makko0110.html',
+    tags: ['昔遊び', 'お正月', '古民家', '無料'],
+    note: '公式に「2027年1月10日（日曜日）から2027年1月11日（月曜日）」、羽根つき・コマ回し、無料と明記（2026-12-14照合）。',
+  },
+  {
+    slug: 'torigoe-jinja-tondoyaki',
+    title: '鳥越神社 とんど焼き 2027',
+    lede: '台東区の鳥越神社で毎年1月8日に行われる、正月飾りやお守りを焚き上げる行事。その火で焼いたお餅を食べると一年を健康に過ごせるといわれます。昼過ぎの短い時間の行事なので、見に行くなら時間に合わせて。',
+    category: 'seasonal',
+    startDate: '2027-01-08', endDate: '2027-01-08',
+    venue: '鳥越神社', area: 'tokyo', city: '台東区',
+    officialUrl: 'https://www.gotokyo.org/jp/spot/ev158/index.html',
+    tags: ['神社', 'どんど焼き', 'お正月', '伝統行事'],
+    recurring: 'annual',
+    note: '東京観光財団 GO TOKYO に「2027年1月8日」と明記（2026-12-14照合）。時間は13:00〜14:00頃。神社の公式サイトでの今年の告知は未確認。',
+  },
+  {
+    slug: 'takahata-fudoson-hatsufudo',
+    title: '高幡不動尊 初不動（だるま市）2027',
+    lede: '日野市の高幡不動尊で毎年1月28日に開かれる初不動の縁日。関東各地から約100軒の露店が出て、大小のだるまが並びます。色とりどりのだるまを眺めて歩くだけでも子どもは楽しめます。',
+    category: 'market',
+    startDate: '2027-01-28', endDate: '2027-01-28',
+    venue: '高幡不動尊', area: 'tokyo', city: '日野市',
+    officialUrl: 'https://www.gotokyo.org/jp/spot/ev177/index.html',
+    tags: ['だるま市', '縁日', '寺', '屋外'],
+    recurring: 'annual',
+    note: '東京観光財団 GO TOKYO に「2027年1月28日」、約100軒の露店と明記（2026-12-14照合）。寺の公式サイトは取得できず。',
+  },
+  {
+    slug: 'play-museum-kogumachan-shirokumachan-2026',
+    title: 'PLAY! MUSEUM「こぐまちゃん と しろくまちゃん」展',
+    lede: '絵本「こぐまちゃん」シリーズの展覧会。高さ180cmの巨大絵本15冊が出迎え、「100枚のホットケーキ」や「どろんこプール」の遊べる展示もあります。原画や下絵など約70点も並び、未就学児は無料。小さな子と行きやすい展示です。',
+    category: 'other',
+    startDate: '2026-12-23', endDate: '2027-02-23',
+    venue: 'PLAY! MUSEUM', area: 'tokyo', city: '立川市',
+    price: '一般1,800円・大学生1,200円・高校生1,000円・中学生600円・小学生600円・未就学児無料',
+    officialUrl: 'https://play2020.jp/article/kogumachan/',
+    tags: ['絵本', '展覧会', '屋内', '未就学児無料'],
+    note: '公式に「2026年12月23日（水）ー2027年2月23日（火・祝）」、料金、巨大絵本（180cm）、100枚のホットケーキ、どろんこプール、原画・下絵など約70点と明記（2026-12-14照合）。保護者1名につき子ども2名までの記載あり。日時指定券・休館日は公式で確認。',
+  },
+  {
+    slug: 'chihiro-tokyo-tabi-no-tanoshimi-2026',
+    title: 'ちひろ美術館・東京「ちひろ 旅のたのしみ」',
+    lede: 'いわさきちひろが旅先で描いたスケッチや撮った写真とともに、絵本『あかいふうせん』など旅の実感から生まれた作品を紹介する展示。高校生以下は入館無料なので、絵本好きの子と気軽に出かけられます。年末年始の休館に注意。',
+    category: 'other',
+    startDate: '2026-10-30', endDate: '2027-01-31',
+    venue: 'ちひろ美術館・東京', area: 'tokyo', city: '練馬区',
+    price: '大人1,200円・高校生以下無料',
+    officialUrl: 'https://chihiro.jp/tokyo/exhibitions/51164/',
+    tags: ['絵本', '美術館', '屋内', '高校生以下無料'],
+    note: '公式に「2026年10月30日（金）～2027年1月31日（日）」、絵本『あかいふうせん』と明記（2026-12-14照合）。料金は /tokyo/exhibition/ に「1200円」「高校生以下無料」。休館日は公式で確認。',
+  },
+  {
+    slug: 'tamarokuto-robot-park-winter-2026',
+    title: '多摩六都科学館「ロクトロボットパーク2026」冬の特別イベント',
+    lede: '多摩六都科学館のイベントホールで開かれる冬休みの体験イベント。ロボットバトルやトイドローンに何度でも挑戦でき、生成AIで楽しむお絵描きや、月面へ通信しているようなロボットハンドも登場します。参加は入館料だけで、当日自由参加です。',
+    category: 'workshop',
+    startDate: '2026-12-25', endDate: '2027-01-11',
+    venue: '多摩六都科学館', area: 'tokyo', city: '西東京市',
+    price: '参加費は入館料のみ',
+    officialUrl: 'https://www.tamarokuto.or.jp/event/index.html?c=event&info=3721&day=2026-12-25',
+    tags: ['科学館', 'ロボット', '冬休み', '屋内'],
+    note: '公式に「2026年 12月25日(金) ～ 2027年 1月11日(月)」「参加費 : 入館料のみ」「自由参加」と明記（2026-12-14照合）。年末年始の休館日は公式で確認。',
+  },
+  {
+    slug: 'minato-kagakukan-kuuki-no-chikara-2026',
+    title: 'みなと科学館 冬の企画展「空気のチカラ」',
+    lede: '港区立みなと科学館の冬の企画展。体験や実物資料で、飛行機が飛ぶ仕組みやフォーミュラカーが安定して走る理由など、空気を操る技術を紹介します。かんたんホバークラフトの工作もあり、参加無料・予約不要です。',
+    category: 'other',
+    startDate: '2026-12-16', endDate: '2027-02-07',
+    venue: 'みなと科学館', area: 'tokyo', city: '港区',
+    price: '無料',
+    officialUrl: 'https://minato-kagaku.tokyo/event/2026winter_air/',
+    tags: ['科学館', '企画展', '工作', '無料'],
+    recurring: 'annual',
+    note: '公式に「2026年12月16日(水)～2027年2月7日(日)」、無料・予約不要、ホバークラフト、飛行機・フォーミュラカーと明記（2026-12-14照合）。冬の企画展は毎年（テーマは毎回変わる）。休館日は公式で確認。',
+  },
+  {
+    slug: 'suido-rekishikan-shinshun-edo-2027',
+    title: '東京都水道歴史館「新春江戸イベント2027」',
+    lede: '東京都水道歴史館の新春イベント。10日は紙の絵馬に描く書き初め、11日はふだん入れない展示の江戸長屋の中に入って体験や記念撮影ができます。参加は無料。お茶の水・本郷あたりへ出かける三連休に。',
+    category: 'workshop',
+    startDate: '2027-01-10', endDate: '2027-01-11',
+    venue: '東京都水道歴史館', area: 'tokyo', city: '文京区',
+    price: '無料',
+    officialUrl: 'https://www.suidorekishi.jp/event/shinsyun2701/',
+    tags: ['書き初め', '江戸', 'お正月', '無料'],
+    note: '公式に「2027年1月10日(日)･11日(月･祝)」、無料、絵馬・書き初め・江戸長屋と明記（2026-12-14照合）。書き初めは各回の人数に限りあり。',
+  },
+  {
+    slug: 'shobo-museum-kyukyu-saizensen-2026',
+    title: '消防博物館 特別企画展「東京の救急 最前線！」',
+    lede: '消防博物館で開かれている、東京の救急の90年をたどる特別企画展。実物大で再現した救急車の中に入ったり、救急隊のバッグを実際に持ったりできます。働く車が好きな子と、冬休みに出かけられる屋内の展示です。',
+    category: 'other',
+    startDate: '2026-11-07', endDate: '2027-03-07',
+    venue: '消防博物館', area: 'tokyo', city: '新宿区',
+    officialUrl: 'https://www.tfd.metro.tokyo.lg.jp/taiken/hkkan/20260627_00001.html',
+    tags: ['消防', '救急車', '働く車', '屋内'],
+    note: '公式に「令和８年１１月７日（土）から令和９年３月７日（日）」、救急車・救急隊のバッグ・90年と明記（2026-12-14照合）。料金の記載はこのページになし。',
+  },
+  // ── 2026-12-17（木）週次の積み上げ：東京の1〜2月の施設企画・毎年の行事 16件（公式本文と機械照合済み） ──
+  {
+    slug: 'mukojima-hyakkaen-haru-no-nanakusa',
+    title: '向島百花園 春の七草展示（2027年）',
+    lede: '墨田区の向島百花園で、松の内の4日間だけ春の七草を展示します。七草がゆの日を前に、図鑑で見るだけだった七つの草を子どもと実物で見比べられます。入園料は小学生以下無料。',
+    category: 'seasonal',
+    startDate: '2027-01-04', endDate: '2027-01-07',
+    venue: '向島百花園', area: 'tokyo', city: '墨田区',
+    price: '入園料 一般150円・65歳以上70円・小学生以下と都内在住在学の中学生は無料',
+    officialUrl: 'https://www.metro.tokyo.lg.jp/information/press/2026/11/2026111812',
+    tags: ['七草', 'お正月', '庭園', '屋外'],
+    recurring: 'annual',
+    note: '東京都の報道発表に「令和9年1月4日（月曜日）～7日（木曜日）」、入園料と小学生以下無料を明記（2026-12-17照合）。展示のみで体験プログラムはなし。',
+  },
+  {
+    slug: 'mukojima-hyakkaen-ume-matsuri',
+    title: '向島百花園 梅まつり（2027年）',
+    lede: '向島百花園の梅まつり。期間中は毎日、梅を詠んだ俳句や和歌の短冊が四阿に飾られます。2月6日と28日には江戸大道芸、2月7日と21日にはすずめ踊りがあり、どちらも当日自由に見られます（雨天中止）。',
+    category: 'seasonal',
+    startDate: '2027-02-06', endDate: '2027-02-28',
+    venue: '向島百花園', area: 'tokyo', city: '墨田区',
+    price: '催しは無料（入園料 一般150円・小学生以下無料）',
+    officialUrl: 'https://www.metro.tokyo.lg.jp/information/press/2026/12/2026120901',
+    tags: ['梅', '大道芸', '庭園', '屋外'],
+    recurring: 'annual',
+    note: '東京都の報道発表に「令和9年2月6日（土曜日）～28日（日曜日）」、梅を詠む・江戸大道芸・すずめ踊りを明記（2026-12-17照合）。大道芸と踊りは雨天中止。',
+  },
+  {
+    slug: 'setagaya-ume-matsuri',
+    title: '第48回 せたがや梅まつり（羽根木公園）',
+    lede: '世田谷区の羽根木公園で毎年2月に開かれる、第48回のせたがや梅まつり。会期中は土日祝日を中心に催し物が開かれます。今回の催しの中身は、実行委員会が後日決めて公式で発表する予定です。',
+    category: 'seasonal',
+    startDate: '2027-02-06', endDate: '2027-02-28',
+    venue: '羽根木公園', area: 'tokyo', city: '世田谷区',
+    officialUrl: 'https://setagaya-umematsuri.com/2026/10/27/1358/',
+    tags: ['梅', '公園', '屋外'],
+    recurring: 'annual',
+    note: '実行委員会公式に「令和９年（２０２７年）２月６日（土）から令和９年（２０２７年）２月２８日（日）まで」と明記（2026-12-17照合）。催しの詳細と料金は未発表。',
+  },
+  {
+    slug: 'jindai-shokubutsu-koen-shinshun',
+    title: '神代植物公園 新春の植物展・小学生の絵画展（2027年）',
+    lede: '調布市の神代植物公園で、春の七草や松竹梅、千両・万両などお正月らしい植物を展示します。近くの小学校の子どもたちが描いた園内の写生画も並びます。1月2日・3日は芝生広場で邦楽の新春コンサートも。',
+    category: 'seasonal',
+    startDate: '2027-01-02', endDate: '2027-01-11',
+    venue: '神代植物公園', area: 'tokyo', city: '調布市',
+    price: '催しは参加費無料（入園料別途）',
+    officialUrl: 'https://www.metro.tokyo.lg.jp/information/press/2026/12/2026120202',
+    tags: ['お正月', '七草', '植物園', '授乳室あり'],
+    recurring: 'annual',
+    note: '東京都の報道発表（2026年12月）に「1月2日（土曜日）～11日（月曜日・祝日）」、休園日「令和8年12月29日～令和9年1月1日」、授乳室・おむつ交換室・ベビーカー置場ありと明記（2026-12-17照合）。',
+  },
+  {
+    slug: 'kunitachi-mukashi-no-kurashi-2027',
+    title: 'くにたち郷土文化館 企画展「むかしのくらし」',
+    lede: '国立市のくにたち郷土文化館で開かれる、昔の暮らしの道具を集めた企画展。谷保の農家で燃料店も営んだ佐藤家の暮らしの移り変わりを紹介します。観覧は無料で、市内の小学3年生向けに、民具を使う体験型の学習も行われる企画です。',
+    category: 'other',
+    startDate: '2027-01-04', endDate: '2027-03-14',
+    venue: 'くにたち郷土文化館', area: 'tokyo', city: '国立市',
+    price: '無料',
+    officialUrl: 'https://kuzaidan.or.jp/province/kikaku/mukashinokurashi2027/',
+    tags: ['昔のくらし', '博物館', '屋内', '無料'],
+    note: '公式に「2027年1月4日（月）〜 3月14日（日）」、観覧無料、佐藤家の暮らしを明記（2026-12-17照合）。休館日は公式のカレンダー参照。',
+  },
+  {
+    slug: 'kunitachi-kominka-mayudama',
+    title: '国立市古民家 伝統行事「まゆ玉飾り作り」（2027年）',
+    lede: '国立市古民家で、だんごを作ってみかんと一緒にカシの木へ飾り付ける小正月の行事。古い農家の土間で季節の飾りを手作りできます。小学生以上が対象で、申込みは12月25日まで。多いときは抽選です。',
+    category: 'workshop',
+    startDate: '2027-01-10', endDate: '2027-01-10',
+    venue: '国立市古民家', area: 'tokyo', city: '国立市',
+    ageLabel: '小学生以上（小学4年生以下は保護者と参加）',
+    price: '参加費300円',
+    officialUrl: 'https://kuzaidan.or.jp/province/event/mayudama-20260111/',
+    tags: ['まゆ玉', '小正月', '古民家', '要申込'],
+    recurring: 'annual',
+    note: '公式に「2027年1月10日（日）10：00～12：00」、参加費300円、定員16名（多数時抽選）、申込み12月5日〜12月25日16:00と明記（2026-12-17照合）。会場は郷土文化館ではなく古民家（国立市泉5-21-20）。',
+  },
+  {
+    slug: 'kunitachi-kominka-mamemaki',
+    title: '国立市古民家 伝統行事「節分豆まき」（2027年）',
+    lede: '国立市古民家で節分の日に開かれる、昔ながらの豆まき。古民家にひそむ鬼を子どもたちが退治します。参加は無料で申込みもいらず、当日直接行けばよい30分ほどの行事です。',
+    category: 'seasonal',
+    startDate: '2027-02-03', endDate: '2027-02-03',
+    venue: '国立市古民家', area: 'tokyo', city: '国立市',
+    price: '無料（申込み不要）',
+    officialUrl: 'https://kuzaidan.or.jp/province/event/mamemaki2027/',
+    tags: ['節分', '豆まき', '古民家', '無料'],
+    recurring: 'annual',
+    note: '公式に「2027年2月3日（水）14：30～15：00」、参加費無料・申込み不要、小学4年生以下は保護者と参加と明記（2026-12-17照合）。',
+  },
+  {
+    slug: 'fuchu-chotto-mukashi-no-kurashi-8',
+    title: '府中市郷土の森博物館 企画展「ちょっとむかしのくらし その8」',
+    lede: '府中市郷土の森博物館で、衣服・食事・住まいの生活用具を並べる冬の企画展。洗たく機や炊飯器、石油ストーブなど、祖父母の世代が使った道具を子どもと一緒に見られます。今回は暖房器具を特集しています。',
+    category: 'other',
+    startDate: '2026-12-12', endDate: '2027-03-14',
+    venue: '府中市郷土の森博物館', area: 'tokyo', city: '府中市',
+    price: '無料（博物館入場料が別に必要）',
+    officialUrl: 'https://www.fuchu-cpf.or.jp/museum/tenji/1000074/1008199.html',
+    tags: ['昔のくらし', '博物館', '屋内'],
+    note: '公式に「2026年12月12日（土曜日）～2027年3月14日（日曜日）」、本館2階企画展示室、料金無料（博物館入場料が別に必要）と明記（2026-12-17照合）。',
+  },
+  {
+    slug: 'fuchu-baby-planetarium-2026-winter',
+    title: '府中市郷土の森博物館 特別投映「ベビープラネタリウム」（冬の回）',
+    lede: '小さな子と家族のための、真っ暗にならないプラネタリウム。泣いてもおしゃべりしてもお互い様という回で、ノンタンの番組と星のお姉さん・お兄さんの回が交互にあります。冬は12月27日から2月14日までの日曜に5回。',
+    category: 'show',
+    startDate: '2026-12-27', endDate: '2027-02-14',
+    venue: '府中市郷土の森博物館', area: 'tokyo', city: '府中市',
+    officialUrl: 'https://www.fuchu-cpf.or.jp/museum/1000077/1007375/index.html',
+    tags: ['プラネタリウム', '赤ちゃん', '屋内'],
+    note: '公式の直近の予定に12月27日・2027年1月10日・1月24日・2月7日・2月14日（いずれも日曜）、投映開始10時15分・各回30分と明記（2026-12-17照合）。会期中の毎日ではなく、この5日だけ。料金はこのページに記載なし。',
+  },
+  {
+    slug: 'meguro-kominka-mukashi-no-kurashi-2027',
+    title: '目黒区古民家 昔のくらしと道具展「今と昔の一日」',
+    lede: '碑文谷のすずめのお宿緑地公園にある目黒区古民家（旧栗山家主屋）で開かれる、昔の道具の展示。お櫃などの暮らしの道具を通して、今と昔の一日を比べます。会期中は唐箕や薪割りを試せる日もあります。',
+    category: 'other',
+    startDate: '2027-01-09', endDate: '2027-03-14',
+    venue: '目黒区古民家（旧栗山家主屋）', area: 'tokyo', city: '目黒区',
+    price: '無料',
+    officialUrl: 'https://www.city.meguro.tokyo.jp/shougaigakushuu/event/kikaku-26winter.html',
+    tags: ['昔のくらし', '古民家', '無料'],
+    note: '公式に「令和9年1月9日（土曜日）から令和9年3月14日（日曜日）まで」、無料、唐箕（1月23日ほか）・薪割り（1月31日ほか）と明記（2026-12-17照合）。休館日は公式で確認。',
+  },
+  {
+    slug: 'hachioji-museum-showa100-2026',
+    title: '八王子歴史・郷土ミュージアム オープン記念特別展「昭和100年～八王子万博100選～」',
+    lede: '八王子市に開館した歴史・郷土ミュージアムの記念特別展。昭和100年にちなんだ展示で、昭和の遊びを体験できるコーナーもあります。1月24日には福引き大会と出張駄菓子屋が開かれ、大人も子どもも参加できます。未就学児は無料。',
+    category: 'other',
+    startDate: '2026-10-03', endDate: '2027-01-31',
+    venue: '八王子歴史・郷土ミュージアム', area: 'tokyo', city: '八王子市',
+    price: '一般800円・中学生以下400円・未就学児無料',
+    officialUrl: 'https://museum.sotonomori.jp/exhibition/202610showa/',
+    tags: ['昭和', '昔あそび', '博物館', '屋内'],
+    note: '公式に「2026年10月3日（土）〜2027年1月31日（日）」、昭和の遊びの体験コーナー、料金を明記。福引き大会・出張駄菓子屋は別ページに「2027年1月24日」（2026-12-17照合）。',
+  },
+  {
+    slug: 'tamarokuto-yuki-to-koori-2027',
+    title: '多摩六都科学館「天から送られた手紙」にふれてみよう ～雪と氷がおしえてくれること～',
+    lede: '多摩六都科学館の地球の部屋で、雪の結晶のレプリカ「雪の化石」や人工雪製作装置の複製を見せる冬の催し。雪がどうやってできるのかを、実物に近いもので確かめられます。入館料だけで参加でき、対象はどなたでも。',
+    category: 'workshop',
+    startDate: '2027-01-13', endDate: '2027-02-07',
+    venue: '多摩六都科学館', area: 'tokyo', city: '西東京市',
+    ageLabel: 'どなたでも',
+    price: '入館料のみ',
+    officialUrl: 'https://www.tamarokuto.or.jp/event/index.html?c=event&info=3727&day=2027-01-13',
+    tags: ['雪', '科学館', '屋内'],
+    note: '公式に「2027年1月13日(水),16日(土),17日(日)」ほか2月7日までの水土日、参加費は入館料のみ、対象どなたでもと明記（2026-12-17照合）。毎日ではなく決まった日だけ。',
+  },
+  {
+    slug: 'yumenoshima-eto-shokubutsu-2027',
+    title: '夢の島熱帯植物館 干支の植物展（2027年 未）',
+    lede: '江東区の夢の島熱帯植物館で毎年開かれる、干支にちなんだ植物の展示。2027年は未（ひつじ）にちなむ植物を紹介します。年末年始をはさんだ会期で、冬休みの屋内のおでかけ先になります。',
+    category: 'other',
+    startDate: '2026-12-26', endDate: '2027-01-24',
+    venue: '夢の島熱帯植物館', area: 'tokyo', city: '江東区',
+    officialUrl: 'https://www.yumenoshima.jp/botanicalhall/exhibition/archive/5832',
+    tags: ['干支', 'お正月', '植物園', '屋内'],
+    note: '公式に「2026年12月26日(土)〜2027年01月24日(日)開催」、「未」にちなんだ植物と明記（2026-12-17照合）。料金はこのページに記載なし。',
+  },
+  {
+    slug: 'fukagawa-edo-shiryokan-shogatsu',
+    title: '深川江戸資料館 年中行事再現「正月飾り」と正月特別開館「獅子舞」（2027年）',
+    lede: '江戸末期の深川の町並みを再現した深川江戸資料館に、当時の正月飾りを再現します。1月3日は正月特別開館で、砂村囃子の獅子舞が3回披露されます。江戸の町並みの中で、昔のお正月の飾りを見られます。',
+    category: 'seasonal',
+    startDate: '2026-12-22', endDate: '2027-01-13',
+    venue: '深川江戸資料館', area: 'tokyo', city: '江東区',
+    price: '大人400円・小中学生・高校生等50円',
+    officialUrl: 'https://www.city.koto.lg.jp/011501/kuse/koho/kuho/r08/text/120111.html',
+    tags: ['お正月', '獅子舞', '江戸', '屋内'],
+    recurring: 'annual',
+    note: 'こうとう区報 令和8年12月1日号に「12月22日（火曜日）～1月13日（水曜日）」、正月特別開館「獅子舞」（1月3日）、観覧料を明記（2026-12-17照合）。年末年始の休館日は区報で未確認。',
+  },
+  {
+    slug: 'katsushika-kyodo-karuta-gengaten-2027',
+    title: '葛飾区郷土と天文の博物館「かつしか郷土かるた原画展」',
+    lede: '葛飾区の小学校の郷土学習でも使われる「かつしか郷土かるた」の原画を集めた展示。かるた遊びをするお正月明けの時期に、札の絵の原画を見に行けます。観覧料は無料で、入館料も土曜は中学生以下無料です。',
+    category: 'other',
+    startDate: '2027-01-23', endDate: '2027-02-23',
+    venue: '葛飾区郷土と天文の博物館', area: 'tokyo', city: '葛飾区',
+    price: '観覧料無料（入館料 大人100円・小中学生50円・幼児無料。土曜は中学生以下無料）',
+    officialUrl: 'https://www.museum.city.katsushika.lg.jp/exhibition/2026/12/post-44.php',
+    tags: ['かるた', 'お正月', '博物館', '屋内'],
+    note: '公式に「令和9年1月23日（土曜日）から2月23日（火曜日・祝日）」、観覧料無料、入館料を明記（2026-12-17照合）。月曜と第2・第4火曜は休館（祝日は開館）。',
+  },
+  {
+    slug: 'tokyo-tower-everest-2026',
+    title: '東京タワー「エベレスト：初登頂の追体験」',
+    lede: '東京タワーのフットタウン地下1階で開かれる没入型の体験。吹雪や断崖絶壁を越えてエベレストの頂を目指す道のりを、自分の足で歩いてたどります。所要は約60分で、7歳以上が対象。小学生向けの料金があります。',
+    category: 'other',
+    startDate: '2026-12-21', endDate: '2027-04-11',
+    venue: '東京タワー', area: 'tokyo', city: '港区',
+    ageLabel: '7歳以上',
+    price: '小学生1,400円・中高生1,900円・大人4,000円（平日）／4,500円（土日祝）',
+    officialUrl: 'https://www.tokyotower.co.jp/event/xreverest/',
+    tags: ['体験', '屋内', '小学生'],
+    note: '公式に「2026年12月21日（月）～2027年4月11日（日）」、7歳以上、約60分、料金を明記（2026-12-17照合）。2月23日〜3月6日は休止、1月12日〜3月19日の平日は15時〜21時のみ。',
+  },
+  {
+    slug: 'kameido-tenjin-usokae',
+    title: '亀戸天神社 うそかえ神事（2027年）',
+    lede: '江東区の亀戸天神社で毎年1月24日・25日に行われる、前の年の鷽（うそ）の置物を納めて新しいものと替える神事。25日は一年で最初の天神様の日で、神道の音楽や舞も奉納されます。木彫りの鷽は数に限りがあり、なくなり次第終了です。',
+    category: 'seasonal',
+    startDate: '2027-01-24', endDate: '2027-01-25',
+    venue: '亀戸天神社', area: 'tokyo', city: '江東区',
+    price: '鷽 500〜8,000円',
+    officialUrl: 'https://www.gotokyo.org/jp/spot/ev178/index.html',
+    tags: ['神社', '伝統行事', 'お正月', '縁起物'],
+    recurring: 'annual',
+    note: '東京観光財団 GO TOKYO に「2027年1月24日 - 2027年1月25日」「8:30から授与開始」「500～8,000円」と明記（2026-12-21照合）。神社の公式サイトでの今年の告知は未確認。',
+  },
+  {
+    slug: 'ome-daruma-ichi',
+    title: '青梅だるま市（2027年）',
+    lede: '青梅市で毎年1月12日に開かれるだるま市。当日は青梅駅周辺の旧青梅街道が歩行者天国になり、だるまを売る露店がずらりと並びます。出店は午後から夜までなので、小さい子と行くなら明るいうちに歩くのがよさそうです。',
+    category: 'market',
+    startDate: '2027-01-12', endDate: '2027-01-12',
+    venue: '青梅駅周辺の旧青梅街道沿い', area: 'tokyo', city: '青梅市',
+    officialUrl: 'https://www.gotokyo.org/jp/spot/ev117/index.html',
+    tags: ['だるま市', '縁日', '歩行者天国', '屋外'],
+    recurring: 'annual',
+    note: '東京観光財団 GO TOKYO に「2027年1月12日」、出店時間13:30～20:00、交通規制13:00～21:00、旧青梅街道が歩行者天国と明記（2026-12-21照合）。',
+  },
+  {
+    slug: 'hamura-katsuryokuichi-daruma-ichi',
+    title: '活力市 だるま市（羽村市・2027年）',
+    lede: '羽村市農産物直売所で開かれる新春のだるま市。赤だけでなくいろいろな色・大きさのだるまが並び、買うと露店の店主が手締めをしてくれるのが恒例です。軽食や雑貨の出店もあります。JR青梅線小作駅から歩いて約13分。',
+    category: 'market',
+    startDate: '2027-01-09', endDate: '2027-01-10',
+    venue: '羽村市農産物直売所', area: 'tokyo', city: '羽村市',
+    officialUrl: 'https://www.gotokyo.org/jp/spot/ev116/index.html',
+    tags: ['だるま市', '縁日', '屋外'],
+    recurring: 'annual',
+    note: '東京観光財団 GO TOKYO に「2027年1月9日 - 2027年1月10日」、時間9:30～15:30、小作駅から徒歩約13分と明記（2026-12-21照合）。',
+  },
+  {
+    slug: 'shimokitazawa-tengu-matsuri',
+    title: '第95回 下北沢天狗まつり（2027年）',
+    lede: '節分の豆まきを下北沢流にした祭り。1月30日（土）の「天下一天狗道中」では大天狗・烏天狗が商店街を練り歩いて福豆をまき、高さ3メートルの天狗の面の山車が続きます。31日はスタンプラリーやゲーム（先着300名）。29日夜の行事は飲食店を回るものです。',
+    category: 'matsuri',
+    startDate: '2027-01-29', endDate: '2027-01-31',
+    venue: '下北沢の商店街', area: 'tokyo', city: '世田谷区',
+    officialUrl: 'https://www.gotokyo.org/jp/spot/ev120/index.html',
+    tags: ['節分', '豆まき', '祭り', '屋外'],
+    recurring: 'annual',
+    note: '東京観光財団 GO TOKYO に「2027年1月29日 - 2027年1月31日」、1/30 14:00~15:30 天下一天狗道中（小雨決行）、1/31 13:00~ 先着300名と明記（2026-12-21照合）。',
+  },
+  {
+    slug: 'koishikawa-korakuen-ume',
+    title: '小石川後楽園「梅香る庭園へ」（2027年）',
+    lede: '梅の見頃にあわせた小石川後楽園の催し。2月11日（祝）は神田囃子と寿獅子の公演、23日は琴の演奏があり、土日月祝には庭園ガイドとキッチンカーが出ます。入園は一般300円で、小学生以下と都内在住・在学の中学生は無料。',
+    category: 'seasonal',
+    startDate: '2027-02-06', endDate: '2027-02-28',
+    venue: '小石川後楽園', area: 'tokyo', city: '文京区',
+    price: '一般300円・65歳以上150円（小学生以下と都内在住・在学の中学生は無料）',
+    officialUrl: 'https://www.metro.tokyo.lg.jp/information/press/2026/12/2026121610',
+    tags: ['梅', '庭園', '伝統芸能', '屋外'],
+    recurring: 'annual',
+    note: '東京都の報道発表（2026-12-16）に「令和9年2月6日（土曜日）～2月28日（日曜日）」、神田囃子・寿獅子、入園料と明記（2026-12-21照合）。書写体験（2/6・事前申込・1,500円）もあり。',
+  },
+  {
+    slug: 'suginami-kyodo-shishimai',
+    title: '杉並区立郷土博物館「大宮前の獅子舞と大黒舞」（2027年）',
+    lede: '杉並区立郷土博物館の古民家の座敷で演じられる、新年を祝う獅子舞と大黒舞。舞のあとには、疫病退散の願いを込めてお獅子が頭をかんでくれます。30分ほどの短い行事なので、時間に合わせて行くのがおすすめ。',
+    category: 'seasonal',
+    startDate: '2027-01-10', endDate: '2027-01-10',
+    venue: '杉並区立郷土博物館', area: 'tokyo', city: '杉並区',
+    officialUrl: 'https://www.city.suginami.tokyo.jp/histmus/1092833.html',
+    tags: ['獅子舞', 'お正月', '古民家', '伝統行事'],
+    recurring: 'annual',
+    note: '杉並区公式「博物館の年中行事」に「令和9年1月10日（日曜日）午後2時から2時30分まで」、出演は大宮前郷土芸能保存会と明記（2026-12-21照合）。同館では1/10〜1/17に古民家へまゆだんごを飾る「小正月」展示もある。',
+  },
+  {
+    slug: 'suginami-kyodo-mayudango',
+    title: '杉並区立郷土博物館 子ども博物館教室「まゆだんごを作ろう」（2027年）',
+    lede: '杉並区立郷土博物館の古民家で、新年に豊作を祈って飾る「まゆだんご」を作る子ども向けの教室。農家の昔ながらの正月行事を体験できます。申し込みが必要で、受付の開始日は博物館の公式ページで案内されます。',
+    category: 'workshop',
+    startDate: '2027-01-16', endDate: '2027-01-16',
+    venue: '杉並区立郷土博物館', area: 'tokyo', city: '杉並区',
+    officialUrl: 'https://www.city.suginami.tokyo.jp/histmus/1092833.html',
+    tags: ['ワークショップ', '要申込', '古民家', '伝統行事'],
+    recurring: 'annual',
+    note: '杉並区公式に「令和9年1月16日（土曜日）午前10時から正午まで」、申し込みが必要・受付開始日は別途案内と明記（2026-12-21照合）。定員・対象年齢は未記載。',
+  },
+  {
+    slug: 'suginami-kyodo-setsubun',
+    title: '杉並区立郷土博物館「節分」紙芝居と豆まき（2027年）',
+    lede: '杉並区立郷土博物館で、節分のお話と杉並昔話紙芝居一座「すかい」の紙芝居のあと、古民家で豆まきをします。博物館には毎年大きな鬼がやってくるそうで、みんなで追い払います。30分ほどの行事です。',
+    category: 'seasonal',
+    startDate: '2027-01-31', endDate: '2027-01-31',
+    venue: '杉並区立郷土博物館', area: 'tokyo', city: '杉並区',
+    officialUrl: 'https://www.city.suginami.tokyo.jp/histmus/1092833.html',
+    tags: ['節分', '豆まき', '紙芝居', '古民家'],
+    recurring: 'annual',
+    note: '杉並区公式に「令和9年1月31日（日曜日）午後2時から午後2時30分まで」、紙芝居口演は杉並昔話紙芝居一座「すかい」と明記（2026-12-21照合）。',
+  },
+  {
+    slug: 'showa-kinen-hana-midori-inochi-kokoro-ten-2026',
+    title: '国営昭和記念公園 第13回 花とみどり・いのちと心展「地球と、いる」',
+    lede: '国営昭和記念公園の花みどり文化センターで開かれる、35名の作家による現代美術展。子どもから大人まで楽しめる構成とうたわれ、観覧は無料です。寒い時期の公園で、屋内でひと休みしながら見られるのがうれしいところ。',
+    category: 'other',
+    startDate: '2026-12-24', endDate: '2027-01-24',
+    venue: '国営昭和記念公園 花みどり文化センター', area: 'tokyo', city: '立川市',
+    price: '観覧無料',
+    officialUrl: 'https://www.showakinen-koen.jp/event/77726/',
+    tags: ['展覧会', 'アート', '屋内', '無料'],
+    note: '公式に「令和8年12月24日（木）～令和9年1月24日（日）」、9:30〜16:30、令和9年1月18日〜22日は休園、観覧無料と明記（2026-12-21照合）。',
+  },
+  {
+    slug: 'inokashira-zoo-shiikugakari-camera-roll-2026',
+    title: '井の頭自然文化園 写真展「ちょっとおひろめ 飼育係のカメラロール」',
+    lede: '井の頭自然文化園の資料館で開かれている、飼育係が撮った写真の展示。バックヤードでの動物のようすや、その動物らしさが出た瞬間など、飼育係にしか撮れない写真が並びます。1月11日までなので冬休みのうちに。',
+    category: 'other',
+    startDate: '2026-10-31', endDate: '2027-01-11',
+    venue: '井の頭自然文化園', area: 'tokyo', city: '武蔵野市',
+    officialUrl: 'https://www.tokyo-zoo.net/inokashira/news/13761/index.html',
+    tags: ['動物園', '写真展', '屋内'],
+    note: '東京動物園協会公式に「2026年10月31日（土）～2027年1月11日（月・祝）」、資料館1階の特設展示コーナーと明記（2026-12-21照合）。入園料は別。',
+  },
+  {
+    slug: 'toy-museum-oshaberi-kanshokai-2027-01',
+    title: '東京おもちゃ美術館 おしゃべり鑑賞会「あなたなら何を集める？」',
+    lede: '東京おもちゃ美術館の企画展示「全部、馬！」で、世界各国の馬のおもちゃを親子で見ながら話す鑑賞会。1回15〜20分ほど、各回4組の当日申込制です。参加費は無料で、入館料が別にかかります。',
+    category: 'workshop',
+    startDate: '2027-01-17', endDate: '2027-01-17',
+    venue: '東京おもちゃ美術館', area: 'tokyo', city: '新宿区',
+    ageLabel: '小学生',
+    price: '参加無料（入館料別）',
+    officialUrl: 'https://art-play.or.jp/ttm/news/news-8795/',
+    tags: ['美術館', 'おもちゃ', '当日申込', '屋内'],
+    note: '公式に「2027年1月17日（日）」、11:00・13:00・14:00、各回4組、対象年齢 小学生、参加費無料（入館料別）と明記（2026-12-21照合）。',
+  },
+  {
+    slug: 'toy-museum-tsumande-ohinasama-2027',
+    title: '東京おもちゃ美術館 手作りおもちゃ「つまんでおひなさま」',
+    lede: '東京おもちゃ美術館の1月の工作メニュー。木のピンチで作ったおひなさまが、花のモチーフを行ったり来たりするおもちゃを作ります。ひなまつり前にちょうどいい工作で、当日に館内の予約カウンターで申し込みます。',
+    category: 'workshop',
+    startDate: '2027-01-24', endDate: '2027-01-24',
+    venue: '東京おもちゃ美術館', area: 'tokyo', city: '新宿区',
+    price: '500円（入館料別）',
+    officialUrl: 'https://art-play.or.jp/ttm/news/news-9200/',
+    tags: ['美術館', '工作', 'ひなまつり', '屋内'],
+    note: '公式「2027年1月の手作りおもちゃメニュー」に「1/24（日）」、13:45・14:45の各回8名、500円、小学生以下は保護者同伴と明記（2026-12-21照合）。日付の年はページ見出しから。',
+  },
+  {
+    slug: 'minato-kagakukan-hoshi-to-eigo-2027-01',
+    title: 'みなと科学館「星と英語であそぼう！in プラネタリウム」1月',
+    lede: 'みなと科学館のプラネタリウムで、ネイティブの英語の先生と解説員が一緒に星空を案内する40分の回。英語で星を数えたり星座を探したりします。未就学の子とその家族におすすめとされ、未就学児は無料、予約は不要です。',
+    category: 'show',
+    startDate: '2027-01-23', endDate: '2027-01-23',
+    venue: 'みなと科学館', area: 'tokyo', city: '港区',
+    price: '大人500円・小中高生200円・未就学児無料',
+    officialUrl: 'https://minato-kagaku.tokyo/event/enjoy_english_20270123/',
+    tags: ['プラネタリウム', '英語', '予約不要', '屋内'],
+    note: '公式に「2027年1月23日（土） 10:30～11:10」、定員121名、予約不要、料金と「未就学のお子様とそのご家族におすすめ」と明記（2026-12-21照合）。',
+  },
+  {
+    slug: 'minato-kagakukan-burubu-science-show-2027',
+    title: 'みなと科学館「音をさがせ！ぶるぶるサイエンスショー」',
+    lede: 'みなと科学館の実験室で、音がどうやって伝わるのかをさまざまな実験で見せる20分のサイエンスショー。1日4回、各回40名で、整理券を当日実験室の前で配ります。参加費は無料です。',
+    category: 'show',
+    startDate: '2027-01-23', endDate: '2027-01-23',
+    venue: 'みなと科学館', area: 'tokyo', city: '港区',
+    price: '無料',
+    officialUrl: 'https://minato-kagaku.tokyo/event/show-20270123/',
+    tags: ['科学館', 'サイエンスショー', '無料', '屋内'],
+    note: '公式に「2027年1月23日(土)」、10:00・11:30・14:30・16:00の各20分、各回40名、整理券は各回30分前から、小学校3年生以下は18歳以上の保護者付き添い必須と明記（2026-12-21照合）。',
+  },
+  {
+    slug: 'minato-kagakukan-air-festival-2027-01-11',
+    title: 'みなと科学館「エアーフェスティバル！～空気を使って、飛ばそう！浮かそう！～」1月11日',
+    lede: 'みなと科学館の冬の企画展「空気のチカラ」にあわせた体験イベント。ストロー飛行機を飛ばしたり、空気でものを浮かせたりするブースがあります。無料・予約不要で、1月は11日（祝）と31日の2日間です。',
+    category: 'workshop',
+    startDate: '2027-01-11', endDate: '2027-01-11',
+    venue: 'みなと科学館', area: 'tokyo', city: '港区',
+    price: '無料',
+    officialUrl: 'https://minato-kagaku.tokyo/event/fes_2026winter/',
+    tags: ['科学館', '工作', '無料', '予約不要'],
+    note: '公式に「2027年1月11日(月・祝)、1月31日(日)」の2日のみ（間の日は開催なし）、10:00〜12:00・14:00〜16:00、小学校3年生以下は18歳以上の保護者付き添い必須と明記（2026-12-21照合）。',
+  },
+  {
+    slug: 'minato-kagakukan-air-festival-2027-01-31',
+    title: 'みなと科学館「エアーフェスティバル！～空気を使って、飛ばそう！浮かそう！～」1月31日',
+    lede: 'みなと科学館の冬の企画展「空気のチカラ」にあわせた体験イベント。ストロー飛行機を飛ばしたり、空気でものを浮かせたりするブースがあります。無料・予約不要で、1月は11日（祝）と31日の2日間です。',
+    category: 'workshop',
+    startDate: '2027-01-31', endDate: '2027-01-31',
+    venue: 'みなと科学館', area: 'tokyo', city: '港区',
+    price: '無料',
+    officialUrl: 'https://minato-kagaku.tokyo/event/fes_2026winter/',
+    tags: ['科学館', '工作', '無料', '予約不要'],
+    note: '公式に「2027年1月11日(月・祝)、1月31日(日)」の2日のみ（間の日は開催なし）、10:00〜12:00・14:00〜16:00、小学校3年生以下は18歳以上の保護者付き添い必須と明記（2026-12-21照合）。',
+  },
+  {
+    slug: 'kagaku-gijutsukan-mangekyo-2027-01',
+    title: '科学技術館 Chim-Donひろば「ヒミツ発見★My万華鏡を作ろう」',
+    lede: '科学技術館で、鏡の反射のしくみを知りながら自分だけの万華鏡を作る工作の回。1回約45分、各回12名で、整理券は当日朝に会場で配ります。参加費は3,000円（現金のみ）で入館料が別にかかります。',
+    category: 'workshop',
+    startDate: '2027-01-17', endDate: '2027-01-17',
+    venue: '科学技術館', area: 'tokyo', city: '千代田区',
+    price: '3,000円（入館料別）',
+    officialUrl: 'https://www.jsf.or.jp/event/chim-don-202701-01.html',
+    tags: ['科学館', '工作', '屋内'],
+    note: '公式に「2027年1月17日（日）」、10:30・11:30・13:30・14:30、整理券は09:30から配布、1人3,000円と明記（2026-12-21照合）。',
+  },
+  {
+    slug: 'kagaku-gijutsukan-kaden-recycle-mission-2027',
+    title: '科学技術館「家電リサイクルワールド 調査ミッションに挑戦!」',
+    lede: '冬休み中の科学技術館で、家電リサイクルの展示を体験しながら答えていくクイズラリー。展示室の入口でミッションシートを受け取り、クリアするとオリジナルグッズがもらえます。参加無料で、入館料が別にかかります。',
+    category: 'other',
+    startDate: '2027-01-05', endDate: '2027-01-05',
+    venue: '科学技術館', area: 'tokyo', city: '千代田区',
+    price: '参加無料（入館料別）',
+    officialUrl: 'https://www.jsf.or.jp/event/20270105.html',
+    tags: ['科学館', 'クイズラリー', '屋内'],
+    note: '公式に「2027年1月5日(火)」、10:30～12:00・12:40～15:30（時間内随時受付）、4階E室、参加費無料・入館料は必要と明記（2026-12-21照合）。',
+  },
 ];
 
 /**
@@ -4719,6 +6786,86 @@ function getMergedEvents(ovMap?: EventOverridesMap): EventEntry[] {
 /** すでに会期が終了したイベントか（endDate < 今日）。 */
 export function isEventEnded(e: EventEntry): boolean {
   return e.endDate < todayString();
+}
+
+/** 読者の体験の口コミを入れる KV のキー（lib/reviews.ts の spotId 欄に入れる。スポットの slug とぶつからないよう接頭辞を付ける） */
+export function eventReviewKey(slug: string): string {
+  return `event:${slug}`;
+}
+
+/** 運営者の訪問記録で、記録した項目の数（行った年齢を除く。覚えていない項目は数えない） */
+function visitedNoteCount(e: EventEntry): number {
+  const r = e.kidReport;
+  if (!r || r.source !== 'visited') return 0;
+  return [r.strollerNote, r.crowdNote, r.diaperNote, r.stayNote, r.cautionNote].filter(
+    (v) => typeof v === 'string' && v.trim().length > 0,
+  ).length;
+}
+
+/** 運営者が子連れで行った記録が、索引に出せるだけある（記録した項目が3つ以上） */
+export function hasVisitedReport(e: EventEntry): boolean {
+  return visitedNoteCount(e) >= 3;
+}
+
+/** 前回までの記録の事実の件数（出典URLと確認日がそろったものだけ数える） */
+export function pastRecordFactCount(e: EventEntry): number {
+  return (e.pastRecords ?? []).reduce(
+    (n, r) => n + r.facts.filter((f) => f.text.trim() && /^https?:\/\//.test(f.sourceUrl) && f.checkedAt).length,
+    0,
+  );
+}
+
+/** 主催者の回答の項目数 */
+export function organizerAnswerCount(e: EventEntry): number {
+  return (e.organizerAnswers?.items ?? []).filter((i) => i.text.trim()).length;
+}
+
+/**
+ * 前回の記録で索引に出してよいイベント（段階公開）。前回の記録はすべてのページに表示するが、
+ * 索引に出すのはこの一覧にあるものだけ。第1便（2026-12-16 公開）の表示とクリック率を
+ * 28日見てから、次の便をここに足す。
+ */
+export const PAST_RECORD_INDEX_SLUGS: ReadonlySet<string> = new Set([
+  // 第1便（2026-12-13 照合）
+  'chichibu-sakura-cherry',
+  'midtown-ice-rink-2026',
+  'futako-tamagawa-rise-skate-garden-2026',
+  'yokohama-dezome-2027',
+  'kasai-aquarium-oshogatsu-2027',
+  'tokyo-zoo-nazomeguri-2027',
+  'kodomonokuni-field-game-fuyu-2026',
+  'funabashi-andersen-tulip-matsuri-2027',
+  'tama-zoo-eto-hitsuji-2027',
+  'shonan-no-hoseki-2026',
+]);
+
+/** 索引に出すのに要る、承認済みの読者の体験の件数 */
+export const EVENT_INDEX_MIN_READER_REPORTS = 2;
+
+/**
+ * イベント詳細ページを検索の索引に出すか（2026-12-13）。公式の情報の言い換えだけのページは出さず、
+ * 実際に行った記録・主催者の回答・出典つきの前回の記録があるページだけを出す。
+ *
+ * 二層の設計: 件数は一覧（/events・トップ・スポットの周辺イベント枠）に全部載せて数え、
+ * 詳細ページは**ほかに無い一次情報（実際に行った人の体験・主催者の回答・出典つきの前回の記録）があるものだけ**索引に出す。公式の日程・会場・料金の
+ * 言い換えだけのページは noindex（ページ自体は残し、一覧と内部リンクからは読める）。
+ *
+ * - 営業終了（closed）は出さない。
+ * - 一次情報 = 次のどれか。運営者の訪問記録（記録した項目が3つ以上）／承認済みの読者の体験が2件以上／
+ *   主催者への問い合わせの回答が3項目以上／前回までの記録が出典つきで3件以上（2026-12-13 追加）。
+ * - 会期が終わったら出さない。ただし毎年開く行事（recurring: 'annual'）で体験があるものは
+ *   体験が次の回にも役立つので、終了後も出し続ける（年をまたいで評価を積む）。
+ */
+export function isEventIndexable(e: EventEntry, approvedReaderReports = 0): boolean {
+  if (e.closed) return false;
+  const experienced =
+    hasVisitedReport(e) ||
+    approvedReaderReports >= EVENT_INDEX_MIN_READER_REPORTS ||
+    organizerAnswerCount(e) >= 3 ||
+    (pastRecordFactCount(e) >= 3 && PAST_RECORD_INDEX_SLUGS.has(e.slug));
+  if (!experienced) return false;
+  if (isEventEnded(e) && e.recurring !== 'annual') return false;
+  return true;
 }
 
 /** 日付を「開催日」として出してよいか（公式で未確認・営業終了のものは出さない）。 */
