@@ -44,6 +44,7 @@ import { VisitedReport } from '@/components/spot/VisitedReport';
 import { SpotMap } from '@/components/spot/SpotMap';
 import { ReviewSection } from '@/components/spot/ReviewSection';
 import { getRating, getUgcImage, getApprovedReviews } from '@/lib/reviews';
+import { imageNote } from '@/lib/image-provenance';
 import { getPublishedSpotReports } from '@/lib/spot-reports';
 import { V2SaveButton, V2SdHeroFav } from '@/components/v2/V2SaveButton';
 import { getRecommendedItems } from '@/lib/recommended-items';
@@ -437,8 +438,9 @@ export default async function SpotPage({ params }: Props) {
     : heroCaption ? {} : heroImageNote;
   // 中段・下段の追加画像（spot.images）にも出典を出す。施設の「写真使用の際はクレジットを明記」の条件を、
   // hero 以外の写真でも満たすため。hero が UGC 写真に替わっていても spot.images の出典を使う。
-  // ※イメージ の表示はここでは扱わない（hero だけのまま）。
+  // 出典がない追加画像がイメージ画像なら、下の imageNote で注記する。
   const galleryNoteText = heroImageNote.credit;
+  const heroImageNoteText = imageNote(heroImg);
 
   // P1-4: おすすめアイテムを楽天商品API（RAKUTEN_APP_ID）で実商品に解決。
   // env未設定なら product=null で従来の検索リンクにフォールバック（もしも変換は共通適用）。
@@ -653,7 +655,13 @@ export default async function SpotPage({ params }: Props) {
             <V2Img src={heroImg} seed={slug} alt={spot.name} priority />
             {/* §5-1: 画像の種別/出典（実在施設のAI偽写真の誤認を防ぐ / UGC昇格時はクレジット） */}
             {(heroNote.image || heroNote.credit) && (
-              <span className="sv3-hero-credit">{heroNote.image ? '※イメージ' : heroNote.credit}</span>
+              <span className="sv3-hero-credit">
+                {heroNote.image ? (heroImageNoteText ?? '※イメージ') : heroNote.credit}
+              </span>
+            )}
+            {/* 管理画面でアップロードした画像のうち生成AIで作ったもの（lib/generated-image-uploads.json）にも注記する */}
+            {!heroNote.image && !heroNote.credit && heroImageNoteText && (
+              <span className="sv3-hero-credit">{heroImageNoteText}</span>
             )}
             {/* 保存ボタン（右上）。冒頭の画像を「重ねない」条件で載せるときは、画像の外（下）に出す */}
             {!spot.imageNoCrop?.includes(0) && <V2SdHeroFav id={slug} />}
@@ -800,7 +808,9 @@ export default async function SpotPage({ params }: Props) {
           <div className="v2-section">
             <div className={spot.imageNoCrop?.includes(1) ? 'sv3-figure sv3-figure--nocrop' : 'sv3-figure'}>
               <V2Img src={galleryImages[1]} seed={`${slug}-1`} alt={`${spot.name}の様子`} />
-              {galleryNoteText && !imageCaption(1) && <span className="sv3-figure-credit">{galleryNoteText}</span>}
+              {!imageCaption(1) && (galleryNoteText ?? imageNote(galleryImages[1])) && (
+                <span className="sv3-figure-credit">{galleryNoteText ?? imageNote(galleryImages[1])}</span>
+              )}
             </div>
             {imageCaption(1) && <p className="sv3-hero-note">{imageCaption(1)}</p>}
           </div>
@@ -1193,7 +1203,9 @@ export default async function SpotPage({ params }: Props) {
           <div className="v2-section">
             <div className={spot.imageNoCrop?.includes(2) ? 'sv3-figure sv3-figure--nocrop' : 'sv3-figure'}>
               <V2Img src={galleryImages[2]} seed={`${slug}-2`} alt={`${spot.name}の様子`} />
-              {galleryNoteText && !imageCaption(2) && <span className="sv3-figure-credit">{galleryNoteText}</span>}
+              {!imageCaption(2) && (galleryNoteText ?? imageNote(galleryImages[2])) && (
+                <span className="sv3-figure-credit">{galleryNoteText ?? imageNote(galleryImages[2])}</span>
+              )}
             </div>
             {imageCaption(2) && <p className="sv3-hero-note">{imageCaption(2)}</p>}
           </div>
