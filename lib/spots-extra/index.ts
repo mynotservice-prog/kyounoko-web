@@ -10,6 +10,7 @@
  */
 import type { AreaSlug } from '../area';
 import type { Spot } from '../spots';
+import { SPOTS_EXTRA_OUTREACH_2026_12_ARIMAFUJI } from './outreach-2026-12-arimafuji';
 import { SPOTS_EXTRA_1 } from './batch-1';
 import { SPOTS_EXTRA_2 } from './batch-2';
 import { SPOTS_EXTRA_3 } from './batch-3';
@@ -35,6 +36,7 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_NIIGATA_REKISHI } from './outreach-2026-12
 import ADMIN_CREATED from './admin-created.json';
 
 const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
+  SPOTS_EXTRA_OUTREACH_2026_12_ARIMAFUJI,
   SPOTS_EXTRA_1,
   SPOTS_EXTRA_2,
   SPOTS_EXTRA_3,
