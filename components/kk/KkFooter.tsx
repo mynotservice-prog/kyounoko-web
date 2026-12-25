@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { V2LogoMark } from '@/components/v2/V2Base';
 import { INSTAGRAM_URL } from '@/lib/site-facts';
 import { KkIcon } from './KkIcon';
+import { KkGoogleFavorite } from './KkGoogleFavorite';
 
 const LINKS: Array<{ href: string; label: string }> = [
   { href: '/about', label: '運営について' },
@@ -37,6 +38,7 @@ export function KkFooter() {
           </Link>
         ))}
       </nav>
+      <KkGoogleFavorite />
       <div className="kk-footer-bottom">
         <div className="kk-footer-sns">
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram">

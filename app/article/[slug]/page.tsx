@@ -82,6 +82,7 @@ import { KkSectionTitle } from '@/components/kk/KkSectionTitle';
 import { KkIcon } from '@/components/kk/KkIcon';
 import { KkAddToHomeCard } from '@/components/kk/KkAddToHomeCard';
 import { KkFooter } from '@/components/kk/KkFooter';
+import { KkGoogleFavorite } from '@/components/kk/KkGoogleFavorite';
 import { allowAmazonAlt } from '@/lib/amazon-alt';
 import { KkFacilityInquiryLink } from '@/components/kk/KkFacilityInquiryLink';
 import { getArticlePr } from '@/lib/pr-placements';
@@ -1602,6 +1603,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
               </p>
             </div>
           </section>
+          <KkGoogleFavorite />
 
           {/* Share bar (author 直下) */}
           <ShareBar url={articleUrl} title={article.title} label="記事をシェアする" />
