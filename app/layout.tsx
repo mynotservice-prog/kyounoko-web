@@ -203,6 +203,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               sameAs: [
                 'https://note.com/kyounoko',
                 'https://www.instagram.com/kyounoko_family_plan/',
+                'https://x.com/kyounoko_family',
               ],
               logo: {
                 '@type': 'ImageObject',
