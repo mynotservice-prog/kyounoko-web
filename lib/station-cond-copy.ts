@@ -19,7 +19,7 @@ const CHAIN_NAME = new Map<string, string>(CHAINS.map((c) => [c.slug, c.name]));
 const NOUN: Record<string, string> = {
   'kids-menu': 'キッズメニューのある店',
   'private-room': '個室・座敷のある店',
-  baby: '赤ちゃん連れ向けの店',
+  baby: '赤ちゃん向けの設備や記載がある店',
   famiresu: 'ファミレス',
   kaitenzushi: '回転寿司・寿司店',
   yakiniku: '焼肉・しゃぶしゃぶの店',
@@ -27,14 +27,16 @@ const NOUN: Record<string, string> = {
   indie: 'お子様連れOK掲載の個人店',
 };
 
-/** 冒頭の文の「どんな店を何店」 */
-const PHRASE: Record<string, string> = {
-  'kids-menu': 'キッズメニューがあると公式の表示や店の掲載で確かめられた店',
-  'private-room': '個室・座敷があると公式の表示や店の掲載で確かめられた店',
-  baby: '赤ちゃん連れ向けの設備や記載を公式の表示や店の掲載で確かめられた店',
-  famiresu: 'ファミレス',
-  kaitenzushi: '回転寿司・寿司店',
+/** 本文の冒頭で言う「この一覧に何を載せているか」 */
+const LIST_RULE: Record<string, string> = {
+  'kids-menu': 'キッズメニューがあると、公式の表示か店の掲載で確かめられた店',
+  'private-room': '個室・座敷があると、公式の表示か店の掲載で確かめられた店',
+  baby: '赤ちゃん向けの設備や記載を、公式の表示か店の掲載で確かめられた店',
+  famiresu: 'ファミレスの店',
+  kaitenzushi: '回転寿司・寿司の店',
   yakiniku: '焼肉・しゃぶしゃぶの店',
+  rainy: '駅に直結すると公式に書かれた建物の中の店',
+  indie: 'ホットペッパーグルメに「お子様連れOK・歓迎」とランチ営業が掲載された個人店',
 };
 
 const BABY_ITEMS = [
@@ -75,44 +77,35 @@ export function buildStationCondCopy(
   const stores = cs?.stores ?? [];
   const indieCount = cs ? stores.filter((s) => s.kind === 'indie').length : total;
   const chainCount = total - indieCount;
-  const names = (cs ? stores.map((s) => s.name) : indieOnly!.map((r) => r.name)).slice(0, 2);
+  // いちばん近い店（距離が分かる店の中で）
+  const nearest = (cs ? stores.map((s) => ({ name: s.name, m: s.m })) : indieOnly!.map((r) => ({ name: r.name, m: r.distanceM })))
+    .filter((s): s is { name: string; m: number } => s.m !== undefined)
+    .sort((a, b) => a.m - b.m)[0];
 
   const station = `${stationName}駅`;
   const lunch = condition === 'baby' ? '赤ちゃん連れランチ' : '子連れランチ';
   const head = condition === 'rainy' ? `雨の日の${station} ${lunch}` : `${station}の${lunch}`;
-
-  const isEquipment = condition === 'kids-menu' || condition === 'private-room' || condition === 'baby';
-  const where =
-    condition === 'indie'
-      ? `${station}の近くで、ホットペッパーグルメに「お子様連れOK・歓迎」とランチ営業が掲載された個人店`
-      : condition === 'rainy'
-        ? `${station}に直結すると公式に書かれた建物の店`
-        : isEquipment
-          ? `${station}から直線1km以内で、${PHRASE[condition]}`
-          : `${station}から直線1km以内の${PHRASE[condition]}`;
+  const range = condition === 'rainy' ? '' : `${station}から直線1km以内の`;
 
   if (total === 0) {
     const h1 = `${head}｜${condition === 'rainy' ? '直結の建物で確認できた店はありません' : `確認できた${noun}はありません`}`;
-    const lead =
-      condition === 'rainy'
-        ? `${station}に直結すると公式に書かれた建物で、確かめられた飲食店はありません。`
-        : isEquipment
-          ? `${where}はありませんでした。`
-          : `${where}は、確認できませんでした。`;
     const others = getOtherVerifiedStores(stationSlug, condition).total;
     const next = others > 0 ? `条件を外すと、駅から直線1km以内で実在を確認した店が${others}店あります。` : '';
-    return { title: h1, h1, lead: `${lead}${next}`, description: `${lead}${next}` };
+    const lead = `この一覧は、${LIST_RULE[condition]}だけを載せます。${range || `${station}では`}該当する店は見つかっていません。お店に設備が無いと確かめたわけではありません。${next}`;
+    const description = condition === 'rainy'
+      ? `${station}に直結する建物では、確認できた店がありません。${next}`
+      : `${station}の${noun}は、確認できた店がありません。${next}`;
+    return { title: h1, h1, lead, description };
   }
-
-  // 根拠の内訳（どこで確かめた何店か）
-  const sources = [
-    chainCount > 0 && verified ? `チェーン${chainCount}店（公式の店舗検索で実在を確認・${jaDate(verified.verifiedAt)}）` : '',
-    indieCount > 0 ? `個人店${indieCount}店（ホットペッパーグルメの掲載・${jaDate(HOTPEPPER_GENERATED_AT)}取得）` : '',
-  ].filter(Boolean).join('と');
 
   let fact = `${noun}${total}店`;
   let brands = '';
+  /** 説明文の「確かめた項目」 */
+  let checked = '';
+  /** 本文の冒頭の「どこまで確かめたか」 */
   let note = '';
+  const chainDate = verified ? jaDate(verified.verifiedAt) : '';
+  const hpDate = jaDate(HOTPEPPER_GENERATED_AT);
   if (condition === 'baby') {
     // 設備の数は、一覧に店名が出ているチェーン店の公式の表示だけを数える
     const counts = BABY_ITEMS.map(([ev, short]) => ({
@@ -121,35 +114,48 @@ export function buildStationCondCopy(
       n: stores.filter((s) => s.kind === 'chain' && s.evidence?.split('・').includes(ev)).length,
     }));
     const shown = counts.filter((c) => c.n > 0);
-    fact = shown.length > 0
-      ? shown.slice(0, 2).map((c) => `${c.short}${c.n}店`).join('・')
-      : `手がかりのある店${total}店`;
+    const list = shown.map((c) => `${c.ev}${c.n}店`).join('、');
+    if (shown.length > 0) fact = shown.slice(0, 2).map((c) => `${c.short}${c.n}店`).join('・');
+    checked = shown.length > 0 ? `公式の表示で確かめた設備は、${list}。` : '店の掲載にある椅子・ベビーカーなどの記載を確かめています。';
     note = shown.length > 0
-      ? `一覧のチェーン店のうち、公式の表示を確かめられたのは${shown.map((c) => `${c.ev}${c.n}店`).join('、')}です。数に入らない店に設備が無いとは限りません。`
-      : '子ども用の椅子やおむつ替え台を、公式の表示で確かめられた店はありません。店ごとの掲載内容を書いています。';
+      ? `設備の数はチェーン店の公式の表示で数えています（${list}）。数に入らない店に設備が無いとは限りません。`
+      : '子ども用の椅子やおむつ替え台を公式の表示で確かめられた店はなく、店の掲載の記載を載せています。';
   } else if (condition === 'famiresu' || condition === 'kaitenzushi' || condition === 'yakiniku') {
     brands = brandNames(stores);
     if (condition === 'kaitenzushi' && chainCount === 0) fact = `お子様連れOK掲載の寿司店${total}店`;
     else if (condition === 'yakiniku') fact = `焼肉・しゃぶしゃぶ${total}店`;
-    else fact = `${noun}${total}店`;
-    note = '業態で集めた一覧で、キッズメニューや子ども用の椅子などの設備はこのページでは示していません。';
-  } else if (condition === 'kids-menu') {
-    note = 'メニューの内容や価格は、このページでは示していません。';
-  } else if (condition === 'private-room') {
-    note = '席の数や予約の可否は、このページでは確かめていません。';
-  } else if (condition === 'rainy') {
-    note = '雨に濡れずに行けるかは、改札や出口によって変わります。';
+    const how = [
+      chainCount > 0 ? `チェーンは公式の店舗検索（${chainDate}）` : '',
+      indieCount > 0 ? `個人店はホットペッパーグルメの掲載（${hpDate}取得）` : '',
+    ].filter(Boolean).join('、');
+    checked = `確かめたのは業態と店があることで、${how}です。`;
+    note = `業態で集めた一覧で、${how}で店があることを確かめています。キッズメニューや子ども用の椅子などの設備は、このページでは示していません。`;
   } else if (condition === 'indie') {
-    note = '設備は、店の掲載に書かれているものだけを示しています。';
+    checked = `「お子様連れOK・歓迎」とランチ営業の掲載を確かめています（${hpDate}取得）。`;
+    note = `情報は${hpDate}に取得しました。設備は、店の掲載に書かれているものだけを示しています。`;
+  } else {
+    const how = [
+      chainCount > 0 ? `チェーン${chainCount}店は公式の表示（${chainDate}）` : '',
+      indieCount > 0 ? `個人店${indieCount}店はホットペッパーグルメの掲載（${hpDate}取得）` : '',
+    ].filter(Boolean).join('、');
+    if (condition === 'kids-menu') {
+      checked = `キッズメニューがあることを確かめています（内容と価格は未掲載）。`;
+      note = `${how}で確かめています。メニューの内容や価格は、このページでは示していません。`;
+    } else if (condition === 'private-room') {
+      checked = `個室・座敷があることを確かめています（席の数と予約の可否は未確認）。`;
+      note = `${how}で確かめています。席の数や予約の可否は、このページでは確かめていません。`;
+    } else {
+      checked = '建物の公式の「駅直結」の記載を確かめています。';
+      note = '雨に濡れずに行けるかは、改札や出口によって変わります。';
+    }
   }
 
   const h1 = `${head}｜${fact}`;
-  const within = cs && cs.within800 < total ? `（うち800m以内は${cs.within800}店）` : '';
-  const breakdown = condition === 'indie'
-    ? `情報は${jaDate(HOTPEPPER_GENERATED_AT)}に取得しました。`
-    : `内訳は${sources}です。`;
-  const lead = `${where}は${total}店です${within}。${breakdown}${note}`;
-  const description = `${where}は${total}店です${within}。${names.join('、')}${total > names.length ? 'など' : ''}。${note}`;
+  const count = condition === 'indie' ? `${station}の近くの個人店は${total}店` : condition === 'rainy' ? `${station}に直結する建物の店は${total}店` : `${range}${noun}は${total}店`;
+  const near = nearest ? `いちばん近いのは${nearest.name}（直線約${nearest.m}m）。` : '';
+  const within = cs && condition !== 'rainy' && cs.within800 < total ? `800m以内は${cs.within800}店です。` : '';
+  const description = `${count}。${near}${checked}`;
+  const lead = `この一覧は、${LIST_RULE[condition]}を、駅に近い順に載せています。${note}${count}です。${within}`;
 
   return { title: `${h1}${brands}`, h1, lead, description };
 }
