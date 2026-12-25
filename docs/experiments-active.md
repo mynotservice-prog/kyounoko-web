@@ -2002,6 +2002,12 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 （mikangari / mogitori / fureai-nouen）と比較基準 `imohori-kanto-kodzure` へのリンク本数は変えていない
 （imohori-kanto-kodzure は従来どおり特集の先頭に残っているだけ）。
 
+### 焼肉きんぐの個室の事実訂正（作業 2026-12-25・反映日は公開後に記入）— 実験48の対照と処置を含む
+- **何を**: 公式のよくある質問（https://www.yakiniku-king.jp/contact/ ）は「個室はございません」と答えている。`yakiniku-king-koshitsu`・`yakiniku-king-kodzure-koryaku`・`yakiniku-5chain-kodomo-2026`・`kodzure-yakiniku-shabu-7`・`yakiniku-king-time-system` と `lib/chain-facilities.ts` の焼肉きんぐの席の2行を合わせた。題は変えていない。`updatedAt` は5本とも上げた。
+- **どの実験の・どの群に**: 実験48の対照 `yakiniku-king-koshitsu`、実験48の処置 `kodzure-yakiniku-shabu-7`・`yakiniku-king-time-system`（どれも事実の訂正。「次に読む」の割り付けとリンク先は変えていない）。`yakiniku-king-kodzure-koryaku`・`yakiniku-5chain-kodomo-2026` は実験51・55の比較の群から外して読む。
+- **直していないもの**: 実験49の判定前のため `shabushabu-yakiniku-buffet-3chain`（処置）の「家族個室」の1文と、`koshitsu-kodzure-lunch`（対照）の焼肉きんぐの個室を「公式に記載なし」とする記述は、判定を読んだ後（2027-01-03以降）に直す。
+- **判定での扱い**: 実験48は上の3本を含めた値と外した値を併記する。
+
 ### `yakiniku-5chain-kodomo-2026` の事実訂正で凍結面リンクの周辺文が変わった（2026-10-02）— **本数は不変**
 
 焼肉5チェーン比較の事実訂正（安安・カルビ大将の子ども料金、焼肉きんぐの設備を公式の記載に置換）で、
