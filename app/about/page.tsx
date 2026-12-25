@@ -30,8 +30,8 @@ export const metadata: Metadata = {
    =========================================================== */
 
 /** このページの文面の最終更新日（媒体データの更新日 SITE_FACTS.updatedAtLabel とは別に持つ） */
-const PAGE_UPDATED_LABEL = '2026年12月25日';
-const PAGE_UPDATED_ISO = '2026-12-25';
+const PAGE_UPDATED_LABEL = '2026年12月28日';
+const PAGE_UPDATED_ISO = '2026-12-28';
 
 const CARD: React.CSSProperties = {
   background: 'var(--paper-card)',

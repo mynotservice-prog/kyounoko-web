@@ -110,7 +110,7 @@ export default function EditorialPolicyPage() {
           <ul>
             <li>
               <strong>文章</strong>：記事の文章の作成・書き直しと、公式ページとの突き合わせの作業に、生成AI（Anthropic の Claude）を使っています。
-              記事を公開・更新するかどうかは、運営者が決めます。
+              公開・更新の基準は運営者が決めています。公式情報で確かめた事実の訂正などは、その基準と検査（2-5）を通ったものを公開しています。
             </li>
             <li>
               <strong>事実</strong>：料金・営業時間・設備・対象年齢などの事実は、生成AIの答えを出典にしません。
@@ -124,6 +124,7 @@ export default function EditorialPolicyPage() {
             <li>
               <strong>体験</strong>：体験の節と運営者の家族を主語にした文は、生成AIの下書きかどうかにかかわらず、1-2 の記録がある訪問についてだけ書きます（1-3）。
               記事を変えるときは、記録の確認が要る書き方を見つける検査（2-5）を通します。
+              以前に書いた記事には、記録を確かめ終えていない体験の文が残っていて、順に直しています。
             </li>
             <li>
               <strong>画像</strong>：記事・イベント・スポットの画像の多くは、生成AI（主に OpenAI の ChatGPT）で作ったイメージ画像や、施設ごとの写真ではない汎用のイメージ画像です。
@@ -313,7 +314,7 @@ export default function EditorialPolicyPage() {
           </ul>
 
           <p style={{ marginTop: 48, fontSize: 12, color: 'var(--ink-mute)' }}>
-            最終更新：2026年12月25日
+            最終更新：2026年12月28日
           </p>
         </article>
       </div>

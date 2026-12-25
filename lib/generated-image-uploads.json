@@ -1,5 +1,5 @@
 {
-  "_README": "管理画面からアップロードした画像のうち、生成AI（OpenAI）の来歴情報（C2PA・trainedAlgorithmicMedia）が入っていたもの。2026-12-01 の一覧に、2026-12-25 に本番のページに出ている画像を全体読んで見つけたものを足した。ここにある画像は lib/image-provenance.ts で「イメージ（AIで作成）」として扱う。",
+  "_README": "管理画面からアップロードした画像のうち、生成AI（OpenAI）の来歴情報（C2PA・trainedAlgorithmicMedia）が入っていたもの。2026-12-01 の一覧に、2026-12-25 に本番のページに出ている画像を全体読んで見つけたものを足した。ここにある画像は lib/image-provenance.ts で「イメージ（AIで作成）」として扱う。 元ファイルに来歴が残っていて、絵が一致した4枚（-1ocs・-akn1・-k2j0・FOOD-HUNTER-PARK-69ci の webp）も足した。",
   "paths": [
     "articles/kfc-kids-menu-mse3wy9a.png",
     "articles/kodomo-onsen-tamago-itsukara-mrn2uakq.png",
@@ -14,6 +14,7 @@
     "spots/-17hj-mt2ds2fq.png",
     "spots/-1cks-mr031p3m.png",
     "spots/-1e1o-mt17imac.png",
+    "spots/-1ocs-mxxrcwvr.webp",
     "spots/-1spt-mt0wptls.png",
     "spots/-1w5v-mu27730y.png",
     "spots/-219s-mtch3zhr.png",
@@ -65,6 +66,7 @@
     "spots/-9xdq-mtcaitr9.png",
     "spots/-a66r-msqyaac7.png",
     "spots/-aern-mtqw5mx3.png",
+    "spots/-akn1-mxxr2w5t.webp",
     "spots/-arrb-mrn5nhyv.png",
     "spots/-aual-mt12nh3q.png",
     "spots/-c8bk-mrn7zdw9.png",
@@ -119,6 +121,7 @@
     "spots/-jc4b-mtqu940i.png",
     "spots/-jxpu-mscj5ku2.png",
     "spots/-k0dg-mu26562p.png",
+    "spots/-k2j0-mxxqrc89.webp",
     "spots/-k5af-msr08hhq.png",
     "spots/-kb3k-mu22hi2s.png",
     "spots/-kb9h-mro5p3yk.png",
@@ -242,6 +245,7 @@
     "spots/AOAO-SAPPORO-o5q5-mu3eeady.png",
     "spots/F-414c-mt2f6pms.png",
     "spots/FARM-u58x-mt0w8ykp.png",
+    "spots/FOOD-HUNTER-PARK-69ci-mxxqjeuk.webp",
     "spots/Gateway-Park-fn5c-mrwzqs2m.png",
     "spots/Gateway-Park-fn5c-mrwzqyls.png",
     "spots/Gateway-Park-fn5c-mrwzr50f.png",
