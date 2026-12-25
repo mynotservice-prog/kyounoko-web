@@ -160,6 +160,16 @@ export const SPOT_SEASON: Record<string, SpotSeasonWindow[]> = {
   '日光ストロベリーパーク': [
     { activity: 'ichigogari', opensAt: '2026-11-28', closesAt: '2027-05-31', hours: '10:00〜16:00（最終受付15:30）', closedDays: ['毎週火曜（祝日は営業）'], source: '日光ストロベリーパーク公式サイト（ご利用方法・料金案内 https://nikkoichigo.com/price ）', checkedAt: '2026-11-27', note: '公式は「予定開催日」と記載。予約優先で、予約なしは入場を制限する場合がある。天候などにより臨時休園あり。' },
   ],
+  // 2026-12-15 に足した園（季節の仕込み 12/15 の回）。開始日と終了日の両方が年つきの日付で出ている園のみ。
+  'いちごの里': [
+    { activity: 'ichigogari', opensAt: '2026-11-24', closesAt: '2027-05-05', hours: '案内 平日10:00・11:00・13:00・14:00（初物の期間は平日11:00・14:00）、土日祝は9:30〜15:00の間の案内時刻', source: 'いちごの里公式サイト（初物いちご狩り https://www.itigo.co.jp/event/ichigogari/ ・いちご狩り https://www.itigo.co.jp/fruit/ichigo/ ）', checkedAt: '2026-12-15', note: '11/24〜12/31は初物いちご狩り、1/1〜5/5が通常のいちご狩り。完全予約制。生育状況により内容変更・延長の場合がある。' },
+  ],
+  '越谷いちごタウン': [
+    { activity: 'ichigogari', opensAt: '2027-01-03', closesAt: '2027-05-30', hours: '10:00〜14:30（最終受付14:00）', closedDays: ['1〜2月は毎週月曜・金曜', '3〜5月は毎週月曜', '月曜が祝日の場合は営業し火曜が休園'], source: '越谷いちごタウン公式サイト（いちご狩りについて https://ichigo-town.com/ichigogari/ ）', checkedAt: '2026-12-15', note: '予約制で、10時と11時30分の回がある。いちごがなくなり次第閉園。いちごの状態により臨時休園あり。' },
+  ],
+  '森ファーム': [
+    { activity: 'ichigogari', opensAt: '2027-01-09', closesAt: '2027-05-31', hours: '10時・11時・12時・13時の各回（各40分）', source: '森ファーム公式サイト（いちご狩り https://www.morifarm.co.jp/itigo/ ）', checkedAt: '2026-12-15', note: '公式は「予定」と記載。開催日は公式に「第一水曜・木曜日以外」とある。WEB予約は前日まで、当日の予約は電話のみ。' },
+  ],
   'たいら栗園': [
     { activity: 'kurihiroi', opensAt: '2026-09-10', closesAt: '2026-10-11', hours: '9:30〜15:00（受付14:30まで）', closedDays: ['火曜'], source: 'たいら栗園公式サイト「“栗拾い”10月11日(日)まで延長します！」（2026-10-05付）', checkedAt: '2026-10-09', note: '2026年は再延長後の会期（9/27→10/11）。なくなり次第、予定より早く終了する場合がある。持ち帰りは140円/100g（1人1ネットまで）。' },
   ],
