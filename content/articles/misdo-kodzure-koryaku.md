@@ -46,7 +46,7 @@ youtubeSearch: ミスタードーナツ ミスド 子連れ キッズセット �
 - [ミスタードーナツ 公式サイト（ミスド）](https://www.misterdonut.jp/)
 - [ミスド 栄養成分・アレルギー情報（公式）](https://www.misterdonut.jp/m_menu/eiyou/)
 - [ミスド グッズ情報（公式）](https://www.misterdonut.jp/m_menu/goods/)
-- [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)
+- [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.cfa.go.jp/policies/boshihoken/junyuu/)
 - [日本小児科学会「食品による窒息 子どもを守るためにできること」](https://www.jpeds.or.jp/uploads/files/20201030chissoku.pdf)
 - [消費者庁「食品による子供の窒息事故」](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/170315kouhyou_1.pdf)
 
@@ -179,7 +179,7 @@ youtubeSearch: ミスタードーナツ ミスド 子連れ キッズセット �
 2. **小さくちぎる。** 喉に詰まらない大きさに。リング状のまま持たせない。
 3. **量は控えめに。** 砂糖・油脂が多いので、子の分はあくまで少量に留め、お茶や水で喉を潤しながら。
 
-離乳の進め方は厚生労働省「[授乳・離乳の支援ガイド](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)」も参考にしてください。離乳食の持ち込みがしやすいチェーンを横断で知りたい方は[離乳食の持ち込みOKなチェーン15選](/article/rinyuushoku-mochikomi-chain-15)もどうぞ。
+離乳の進め方は厚生労働省「[授乳・離乳の支援ガイド](https://www.cfa.go.jp/policies/boshihoken/junyuu/)」も参考にしてください。離乳食の持ち込みがしやすいチェーンを横断で知りたい方は[離乳食の持ち込みOKなチェーン15選](/article/rinyuushoku-mochikomi-chain-15)もどうぞ。
 
 ## 安全と医師相談｜0-2歳のドーナツ・おやつで気をつけること
 
@@ -187,7 +187,7 @@ youtubeSearch: ミスタードーナツ ミスド 子連れ キッズセット �
 
 **1. もちもち系・固いドーナツの窒息に最大限の注意。** ポン・デ・リングなどもちもち食感は、もちに近い粘着性で0-3歳の窒息の原因になりえます。**低年齢の子には小さくちぎって少量から、必ず座って食べ、大人がそばで見守って**ください。日本小児科学会「[食品による窒息 子どもを守るためにできること](https://www.jpeds.or.jp/uploads/files/20201030chissoku.pdf)」、消費者庁「[食品による子供の窒息事故](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/170315kouhyou_1.pdf)」も参考に、必ず目を離さないでください。
 
-**2. 砂糖・油脂に注意。** ドーナツは砂糖・油脂が多めです。子の分は**やわらかい部分を少量だけ**にし、1歳未満は基本的に取り分け不可、1-2歳でも控えめが安全です。離乳の目安は厚生労働省「[授乳・離乳の支援ガイド](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)」を参照してください。
+**2. 砂糖・油脂に注意。** ドーナツは砂糖・油脂が多めです。子の分は**やわらかい部分を少量だけ**にし、1歳未満は基本的に取り分け不可、1-2歳でも控えめが安全です。離乳の目安は厚生労働省「[授乳・離乳の支援ガイド](https://www.cfa.go.jp/policies/boshihoken/junyuu/)」を参照してください。
 
 **3. アレルゲンの初摂取はお店で行わない。** 卵・乳・小麦などの初摂取は、急変時に医療機関へアクセスしやすい**自宅・平日午前中**に行うのが原則です。ミスドはアレルギー・栄養成分情報を開示していますが、コンタミの可能性はゼロではないため、重いアレルギーがある場合は**担当医に相談のうえ最終判断**してください。
 

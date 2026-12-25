@@ -7,7 +7,7 @@ metaDescription: >-
 category: today-doko
 categoryName: 今日どこ行く？
 publishedAt: '2026-05-29T00:00:00.000Z'
-updatedAt: '2026-12-04'
+updatedAt: '2027-01-03'
 hero: /img/scenes/famires-03.webp
 area: all
 quickInfo:
@@ -586,7 +586,7 @@ legacyHero: /hero/food-japan-01.webp
 
 ### 2. 誤嚥（食物カットサイズ）
 
-消費者庁「[食品による子供の窒息事故](https://www.caa.go.jp/policies/policy/consumer_safety_cms204_210128_01.pdf)」によれば、**5歳以下の子供の窒息事故は食品が原因**のものが多く、特にミニトマト・ぶどう・うずらの卵・チーズ・ナッツ類は注意。
+消費者庁「[子どもを事故から守る！事故防止ハンドブック](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_002/assets/consumer_safety_cms205_230131_01.pdf)」では、**ミニトマト・ぶどう・うずらの卵・チーズなどの球形の食品**は4等分にし、豆・ナッツ類は5歳以下の子どもに食べさせないよう呼びかけています。
 
 - **対策**：ミニトマト・ぶどうは4分の1にカット。
 - **キッズメニューでも油断しない**：ハンバーグの一口サイズが2歳児には大きすぎることがあります。

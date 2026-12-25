@@ -45,7 +45,7 @@ youtubeSearch: サーティワン 31 アイスクリーム 子連れ キッズ�
 - [サーティワン アレルギー・エネルギー・栄養成分（公式）](https://www.31ice.co.jp/contents/calorieallergy/)
 - [サーティワン フレーバー一覧（公式）](https://www.31ice.co.jp/contents/flavor/index.html)
 - [サーティワン よくあるご質問（公式）](https://www.31ice.co.jp/contents/faq/index.html)
-- [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)
+- [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.cfa.go.jp/policies/boshihoken/junyuu/)
 - [日本小児科学会「食品による窒息 子どもを守るためにできること」](https://www.jpeds.or.jp/uploads/files/20201030chissoku.pdf)
 - [消費者庁「食品による子供の窒息事故」](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/170315kouhyou_1.pdf)
 
@@ -163,13 +163,13 @@ youtubeSearch: サーティワン 31 アイスクリーム 子連れ キッズ�
 2. **ごく少量・ゆっくり。** 糖分・冷たさを考え、量は控えめに。一気食いを避け、お茶や水を用意して。
 3. **トッピングに注意。** チョコチップ・ナッツ・固いトッピングは誤嚥・アレルギーの面から低年齢には避け、シンプルな味を選びます。
 
-離乳の進め方は厚生労働省「[授乳・離乳の支援ガイド](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)」も参考にしてください。離乳食の持ち込みがしやすいチェーンを横断で知りたい方は[離乳食の持ち込みOKなチェーン15選](/article/rinyuushoku-mochikomi-chain-15)もどうぞ。
+離乳の進め方は厚生労働省「[授乳・離乳の支援ガイド](https://www.cfa.go.jp/policies/boshihoken/junyuu/)」も参考にしてください。離乳食の持ち込みがしやすいチェーンを横断で知りたい方は[離乳食の持ち込みOKなチェーン15選](/article/rinyuushoku-mochikomi-chain-15)もどうぞ。
 
 ## 安全と医師相談｜0-2歳のアイスで気をつけること
 
 アイスのおでかけはうれしい一方で、0-2歳には注意点もあります。公式情報・公的資料ベースで整理しました。**子の体調や月齢に少しでも不安がある場合は、来店前に必ずかかりつけ医に相談してください。**
 
-**1. 冷たさ・糖分は控えめに。** アイスは冷たく糖分が多めです。**1歳未満は基本的に与えず、1歳以降も少量・ゆっくり**が安全です。一気に食べると「アイスクリーム頭痛」やお腹の冷えにつながることがあります。離乳の目安は厚生労働省「[授乳・離乳の支援ガイド](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)」を参照してください。
+**1. 冷たさ・糖分は控えめに。** アイスは冷たく糖分が多めです。**1歳未満は基本的に与えず、1歳以降も少量・ゆっくり**が安全です。一気に食べると「アイスクリーム頭痛」やお腹の冷えにつながることがあります。離乳の目安は厚生労働省「[授乳・離乳の支援ガイド](https://www.cfa.go.jp/policies/boshihoken/junyuu/)」を参照してください。
 
 **2. コーン・固いトッピングの窒息・誤嚥に注意。** 固いワッフルコーンや、チョコチップ・ナッツなどのトッピングは、低年齢の子には噛み切りにくく誤嚥の心配があります。**低年齢の子にはカップ＋スプーン、トッピングの少ないシンプルな味を、座って・見守りながら**与えてください。日本小児科学会「[食品による窒息 子どもを守るためにできること](https://www.jpeds.or.jp/uploads/files/20201030chissoku.pdf)」、消費者庁「[食品による子供の窒息事故](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/170315kouhyou_1.pdf)」も参考に、ナッツ類は特に注意してください。
 

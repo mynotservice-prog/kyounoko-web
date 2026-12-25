@@ -41,8 +41,8 @@ youtubeSearch: 子連れ 外食 チェーン 安全 何歳から 取り分け �
 
 安全・栄養に関わる部分は、以下の公的機関の情報を一次ソースとして参照しています。本ページは家庭の利用体験と公開情報の要約を中心にまとめたもので、医療・発達・栄養・アレルギーの最終判断は**かかりつけ医・管理栄養士・保健師**にご相談ください。
 
-- [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)
-- [厚生労働省「日本人の食事摂取基準（2020年版）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou/eiyou/syokuji_kijyun.html)
+- [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.cfa.go.jp/policies/boshihoken/junyuu/)
+- [厚生労働省「日本人の食事摂取基準（2025年版）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/eiyou/syokuji_kijyun.html)
 - [日本小児科学会「食品による窒息 子どもを守るためにできること」](https://www.jpeds.or.jp/uploads/files/20201030chissoku.pdf)
 - [消費者庁「食品による子供の窒息事故」](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/170315kouhyou_1.pdf)
 
