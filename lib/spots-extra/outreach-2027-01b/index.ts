@@ -14,6 +14,8 @@ import { OSHIMA_EHONKAN } from './oshima-ehonkan';
 import { KIKUCHIJO } from './kikuchijo';
 import { NUMAZU } from './numazu';
 import { TORO } from './toro';
+import { KURASHIKI_BIJUTSUKAN } from './kurashiki-bijutsukan';
+import { TAKASAKI } from './takasaki';
 
 export const SPOTS_EXTRA_OUTREACH_2027_01B: Partial<Record<AreaSlug, Spot[]>>[] = [
   YAMAGUCHI_PAM,
@@ -26,4 +28,6 @@ export const SPOTS_EXTRA_OUTREACH_2027_01B: Partial<Record<AreaSlug, Spot[]>>[] 
   KIKUCHIJO,
   NUMAZU,
   TORO,
+  KURASHIKI_BIJUTSUKAN,
+  TAKASAKI,
 ];
