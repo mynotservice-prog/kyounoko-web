@@ -17,6 +17,9 @@ export type StationCondCopy = { title: string; h1: string; description: string; 
 
 const CHAIN_NAME = new Map<string, string>(CHAINS.map((c) => [c.slug, c.name]));
 
+const YAKINIKU_CHAINS = new Set(['gyukaku', 'yakiniku-king']);
+const SHABU_CHAINS = new Set(['onyasai', 'shabu-yo']);
+
 /** 個人店は取り込みの上限がある（scripts/hotpepper-indie-import.mjs の 8・hotpepper-cond-import.mjs の 12） */
 const INDIE_CAP = 8;
 const COND_CAP = 12;
@@ -31,7 +34,7 @@ const NOUN: Record<string, string> = {
   kaitenzushi: '回転寿司チェーン',
   yakiniku: '焼肉・しゃぶしゃぶの店',
   rainy: '直結の建物にある店',
-  indie: 'お子様連れOK掲載の個人店',
+  indie: 'お子様連れOKの個人店',
 };
 
 /** 本文の冒頭で言う「この一覧に何を載せているか」 */
@@ -117,14 +120,18 @@ export function buildStationCondCopy(
     return { title: h1, h1, lead, description };
   }
 
-  // 「焼肉・しゃぶしゃぶ」に韓国料理などの店を数え入れない
+  // 一覧に無い業態を名乗らない（焼肉・しゃぶしゃぶ・韓国料理は、あるものだけを言う）
   let shownNoun = noun;
   if (condition === 'yakiniku') {
-    const others = stores.filter((s) => s.kind === 'indie' && !s.genre?.includes('焼肉'));
-    if (others.length > 0) {
-      shownNoun =
-        others.length === total && others.every((s) => s.genre?.includes('韓国')) ? '韓国料理の店' : '焼肉・韓国料理などの店';
-    }
+    const indies = stores.filter((s) => s.kind === 'indie');
+    const yaki = indies.some((s) => s.genre?.includes('焼肉')) || stores.some((s) => YAKINIKU_CHAINS.has(s.chain ?? ''));
+    const shabu = stores.some((s) => SHABU_CHAINS.has(s.chain ?? ''));
+    const others = indies.filter((s) => !s.genre?.includes('焼肉'));
+    const main = [yaki ? '焼肉' : '', shabu ? 'しゃぶしゃぶ' : ''].filter(Boolean).join('・');
+    if (others.length === 0) shownNoun = `${main}の店`;
+    else if (!others.some((s) => s.genre?.includes('韓国'))) shownNoun = `${main}などの店`;
+    else if (others.length === total && others.every((s) => s.genre?.includes('韓国'))) shownNoun = '韓国料理の店';
+    else shownNoun = `${[yaki ? '焼肉' : shabu ? 'しゃぶしゃぶ' : '', '韓国料理'].filter(Boolean).join('・')}などの店`;
   }
 
   let fact = `${shownNoun}${total}店`;
@@ -151,7 +158,8 @@ export function buildStationCondCopy(
       : '子ども用の椅子やおむつ替え台を公式の表示で確かめられた店はなく、店の掲載の記載を載せています。';
   } else if (condition === 'famiresu' || condition === 'kaitenzushi' || condition === 'yakiniku') {
     brands = brandNames(stores);
-    if (shownNoun === '焼肉・しゃぶしゃぶの店') fact = `焼肉・しゃぶしゃぶ${total}店`;
+    // 「などの店」でないときは「焼肉13店」の形にする
+    if (condition === 'yakiniku' && !shownNoun.includes('などの店') && shownNoun !== '韓国料理の店') fact = `${shownNoun.replace(/の店$/, '')}${total}店`;
     const how = [
       chainCount > 0 ? `チェーンは公式の店舗検索（${chainDate}）` : '',
       indieCount > 0 ? `個人店はホットペッパーグルメの掲載（${hpDate}取得）` : '',
@@ -174,7 +182,7 @@ export function buildStationCondCopy(
       note = `${how}で確かめています。席の数や予約の可否は、このページでは確かめていません。`;
     } else {
       checked = '建物の公式の「駅直結」の記載を確かめています。';
-      note = '雨に濡れずに行けるかは、改札や出口によって変わります。';
+      // 「改札や出口によって変わる」は直後の段落（station-conditions.ts）で言うので、ここでは繰り返さない
     }
   }
 
@@ -186,6 +194,8 @@ export function buildStationCondCopy(
   const condCapped = (HP_COND[stationSlug]?.[condition]?.length ?? 0) >= COND_CAP;
   const cap = indieCapped ? `（駅に近い順に最大${INDIE_CAP}店）` : condCapped ? `（個人店は駅に近い順に最大${COND_CAP}店）` : '';
   if (cap && condition !== 'baby') fact += listed < total ? '以上' : '掲載';
+  // 雨の日は建物の中で確かめられた店だけなので、総数に読める書き方をしない
+  else if (condition === 'rainy') fact += '掲載';
 
   const h1 = `${head}｜${fact}`;
   const subject =
