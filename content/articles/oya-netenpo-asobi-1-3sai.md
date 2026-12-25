@@ -104,7 +104,7 @@ Q&Aサイトで親が書いているのは「遊ぶのがめんどくさい」�
 
 親が寝転んでいると、子の口元まで手が届くのに時間がかかります。この記事の遊びに関係する公式の注意だけを挙げます。
 
-- **口に入る大きさの物を使わない。** 「子どもの口の大きさは直径約4cm。これより小さいものは子どもの口の中に入り、誤飲の原因になる可能性があります」（[消費者庁 子ども安全メール Vol.544](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210225/)）。ぽっとん落としのキャップは2個貼り合わせ、センサリーボトルのフタはテープで固定します。
+- **口に入る大きさの物を使わない。** 「3歳児の口の大きさは直径約4cmであり、これより小さいものは子どもの口の中に入り、誤飲や窒息の危険があります」（[消費者庁 子ども安全メール Vol.642](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231206/)）。ぽっとん落としのキャップは2個貼り合わせ、センサリーボトルのフタはテープで固定します。
 - **袋・フィルムをかじらせない。** 「菓子やペットボトルの包装フィルムを口に入れたり、かじったりしていると破片を誤飲・誤えんして、窒息することがあります」（[こども家庭庁 事故防止ハンドブック](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-1)）。センサリーバッグは二重にしてテープで留め、噛む子は親の目の前だけで遊びます。
 - **懐中電灯の電池を触らせない。** ボタン電池は「食道や胃などの消化管を損傷（化学やけど）する危険性があり、過去には死亡事故も発生」（[国民生活センター](https://www.kokusen.go.jp/news/data/n-20240731_4.html)）。「未使用又は使用済みのボタン電池は、子どもの手の届かない場所に保管」（[消費者庁 Vol.547](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210318/)）。
 - **布を顔にかぶせたまま離れない。** 「掛布団は、子どもが払いのけられる軽いものを使用し、顔にかぶらないように」（[消費者庁 Vol.640](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231102/)）。布ひらひらは、親が寝てしまいそうな日は避けます。
@@ -134,7 +134,7 @@ A. 保育所保育指針が1〜3歳の内容として挙げているのは「つ
 
 ## 出典
 
-- 出典：[消費者庁 子ども安全メール Vol.544（子どもの口の大きさ）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210225/)
+- 出典：[消費者庁 子ども安全メール Vol.642（3歳児の口の大きさ）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231206/)
 - 出典：[こども家庭庁 事故防止ハンドブック（窒息・誤飲）](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-1)
 - 出典：[国民生活センター（ボタン電池）](https://www.kokusen.go.jp/news/data/n-20240731_4.html)
 - 出典：[消費者庁 子ども安全メール Vol.547（ボタン電池）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210318/)
