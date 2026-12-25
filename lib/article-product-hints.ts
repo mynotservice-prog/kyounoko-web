@@ -1,4 +1,5 @@
 import type { AffiliateLinkProps } from '@/components/affiliate/AffiliateLink';
+import { ARTICLE_REDIRECTS } from './article-redirects';
 import {
   AFFILIATE_TARGET_SLUGS,
   getAffiliateProducts,
@@ -587,6 +588,17 @@ const CHAINS_WITH_KIDS_MENU = new Set([
   'yakiniku-king', 'yayoiken', 'yoshinoya',
 ]);
 
+const ARTICLE_REDIRECT_TO = new Map(ARTICLE_REDIRECTS.map((r) => [r.from, r.to]));
+
+/** 転送先への張り替えを判定まで見送る面（凍結中・測定中の記事と、転送先が凍結中の記事）。 */
+const LINK_HOLD_SLUGS = new Set([
+  'bamiyan-kids-menu',
+  'cocos-kids-menu',
+  'gusto-kids-menu',
+  'yakiniku-king-kids-menu',
+  'yayoiken-kids-menu',
+]);
+
 /**
  * チェーン×子連れ記事（`{chain}-kids-menu` / `{chain}-baby-chair`）から、
  * 勝ちクラスタ内部を相互リンクする回遊リンクを返す。
@@ -684,8 +696,16 @@ export function getChainCrossLinks(slug: string): HubLink[] {
     });
   }
 
+  // 統合で転送になった姉妹記事は、転送先を直接指す。凍結中・測定中の面は判定まで変えない。
+  const direct = LINK_HOLD_SLUGS.has(slug)
+    ? links
+    : links.map((l) => {
+        const to = ARTICLE_REDIRECT_TO.get(l.href.replace('/article/', ''));
+        return to ? { ...l, href: `/article/${to}` } : l;
+      });
+
   // 自分自身へのリンクは除外
-  return links.filter((l) => !l.href.endsWith(`/${slug}`));
+  return direct.filter((l) => !l.href.endsWith(`/${slug}`));
 }
 
 // ----------------------------------------------------------------------
