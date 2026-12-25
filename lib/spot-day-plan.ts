@@ -19,6 +19,7 @@ import {
 } from './spots';
 import { getAreaName, type AreaSlug } from './area';
 import { isSpotAvailableNow } from './spot-temp-closed';
+import { SPOT_CLOSED } from './spot-closed';
 import { facetsOf, slugHash, type EventDayPlan, type EventDayPlanStep } from './event-day-plan';
 import { findStationBySlug, resolveStationSlugByName } from './all-stations';
 import {
@@ -108,7 +109,7 @@ export const DAY_PLAN_OVERRIDE_BY_SLUG: Record<string, NonNullable<Spot['dayPlan
 
 /**
  * スポット起点の1日の流れを組む。
- * - 軸スポットがレストラン・休止中のときは出さない（null）。
+ * - 軸スポットがレストラン・休止中・閉館のときは出さない（null）。
  * - お昼／午後とも一次データで埋まるスロットだけを返し、1件も埋まらなければ null。
  */
 export function buildSpotDayPlan(entry: {
@@ -119,6 +120,8 @@ export function buildSpotDayPlan(entry: {
   const axis = entry.spot;
   if (axis.category === 'restaurant') return null;
   if (!isSpotAvailableNow(axis.name)) return null;
+  // 閉館・閉店した施設を軸にした流れは出さない（2026-12-18: 閉館8施設のページに出ていた）
+  if (SPOT_CLOSED[axis.name]) return null;
   const override = axis.dayPlanOverride ?? DAY_PLAN_OVERRIDE_BY_SLUG[entry.slug];
   if (override) {
     return {
@@ -140,7 +143,9 @@ export function buildSpotDayPlan(entry: {
       x.area === entry.area &&
       x.slug !== entry.slug &&
       !isSameFacility(axis, x.spot) &&
-      isSpotAvailableNow(x.spot.name),
+      isSpotAvailableNow(x.spot.name) &&
+      // 閉館・閉店した施設を立ち寄り先に勧めない（2026-12-18: 3ページで午後の行き先になっていた）
+      !SPOT_CLOSED[x.spot.name],
   );
   const sameStation = (s: Spot): boolean =>
     !!axis.nearestStation && s.nearestStation === axis.nearestStation;
