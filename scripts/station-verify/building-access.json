@@ -6128,11 +6128,11 @@
   "directAccess": {
    "verdict": "確認済み",
    "value": "yes",
-   "evidence": "「大手町駅」直結",
+   "evidence": "都営三田線「大手町駅」直結",
    "source": "https://www.ootemori.jp/access/",
    "checkedAt": "2026-12-25",
    "stations": [
-    "「大手町駅」直結"
+    "都営三田線「大手町駅」直結"
    ]
   },
   "facilities": {},
@@ -6274,11 +6274,11 @@
   "directAccess": {
    "verdict": "確認済み",
    "value": "yes",
-   "evidence": "「赤坂駅」１･3a･3b 出口直結",
+   "evidence": "東京メトロ千代田線「赤坂駅」１･3a･3b 出口直結",
    "source": "https://mitsui-shopping-park.com/urban/akasakabiztower-sd/",
    "checkedAt": "2026-12-25",
    "stations": [
-    "「赤坂駅」１･3a･3b 出口直結"
+    "東京メトロ千代田線「赤坂駅」１･3a･3b 出口直結"
    ]
   },
   "facilities": {},

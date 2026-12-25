@@ -561,7 +561,7 @@
    "stations": [
     "otemachi"
    ],
-   "evidence": "「大手町駅」直結",
+   "evidence": "都営三田線「大手町駅」直結",
    "source": "https://www.ootemori.jp/access/",
    "checkedAt": "2026-12-25",
    "addressKeywords": []
@@ -621,7 +621,7 @@
    "stations": [
     "akasaka"
    ],
-   "evidence": "「赤坂駅」１･3a･3b 出口直結",
+   "evidence": "東京メトロ千代田線「赤坂駅」１･3a･3b 出口直結",
    "source": "https://mitsui-shopping-park.com/urban/akasakabiztower-sd/",
    "checkedAt": "2026-12-25",
    "addressKeywords": []
