@@ -46,7 +46,7 @@ import { buildStationIntro, buildRestaurantInsight, insightToSentence } from '@/
 import { buildRestaurantFaq, buildConditionStoresFaq, faqToJsonLd } from '@/lib/station-faq';
 import { getConditionStores, getOtherVerifiedStores } from '@/lib/station-cond-stores';
 import { ConditionStoreList } from '@/components/station/ConditionStoreList';
-import { conditionEvidenceCount } from '@/lib/station-evidence';
+import { buildStationCondCopy } from '@/lib/station-cond-copy';
 import { buildStoreItemListLd, buildConditionStoresLd } from '@/lib/station-ld';
 import { EvidenceChips, EVIDENCE_CHIPS_NOTE } from '@/components/station/EvidenceChips';
 import { INDEXABLE_ROBOTS } from '@/lib/robots-meta';
@@ -146,9 +146,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // index/noindex は二段ゲート（lib/station-cond-index.ts）で判定。sitemap.ts と共通。
   // 需要実績(GSC90日) or matched件数>=閾値 のみ index。薄い死蔵 long-tail は noindex。
   let matchedCount = 0;
-  // 題名に出す件数。設備の条件（キッズメニュー・0-1歳・個室・雨の日）は根拠のある店の数だけ
-  // （lib/station-evidence.ts・2026-10-28）。配信の判定は matchedCount のまま（Phase 2 で切り替える）。
-  let titleCount = 0;
   if (kind === 'restaurant' && station) {
     const stationData = getStationWithChains(station.slug);
     const chains = stationData
@@ -159,32 +156,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       condition as StationConditionSlug,
     );
     matchedCount = chains.length + indies.length;
-    // 店単位で作り直した面は、根拠のある店の数（1km以内）
-    titleCount = getConditionStores(station.slug, condition)?.within1000 ?? conditionEvidenceCount(station.slug, condition, chains, indies) ?? matchedCount;
   } else if (kind === 'spot' && anyStation) {
     const { all: spotsAll } = getSpotsForStation(slug);
     const spotsMatched = filterSpotsByCondition(spotsAll, condition as StationConditionSlug);
     matchedCount = spotsMatched.length;
   }
-  // タイトル/ディスクリプションは matchedCount 確定後に組む。
-  //
-  // 2026-07-31 改善: 旧タイトルは条件によらず末尾が
-  // 「子連れOKランチ・カフェ｜ベビーカーOK店ガイド」で固定だったため、
-  //   - 焼肉/回転寿司のページにも「ランチ・カフェ」が付いて意図とズレる
-  //   - 「OK」が1タイトルに3回出る
-  //   - 全条件ページでタイトル末尾30文字が同一（条件間 near-duplicate）
-  //   - GSCで実際に受けている「離乳食」がタイトルに無い
-  // という問題があった。条件名＋該当件数（ページごとに必ず異なる）＋
-  // 実際に検索される語（離乳食・ベビーチェア）で組み直す。
-  const countPart = titleCount > 0 ? `${titleCount}軒` : '';
-  const title =
-    kind === 'spot'
-      ? `${stationName}駅 ${cond.titlePart}｜${wardName}の子連れスポットガイド`
-      : `${stationName}駅の${cond.titleNoun}${countPart}｜離乳食持込・ベビーチェア`;
+  // 外食系の題・説明文は、そのページに出している事実から作る（lib/station-cond-copy.ts）
+  const copy =
+    kind === 'restaurant' ? buildStationCondCopy(slug, condition as StationConditionSlug, stationName) : null;
+  const title = copy?.title ?? `${stationName}駅 ${cond.titlePart}｜${wardName}の子連れスポットガイド`;
   const description =
-    kind === 'spot'
-      ? `${stationName}駅周辺で${cond.metaPart}を厳選。${cond.description}${wardName}の${cond.label}を探すならまずここから。`
-      : `${stationName}駅周辺の${cond.label}を${countPart ? `${countPart}` : ''}掲載。${cond.description}${wardName}で${cond.label}を探すならここから。`;
+    copy?.description ?? `${stationName}駅周辺で${cond.metaPart}を厳選。${cond.description}${wardName}の${cond.label}を探すならまずここから。`;
 
   // 剪定(2026-06): スポット系は常にnoindex / 外食系は需要実績 or (主要駅×matched>=閾値)のみindex。
   const shouldNoindex = !isStationConditionIndexable(
@@ -279,6 +261,8 @@ export default async function StationConditionPage({ params }: Props) {
   }
 
   const wardName = WARD_NAMES[station.ward] ?? '';
+  const copy = buildStationCondCopy(slug, conditionSlug, station.name);
+  const h1 = copy?.h1 ?? `${station.name}駅 ${cond.titlePart}子連れランチ`;
 
   // 駅・エリア導入文（駅の実データから生成）と、該当店セットの集計インサイト。
   // 後者は駅×条件ごとに必ず異なるデータ由来サマリーで、filtered view の重複感を解消する。
@@ -381,12 +365,12 @@ export default async function StationConditionPage({ params }: Props) {
 
   // JSON-LD ItemList（店単位。lib/station-ld.ts）
   const jsonLd = cs
-    ? buildConditionStoresLd(cs, `${station.name}駅 ${cond.titlePart}子連れランチ`, `${station.name}駅周辺の${cond.label}の店舗リスト`)
+    ? buildConditionStoresLd(cs, h1, `${station.name}駅周辺の${cond.label}の店舗リスト`)
     : buildStoreItemListLd(
         slug,
         chains,
         indies,
-        `${station.name}駅 ${cond.titlePart}子連れランチ`,
+        h1,
         `${station.name}駅周辺の${cond.label}の店舗リスト`,
       );
   const breadcrumbLd = {
@@ -424,15 +408,13 @@ export default async function StationConditionPage({ params }: Props) {
           <header className="page-head">
             <span className="eyebrow">{wardName} · {station.name}駅 / 条件で絞る</span>
             <h1>
-              {station.name}駅 {cond.titlePart}子連れOKランチ・カフェ
+              {h1}
               <small style={{ display: 'block', fontSize: '0.5em', fontWeight: 400, color: 'var(--ink-sub)', marginTop: 8 }}>
                 {cond.tagline}
               </small>
             </h1>
-            <p className="lead">
-              {cond.description}
-              {wardName}で{cond.label}のお店選びに迷ったらまずここから。
-            </p>
+            {copy && <p className="lead">{copy.lead}</p>}
+            <p style={{ fontSize: 14, color: 'var(--ink-sub)', lineHeight: 1.85 }}>{cond.description}</p>
 
             {/* 駅・エリア導入文（駅の実データ由来） */}
             <p
