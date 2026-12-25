@@ -1416,7 +1416,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
           ) : prSplit && articlePr ? (
             <>
               <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(prSplit[0]) }} />
-              <PrCard pr={articlePr.pr} />
+              <PrCard pr={articlePr.pr} pageSlug={article.slug} placement="article-body-pr" />
               {prSplit[1] && (
                 <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(prSplit[1]) }} />
               )}
