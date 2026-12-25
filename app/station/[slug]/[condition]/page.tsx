@@ -46,7 +46,6 @@ import { buildStationIntro, buildRestaurantInsight, insightToSentence } from '@/
 import { buildRestaurantFaq, buildConditionStoresFaq, faqToJsonLd } from '@/lib/station-faq';
 import { getConditionStores, getOtherVerifiedStores } from '@/lib/station-cond-stores';
 import { ConditionStoreList } from '@/components/station/ConditionStoreList';
-import { isStationConditionWithoutFacts } from '@/lib/station-cond-noindex';
 import { conditionEvidenceCount } from '@/lib/station-evidence';
 import { buildStoreItemListLd, buildConditionStoresLd } from '@/lib/station-ld';
 import { EvidenceChips, EVIDENCE_CHIPS_NOTE } from '@/components/station/EvidenceChips';
@@ -59,6 +58,7 @@ import {
   buildAsobibaLd,
 } from '@/lib/station-asobiba';
 import { StationAsobibaView } from '@/components/station/StationAsobibaView';
+import { isStationConditionWithoutFacts } from '@/lib/station-cond-noindex';
 import { withSpotLinks } from '@/lib/station-asobiba-spot-link';
 
 export const dynamic = 'force-static';
