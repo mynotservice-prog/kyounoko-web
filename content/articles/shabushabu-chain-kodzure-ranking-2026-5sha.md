@@ -33,7 +33,7 @@ heroAlt: 家族4人がしゃぶしゃぶ鍋を囲み、子どもの皿に取り�
 
 - **著者**: ながみー（編集長／30代パパ）
 - **取材ベース**: 首都圏のしゃぶ葉・しゃぶしゃぶ温野菜・ゆず庵・かごの屋・木曽路の5チェーンで **複数店舗**を家族利用した一次データ
-- **公式参照**: しゃぶ葉公式 [skylark.co.jp/shabu-you](https://www.skylark.co.jp/shabu-you/) ／しゃぶしゃぶ温野菜公式 [onyasai.com](https://www.onyasai.com/) ／ゆず庵公式 [shabu-yuzuan.jp](https://www.shabu-yuzuan.jp/) ／かごの屋公式 [kagonoya.food-kr.com](https://kagonoya.food-kr.com/) ／木曽路公式 [kisoji.co.jp](https://www.kisoji.co.jp/)（いずれも2026年5月時点で参照）
+- **公式参照**: しゃぶ葉公式 [skylark.co.jp/syabuyo](https://www.skylark.co.jp/syabuyo/) ／しゃぶしゃぶ温野菜公式 [onyasai.com](https://www.onyasai.com/) ／ゆず庵公式 [shabu-yuzuan.jp](https://www.shabu-yuzuan.jp/) ／かごの屋公式 [kagonoya.food-kr.com](https://kagonoya.food-kr.com/) ／木曽路公式 [kisoji.co.jp](https://www.kisoji.co.jp/)（いずれも2026年5月時点で参照）
 - **最終更新**: 2026年5月21日
 - **注**: 各社の店舗ごとに座席・サービス・キッズ料金・離乳食運用は差があり、本記事のスコアは「同チェーンの首都圏標準的なロードサイド店・モール店で家族3〜4人が90〜120分滞在したときの体験」を基準にしています。アレルゲン情報・離乳食ルール・年齢別料金は変動するため、最終確認は必ず公式サイトでお願いします。
 
@@ -170,7 +170,7 @@ heroAlt: 家族4人がしゃぶしゃぶ鍋を囲み、子どもの皿に取り�
 - **生肉・生卵は4-6歳まで控える**：豚しゃぶ・鶏しゃぶは芯まで火が通っていることを必ず確認。すき焼きの生卵は5歳以降で導入が安全。厚生労働省「[食中毒予防の原則](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/index.html)」も参照。
 - **塩分量**：出汁＋ポン酢＋ごまだれの組合せは塩分が積み上がりやすい。**子用は昆布だし＋取り分け、ポン酢は数滴に水で薄める** 運用を徹底。厚生労働省「[日本人の食事摂取基準（2020年版）](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/eiyou/syokuji_kijyun.html)」では1-2歳の食塩相当量目標は1日3.0g未満です。
 - **アレルゲン**：肉・魚介・卵・小麦・大豆・乳・甲殻類・そばが食べ放題メニューに混在。タレ・出汁・〆メニューに小麦・大豆・卵が含まれることが多いので、初めて食べさせる食材は外食ではなく自宅で先に試してください。消費者庁「[食物アレルギー表示について](https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/)」を参照。
-- **誤嚥・窒息**：肉の塊・大きな野菜・〆うどん・餅は窒息リスク。**0-3歳の取り分けは必ず小さくカット**、餅は3歳未満には与えない。消費者庁「[食品による子供の窒息事故にご注意ください](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/210729_press_release_2.pdf)」が公的指針。
+- **誤嚥・窒息**：肉の塊・大きな野菜・〆うどん・餅は窒息リスク。**0-3歳の取り分けは必ず小さくカット**、餅は3歳未満には与えない。消費者庁「[子ども安全メール Vol.644「硬い豆やナッツ類をはじめとする食品での窒息や誤嚥に注意」](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20240122/)」が公的指針。
 - **やけど**：IHコンロ＋鍋の縁は十分に熱い。**コンロを子の手の届かない位置に配置、取り分けは親が確定してから手渡し**。0-2歳は親と子の席を入れ替えて鍋から最も遠い位置に座らせるのが鉄則。
 - **アレルギー除去・食事制限・体調不良時の判断**：本記事は一般的な外食情報のまとめであり、個別の医学的助言ではありません。アレルギー・体調・発達状況・既往症などの個別事情がある場合は **必ずかかりつけの小児科医・管理栄養士・自治体の母子保健窓口・保健師に相談** してください。急な体調変化（嘔吐の継続・呼吸が苦しい・蕁麻疹が広がる等）の際は救急119、夜間の判断に迷う時は小児救急電話相談 **#8000** をご利用ください。
 

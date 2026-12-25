@@ -182,7 +182,7 @@ A. 公式サイトからリンクされているお祝いサービスのペー�
   - 江戸川店（https://heijoen.co.jp/store/heijoen-edogawa/ ）— 専用駐車場の無料時間
   - 松戸店（https://heijoen.co.jp/store/heijoen-matsudo/ ）— 座敷・サービス料「無」
   - 矢切店（https://heijoen.co.jp/store/heijoen-yagiri/ ）— 食べ放題の実施、サービス料「22時以降10%」
-  - アクアシティお台場店（https://heijoen.co.jp/store/heijoen-aquacityodaiba/ ）— 2026年9月27日で閉店の告知
+  - アクアシティお台場店（公式の掲載は終了）— 2026年9月27日で閉店の告知
 - 株式会社平城苑公式「メニュー」（https://heijoen.co.jp/menu/ ）｜確認日 2026年9月27日 — 一部メニュー・価格はブランドにより異なる旨
 - 株式会社平城苑公式「アレルギー情報一覧」（https://heijoen.co.jp/allergies/ ）｜確認日 2026年9月27日 — アレルギー一覧PDFへの導線、問い合わせ先
 - 株式会社平城苑公式「平城苑メニューアレルギー一覧」PDF（https://heijoen.co.jp/allergies/images/allergies.pdf ）｜確認日 2026年9月27日 — 更新日2026年6月29日、お子さまうどん・お子さまクッパほかのアレルゲン

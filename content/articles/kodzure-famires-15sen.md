@@ -7,7 +7,7 @@ metaDescription: >-
 category: today-doko
 categoryName: 今日どこ行く
 publishedAt: '2026-05-04'
-updatedAt: '2026-09-04'
+updatedAt: '2026-12-29'
 lede: >-
   子連れランチで「ファミレス」は最強の保険です。価格・席間隔・キッズメニュー・離乳食対応・トイレ動線まで子連れ仕様に作り込まれていて、0歳の授乳中ママでも、4歳のイヤイヤ全開キッズでも受け止めてくれます。**全国チェーンを子連れ目線で10店に絞り込み**、年齢別の鉄板チョイスを保存版でまとめました。スコア順の10位ランキングは別記事 [【2026年版】子連れで使えるファミレスTOP10ランキング](/article/famires-kodzure-ranking-2026-10sen) に集約しています。
 quickInfo:
@@ -35,7 +35,7 @@ hero: "https://nwzch5rk8bhdnraw.public.blob.vercel-storage.com/articles/kodzure-
 
 ## 著者と更新メモ｜ながみー（編集長）の体験ベース
 
-この記事は、**きょうのこ編集長のながみー**が、首都圏の主要ファミレスチェーン10ブランド・複数店舗を子連れで利用してきた記録をもとに整理した保存版です。価格・キッズメニュー価格帯・ベビーチェア台数・電子レンジ対応店舗の傾向は、各社公式サイト（[ガスト公式メニュー](https://www.skylark.co.jp/gusto/menu/)／[サイゼリヤ公式メニュー](https://www.saizeriya.co.jp/menu/)／[ジョナサン公式](https://www.skylark.co.jp/jonathan/)／[ロイヤルホスト公式](https://www.royalhost.jp/)／[ココス公式](https://www.cocos-jpn.co.jp/)）の2026年5月時点の最新情報と、編集部の実訪問データを突き合わせています。離乳食の取り分け量と安全配慮は、「[授乳・離乳の支援ガイド](https://www.cfa.go.jp/policies/boshihoken/junyuu/)」（2019年改定版・こども家庭庁掲載）と消費者庁「[食物アレルギー表示について](https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/)」「[食品による子供の窒息事故](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/consumer_safety_cms204_210128_01.pdf)」の公式情報をベースにしました。最終更新日は2026年5月20日、店舗判断で運用が変わる項目（電子レンジ加熱・離乳食持込・誕生日サービス）は**店舗で要確認**の姿勢でご利用ください。
+この記事は、**きょうのこ編集長のながみー**が、首都圏の主要ファミレスチェーン10ブランド・複数店舗を子連れで利用してきた記録をもとに整理した保存版です。価格・キッズメニュー価格帯・ベビーチェア台数・電子レンジ対応店舗の傾向は、各社公式サイト（[ガスト公式メニュー](https://www.skylark.co.jp/gusto/menu/)／[サイゼリヤ公式メニュー](https://www.saizeriya.co.jp/menu/)／[ジョナサン公式](https://www.skylark.co.jp/jonathan/)／[ロイヤルホスト公式](https://www.royalhost.jp/)／[ココス公式](https://www.cocos-jpn.co.jp/)）の2026年5月時点の最新情報と、編集部の実訪問データを突き合わせています。離乳食の取り分け量と安全配慮は、「[授乳・離乳の支援ガイド](https://www.cfa.go.jp/policies/boshihoken/junyuu/)」（2019年改定版・こども家庭庁掲載）と消費者庁「[食物アレルギー表示について](https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/)」「[子ども安全メール Vol.644「硬い豆やナッツ類をはじめとする食品での窒息や誤嚥に注意」](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20240122/)」の公式情報をベースにしました。最終更新日は2026年5月20日、店舗判断で運用が変わる項目（電子レンジ加熱・離乳食持込・誕生日サービス）は**店舗で要確認**の姿勢でご利用ください。
 
 ## 30秒でわかる答え｜子連れファミレス選び
 
@@ -269,7 +269,7 @@ A. 平日ランチは予約なしOK、休日11時30分以降は混雑するた�
 
 **2. アレルゲン初摂取**：卵・乳・小麦・落花生・えび・かに・くるみ・そばの特定原材料8品目は、消費者庁の[食物アレルギー表示](https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/)制度で表示が義務化されています。各社公式サイトのアレルゲン情報を**初摂取の場合は必ず家庭で試した後**に外食で与えるのが鉄則。家庭で初めて与える場合は、平日の午前中など医療機関の受診がしやすい時間帯を選んでください。
 
-**3. 誤嚥・窒息リスク**：消費者庁「[食品による子供の窒息事故](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/consumer_safety_cms204_210128_01.pdf)」が警告する**ぶどう・ミニトマト・ナッツ類・餅・あめ・長い麺・パンの大きい塊**は、特に3歳までは注意が必要です。ぶどう・ミニトマトは4分の1以下に切る、パスタ・うどんは2-3cmに切る、ナッツ類は5歳までは与えない、餅は3歳までは避けるのが基本ルール。
+**3. 誤嚥・窒息リスク**：消費者庁「[子どもを事故から守る！事故防止ハンドブック](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_002/assets/consumer_safety_cms205_230131_01.pdf)」が注意を呼びかける**球形の食品（プチトマト・ブドウ・飴・チーズ・うずらの卵など）や豆・ナッツ類**は、特に注意が必要です。ぶどう・ミニトマトは4分の1以下に切る、パスタ・うどんは2-3cmに切る、ナッツ類は5歳までは与えない、餅は3歳までは避けるのが基本ルール。
 
 **4. 火傷・熱いもの**：鉄板で運ばれるステーキ・しゃぶしゃぶの鍋・熱々のドリア・お味噌汁などは、**子の手が届かない位置に置く**配慮を。BellaBotなどの配膳ロボの通路にも注意（子が立ち上がって動線に出るとぶつかる）。
 

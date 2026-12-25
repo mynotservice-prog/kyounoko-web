@@ -88,4 +88,4 @@ lede: >-
   - https://www.pica-resort.jp/chichibu/stay/plan/index.html
   - https://www.pica-resort.jp/chichibu/about/guidance.html
   - https://www.pica-resort.jp/chichibu/about/spa.html
-  - https://www.pica-resort.jp/chichibu/news/welcome_pool.html
+  - PICA秩父のプールの案内ページ（公式の掲載は終了）

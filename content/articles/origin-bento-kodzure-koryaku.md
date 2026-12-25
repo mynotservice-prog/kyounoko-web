@@ -43,7 +43,7 @@ youtubeSearch: オリジン弁当 子連れ 量り売り 惣菜 取り分け 揚
 公式情報は以下を一次ソースとして参照しています。メニュー名・価格・サービス・店舗形態は店舗や時期で変わるため、最新情報は必ず公式・店頭でご確認ください。
 
 - [オリジン弁当 公式サイト（オリジン東秀）](https://www.toshu.co.jp/origin_bento/index.html)
-- [オリジン弁当とは（公式）](https://www.toshu.co.jp/origin_bento/about.html)
+- [オリジン弁当とは（公式）](https://kitchen-origin.toshu.co.jp/about)
 - [キッチンオリジンとは（公式・イートイン案内）](https://www.toshu.co.jp/kitchen_origin/about.html)
 - [オリジン東秀株式会社 会社概要（運営会社）](https://www.toshu.co.jp/company/outline.html)
 - [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.mhlw.go.jp/)

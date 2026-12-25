@@ -153,7 +153,7 @@ lede: >-
 
 レストランの南館7Fと授乳室の南館4Fは同じ館です。キッズナビのページでは、南館と北館の水景の近くを、食後に子どもと休憩できる場所として紹介しています。
 
-> 出典：[グランフロント大阪 キッズナビ](https://www.gfo-sc.jp/kids/)／[サービス案内](https://www.gfo-sc.jp/information/services/)／[営業時間・館内案内](https://www.gfo-sc.jp/information/)／[和食 たちばな](https://www.gfo-sc.jp/shop-detail/tatibana/)／[心斎橋 にし家](https://www.gfo-sc.jp/shop-detail/nishiya/)／[Rojiura Curry SAMURAI.](https://www.gfo-sc.jp/shop-detail/rojiuracurrysamurai/)／[おぼん食堂 16](https://www.gfo-sc.jp/shop-detail/obonshokudo16/)／[BANG BANG BANG](https://www.gfo-sc.jp/shop-detail/BANG_BANG_BANG/)
+> 出典：グランフロント大阪公式のキッズナビ・サービス案内・営業時間と館内案内・各店舗ページ（和食 たちばな／心斎橋 にし家／Rojiura Curry SAMURAI.／おぼん食堂 16／BANG BANG BANG。2026年11月11日確認・当時のページは掲載終了）。現在は[ショップ・レストラン検索](https://www.grandfront-osaka.jp/two-way/shop/?maincat=restaurant)と[フロアマップ](https://www.grandfront-osaka.jp/two-way/floor.html)で確認してください。
 
 ## 4. ファミレス・チェーン
 

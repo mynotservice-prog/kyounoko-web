@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-05-22'
-updatedAt: "2026-09-04"
+updatedAt: '2026-12-29'
 hero: "https://nwzch5rk8bhdnraw.public.blob.vercel-storage.com/articles/burger-king-kodzure-koryaku-mra16mh5.jpg"
 heroAlt: バーガーキングの広めのテーブル席で、直火焼きの本格バーガーとキッズセットを子どもと取り分けながら食べる家族の様子（イラスト）
 area: all
@@ -43,8 +43,8 @@ youtubeSearch: バーガーキング 子連れ キッズセット 直火焼き �
 - [バーガーキング 公式サイト（バーガーキング・ジャパン）](https://www.burgerking.co.jp/)
 - [バーガーキング ブランドストーリー（公式）](https://www.burgerking.co.jp/story/about)
 - [バーガーキング メニュー（公式）](https://www.burgerking.co.jp/menu)
-- [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)
-- [消費者庁「食品による子供の窒息事故」](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/210127_1.pdf)
+- [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.cfa.go.jp/policies/boshihoken/junyuu/)
+- [消費者庁 子ども安全メール Vol.644「硬い豆やナッツ類をはじめとする食品での窒息や誤嚥に注意」](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20240122/)
 
 **最終更新日**：2026年5月22日。本ページは家族の利用体験と公開情報の要約を中心にまとめており、医療や栄養の最終判断は**かかりつけ医・管理栄養士・保健師**にご相談ください。
 
@@ -182,17 +182,17 @@ youtubeSearch: バーガーキング 子連れ キッズセット 直火焼き �
 2. **ポテトは小さくちぎる。** 細長いまま与えず、喉に詰まらない大きさに。
 3. **量は控えめに。** 塩分が多いので、子の分はあくまで少量に留める。
 
-離乳の進め方は厚生労働省「[授乳・離乳の支援ガイド](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)」も参考にしてください。離乳食の持ち込みがしやすいチェーンを横断で知りたい方は[離乳食の持ち込みOKなチェーン15選](/article/rinyuushoku-mochikomi-chain-15)もどうぞ。
+離乳の進め方は厚生労働省「[授乳・離乳の支援ガイド](https://www.cfa.go.jp/policies/boshihoken/junyuu/)」も参考にしてください。離乳食の持ち込みがしやすいチェーンを横断で知りたい方は[離乳食の持ち込みOKなチェーン15選](/article/rinyuushoku-mochikomi-chain-15)もどうぞ。
 
 ## 安全と医師相談｜0-2歳のハンバーガー外食で気をつけること
 
 外食はラクな一方で、0-2歳には注意点もあります。公式情報ベースで整理しました。**子の体調や月齢に少しでも不安がある場合は、外食前に必ずかかりつけ医に相談してください。**
 
-**1. 塩分・脂質に注意。** バーガー・ポテトは塩分・脂質が多めです。子の分は**プレーンな部分を少量だけ**にし、1歳未満は基本的に取り分け不可、1-2歳でも控えめが安全です。離乳の目安は厚生労働省「[授乳・離乳の支援ガイド](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)」を参照してください。
+**1. 塩分・脂質に注意。** バーガー・ポテトは塩分・脂質が多めです。子の分は**プレーンな部分を少量だけ**にし、1歳未満は基本的に取り分け不可、1-2歳でも控えめが安全です。離乳の目安は厚生労働省「[授乳・離乳の支援ガイド](https://www.cfa.go.jp/policies/boshihoken/junyuu/)」を参照してください。
 
 **2. アレルゲンの初摂取はお店で行わない。** 卵・乳・小麦などの初摂取は、急変時に医療機関へアクセスしやすい**自宅・平日午前中**に行うのが原則です。バーガーキングはアレルゲン・栄養成分情報を開示していますが、コンタミの可能性はゼロではないため、重いアレルギーがある場合は**担当医に相談のうえ最終判断**してください。
 
-**3. 誤嚥・窒息リスクのある食材。** 消費者庁「[食品による子供の窒息事故](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/210127_1.pdf)」では、ミニトマト・ぶどう・ナッツ類などが0-3歳の窒息事故食材として挙げられています。ポテトやナゲット、丸い形状の食材は**月齢に合わせて小さくカット**してから与え、必ず目を離さないでください。
+**3. 誤嚥・窒息リスクのある食材。** 消費者庁「[子どもを事故から守る！事故防止ハンドブック](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_002/assets/consumer_safety_cms205_230131_01.pdf)」では、球形の食品（プチトマト、ブドウなど）は吸い込みにより窒息の原因になるとして、4等分にするよう呼びかけています。ポテトやナゲット、丸い形状の食材は**月齢に合わせて小さくカット**してから与え、必ず目を離さないでください。
 
 **4. 暑い季節の来店。** 夏場は来店前後の車内・屋外で熱中症に注意。水分補給と無理のないスケジュールを心がけましょう（[0-6歳の熱中症予防](/article/nettyusho-yobou-0-6sai)）。
 

@@ -39,7 +39,7 @@ youtubeSearch: 子連れ 焼肉 何歳から 安全 やけど 生焼け 誤嚥 �
 - [厚生労働省「カンピロバクター食中毒予防について（Q&A）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/campylobacterqa.html)
 - [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.mhlw.go.jp/)
 - [厚生労働省「日本人の食事摂取基準（2020年版）」](https://www.mhlw.go.jp/)
-- [消費者庁「食品による子どもの窒息・誤嚥事故に注意」](https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_047/)
+- [消費者庁 子ども安全メール Vol.644「硬い豆やナッツ類をはじめとする食品での窒息や誤嚥に注意」](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20240122/)
 - [日本小児科学会「食品による窒息 子どもを守るためにできること」](https://www.jpeds.or.jp/)
 
 ## 子連れ焼肉で押さえる5大リスク（早わかり）

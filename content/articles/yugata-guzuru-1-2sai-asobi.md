@@ -7,7 +7,7 @@ metaDescription: >-
 category: today-nani
 categoryName: 今日何する？
 publishedAt: '2026-09-18T00:00:00.000Z'
-updatedAt: '2026-09-18'
+updatedAt: '2026-12-29'
 hero: /img/scenes/home-play-09.webp
 area: all
 homePlays:
@@ -112,7 +112,7 @@ Q&Aサイトで1歳半〜2歳の夕方について親が書いているのは、
 1. **お風呂遊びの溺水。** こども家庭庁は「たった3cm以上の深さがあれば、乳幼児は溺れる可能性があります」「溺れるとき、こどもは声を出さず、静かに沈むのです」としています。湯を浅くしても目を離さないでください（[こども家庭庁 水の危険は近くにあります](https://www.cfa.go.jp/policies/child-safety-actions/cases/dekisui)）。
 2. **入浴中の事故は0〜1歳が最多。** 消費者庁は「子どもの中でも0～1歳の入浴中の溺水事故が最も多い」「大人が洗髪する際には、子どもを浴槽から出しましょう」「入浴後は浴槽の水を抜くことを習慣に」と呼びかけています（[消費者庁 caution_052](https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_052)）。
 3. **レジ袋・ジップロックの破片。** こども家庭庁は「包装フィルムを口に入れたり、かじったりしていると破片を誤飲・誤えんして、窒息することがあります」としています。センサリーバッグは二重にしてテープで留め、レジ袋の水遊びは親の目の前だけで（[こども家庭庁 事故防止ハンドブック 窒息・誤飲](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-1)）。
-4. **懐中電灯のボタン電池。** 消費者庁は「未使用又は使用済みのボタン電池は、子どもの手の届かない場所に保管」を求めています。電池蓋がねじ止めの物を使い、子に分解させないでください（[消費者庁 子ども安全メール Vol.547](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210318/)）。
+4. **懐中電灯のボタン電池。** 消費者庁のハンドブックは「ボタン電池の誤飲は、食道に詰まったり胃の中にとどまったりすると重症事故につながります。ボタン電池を利用している器具は、電池が取り出せないようカバーを固定しましょう」と呼びかけています。電池蓋がねじ止めの物を使い、子に分解させないでください（[消費者庁 事故防止ハンドブック](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_002/assets/consumer_safety_cms205_230131_01.pdf)）。
 5. **お手伝い遊びと台所のやけど。** こども家庭庁は「電気ケトルなどにつかまり立ちをしたり、コードを引っ張ったりして倒してしまい、熱湯を浴びてやけど」「炊飯器から出る蒸気に触れてやけど」する事故を挙げています。タオルたたみや靴そろえは、台所から離れた場所で（[こども家庭庁 事故防止ハンドブック やけど](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-3)）。
 
 ## よくある質問
@@ -137,7 +137,7 @@ A. 2歳以降なら、5〜10分の体操動画を1本だけ、親も一緒に踊
 - 出典：[こども家庭庁「水の危険は近くにあります」](https://www.cfa.go.jp/policies/child-safety-actions/cases/dekisui)
 - 出典：[消費者庁「入浴中の事故に注意」](https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_052)
 - 出典：[こども家庭庁 事故防止ハンドブック（窒息・誤飲）](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-1)
-- 出典：[消費者庁 子ども安全メール Vol.547（ボタン電池）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210318/)
+- 出典：[消費者庁 子どもを事故から守る！事故防止ハンドブック（ボタン電池）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_002/assets/consumer_safety_cms205_230131_01.pdf)
 - 出典：[こども家庭庁 事故防止ハンドブック（やけど）](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-3)
 - 出典：[厚生労働省「平成22年乳幼児身体発育調査」（首すわり・寝返り・ひとりすわり・はいはい・つかまり立ち・ひとり歩きの90%通過月齢）](https://www.mhlw.go.jp/toukei/list/dl/73-22-01.pdf)
 - 出典：[こども家庭庁 母子健康手帳 府令様式（令和8年4月施行）](https://www.cfa.go.jp/policies/boshihoken/techou)

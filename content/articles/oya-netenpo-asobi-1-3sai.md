@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-nani
 categoryName: 今日何する？
 publishedAt: '2026-09-18T00:00:00.000Z'
-updatedAt: '2026-09-18'
+updatedAt: '2026-12-29'
 hero: /img/scenes/home-play-02.webp
 area: all
 homePlays:
@@ -106,7 +106,7 @@ Q&Aサイトで親が書いているのは「遊ぶのがめんどくさい」�
 
 - **口に入る大きさの物を使わない。** 「3歳児の口の大きさは直径約4cmであり、これより小さいものは子どもの口の中に入り、誤飲や窒息の危険があります」（[消費者庁 子ども安全メール Vol.642](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231206/)）。ぽっとん落としのキャップは2個貼り合わせ、センサリーボトルのフタはテープで固定します。
 - **袋・フィルムをかじらせない。** 「菓子やペットボトルの包装フィルムを口に入れたり、かじったりしていると破片を誤飲・誤えんして、窒息することがあります」（[こども家庭庁 事故防止ハンドブック](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-1)）。センサリーバッグは二重にしてテープで留め、噛む子は親の目の前だけで遊びます。
-- **懐中電灯の電池を触らせない。** ボタン電池は「食道や胃などの消化管を損傷（化学やけど）する危険性があり、過去には死亡事故も発生」（[国民生活センター](https://www.kokusen.go.jp/news/data/n-20240731_4.html)）。「未使用又は使用済みのボタン電池は、子どもの手の届かない場所に保管」（[消費者庁 Vol.547](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210318/)）。
+- **懐中電灯の電池を触らせない。** ボタン電池は「食道や胃などの消化管を損傷（化学やけど）する危険性があり、過去には死亡事故も発生」（[国民生活センター](https://www.kokusen.go.jp/news/data/n-20240731_4.html)）。「ボタン電池の誤飲は、食道に詰まったり胃の中にとどまったりすると重症事故につながります。ボタン電池を利用している器具は、電池が取り出せないようカバーを固定しましょう」（[消費者庁 事故防止ハンドブック](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_002/assets/consumer_safety_cms205_230131_01.pdf)）。
 - **布を顔にかぶせたまま離れない。** 「掛布団は、子どもが払いのけられる軽いものを使用し、顔にかぶらないように」（[消費者庁 Vol.640](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231102/)）。布ひらひらは、親が寝てしまいそうな日は避けます。
 - **万一のとき。** 「声を出せない、苦しそうな呼吸、顔色が急に青くなるなど窒息が疑われる変化が現れた場合は、すぐに背中を叩く「背部叩打法」などの応急処置」（[消費者庁 Vol.566](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210928/)）。寝転んでいても、子が見える向きで横になります。
 
@@ -137,7 +137,7 @@ A. 保育所保育指針が1〜3歳の内容として挙げているのは「つ
 - 出典：[消費者庁 子ども安全メール Vol.642（3歳児の口の大きさ）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231206/)
 - 出典：[こども家庭庁 事故防止ハンドブック（窒息・誤飲）](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-1)
 - 出典：[国民生活センター（ボタン電池）](https://www.kokusen.go.jp/news/data/n-20240731_4.html)
-- 出典：[消費者庁 子ども安全メール Vol.547（ボタン電池）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210318/)
+- 出典：[消費者庁 子どもを事故から守る！事故防止ハンドブック（ボタン電池）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_002/assets/consumer_safety_cms205_230131_01.pdf)
 - 出典：[消費者庁 子ども安全メール Vol.640（就寝時の窒息）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231102/)
 - 出典：[消費者庁 子ども安全メール Vol.566（窒息時の応急処置）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210928/)
 - 出典：[厚生労働省「平成22年乳幼児身体発育調査」（首すわり・寝返り・ひとりすわり・はいはい・つかまり立ち・ひとり歩きの90%通過月齢）](https://www.mhlw.go.jp/toukei/list/dl/73-22-01.pdf)

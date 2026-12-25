@@ -28,7 +28,7 @@ speakableSummary: >-
 
 こどもの日キャラ弁の現実解は「**鯉のぼりおにぎり or 兜おにぎりのどちらか1つだけ凝る**」運用です。15選のうち本記事の01〜04（鯉のぼりおにぎり／兜おにぎり／こいのぼりサンドイッチ／鯉のぼりウィンナー）から1品選び、前日5月4日の夜に5〜7品仕込めば、当日朝5:30起床→6:30完成の30分で帳尻が合います。0-1歳ははちみつNG、3歳未満は餅・ナッツ・ぶどう丸飲みNG（誤嚥・乳児ボツリヌス症リスク）で、初摂取食材は必ずかかりつけ小児科医に相談を。
 
-- **参照した公式情報**：厚生労働省「[授乳・離乳の支援ガイド（2019年改定版）](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000134207.html)」／消費者庁「[食品による子供の窒息事故](https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_009/)」／厚生労働省「[食中毒予防の基本（家庭での食中毒予防）](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/index.html)」／厚生労働省「[ハチミツによる乳児ボツリヌス症の予防](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/index.html)」
+- **参照した公式情報**：厚生労働省「[授乳・離乳の支援ガイド（2019年改定版）](https://www.cfa.go.jp/policies/boshihoken/junyuu/)」／消費者庁「[子ども安全メール Vol.644「硬い豆やナッツ類をはじめとする食品での窒息や誤嚥に注意」](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20240122/)」／厚生労働省「[食中毒予防の基本（家庭での食中毒予防）](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/index.html)」／厚生労働省「[ハチミツによる乳児ボツリヌス症の予防](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/index.html)」
 
 ## 30秒でわかる答え｜こどもの日キャラ弁
 
@@ -514,7 +514,7 @@ speakableSummary: >-
 
 ### 3歳未満：ナッツ・餅・ぶどう丸ごと・こんにゃくゼリーは誤嚥リスク
 
-消費者庁「[食品による子供の窒息事故](https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_009/)」で警告されている食材は、こどもの日キャラ弁には使わないか、十分に小さくカット・代替食材で対応します。
+消費者庁「[子ども安全メール Vol.644「硬い豆やナッツ類をはじめとする食品での窒息や誤嚥に注意」](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20240122/)」で警告されている食材は、こどもの日キャラ弁には使わないか、十分に小さくカット・代替食材で対応します。
 
 - **ナッツ類（ピーナッツ・アーモンド）**：誤嚥して気管支に入ると除去が困難。3歳未満は丸ごと与えない。
 - **餅・大福**：窒息リスクが極めて高い。3歳未満は与えない、3歳以上でも小さくちぎって与える。

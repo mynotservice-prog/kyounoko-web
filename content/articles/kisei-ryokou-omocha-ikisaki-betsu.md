@@ -40,7 +40,7 @@ youtubeSearch: 車 おもちゃ 子供 ドライブ 飽きる
 | **Take Along Tunes** | 実家 | 3か月〜 | クラシック7曲・音量調節あり | 単3×2 |
 | **My Own LeapTop** | 実家 | 2〜4歳 | 16曲・4モードの音声 | 単3×3 |
 
-> 出典：トイサブ！ストア商品ページ（ https://store.toysub.net/products/sunseries_baby-lullaby ）、トイサブ！公式 Whirly Squigz 商品ページ（ https://toysub.net/nenrei/2sai/1794/ ）、Fat Brain Toys 公式（ https://www.fatbraintoys.com/toy_companies/fat_brain_toy_co/whirly_squigz.cfm ）、Kids2（Baby Einstein）公式（ https://www.kids2.com/products/30704-take-along-tunes-musical-toy ）、LeapFrog 公式（ https://store.leapfrog.com/en-us/store/p/my-own-leaptop/_/A-prod19150 ）｜確認日 2026年9月16日
+> 出典：トイサブ！ストア商品ページ（ https://store.toysub.net/products/sunseries_baby-lullaby ）、トイサブ！公式 Whirly Squigz 商品ページ（ https://toysub.net/nenrei/2sai/1794/ ）、Fat Brain Toys 公式（ https://www.fatbraintoys.com/toy_companies/fat_brain_toy_co/whirly_squigz.cfm ）、Kids2（Baby Einstein）公式（該当の商品ページは掲載終了）、LeapFrog 公式（ https://store.leapfrog.com/en-us/store/p/my-own-leaptop/_/A-prod19150 ）｜確認日 2026年9月16日
 
 ## 移動用のおもちゃを選ぶ4つの基準
 

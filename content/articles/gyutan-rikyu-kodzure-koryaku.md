@@ -158,7 +158,7 @@ A. 公式の「持ち帰り（テイクアウト）宅配（デリバリー）�
 
 - 株式会社利久 公式「おしながき」（https://corp.rikyu-gyutan.co.jp/menu/ ）｜確認日 2026年9月27日 — 掲載メニューと定食の内容、麦飯・南蛮味噌・牛たんカレーライスの説明
 - 株式会社利久 公式「店舗案内」（https://corp.rikyu-gyutan.co.jp/shop/ ）と「牛たん炭焼 利久」店舗一覧（https://corp.rikyu-gyutan.co.jp/shop/brand/rikyu/ ）｜確認日 2026年9月27日 — 「サービス・特長で探す」の項目
-- 店舗案内が読み込む店舗データ（https://corp.rikyu-gyutan.co.jp/wp-json/wp/v2/shop ）と各店舗ページ（例：https://corp.rikyu-gyutan.co.jp/shop/rikyu/133/ ）｜確認日 2026年9月27日 — 88店の表示・エリア、閉店の記載（https://corp.rikyu-gyutan.co.jp/shop/rikyu/146/ ）、予約ボタンの有無
+- 店舗案内が読み込む店舗データ（https://corp.rikyu-gyutan.co.jp/wp-json/wp/v2/shop ）と各店舗ページ（例：https://corp.rikyu-gyutan.co.jp/shop/rikyu/133/ ）｜確認日 2026年9月27日 — 88店の表示・エリア、閉店の記載（該当店舗のページは掲載終了）、予約ボタンの有無
 - 株式会社利久 公式「持ち帰り（テイクアウト）宅配（デリバリー）」（https://corp.rikyu-gyutan.co.jp/takeout/ ）・「お持ち帰り弁当」（https://corp.rikyu-gyutan.co.jp/takeout/bento/ ）｜確認日 2026年9月27日 — 「利久のお持ち帰り弁当」の受付可能店舗、宅配の案内、店舗により商品内容・価格が異なる旨の注記
 - きょうのこ調べ「チェーン店の設備カバー率調査」（/data/chain-facility-coverage ）｜集計 2026年9月 — 牛角・夢庵・大戸屋の座敷・個室・駐車場の表示の割合
 

@@ -39,10 +39,10 @@ updatedAt: '2026-11-03'
 **確認した一次情報（キッズメニューの公式ページは2026-08-19に再確認）**
 
 - [すかいらーくグループ公式（バーミヤン）](https://www.skylark.co.jp/bamiyan/)
-- [すかいらーく公式アプリ（メニュー・アレルゲン情報）](https://www.skylark.co.jp/skylarkapp/)
+- [すかいらーく公式アプリ（メニュー・アレルゲン情報）](https://www.skylark.co.jp/cross_brand/coupon/)
 - [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000134208.html)
 - [消費者庁「食物アレルギー表示について」](https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/)
-- [消費者庁「食品による子供の窒息事故」](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/210114_01_03.pdf)
+- [消費者庁 子ども安全メール Vol.644「硬い豆やナッツ類をはじめとする食品での窒息や誤嚥に注意」](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20240122/)
 
 **最終更新日**: 2026年9月2日（編集部・ながみー）
 
@@ -108,7 +108,7 @@ updatedAt: '2026-11-03'
 
 **家族4人合計**：約2,500-2,800円（クーポン適用で2,300円台）
 
-公式メニュー・最新の価格情報は[すかいらーく公式アプリ](https://www.skylark.co.jp/skylarkapp/)で確認してください。
+公式メニュー・最新の価格情報は[すかいらーく公式アプリ](https://www.skylark.co.jp/cross_brand/coupon/)で確認してください。
 
 ## 餃子のアレルゲン情報｜独立節で完全整理
 
@@ -280,7 +280,7 @@ updatedAt: '2026-11-03'
 
 ### 3. 誤嚥・窒息リスク
 
-**餃子の皮・春巻きの皮・ラーメンの長い麺・うずらの卵・大粒の唐揚げ**は0-3歳の窒息リスクが高い食材です。皮は剥がす・麺は5cm以下にカット・うずらの卵は4歳以上・大粒の唐揚げは小さく刻むのが鉄則。消費者庁「[食品による子供の窒息事故](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/210114_01_03.pdf)」も併せて確認推奨。
+**餃子の皮・春巻きの皮・ラーメンの長い麺・うずらの卵・大粒の唐揚げ**は0-3歳の窒息リスクが高い食材です。皮は剥がす・麺は5cm以下にカット・うずらの卵は4歳以上・大粒の唐揚げは小さく刻むのが鉄則。消費者庁「[子ども安全メール Vol.644「硬い豆やナッツ類をはじめとする食品での窒息や誤嚥に注意」](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20240122/)」も併せて確認推奨。
 
 ### 4. 火傷・熱いもの対応
 
@@ -316,7 +316,7 @@ A. **公式に記載なし（店舗へ確認）**。常温OKのベビーフー�
 
 ### Q. キッズメニューにアレルギー対応はある？
 
-A. **[すかいらーく公式アプリ](https://www.skylark.co.jp/skylarkapp/)・店内タブレット**で全メニューのアレルゲン情報あり。特定原材料8品目＋推奨表示21品目までカバー。卵・小麦・乳の確認が容易。
+A. **[すかいらーく公式アプリ](https://www.skylark.co.jp/cross_brand/coupon/)・店内タブレット**で全メニューのアレルゲン情報あり。特定原材料8品目＋推奨表示21品目までカバー。卵・小麦・乳の確認が容易。
 
 ### Q. ガストとバーミヤンどっちが子連れ向き？
 

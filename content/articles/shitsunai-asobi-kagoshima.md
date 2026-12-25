@@ -8,7 +8,7 @@ metaDescription: >-
 category: today-doko
 categoryName: 今日どこ行く？
 publishedAt: '2026-09-17T00:00:00.000Z'
-updatedAt: '2026-09-17'
+updatedAt: '2026-12-29'
 hero: /img/scenes/mallkids-01.webp
 area: kagoshima
 quickInfo:
@@ -89,14 +89,14 @@ lede: >-
 
 イオンモールKAGOSHIMA BAY（旧イオンモール鹿児島）3階、モーリーファンタジー内にある屋内プレイグラウンドです。**イオンファンタジー公式の店舗一覧に鹿児島店の掲載を確認**（2026年9月時点）。
 
-イオンファンタジー公式の料金改定告知（2026年9月時点で2025年7月24日〜適用）によると、**保護者はお子さまの人数分無料**、0歳児はトットット会員なら無料入場（非会員は1人+200円）です。時間ごとの料金表は[店舗ページ](https://www.fantasy.co.jp/skidsgarden/shoplist/shop5476/)で確認してください。
+公式の店舗ページの料金表（2026年12月25日確認）によると、**保護者はお子さまの人数分無料**、0歳児はトットット会員なら無料入場（非会員は1人+200円）です。時間ごとの料金表は[店舗ページ](https://www.fantasy.co.jp/shoplist/shop-2029/)で確認してください。
 
 | 項目 | 内容 |
 |---|---|
 | 所在地 | 鹿児島市東開町7 イオンモールKAGOSHIMA BAY 3階 |
 | 休み | イオンモールKAGOSHIMA BAYに準ずる |
 
-料金の詳細は[イオンファンタジー公式の料金改定案内](https://www.fantasy.co.jp/skidsgarden/info/info-37249/)、店舗情報は[スキッズガーデン鹿児島店の公式ページ](https://www.fantasy.co.jp/skidsgarden/shoplist/shop5476/)で確認できます。
+料金の詳細と店舗情報は[スキッズガーデン鹿児島店の公式ページ](https://www.fantasy.co.jp/shoplist/shop-2029/)で確認できます。
 
 ## 5. リトルプラネット イオンモールKAGOSHIMA BAY店（2階）｜デジタル型の屋内パーク
 

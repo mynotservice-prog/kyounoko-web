@@ -7,7 +7,7 @@ metaDescription: >-
 category: today-doko
 categoryName: 今日どこ行く？
 publishedAt: '2026-09-17T00:00:00.000Z'
-updatedAt: '2026-09-17'
+updatedAt: '2026-12-29'
 hero: /img/scenes/mallkids-02.webp
 area: aichi
 quickInfo:
@@ -92,7 +92,7 @@ lede: >-
 | 対象 | 0歳〜小学校2年生（親子で楽しめるキッズスペース） |
 | 料金 | チェーン公式サイトによると**「0歳・保護者さまは無料で入場できます」**。0歳以外の子どもの料金は店舗ごとに異なるため、木曽川店へ直接確認が必要です |
 
-営業時間・休業日は公式サイトに記載がなく、電話（070-3100-4804）での確認が案内されています。詳細は[イオンファンタジー公式の店舗ページ](https://www.fantasy.co.jp/shoplist/shop3054/)、料金の仕組み全般は[わいわいぱーく公式ページ](https://www.fantasy.co.jp/molly-fantasy/waiwai/)で確認できます。
+公式の店舗ページの営業時間は10:00〜22:00、電話は070-3100-4804です（2026年12月25日確認）。詳細は[イオンファンタジー公式の店舗ページ](https://www.fantasy.co.jp/shoplist/shop-3054/)、料金の仕組み全般は[わいわいぱーく公式ページ](https://www.fantasy.co.jp/molly-fantasy/waiwai/)で確認できます。
 
 ## 5. ちきゅうのにわ 木曽川店（イオンモール木曽川1階）
 
@@ -108,7 +108,7 @@ lede: >-
 
 **クレーンゲームやカプセルトイのコーナー「ゲットガーデン」は、公式サイトに「入場料は不要です」と明記**されています（遊ぶ場合は別途料金）。0〜2歳専用の「ベビーガーデン」があるのも特徴です。
 
-料金の詳細は[ちきゅうのにわ木曽川店の公式ページ](https://www.fantasy.co.jp/chikyunoniwa/kisogawa/)で確認してください。
+料金の詳細は[ちきゅうのにわ木曽川店の公式ページ](https://www.fantasy.co.jp/shoplist/shop-2422/)で確認してください。
 
 **アクセス**：名鉄黒田駅から徒歩約3分、JR木曽川駅からもアクセス可能と[イオンモール木曽川の公式サイト](https://kisogawa.aeonmall.jp/access)に案内されています。
 

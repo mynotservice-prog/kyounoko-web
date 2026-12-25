@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-nani
 categoryName: 今日何する？
 publishedAt: '2026-09-18T00:00:00.000Z'
-updatedAt: '2026-09-18'
+updatedAt: '2026-12-29'
 hero: /img/scenes/home-play-01.webp
 area: all
 homePlays:
@@ -110,7 +110,7 @@ lede: >-
 1. **風船は割れた破片をすぐ回収する。** 日本小児科学会 Injury Alert No.48は、風船による窒息を「比較的よく知られた傷害の一つ」とし、ゴム風船が死亡例の原因物質として有意に多いと報告しています（[日本小児科学会](https://www.jpeds.or.jp/uploads/files/injuryalert/0048.pdf)）。
 2. **直径4cmより小さい物は使わない。** 消費者庁は「3歳児の口の大きさは直径約4cmであり、これより小さいものは子どもの口の中に入り、誤飲や窒息の危険があります」としています。紙コップの輪ゴム、ペットボトルのキャップが該当します（[消費者庁 子ども安全メール Vol.642](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231206/)）。
 3. **布団の山は硬い物をどけ、クッションを周りに積まない。** こども家庭庁は「柔らかいクッションなどは窒息のおそれがあるため、転落防止のためであっても周りに置かない」と書いています（[こども家庭庁 事故防止ハンドブック](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-4)）。家具からの転落で入院した事故は0歳が半数近くです（[消費者庁](https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_061/assets/consumer_safety_cms205_220720_01.pdf)）。
-4. **懐中電灯のボタン電池は子どもに触らせない。** 消費者庁は「未使用又は使用済みのボタン電池は、子どもの手の届かない場所に保管」と呼びかけています（[消費者庁 子ども安全メール Vol.547](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210318/)）。
+4. **懐中電灯のボタン電池は子どもに触らせない。** 消費者庁のハンドブックは「ボタン電池の誤飲は、食道に詰まったり胃の中にとどまったりすると重症事故につながります。ボタン電池を利用している器具は、電池が取り出せないようカバーを固定しましょう」と呼びかけています（[消費者庁 事故防止ハンドブック](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_002/assets/consumer_safety_cms205_230131_01.pdf)）。
 5. **剥がしたテープ・新聞紙の切れ端は端から回収する。** こども家庭庁は包装フィルムをかじった破片での窒息を注意喚起しています（[こども家庭庁 事故防止ハンドブック](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-1)）。万一「声を出せない、苦しそうな呼吸、顔色が急に青くなる」変化があれば、すぐに背中を叩く背部叩打法などの応急処置を（[消費者庁 Vol.566](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210928/)）。
 
 ## よくある質問
@@ -136,7 +136,7 @@ A. 各カードの「飽きたら」欄は、同じ道具で遊び方を変え�
 - 出典：[消費者庁 子ども安全メール Vol.642（3歳児の口の大きさ）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231206/)
 - 出典：[こども家庭庁 事故防止ハンドブック（転落・転倒）](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-4)
 - 出典：[消費者庁「子どもの転落事故に注意！」](https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_061/assets/consumer_safety_cms205_220720_01.pdf)
-- 出典：[消費者庁 子ども安全メール Vol.547（ボタン電池）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210318/)
+- 出典：[消費者庁 子どもを事故から守る！事故防止ハンドブック（ボタン電池）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_002/assets/consumer_safety_cms205_230131_01.pdf)
 - 出典：[こども家庭庁 事故防止ハンドブック（窒息・誤飲）](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-1)
 - 出典：[消費者庁 子ども安全メール Vol.566（窒息時の応急処置）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210928/)
 - 出典：[厚生労働省「平成22年乳幼児身体発育調査」（首すわり・寝返り・ひとりすわり・はいはい・つかまり立ち・ひとり歩きの90%通過月齢）](https://www.mhlw.go.jp/toukei/list/dl/73-22-01.pdf)

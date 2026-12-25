@@ -104,6 +104,6 @@ lede: >-
 - 園の公式サイト: https://www.newreomaworld.com/（2026年8月23日確認）
 - 取得した公式ページ:
   - https://www.newreomaworld.com/tomaru/
-  - https://www.newreomaworld.com/event/53879-2/
+  - www.newreomaworld.com の確認時点のページ（公式の掲載は終了）
   - https://www.ooedoonsen.jp/reomanomori/onsen/
   - https://www.ooedoonsen.jp/reomanomori/facility/

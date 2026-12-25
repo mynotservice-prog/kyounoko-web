@@ -132,7 +132,7 @@ lede: >-
 
 - 出典：[軽井沢プリンスホテルスキー場 親子向け案内](https://www.princehotels.co.jp/ski/karuizawa/winter/family/)
 - 出典：[リフト料金・ご購入](https://www.princehotels.co.jp/ski/karuizawa/winter/lift/)
-- 出典：[ゲレンデ・コース](https://www.princehotels.co.jp/ski/karuizawa/winter/coursemap/)
+- 出典：ゲレンデ・コース（確認時点の公式ページは掲載終了）／[スキー場公式サイト](https://www.princehotels.co.jp/ski/karuizawa/winter/)
 - 出典：[レンタル・便利なサービス](https://www.princehotels.co.jp/ski/karuizawa/winter/info/)
 - 出典：[スクール](https://www.princehotels.co.jp/ski/karuizawa/winter/school/)
 - 出典：[アクセス・周辺案内](https://www.princehotels.co.jp/ski/karuizawa/winter/access/)
