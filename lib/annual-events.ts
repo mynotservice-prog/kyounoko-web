@@ -89,11 +89,14 @@ function norm(s: string): string {
  * 会場名がこのスポットを指しているか。
  * 誤マッチ（「上野公園」と「上野動物園」など）を避けるため、
  * 短すぎる一致は採らず、正規化後の包含関係だけを見る。
+ * 包含だけの一致は同じ都道府県のときに限る（横浜の「こどもの国」の催しが「岐阜県こどもの国」などに出ていた・2026-12-26）。
  */
-function venueMatches(venue: string, spotName: string): boolean {
+function venueMatches(venue: string, spotName: string, sameArea: boolean): boolean {
   const v = norm(venue);
   const n = norm(spotName);
   if (n.length < 4 || v.length < 4) return false;
+  if (v === n) return true;
+  if (!sameArea) return false;
   return v.includes(n) || n.includes(v);
 }
 
@@ -101,10 +104,10 @@ function venueMatches(venue: string, spotName: string): boolean {
  * このスポットを会場とする「毎年ひらかれる（と言える）イベント」を返す。
  * 開催中のものと終了したものの両方を含む。終了しても消えないのがこの機能の要点。
  */
-export function getVenueAnnualEvents(spotName: string, limit = 4): VenueAnnualEvent[] {
+export function getVenueAnnualEvents(spotName: string, area: string, limit = 4): VenueAnnualEvent[] {
   const out: VenueAnnualEvent[] = [];
   for (const e of getAllEvents()) {
-    if (!venueMatches(e.venue, spotName)) continue;
+    if (!venueMatches(e.venue, spotName, e.area === area)) continue;
     const kind = classify(e);
     if (!kind) continue;
     const ended = isEventEnded(e);
