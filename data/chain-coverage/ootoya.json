@@ -1,11 +1,11 @@
 {
-  "countedAt": "2026-09-11",
+  "countedAt": "2026-12-24",
   "chain": "ootoya",
   "name": "大戸屋",
   "sourceUrl": "https://store.ootoya.com/",
   "method": "公式店舗検索（MEO Cloud製）の店舗一覧API（/v2/companies/522/shops/search）で全店舗を取得し、各店舗の詳細ページ（/detail/<storeCode>/）の __NEXT_DATA__ にある絞り込み条件「サービス・施設」の checked を集計",
-  "note": "絞り込み条件「サービス・施設」の項目: 駐車場・ドリンクバー・コーヒードリンクバーのみ・禁煙・2階以上店舗・地下店舗・エレベーターあり・無料Wi-Fiあり・タッチパネル注文・スマホ注文・セルフレジ・フードコート型店舗・朝食あり。店舗一覧の businessStatus: OPEN=454。詳細ページに「サービス・施設」の値が無い店舗 132 件（設備なしとして集計）。公式の絞り込みはブラウザ側で行われサーバ側の件数が無いため、絞り込み件数との突き合わせは未実施。家族向け設備に対応する項目は駐車場のみ。「エレベーターあり」「2階以上店舗」「地下店舗」は対応する設備キーが無いため数えていない",
-  "total": 454,
+  "note": "絞り込み条件「サービス・施設」の項目: 駐車場・ドリンクバー・コーヒードリンクバーのみ・禁煙・2階以上店舗・地下店舗・エレベーターあり・無料Wi-Fiあり・タッチパネル注文・スマホ注文・セルフレジ・フードコート型店舗・朝食あり。店舗一覧の businessStatus: OPEN=468（一覧 468 件・うち数える対象 322 件）。海外の店 146 件は数えていない。国内の322店はすべて詳細ページに「サービス・施設」の値がある。公式の絞り込みはブラウザ側で行われサーバ側の件数が無いため、絞り込み件数との突き合わせは未実施。家族向け設備に対応する項目は駐車場のみ。「エレベーターあり」「2階以上店舗」「地下店舗」は対応する設備キーが無いため数えていない",
+  "total": 322,
   "facilities": {
     "parking": {
       "count": 196,
@@ -42,321 +42,6 @@
       ]
     },
     {
-      "name": "大戸屋ごはん処 23‐パスカルショッピングセンター店",
-      "url": "https://store.ootoya.com/detail/99186/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 PIK（ピック）アヴェニュー店",
-      "url": "https://store.ootoya.com/detail/99177/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 WTCⅡ（ワールドトレードセンターツー）店",
-      "url": "https://store.ootoya.com/detail/99065/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 イオンモールBSDシティ店",
-      "url": "https://store.ootoya.com/detail/99185/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 シティウォーク スディルマン店",
-      "url": "https://store.ootoya.com/detail/99147/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 スナヤンシティ店",
-      "url": "https://store.ootoya.com/detail/99168/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 セントラルラマ９店",
-      "url": "https://store.ootoya.com/detail/99133/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 タイムズスクウェア店",
-      "url": "https://store.ootoya.com/detail/99183/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 チェルシー店",
-      "url": "https://store.ootoya.com/detail/99119/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 チュラロコン大学記念病院店",
-      "url": "https://store.ootoya.com/detail/99105/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 パシフィックプレイス店",
-      "url": "https://store.ootoya.com/detail/99175/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 ユニオンスクエア店",
-      "url": "https://store.ootoya.com/detail/99100/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 ロッテショッピングアヴェニュー店",
-      "url": "https://store.ootoya.com/detail/99063/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 中和環球店",
-      "url": "https://store.ootoya.com/detail/99169/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 中壢中原店",
-      "url": "https://store.ootoya.com/detail/99170/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 中環店",
-      "url": "https://store.ootoya.com/detail/99149/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 京站店",
-      "url": "https://store.ootoya.com/detail/99150/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 南京復興店",
-      "url": "https://store.ootoya.com/detail/99056/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 南港車站店",
-      "url": "https://store.ootoya.com/detail/99069/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 台中Jモール店",
-      "url": "https://store.ootoya.com/detail/99160/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 台中中友店",
-      "url": "https://store.ootoya.com/detail/99159/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 台中大魯閣新時代",
-      "url": "https://store.ootoya.com/detail/99064/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 台中老虎城店",
-      "url": "https://store.ootoya.com/detail/99171/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 台中高鐵店",
-      "url": "https://store.ootoya.com/detail/99158/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 台北凱撒店",
-      "url": "https://store.ootoya.com/detail/99058/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 台南南紡夢時代店",
-      "url": "https://store.ootoya.com/detail/99176/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 大安店",
-      "url": "https://store.ootoya.com/detail/99054/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 天母高島屋店",
-      "url": "https://store.ootoya.com/detail/99172/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 太古店",
-      "url": "https://store.ootoya.com/detail/99062/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 左営新光三越店",
-      "url": "https://store.ootoya.com/detail/99055/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 微風台北車站店",
-      "url": "https://store.ootoya.com/detail/99173/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 微風廣場店",
-      "url": "https://store.ootoya.com/detail/99165/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 忠孝復興店",
-      "url": "https://store.ootoya.com/detail/99156/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 新北投店",
-      "url": "https://store.ootoya.com/detail/99161/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 新店家楽福店",
-      "url": "https://store.ootoya.com/detail/99184/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 新竹巨城",
-      "url": "https://store.ootoya.com/detail/99067/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 新莊佳瑪店",
-      "url": "https://store.ootoya.com/detail/99073/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 東湖店",
-      "url": "https://store.ootoya.com/detail/99178/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 松山車站店",
-      "url": "https://store.ootoya.com/detail/99157/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 板橋愛買店",
-      "url": "https://store.ootoya.com/detail/99167/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 板橋遠百店",
-      "url": "https://store.ootoya.com/detail/99180/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 桃園台茂店",
-      "url": "https://store.ootoya.com/detail/99066/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 桃園家樂福經國店",
-      "url": "https://store.ootoya.com/detail/99155/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 桃園愛買店",
-      "url": "https://store.ootoya.com/detail/99070/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 桃園環球A19店",
-      "url": "https://store.ootoya.com/detail/99057/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 桃園環球A8店",
-      "url": "https://store.ootoya.com/detail/99162/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 桃園遠東店",
-      "url": "https://store.ootoya.com/detail/99179/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 比漾廣場店",
-      "url": "https://store.ootoya.com/detail/99060/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 民權東路一段店",
-      "url": "https://store.ootoya.com/detail/99068/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 漢神ドーム店",
-      "url": "https://store.ootoya.com/detail/99163/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 竹北遠百店",
-      "url": "https://store.ootoya.com/detail/99151/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 統一阪急店",
-      "url": "https://store.ootoya.com/detail/99095/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 美麗華店",
-      "url": "https://store.ootoya.com/detail/99174/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 荃灣店",
-      "url": "https://store.ootoya.com/detail/99152/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 蘆洲家樂福",
-      "url": "https://store.ootoya.com/detail/99166/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 行天宮站店",
-      "url": "https://store.ootoya.com/detail/99153/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 誠品南西店",
-      "url": "https://store.ootoya.com/detail/99164/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 銅鑼湾店",
-      "url": "https://store.ootoya.com/detail/99074/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 高雄夢時代店",
-      "url": "https://store.ootoya.com/detail/99061/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 高雄大遠百店",
-      "url": "https://store.ootoya.com/detail/99154/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 高雄漢神店",
-      "url": "https://store.ootoya.com/detail/99072/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 ｾﾝﾄﾗﾙﾁｪｰﾝﾜｯﾀﾅ店",
-      "url": "https://store.ootoya.com/detail/99059/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 23スマランショッピングセンター店",
-      "url": "https://store.ootoya.com/detail/14178020455340113194/",
-      "facilities": []
-    },
-    {
       "name": "大戸屋ごはん処 EQUIA(エキア)川越店",
       "url": "https://store.ootoya.com/detail/27347/",
       "facilities": []
@@ -367,11 +52,6 @@
       "facilities": [
         "parking"
       ]
-    },
-    {
-      "name": "大戸屋ごはん処 Kヴィレッジ店",
-      "url": "https://store.ootoya.com/detail/99135/",
-      "facilities": []
     },
     {
       "name": "大戸屋ごはん処 LaLaテラス南千住店",
@@ -466,13 +146,6 @@
       ]
     },
     {
-      "name": "大戸屋ごはん処 りんくうシークル店",
-      "url": "https://store.ootoya.com/detail/27233/",
-      "facilities": [
-        "parking"
-      ]
-    },
-    {
       "name": "大戸屋ごはん処 アクロスモール新鎌ケ谷店",
       "url": "https://store.ootoya.com/detail/27429/",
       "facilities": [
@@ -532,11 +205,6 @@
       "facilities": [
         "parking"
       ]
-    },
-    {
-      "name": "大戸屋ごはん処 イオンモールセンソックシティ店",
-      "url": "https://store.ootoya.com/detail/15409126269427956025/",
-      "facilities": []
     },
     {
       "name": "大戸屋ごはん処 イオンモール与野店",
@@ -763,11 +431,6 @@
       ]
     },
     {
-      "name": "大戸屋ごはん処 ウィバワディー病院店",
-      "url": "https://store.ootoya.com/detail/99103/",
-      "facilities": []
-    },
-    {
       "name": "大戸屋ごはん処 ウィングキッチン京急蒲田店",
       "url": "https://store.ootoya.com/detail/27247/",
       "facilities": []
@@ -778,11 +441,6 @@
       "facilities": [
         "parking"
       ]
-    },
-    {
-      "name": "大戸屋ごはん処 エスプラネード店",
-      "url": "https://store.ootoya.com/detail/99107/",
-      "facilities": []
     },
     {
       "name": "大戸屋ごはん処 エトモ中央林間店",
@@ -825,16 +483,6 @@
       ]
     },
     {
-      "name": "大戸屋ごはん処 クリスタル SB ラチャプルック店",
-      "url": "https://store.ootoya.com/detail/99099/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 クリスタルパーク店",
-      "url": "https://store.ootoya.com/detail/99125/",
-      "facilities": []
-    },
-    {
       "name": "大戸屋ごはん処 クロスモール豊川店",
       "url": "https://store.ootoya.com/detail/27421/",
       "facilities": [
@@ -847,21 +495,6 @@
       "facilities": [
         "parking"
       ]
-    },
-    {
-      "name": "大戸屋ごはん処 グランドハイアットレジデンスサウスタワー",
-      "url": "https://store.ootoya.com/detail/00746312013338070899/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 ゲートウェイ エカマイ店",
-      "url": "https://store.ootoya.com/detail/99106/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 ゲートウェイ バンスー店",
-      "url": "https://store.ootoya.com/detail/99134/",
-      "facilities": []
     },
     {
       "name": "大戸屋ごはん処 ゲートシティ大崎店",
@@ -897,51 +530,11 @@
       ]
     },
     {
-      "name": "大戸屋ごはん処 サイアムスクェアONE店",
-      "url": "https://store.ootoya.com/detail/99130/",
-      "facilities": []
-    },
-    {
       "name": "大戸屋ごはん処 サクラマチクマモト店",
       "url": "https://store.ootoya.com/detail/102138/",
       "facilities": [
         "parking"
       ]
-    },
-    {
-      "name": "大戸屋ごはん処 サミティベート シーラチャー病院店",
-      "url": "https://store.ootoya.com/detail/99111/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 サミティベート病院店",
-      "url": "https://store.ootoya.com/detail/99128/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 ザ・モール ガムウォンワン店",
-      "url": "https://store.ootoya.com/detail/99096/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 ザ・モール コラート店",
-      "url": "https://store.ootoya.com/detail/99098/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 ザ・モール タープラ店",
-      "url": "https://store.ootoya.com/detail/99139/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 ザ・モール バンカピ店",
-      "url": "https://store.ootoya.com/detail/99141/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 ザ・モール バンケー店",
-      "url": "https://store.ootoya.com/detail/99140/",
-      "facilities": []
     },
     {
       "name": "大戸屋ごはん処 シァルプラット東神奈川店",
@@ -958,36 +551,6 @@
       ]
     },
     {
-      "name": "大戸屋ごはん処 シンペート医療センター店",
-      "url": "https://store.ootoya.com/detail/18305549872924960857/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 シーコンスクエア バンケー店",
-      "url": "https://store.ootoya.com/detail/06889297228059454360/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 シーコンスクエア店",
-      "url": "https://store.ootoya.com/detail/27093/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 シーロム コンプレックス店",
-      "url": "https://store.ootoya.com/detail/99113/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 ジ プロムナード店",
-      "url": "https://store.ootoya.com/detail/99144/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 ジャムチュリー スクエア店",
-      "url": "https://store.ootoya.com/detail/99101/",
-      "facilities": []
-    },
-    {
       "name": "大戸屋ごはん処 ジョイナステラス二俣川店",
       "url": "https://store.ootoya.com/detail/27443/",
       "facilities": [
@@ -995,126 +558,11 @@
       ]
     },
     {
-      "name": "大戸屋ごはん処 ジ･エンポリアム店",
-      "url": "https://store.ootoya.com/detail/99143/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 センチュリー オンヌット店",
-      "url": "https://store.ootoya.com/detail/99112/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 セントラル イーストヴィル店",
-      "url": "https://store.ootoya.com/detail/99121/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 セントラル ウエストゲート店",
-      "url": "https://store.ootoya.com/detail/99114/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 セントラル ウドンタニ店",
-      "url": "https://store.ootoya.com/detail/99108/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 セントラル コンケン店",
-      "url": "https://store.ootoya.com/detail/99123/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 セントラル チョンブリ店",
-      "url": "https://store.ootoya.com/detail/99142/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 セントラル ナコーンサワン店",
-      "url": "https://store.ootoya.com/detail/99116/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 セントラル ナコーンパトム店",
-      "url": "https://store.ootoya.com/detail/99146/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 セントラル ノースヴィル店",
-      "url": "https://store.ootoya.com/detail/18153548709222281092/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 セントラル バンナー店",
-      "url": "https://store.ootoya.com/detail/99124/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 セントラル ピンクラオ店",
-      "url": "https://store.ootoya.com/detail/99117/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 セントラル フェスティバル チェンマイ店",
-      "url": "https://store.ootoya.com/detail/99120/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 セントラル フェスティバル ハジャイ店",
-      "url": "https://store.ootoya.com/detail/99131/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 セントラル フェスティバル プーケット店",
-      "url": "https://store.ootoya.com/detail/99097/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 セントラル プラザ サラヤー店",
-      "url": "https://store.ootoya.com/detail/99126/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 セントラル ラプラオ店",
-      "url": "https://store.ootoya.com/detail/99132/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 セントラル ラマ２店",
-      "url": "https://store.ootoya.com/detail/99102/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 セントラル ラマ３店",
-      "url": "https://store.ootoya.com/detail/99110/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 セントラル ワールド店",
-      "url": "https://store.ootoya.com/detail/99129/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 タマサート医療センター店",
-      "url": "https://store.ootoya.com/detail/27088/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 ターミナル２１店",
-      "url": "https://store.ootoya.com/detail/99137/",
-      "facilities": []
-    },
-    {
       "name": "大戸屋ごはん処 ダイナシティ小田原店",
       "url": "https://store.ootoya.com/detail/101770/",
       "facilities": [
         "parking"
       ]
-    },
-    {
-      "name": "大戸屋ごはん処 チャーン チェーンワタナ店",
-      "url": "https://store.ootoya.com/detail/99109/",
-      "facilities": []
     },
     {
       "name": "大戸屋ごはん処 テラッソ姫路店",
@@ -1126,16 +574,6 @@
     {
       "name": "大戸屋ごはん処 デリスクエア今池店",
       "url": "https://store.ootoya.com/detail/27444/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 トゥルーデジタルパーク店",
-      "url": "https://store.ootoya.com/detail/27089/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 トゥンジュンガンプラザ4店",
-      "url": "https://store.ootoya.com/detail/13148077628544220435/",
       "facilities": []
     },
     {
@@ -1181,31 +619,11 @@
       ]
     },
     {
-      "name": "大戸屋ごはん処 バンコク病院 チェンマイ店",
-      "url": "https://store.ootoya.com/detail/27092/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 バンコク病院店",
-      "url": "https://store.ootoya.com/detail/12851085636431418054/",
-      "facilities": []
-    },
-    {
       "name": "大戸屋ごはん処 パサージオ西新井店",
       "url": "https://store.ootoya.com/detail/27424/",
       "facilities": [
         "parking"
       ]
-    },
-    {
-      "name": "大戸屋ごはん処 パッション ラヨーン店",
-      "url": "https://store.ootoya.com/detail/99122/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 パラダイスパーク店",
-      "url": "https://store.ootoya.com/detail/99104/",
-      "facilities": []
     },
     {
       "name": "大戸屋ごはん処 パークプレイス大分店",
@@ -1250,11 +668,6 @@
       ]
     },
     {
-      "name": "大戸屋ごはん処 フューチャーパーク店",
-      "url": "https://store.ootoya.com/detail/99127/",
-      "facilities": []
-    },
-    {
       "name": "大戸屋ごはん処 フレッサイン新橋店",
       "url": "https://store.ootoya.com/detail/27371/",
       "facilities": []
@@ -1286,11 +699,6 @@
       ]
     },
     {
-      "name": "大戸屋ごはん処 ホームプロ ランシット クロン４店",
-      "url": "https://store.ootoya.com/detail/06819062778219926518/",
-      "facilities": []
-    },
-    {
       "name": "大戸屋ごはん処 ポーラ名古屋ビル店",
       "url": "https://store.ootoya.com/detail/27442/",
       "facilities": []
@@ -1303,21 +711,11 @@
       ]
     },
     {
-      "name": "大戸屋ごはん処 マーケットプレイストンロー店",
-      "url": "https://store.ootoya.com/detail/27099/",
-      "facilities": []
-    },
-    {
       "name": "大戸屋ごはん処 マーゴショッピングセンター店",
       "url": "https://store.ootoya.com/detail/27341/",
       "facilities": [
         "parking"
       ]
-    },
-    {
-      "name": "大戸屋ごはん処 メガバンナー店",
-      "url": "https://store.ootoya.com/detail/99118/",
-      "facilities": []
     },
     {
       "name": "大戸屋ごはん処 モラージュ柏店",
@@ -1358,11 +756,6 @@
       "facilities": []
     },
     {
-      "name": "大戸屋ごはん処 ラムカムヘン病院店",
-      "url": "https://store.ootoya.com/detail/18215762855778976708/",
-      "facilities": []
-    },
-    {
       "name": "大戸屋ごはん処 ララガーデン川口店",
       "url": "https://store.ootoya.com/detail/27198/",
       "facilities": [
@@ -1375,21 +768,6 @@
       "facilities": [
         "parking"
       ]
-    },
-    {
-      "name": "大戸屋ごはん処 ラ・ヴィラ店",
-      "url": "https://store.ootoya.com/detail/99115/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 ロビンソン ラチャプルック店",
-      "url": "https://store.ootoya.com/detail/99145/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 ワン バンコク店",
-      "url": "https://store.ootoya.com/detail/27091/",
-      "facilities": []
     },
     {
       "name": "大戸屋ごはん処 一宮木曽川店",
@@ -1651,21 +1029,6 @@
       ]
     },
     {
-      "name": "大戸屋ごはん処 台中漢神洲際店",
-      "url": "https://store.ootoya.com/detail/70/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 台中秀泰文心店",
-      "url": "https://store.ootoya.com/detail/69/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 台南新光小北門店",
-      "url": "https://store.ootoya.com/detail/65/",
-      "facilities": []
-    },
-    {
       "name": "大戸屋ごはん処 吉祥寺南口店",
       "url": "https://store.ootoya.com/detail/22368/",
       "facilities": []
@@ -1707,11 +1070,6 @@
       "facilities": [
         "parking"
       ]
-    },
-    {
-      "name": "大戸屋ごはん処 嘉義秀泰店",
-      "url": "https://store.ootoya.com/detail/15054575007707118956/",
-      "facilities": []
     },
     {
       "name": "大戸屋ごはん処 四日市笹川店",
@@ -1940,11 +1298,6 @@
       "facilities": []
     },
     {
-      "name": "大戸屋ごはん処 微風新南山店",
-      "url": "https://store.ootoya.com/detail/13194085822144922297/",
-      "facilities": []
-    },
-    {
       "name": "大戸屋ごはん処 愛知和合店",
       "url": "https://store.ootoya.com/detail/27402/",
       "facilities": []
@@ -2010,11 +1363,6 @@
     {
       "name": "大戸屋ごはん処 新宿西口大ガード店",
       "url": "https://store.ootoya.com/detail/27202/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 新店小碧潭店",
-      "url": "https://store.ootoya.com/detail/09058774110789562348/",
       "facilities": []
     },
     {
@@ -2654,16 +2002,6 @@
       "facilities": []
     },
     {
-      "name": "大戸屋ごはん処 セントラルコンケンキャンパス店",
-      "url": "https://store.ootoya.com/detail/08002306071119241855/",
-      "facilities": []
-    },
-    {
-      "name": "大戸屋ごはん処 トンブリ病院店",
-      "url": "https://store.ootoya.com/detail/08777278842633559468/",
-      "facilities": []
-    },
-    {
       "name": "大戸屋ごはん処イオンモール秋田店",
       "url": "https://store.ootoya.com/detail/43453/",
       "facilities": [
@@ -2671,9 +2009,11 @@
       ]
     },
     {
-      "name": "大戸屋ごはん処屏東市",
-      "url": "https://store.ootoya.com/detail/12258191650798075795/",
-      "facilities": []
+      "name": "大戸屋ごはん処 多治見店",
+      "url": "https://store.ootoya.com/detail/152677/",
+      "facilities": [
+        "parking"
+      ]
     }
   ]
 }
