@@ -2355,7 +2355,7 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
     },
     {
       name: '小田原こどもの森公園わんぱくらんど', category: 'park', place: 'outdoor', ages: ['2-3', '4-6'], city: '小田原市', note: '無料の大型公園、SLや遊具豊富', budget: 'free',
-      pricing: { adult: '無料', elementary: '無料', preschool: '無料', infant: '無料' },
+      budgetLabel: '入園無料',
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'mid' },
       hiddenTip: '入園無料、列車・ロードトレイン（大人300円・小学生100円/片道、未就学児無料）と自然遊具で1日遊べる',
