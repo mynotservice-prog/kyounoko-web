@@ -5,6 +5,7 @@
 import type { AreaSlug } from '../../area';
 import type { Spot } from '../../spots';
 import { YAMAGUCHI_PAM } from './yamaguchi-pam';
+import { SHIDAMI } from './shidami';
 import { BUNSHOKAN } from './bunshokan';
 import { GUNMA_SHIZENSHI } from './gunma-shizenshi';
 import { TOCHIGI_BOUSAI } from './tochigi-bousai';
@@ -19,6 +20,7 @@ import { TAKASAKI } from './takasaki';
 
 export const SPOTS_EXTRA_OUTREACH_2027_01B: Partial<Record<AreaSlug, Spot[]>>[] = [
   YAMAGUCHI_PAM,
+  SHIDAMI,
   BUNSHOKAN,
   GUNMA_SHIZENSHI,
   TOCHIGI_BOUSAI,
