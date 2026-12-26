@@ -7,6 +7,10 @@
 import { runAdapter } from './_lib.mjs';
 import { crawlCanly } from './_canly.mjs';
 
+// 公式の店舗一覧には海外の店（台湾・タイなど）も入るため、住所が都道府県名で始まる国内の店だけを数える。
+const PREFECTURES = '北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split(' ');
+export const isDomestic = (s) => PREFECTURES.some((p) => (s.address || '').trim().startsWith(p));
+
 export async function crawl() {
   return crawlCanly({
     chain: 'ootoya',
@@ -16,7 +20,8 @@ export async function crawl() {
     categoryId: 1044,
     categoryTitle: 'サービス・施設',
     labels: { parking: '駐車場' },
-    note: '家族向け設備に対応する項目は駐車場のみ。「エレベーターあり」「2階以上店舗」「地下店舗」は対応する設備キーが無いため数えていない',
+    include: isDomestic,
+    note: '海外の店は数えていない（住所が都道府県名で始まる国内の店だけ）。家族向け設備に対応する項目は駐車場のみ。「エレベーターあり」「2階以上店舗」「地下店舗」は対応する設備キーが無いため数えていない',
   });
 }
 
