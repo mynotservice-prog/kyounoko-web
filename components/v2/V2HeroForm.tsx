@@ -173,7 +173,7 @@ export function V2HeroForm({
           ) : (
             <>
               <StationChips label="主要ターミナル" list={terminals} onPick={pick} />
-              <StationChips label="子育て世帯に人気の駅" list={family} onPick={pick} />
+              <StationChips label="子連れ向けに選んだ駅" list={family} onPick={pick} />
             </>
           )}
         </div>

@@ -91,8 +91,8 @@ const RECOMMENDATIONS: ShindanRecommendation<Tag>[] = [
     id: 'swimming',
     category: '運動系・定番',
     name: 'スイミング',
-    reason: '体力UP・心肺機能・全身運動。0歳から始められるベビースイミングもあり、親子参加が定番。喘息予防効果も期待できる人気No.1習い事。',
-    pros: ['全身運動でバランスが良い', 'ベビースイミングは0歳〜OK', '体力・免疫向上'],
+    reason: '体力UP・心肺機能・全身運動。0歳から始められるベビースイミングもあり、親子参加が定番。',
+    pros: ['全身運動でバランスが良い', 'ベビースイミングは0歳〜OK', '体力づくりになる'],
     cons: ['塩素・抜け毛・送迎前後が大変', '冬場の風邪リスク管理'],
     href: '/article/swimming-nansai-kara',
     hrefLabel: '関連記事を読む',
@@ -115,8 +115,8 @@ const RECOMMENDATIONS: ShindanRecommendation<Tag>[] = [
     id: 'piano',
     category: '芸術系・定番',
     name: 'ピアノ',
-    reason: '聴覚・指先・リズム感を総合的に育てる。集中力と継続力も身につく。発表会の達成感が自己肯定感UPに直結。脳科学的根拠も豊富。',
-    pros: ['集中力・指先・聴覚', '長く続けると一生モノ', '発表会の達成感'],
+    reason: '音を聞きながら指を動かし、リズムに親しめる。家で少しずつ練習する習慣づくりにもなる。発表会が目標になる。',
+    pros: ['指先・耳・リズムを使う', '長く続けると一生モノ', '発表会の達成感'],
     cons: ['家での練習必須', '楽器購入コスト', '発表会衣装代'],
     href: '/article/piano-narai-before-5things',
     hrefLabel: '関連記事を読む',
@@ -127,8 +127,8 @@ const RECOMMENDATIONS: ShindanRecommendation<Tag>[] = [
     id: 'english',
     category: '学習系・グローバル',
     name: '英語',
-    reason: '幼児期は耳が柔軟で発音吸収力◎。歌・ダンス・ゲームで楽しく英語に触れられる。オンライン英会話なら月3千円程度から。',
-    pros: ['発音・耳が育つ', '小学校英語で困らない', 'オンラインで安価'],
+    reason: '歌・ダンス・ゲームで楽しく英語に触れられる。オンライン英会話なら月3千円程度から。',
+    pros: ['英語の音に触れられる', '小学校英語で困らない', 'オンラインで安価'],
     cons: ['日常で使う機会が少ない', '効果は中長期'],
     href: '/article/eigo-naraigoto-nansai-kara',
     hrefLabel: '関連記事を読む',
@@ -151,8 +151,8 @@ const RECOMMENDATIONS: ShindanRecommendation<Tag>[] = [
     id: 'shichida',
     category: '幼児教育・右脳',
     name: 'しちだ（七田式）',
-    reason: '右脳教育・記憶力・想像力を伸ばす独自メソッド。フラッシュカード・暗唱など特徴的なカリキュラム。0歳から通えるのが魅力。',
-    pros: ['0歳〜OK', '右脳・記憶力', '親子で取り組める'],
+    reason: 'フラッシュカード・暗唱などを取り入れた幼児教室。0歳から通えるのが魅力。',
+    pros: ['0歳〜OK', 'フラッシュカード・暗唱', '親子で取り組める'],
     cons: ['月謝が高め', '効果の見える化が難しい'],
     href: '/article/kumon-vs-shichida-vs-monte-comparison',
     hrefLabel: '関連記事を読む',
@@ -255,10 +255,10 @@ export default function NaraigotoMatchPage() {
 
         <section style={{ marginTop: 56 }}>
           <h2 style={{ fontFamily: 'var(--font-mincho), serif', fontSize: 20, margin: '0 0 14px' }}>
-            診断ロジックの根拠
+            診断のしくみ
           </h2>
           <p style={{ color: 'var(--ink-sub)', fontSize: 14, lineHeight: 1.95 }}>
-            きょうのこ編集部が、0-6歳児を持つ家庭150世帯にヒアリングし、習い事の継続率・満足度・親の負担感を集計。性格×目的×予算×通わせ方の4軸で「相性が高い習い事」が傾向として見えました。本診断はこのデータベースを元に、9種の主要習い事から上位3つを提案します。
+            回答の選択肢ごとに割り当てた特徴（年齢・性格・目的・予算・通わせ方）と、習い事ごとの特徴の重なりを数え、主要9種から上位3つを出しています。アンケートや調査にもとづくものではなく、比べ始めるための目安です。
           </p>
         </section>
 

@@ -9,11 +9,11 @@ import { wrapMoshimoRakuten } from '@/lib/moshimo';
 export const metadata: Metadata = {
   title: 'ベビーカー診断｜あなたに合う1台を3分で',
   description:
-    '生活シーン・予算・住環境の5問に答えるだけで、あなたに合うベビーカー3モデルを提案。A型/B型/AB型の選び方、頻出シーン別の最適解を編集部独自データで判定します。',
+    '生活シーン・予算・住環境の5問に答えるだけで、あなたに合うベビーカー3モデルを提案。回答の組み合わせから候補を出す簡易な診断です。',
   alternates: { canonical: '/tools/babycar-shindan' },
   openGraph: {
     title: 'ベビーカー診断｜あなたに合う1台を3分で',
-    description: '5問に答えるだけ。生活パターンに合うベビーカー3モデルを編集部の独自データで提案。',
+    description: '5問に答えるだけ。生活パターンに合うベビーカー3モデルを提案。',
   },
 };
 
@@ -75,7 +75,7 @@ export default async function BabycarShindanPage() {
           <span className="eyebrow">TOOL 01</span>
           <h1>ベビーカー診断</h1>
           <p className="lead">
-            生活シーン・予算・住環境の<strong>5問</strong>に答えるだけ。あなたの暮らしに合うベビーカー3モデルを編集部の独自データから提案します。約2分で完了。
+            生活シーン・予算・住環境の<strong>5問</strong>に答えるだけ。あなたの暮らしに合うベビーカー3モデルを提案します。約2分で完了。
           </p>
         </header>
 
@@ -83,10 +83,10 @@ export default async function BabycarShindanPage() {
 
         <section style={{ marginTop: 56 }}>
           <h2 style={{ fontFamily: 'var(--font-mincho), serif', fontSize: 20, margin: '0 0 14px' }}>
-            診断ロジックの根拠
+            診断のしくみ
           </h2>
           <p style={{ color: 'var(--ink-sub)', fontSize: 14, lineHeight: 1.95 }}>
-            きょうのこ編集部が、東京23区の主要駅50箇所でベビーカー利用シーンを実地調査。住環境（戸建て/マンション/階段の有無）、行動範囲（電車/車/徒歩中心）、月齢（0-6ヶ月の里帰り期/7-12ヶ月の活動期/1-2歳の歩き始め期）の3軸で<strong>最適解が変わる</strong>ことを確認しました。本診断はこの調査ベースで、5問の組み合わせから上位3モデルを提案します。
+            5問の回答それぞれに「軽さ」「段差への強さ」「たたみやすさ」などの特徴を割り当て、重なりの大きいタイプから上位3モデルを出しています。実地調査やアンケートにもとづくものではなく、候補をしぼるための目安です。
           </p>
           <p style={{ color: 'var(--ink-mute)', fontSize: 12, marginTop: 12 }}>
             ※ 診断結果は参考情報です。実際の購入前は店頭での試乗、ご家族との相談を推奨します。
