@@ -150,7 +150,7 @@ export function CrossLinkCards({
               >
                 {it.eyebrow ?? defaultEyebrow ?? ''}
               </span>
-              <h4
+              <div
                 style={{
                   fontFamily: 'var(--font-mincho), "Shippori Mincho", serif',
                   fontSize: 15,
@@ -160,7 +160,7 @@ export function CrossLinkCards({
                 }}
               >
                 {it.title}
-              </h4>
+              </div>
               {it.description && (
                 <p
                   style={{

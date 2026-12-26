@@ -195,6 +195,11 @@ function prepareBody(html: string): string {
 // パーソナライズ枠を出すカテゴリ（今日の◯◯系のみ）
 const PERSONALIZED_HINT_CATEGORIES = new Set(['today-doko', 'today-nani', 'today-taberu']);
 
+/** 要約ボックス内の h3〜h6 は段落にする（本文の最初の h2 より前に見出しを置かない）。見た目は .tldr-sub で保つ。 */
+function demoteHeadings(html: string): string {
+  return html.replace(/<h[3-6]([^>]*)>/g, '<p class="tldr-sub"$1>').replace(/<\/h[3-6]>/g, '</p>');
+}
+
 export const revalidate = 86400; // 24hごとに再生成（編集は on-demand revalidation で即時反映）
 // 未知 slug（KVのみ存在する新規記事など）は初回アクセス時にオンデマンド生成する
 export const dynamicParams = true;
@@ -725,9 +730,9 @@ export default async function ArticlePage({ params }: Props) {
                     )}
                   </div>
                   <div style={{ padding: '16px 18px 20px' }}>
-                    <h4 style={{ fontFamily: 'var(--font-mincho)', fontSize: 15, fontWeight: 600, margin: 0, lineHeight: 1.55 }}>
+                    <div style={{ fontFamily: 'var(--font-mincho)', fontSize: 15, fontWeight: 600, margin: 0, lineHeight: 1.55 }}>
                       {a.title}
-                    </h4>
+                    </div>
                   </div>
                 </Link>
               ))}
@@ -1319,7 +1324,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
               {article.tldrHtml ? (
                 <div
                   className="tldr-text prose"
-                  dangerouslySetInnerHTML={{ __html: wrapTables(article.tldrHtml) }}
+                  dangerouslySetInnerHTML={{ __html: wrapTables(demoteHeadings(article.tldrHtml)) }}
                 />
               ) : (
                 <p className="tldr-text">{article.tldr}</p>

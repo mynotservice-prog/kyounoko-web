@@ -395,7 +395,7 @@ export default async function PlanPage({ params }: Props) {
                     {p.hero && <V2Img src={p.hero} seed={p.id} alt={p.title} />}
                   </span>
                   <span className="kk-row-body">
-                    <h4 className="kk-row-title pv3-row-h4">{p.title}</h4>
+                    <div className="kk-row-title pv3-row-h4">{p.title}</div>
                     <span className="kk-row-sub">{p.shortAnswer.slice(0, 50)}...</span>
                   </span>
                   <span className="kk-row-arrow">
