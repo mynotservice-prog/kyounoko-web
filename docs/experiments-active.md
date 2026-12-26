@@ -2004,6 +2004,13 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 ### 実験15の処置の実施（2026-10-17・赤から/神座のPR）— 汚染ではなく処置そのもの
 
 同じPRで `akakara-kodzure-koryaku`・`kamukura-kodzure-koryaku` を凍結登録し、同時に記事本体を新規追加した（公開＝処置）。公開後は事実修正・公式追従以外で触らない。
+### 点数の記事の置き換え（便C・カフェ・しゃぶしゃぶ・持ち帰り寿司・定食・うどん）（反映 2027-01-20 以降）
+- **何を**: 次の5本の題・見出し・本文を、公式の記載の比較表に置き換えた。`cafe-chain-kodzure-ranking-2026-6sha`（実験48の処置・実験49の処置）・`shabushabu-chain-kodzure-ranking-2026-5sha`（実験48の対照）・`mochikaeri-sushi-chain-kodzure-4sha`（実験48の対照）・`teishoku-chain-kodzure-ranking-4sha`（実験48の処置）・`udon-chain-kodzure-4sha-hikaku`（実験48の処置）。反映は実験48の判定日（2027-01-17）の後。
+- **凍結面への影響**: `tullys-coffee-kodzure-koryaku`・`yayoiken-kodzure-koryaku` へのリンクは行と文言が変わる。カフェの記事から `okashi-tezukuri-oyatsu-kodomo`、持ち帰り寿司の記事から `rinyuushoku-frozen-gekkabetsu` への描画時の自動リンクが1本ずつ無くなる。
+- **関連記事の並び（2027-01-20 時点の試算）**: 38ページの「関連する記事」が入れ替わる。うち実験48の処置12・対照5、実験49の処置7・対照3（どちらも判定の後）。
+- **判定での扱い**: 上の凍結面をこの日より後の窓で読むときは、被リンクの変化を併記する。
+- **リンク文の訂正**: `kodzure-cafe-anzen-kanzen-guide`・`sanmarc-cafe-kodzure-koryaku`・`ueshima-coffee-kodzure-koryaku` の、無くなった採点を指すリンク1本ずつの文言を直した（リンク先・本数は同じ）。実験49（判定窓 2027-01-02 まで）の処置 `doutor-kodzure-koryaku` も同じ直しを1本入れた（反映は窓の後）。
+
 ### 実験13の処置の実施と統合先の公式追従（2026-10-17・牛角/CoCo壱301のPR）— 汚染ではなく処置そのもの
 
 同じPRで `gyukaku-kodzure-koryaku`・`cocoichi-kids-menu` を凍結登録し、同時に処置（固有節の集約・301・内部リンク付け替え）を入れた。あわせて `cocoichi-kids-menu` は公式お子さまメニューの改定（9品→8品・価格）に追従し、title の「全9品」を「全8品」に訂正した（事実修正）。対照 `kfc-kids-menu`・`kfc-kodzure-koryaku` は未変更。反映後は事実修正以外で触らない。
@@ -2448,10 +2455,3 @@ A1の運用はこの前提の上で見直すこと。
 - **何を**: KFC公式FAQ「低アレルゲン対応メニューは現在販売しておりません。」に合わせ、販売しているように読める記述を訂正した。対象は `kfc-kodzure-koryaku`（lede・結論・表・見出し1つ・本文・FAQ・チェックリスト・出典）、`tei-allergen-menu-chain-hikaku`（本文1項目・FAQ 1件・出典）、`mcdonalds-kodzure-koryaku` と `mos-burger-kodzure-koryaku`（関連記事の行の文言だけ）、`lib/chain-facilities.ts` の KFC の1行。題・seoTitle・説明文・updatedAt は変えていない。
 - **凍結面**: `kfc-kodzure-koryaku` は実験13の対照（実験13は判定済み。凍結一覧に残っている）。
 - **判定への扱い**: この記事やこの訂正をまたぐ窓でほかの実験を読むときは、上の5ファイルに公開日の訂正が入ったことを併記する。`tei-allergen-menu-chain-hikaku` は定期便コホート 2026-12-09 の記事、`mcdonalds-kodzure-koryaku` は実験55で触れる記事。
-
-### 点数の記事の置き換え（便C・カフェ・しゃぶしゃぶ・持ち帰り寿司・定食・うどん）（反映 2027-01-20 以降）
-- **何を**: 次の5本の題・見出し・本文を、公式の記載の比較表に置き換えた。`cafe-chain-kodzure-ranking-2026-6sha`（実験48の処置・実験49の処置）・`shabushabu-chain-kodzure-ranking-2026-5sha`（実験48の対照）・`mochikaeri-sushi-chain-kodzure-4sha`（実験48の対照）・`teishoku-chain-kodzure-ranking-4sha`（実験48の処置）・`udon-chain-kodzure-4sha-hikaku`（実験48の処置）。反映は実験48の判定日（2027-01-17）の後。
-- **凍結面への影響**: `tullys-coffee-kodzure-koryaku`・`yayoiken-kodzure-koryaku` へのリンクは行と文言が変わる。カフェの記事から `okashi-tezukuri-oyatsu-kodomo`、持ち帰り寿司の記事から `rinyuushoku-frozen-gekkabetsu` への描画時の自動リンクが1本ずつ無くなる。
-- **関連記事の並び（2027-01-20 時点の試算）**: 38ページの「関連する記事」が入れ替わる。うち実験48の処置12・対照5、実験49の処置7・対照3（どちらも判定の後）。
-- **判定での扱い**: 上の凍結面をこの日より後の窓で読むときは、被リンクの変化を併記する。
-- **リンク文の訂正**: `kodzure-cafe-anzen-kanzen-guide`・`sanmarc-cafe-kodzure-koryaku`・`ueshima-coffee-kodzure-koryaku` の、無くなった採点を指すリンク1本ずつの文言を直した（リンク先・本数は同じ）。実験49（判定窓 2027-01-02 まで）の処置 `doutor-kodzure-koryaku` も同じ直しを1本入れた（反映は窓の後）。
