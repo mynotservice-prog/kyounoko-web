@@ -11,6 +11,7 @@
 import type { AreaSlug } from '../area';
 import type { Spot } from '../spots';
 import { SPOTS_EXTRA_1 } from './batch-1';
+import { SPOTS_EXTRA_OUTREACH_2026_12_KUMAMON } from './outreach-2026-12-kumamon';
 import { SPOTS_EXTRA_2 } from './batch-2';
 import { SPOTS_EXTRA_3 } from './batch-3';
 import { SPOTS_EXTRA_4 } from './batch-4';
@@ -28,7 +29,9 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_B } from './outreach-2026-12-b';
 import { SPOTS_EXTRA_OUTREACH_2026_12_H1 } from './outreach-2026-12-h1';
 import { SPOTS_EXTRA_OUTREACH_2026_12_K } from './outreach-2026-12-k';
 import { SPOTS_EXTRA_OUTREACH_2026_12_M } from './outreach-2026-12-m';
+import { SPOTS_EXTRA_OUTREACH_2026_12_JUNGLIA } from './outreach-2026-12-junglia';
 import { SPOTS_EXTRA_OUTREACH_2026_12_BUSENA } from './outreach-2026-12-busena';
+import { SPOTS_EXTRA_OUTREACH_2026_12_CHIKATSU_ASUKA } from './outreach-2026-12-chikatsu-asuka';
 import { SPOTS_EXTRA_OUTREACH_2026_12_NIIGATA_REKISHI } from './outreach-2026-12-niigata-rekishi';
 import { SPOTS_EXTRA_OUTREACH_2026_12_CONFIRMED } from './outreach-2026-12-confirmed';
 // 管理画面「新規スポット」で作成したスポット（/api/admin/spot-create が GitHub commit で追記）。
@@ -37,6 +40,7 @@ import ADMIN_CREATED from './admin-created.json';
 
 const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_1,
+  SPOTS_EXTRA_OUTREACH_2026_12_KUMAMON,
   SPOTS_EXTRA_2,
   SPOTS_EXTRA_3,
   SPOTS_EXTRA_4,
@@ -53,7 +57,9 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_OUTREACH_2026_12_H1,
   SPOTS_EXTRA_OUTREACH_2026_12_K,
   SPOTS_EXTRA_OUTREACH_2026_12_M,
+  SPOTS_EXTRA_OUTREACH_2026_12_JUNGLIA,
   SPOTS_EXTRA_OUTREACH_2026_12_BUSENA,
+  SPOTS_EXTRA_OUTREACH_2026_12_CHIKATSU_ASUKA,
   SPOTS_EXTRA_OUTREACH_2026_12_NIIGATA_REKISHI,
   SPOTS_EXTRA_OUTREACH_2026_12_CONFIRMED,
   ADMIN_CREATED as Partial<Record<AreaSlug, Spot[]>>,
