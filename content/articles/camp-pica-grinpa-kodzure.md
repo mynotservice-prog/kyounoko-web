@@ -87,6 +87,7 @@ lede: >-
 
 - [富士サファリパークの子育て情報](/article/fuji-safari-park-kosodate) — 同じ富士山南麓エリア
 - [関東・甲信の子連れキャンプ場まとめ](/article/camp-kodzure-kanto-koshin-2026)
+- [ふもとっぱらは子連れOK？](/article/camp-fumotoppara-kodzure) — トイレ・大浴場・車の移動の決まり
 - [夏休みの子連れ国内旅行](/article/natsuyasumi-kazoku-ryokou-kodzure-2026)
 
 ## 公式情報

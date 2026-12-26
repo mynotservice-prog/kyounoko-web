@@ -272,3 +272,9 @@
 /* PWA の固定バナー（画面下）とフッターの重なり回避 */
 .spots-v3 .kk-footer { padding-bottom: 96px; }
 @media (min-width: 920px) { .spots-v3 .kk-footer { padding-bottom: 56px; } }
+
+/* 飲食店の施設ページへの文字のリンク（/spots の末尾） */
+.sv3-textlist { list-style: none; margin: 0 18px; padding: 0; display: grid; gap: 0 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.sv3-textlist li { border-bottom: 1px solid var(--kk-rule-soft); padding: 12px 0; line-height: 1.5; }
+.sv3-textlist a { display: block; }
+.sv3-textlist span { font-size: 12px; opacity: .7; }

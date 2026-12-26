@@ -13,7 +13,7 @@ import { spotToV2 } from '@/lib/v2-adapters';
 import { AdSlot } from '@/components/ads/AdSlot';
 import { SpotListReveal } from '@/components/spots/SpotListReveal';
 import { SpotFilterBar } from '@/components/spots/SpotFilterBar';
-import { BROWSE_CATEGORIES, spotsByCategory } from '@/lib/spot-browse';
+import { BROWSE_CATEGORIES, restaurantSpotsForIndex, spotsByCategory } from '@/lib/spot-browse';
 import { getRuntimeSpotOverrides, type SpotOverridesMap } from '@/lib/spot-overrides';
 import { parseFilters, hasActiveFilters, matchesFilters, sortSpots, toFilterable } from '@/lib/spot-filter';
 import { INDEXABLE_ROBOTS } from '@/lib/robots-meta';
@@ -175,6 +175,7 @@ function FilteredResults({
 /* ============ ブラウズモード：カテゴリ別（代表12件＋すべて見る） ============ */
 function BrowseMode({ ov }: { ov?: SpotOverridesMap }) {
   const byCat = BROWSE_CATEGORIES.map((c) => ({ c, list: spotsByCategory(c.id, ov) }));
+  const restaurants = restaurantSpotsForIndex(ov);
   return (
     <>
       {/* カテゴリショートカット。見出しタグは元の div のまま（SEO照合のため h2 にしない）。 */}
@@ -222,6 +223,32 @@ function BrowseMode({ ov }: { ov?: SpotOverridesMap }) {
           </section>
         );
       })}
+
+      {restaurants.length > 0 && (
+        <section id="cat-restaurant" className="kk-sec sv3-catsec">
+          <KkSectionTitle as="div" title="お店・館内レストラン" />
+          <RestaurantLinks list={restaurants.slice(0, PREVIEW)} />
+          <SpotListReveal remaining={restaurants.length - PREVIEW}>
+            <RestaurantLinks list={restaurants.slice(PREVIEW)} />
+          </SpotListReveal>
+        </section>
+      )}
     </>
+  );
+}
+
+/** 飲食店の施設ページへの文字のリンク。 */
+function RestaurantLinks({ list }: { list: ReturnType<typeof restaurantSpotsForIndex> }) {
+  return (
+    <ul className="sv3-textlist">
+      {list.map((x) => (
+        <li key={x.slug}>
+          <Link href={`/spot/${x.slug}`} prefetch={false}>
+            {x.spot.name}
+          </Link>
+          {(x.spot.ward || x.spot.city) && <span>{x.spot.ward || x.spot.city}</span>}
+        </li>
+      ))}
+    </ul>
   );
 }
