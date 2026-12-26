@@ -721,7 +721,7 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
       zashiki: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       kidsChair: V('partial', '公式FAQ「一部の店舗では、こども用のイスをご用意」', { sourceUrl: 'https://www.mos.jp/faq/shop/service/', verifiedAt: '2026-10-24', method: 'official-site', scope: 'some-stores' }),
       kidsMenu: V(true, 'モスワイワイセット（おまけ付・一部店舗を除く）', { sourceUrl: 'https://www.mos.jp/faq/shop/service/', verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
-      kidsCutlery: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
+      kidsCutlery: V('partial', '公式「こどモス」の実施店に、お子さま用の食器セット（形やサイズは店舗により異なる）', { sourceUrl: 'https://www.mos.jp/oc/kodomos/', verifiedAt: '2026-12-25', method: 'official-site', scope: 'some-stores' }),
       diaperTable: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       nursingRoom: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       allergenInfo: V(true, '28品目の一覧（PDF）を公開', { sourceUrl: 'https://www.mos.jp/faq/menu/information/', verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
@@ -955,8 +955,8 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
     },
     extras: [
       // 2026-08-01 に「トリキのお子様プレート」(A唐揚/B焼鳥ムネたれ・各税込390円)が
-      // グランドメニュー入り。公式は「通常メニューと同じ味付け、大きさ」と明記。
-      { label: 'キッズメニュー', value: '✓ お子様プレート390円（2026/8/1〜・味付けと大きさは大人と同じ）' },
+      // グランドメニュー入り。2026-10-01 の改定で税込410円（2026-12-24 に12月版の公式メニューで確認）。公式は「通常メニューと同じ味付け、大きさ」と明記。
+      { label: 'キッズメニュー', value: '✓ お子様プレート410円（税込・味付けと大きさは大人と同じ・2026-12-24確認）' },
     ],
   },
   {
