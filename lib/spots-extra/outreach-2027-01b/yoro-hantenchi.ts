@@ -11,6 +11,8 @@ export const YORO_HANTENCHI: Partial<Record<AreaSlug, Spot[]>> = {
       slug: '-ru98', // 最初に作った値で固定（名前を直しても URL を変えない）
       category: 'park',
       categoryLabel: '体験型アート作品',
+      images: ['/img/scenes/park-07.webp'], // 仮のイメージ画像。作品の写真は著作権の許諾の後に差し替える
+      imageKind: 'イメージ',
       place: 'outdoor',
       ages: ['4-6'],
       city: '養老町',
