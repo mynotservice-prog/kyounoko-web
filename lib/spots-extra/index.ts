@@ -11,10 +11,13 @@
 import type { AreaSlug } from '../area';
 import type { Spot } from '../spots';
 import { SPOTS_EXTRA_1 } from './batch-1';
+import { SPOTS_EXTRA_OUTREACH_2026_12_KUMAMON } from './outreach-2026-12-kumamon';
 import { SPOTS_EXTRA_2 } from './batch-2';
 import { SPOTS_EXTRA_3 } from './batch-3';
 import { SPOTS_EXTRA_4 } from './batch-4';
 import { SPOTS_EXTRA_5 } from './batch-5';
+// 2026-12 掲載依頼に応じた施設（シリウスの屋内こども広場）
+import { SPOTS_EXTRA_OUTREACH_2026_12_SIRIUS } from './outreach-2026-12-sirius';
 import { SPOTS_EXTRA_6 } from './batch-6';
 import { SPOTS_EXTRA_7 } from './batch-7';
 import { SPOTS_EXTRA_8 } from './batch-8';
@@ -22,36 +25,48 @@ import { SPOTS_EXTRA_10 } from './batch-10-shinagawa';
 // 2026-11-27 関東のいちご狩り農園5件（定期便 12/04 第1便）
 import { SPOTS_EXTRA_ICHIGO_2026 } from './batch-11-ichigo';
 import { SPOTS_EXTRA_OUTREACH_2026_12_A } from './outreach-2026-12-a';
+import { SPOTS_EXTRA_OUTREACH_2026_12_YOGI } from './outreach-2026-12-yogi';
 import { SPOTS_EXTRA_OUTREACH_2026_12_C } from './outreach-2026-12-c';
 import { SPOTS_EXTRA_OUTREACH_2026_12_E } from './outreach-2026-12-e';
 import { SPOTS_EXTRA_OUTREACH_2026_12_B } from './outreach-2026-12-b';
 import { SPOTS_EXTRA_OUTREACH_2026_12_H1 } from './outreach-2026-12-h1';
 import { SPOTS_EXTRA_OUTREACH_2026_12_K } from './outreach-2026-12-k';
 import { SPOTS_EXTRA_OUTREACH_2026_12_M } from './outreach-2026-12-m';
+import { SPOTS_EXTRA_OUTREACH_2026_12_JUNGLIA } from './outreach-2026-12-junglia';
 import { SPOTS_EXTRA_OUTREACH_2026_12_BUSENA } from './outreach-2026-12-busena';
+import { SPOTS_EXTRA_OUTREACH_2026_12_CHIKATSU_ASUKA } from './outreach-2026-12-chikatsu-asuka';
+import { SPOTS_EXTRA_OUTREACH_2026_12_NIIGATA_REKISHI } from './outreach-2026-12-niigata-rekishi';
+import { SPOTS_EXTRA_OUTREACH_2026_12_CONFIRMED } from './outreach-2026-12-confirmed';
 // 管理画面「新規スポット」で作成したスポット（/api/admin/spot-create が GitHub commit で追記）。
 // エリア(都道府県slug) → Spot[] の形。デプロイで本番反映される。
 import ADMIN_CREATED from './admin-created.json';
 
 const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_1,
+  SPOTS_EXTRA_OUTREACH_2026_12_KUMAMON,
   SPOTS_EXTRA_2,
   SPOTS_EXTRA_3,
   SPOTS_EXTRA_4,
   SPOTS_EXTRA_5,
+  SPOTS_EXTRA_OUTREACH_2026_12_SIRIUS,
   SPOTS_EXTRA_6,
   SPOTS_EXTRA_7,
   SPOTS_EXTRA_8,
   SPOTS_EXTRA_10,
   SPOTS_EXTRA_ICHIGO_2026,
   SPOTS_EXTRA_OUTREACH_2026_12_A,
+  SPOTS_EXTRA_OUTREACH_2026_12_YOGI,
   SPOTS_EXTRA_OUTREACH_2026_12_C,
   SPOTS_EXTRA_OUTREACH_2026_12_E,
   SPOTS_EXTRA_OUTREACH_2026_12_B,
   SPOTS_EXTRA_OUTREACH_2026_12_H1,
   SPOTS_EXTRA_OUTREACH_2026_12_K,
   SPOTS_EXTRA_OUTREACH_2026_12_M,
+  SPOTS_EXTRA_OUTREACH_2026_12_JUNGLIA,
   SPOTS_EXTRA_OUTREACH_2026_12_BUSENA,
+  SPOTS_EXTRA_OUTREACH_2026_12_CHIKATSU_ASUKA,
+  SPOTS_EXTRA_OUTREACH_2026_12_NIIGATA_REKISHI,
+  SPOTS_EXTRA_OUTREACH_2026_12_CONFIRMED,
   ADMIN_CREATED as Partial<Record<AreaSlug, Spot[]>>,
 ];
 
