@@ -28,12 +28,21 @@ function Stars({ n, size = 15 }: { n: number; size?: number }) {
   );
 }
 
-export async function ReviewSection({ spotId, spotName }: { spotId: string; spotName: string }) {
+export async function ReviewSection({
+  spotId,
+  spotName,
+  kind = 'spot',
+}: {
+  spotId: string;
+  spotName: string;
+  /** 'event' はイベント詳細の「行った人の体験」として出す（見出しと案内の文言だけが変わる） */
+  kind?: 'spot' | 'event';
+}) {
   const [reviews, rating] = await Promise.all([getApprovedReviews(spotId), getRating(spotId)]);
 
   return (
     <div className="kk-sec sv3-sec">
-      <KkSectionTitle as="h2" title="みんなの口コミ" />
+      <KkSectionTitle as="h2" title={kind === 'event' ? '行った人の体験' : 'みんなの口コミ'} />
       <div className="sv3-measure">
         {rating.count > 0 ? (
           <div className="sv3-rv-head">
@@ -44,11 +53,15 @@ export async function ReviewSection({ spotId, spotName }: { spotId: string; spot
             <span className="sv3-rv-count">（{rating.count}件）</span>
           </div>
         ) : (
-          <p className="sv3-rv-empty">まだ口コミがありません。最初のひとことを投稿しませんか？</p>
+          <p className="sv3-rv-empty">
+            {kind === 'event'
+              ? 'まだ体験の投稿がありません。子どもと行ったことがあれば、何歳で行ったか・ベビーカーや授乳室・混み具合を教えてください。'
+              : 'まだ口コミがありません。最初のひとことを投稿しませんか？'}
+          </p>
         )}
 
         {/* siteKeyはサーバー(実行時)で解決してpropで渡す＝ビルド埋め込み不要（env変更が即反映） */}
-        <ReviewForm spotId={spotId} spotName={spotName} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} />
+        <ReviewForm spotId={spotId} spotName={spotName} kind={kind} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} />
 
         {reviews.length > 0 && (
           <div className="sv3-rv-list">

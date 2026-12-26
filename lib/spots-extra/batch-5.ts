@@ -4,7 +4,7 @@ import type { AreaSlug } from '../area';
 /** スポット拡充バッチ5（中国・四国・福岡）。SPOTS に name 単位でマージされる。 */
 export const SPOTS_EXTRA_5: Partial<Record<AreaSlug, Spot[]>> = {
   hiroshima: [
-    { name: 'みやじマリン 宮島水族館', category: 'aquarium', place: 'mixed', ages: ['0-1', '2-3', '4-6'], city: '廿日市市', note: '宮島にある体験型水族館。380種以上を展示する中国地方有数の規模', budget: 'low',
+    { name: 'みやじマリン 宮島水族館', category: 'aquarium', place: 'mixed', ages: ['0-1', '2-3', '4-6'], city: '廿日市市', note: '宮島にある体験型水族館。380種・15,000点以上の生きものを展示する中国地方有数の規模', budget: 'low',
       summerCool: true,
       waterPlay: true, },
     { name: 'みろくの里', category: 'amusement', place: 'outdoor', ages: ['2-3', '4-6'], city: '福山市', note: '20種以上の遊具や恐竜パーク、昭和の町並み再現エリアがある総合レジャー施設', budget: 'mid' },
@@ -66,8 +66,6 @@ export const SPOTS_EXTRA_5: Partial<Record<AreaSlug, Spot[]>> = {
       waterPlay: true, },
     { name: 'トンデミ愛媛', category: 'indoor', place: 'indoor', ages: ['4-6'], city: '伊予郡松前町', note: '全天候型の屋内アスレチック施設。雨の日でも体を思いきり動かせる', budget: 'mid',
       summerCool: true, },
-    { name: '鉄道歴史パーク in SAIJO', category: 'museum', place: 'mixed', ages: ['2-3', '4-6'], city: '西条市', note: '実物車両を展示する鉄道テーマの施設。電車好きの子どもにおすすめ', budget: 'free',
-      summerCool: true, },
     { name: 'タオル美術館', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '今治市', note: 'タオルの製造工程を見学できる体験型ミュージアム。庭園やショップも', budget: 'low',
       summerCool: true, },
     { name: 'ザキッズ 松山三越店', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '松山市', note: '0歳から遊べる全天候型の室内遊び場。多彩な遊具が揃う', budget: 'mid',
@@ -99,6 +97,8 @@ export const SPOTS_EXTRA_5: Partial<Record<AreaSlug, Spot[]>> = {
       playgroundFeatures: ['athletic'], },
     { name: '到津の森公園', category: 'zoo', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: '北九州市', note: '約100種の動物展示に観覧車などの遊具も。ふれあい動物園が人気', budget: 'low' },
     { name: '北九州市立いのちのたび博物館', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '北九州市', note: '恐竜の骨格標本や動く恐竜ロボットが見どころの西日本最大級の自然史博物館', budget: 'low',
+      agesLabel: '0〜1歳・2〜3歳・4〜6歳・7歳以上', // 2026-12-16 施設の訂正（手書きの校正）
+      budgetLabel: '大人 600円', // 「料金の目安」は据え置き（KV の料金詳細に高校生・大学生の額を足しても「など」が付かないよう固定）
       summerCool: true, },
     { name: '響灘緑地（グリーンパーク）', category: 'park', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: '北九州市', note: '大芝生広場やバラ園、熱帯生態園がある北九州市内最大の都市公園', budget: 'low' },
     { name: 'キッザニア福岡', category: 'indoor', place: 'indoor', ages: ['4-6'], city: '福岡市', note: 'さまざまな職業を体験できる施設。専用通貨を使った社会体験ができる', budget: 'high',

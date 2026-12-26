@@ -36,6 +36,8 @@ import {
 } from '@/lib/article-product-hints';
 import { getClusterNav } from '@/lib/article-cluster-links';
 import { ClusterNav } from '@/components/article/ClusterNav';
+import { NextRead } from '@/components/article/NextRead';
+import { getNextRead, splitBodyForNextRead } from '@/lib/next-read';
 import { getChainFacilitiesForArticle, FACILITY_LABELS, type FacilityKey } from '@/lib/chain-facilities';
 import { ChainFacilitiesBox } from '@/components/article/ChainFacilitiesBox';
 import { HomePlayCards } from '@/components/article/HomePlayCards';
@@ -48,6 +50,7 @@ import {
   getCoopOffer,
   getTravelOffer,
   getLeisureBridgeOffer,
+  getArticleFacilityTicketOffer,
   isTieupArticle,
 } from '@/lib/reservation-cta';
 import { ReservationCTA } from '@/components/article/ReservationCTA';
@@ -80,6 +83,7 @@ import { KkSectionTitle } from '@/components/kk/KkSectionTitle';
 import { KkIcon } from '@/components/kk/KkIcon';
 import { KkAddToHomeCard } from '@/components/kk/KkAddToHomeCard';
 import { KkFooter } from '@/components/kk/KkFooter';
+import { allowAmazonAlt } from '@/lib/amazon-alt';
 import { KkFacilityInquiryLink } from '@/components/kk/KkFacilityInquiryLink';
 import { getArticlePr } from '@/lib/pr-placements';
 import { PrCard } from '@/components/pr/PrCard';
@@ -833,9 +837,12 @@ function FileArticleView({ article }: { article: FileArticle }) {
     article.noindex || isTieupArticle(article.slug) ? null : getApplyOffer(article.slug);
 
   // 読了後の高単価CTAは1枚だけ（UX/AdSense対策: PRブロック過密の解消）。
-  // 優先度: 申込型(明示の一覧) > 生協(資料請求) > 宿予約 > 幼児食宅配ブリッジ。
+  // 優先度: 申込型(明示の一覧) > 施設のチケット(明示の一覧) > 生協(資料請求) > 宿予約 > 幼児食宅配ブリッジ。
   // 申込型は新しい枠を足さず、この1枚の枠に入る（ページあたりの上限は変えない）。
-  const endOffer = applyOffer ?? coopOffer ?? travelOffer ?? null;
+  // 1施設だけを扱う記事（lib/asoview-facilities.ts の一覧）は、その施設の販売ページへの導線を出す。
+  const facilityTicketOffer =
+    article.noindex || isTieupArticle(article.slug) ? null : getArticleFacilityTicketOffer(article.slug);
+  const endOffer = applyOffer ?? facilityTicketOffer ?? coopOffer ?? travelOffer ?? null;
   // 通常は末尾の高単価CTAは1枚に絞る(endOffer優先)。ただし離乳食/幼児食の濃い意図面
   // (GSC実流入あり・明示allowlist)では、生協(資料請求)と冷凍宅配ブリッジ(高EPC・年齢一致で
   // ファーストスプーン/mogumo)は補完関係のため両方を1枠ずつ併載する。allowlist外は従来どおり。
@@ -880,6 +887,11 @@ function FileArticleView({ article }: { article: FileArticle }) {
   const prSplit = articlePr
     ? splitBodyAtSection(renderBodyHtml, articlePr.afterHeading) ?? [renderBodyHtml, '']
     : null;
+
+  // 実験48「次に読む」: 処置の記事（lib/next-read-pilot.ts）だけ、本文の 1/3 を過ぎた最初の H2 の直前に1枠。
+  // おうち遊びのカード・有償PR枠で本文を分けている記事には出さない（差し込みを重ねない）。
+  const nextReadItems = homePlaySplit || prSplit ? null : getNextRead(article.slug, getAllFileArticles());
+  const nextReadSplit = nextReadItems ? splitBodyForNextRead(renderBodyHtml) : null;
 
   // 末尾CTA用の関連商品（3点）。
   const endRelatedItems = getRelatedItemsForArticle(
@@ -1413,6 +1425,12 @@ function FileArticleView({ article }: { article: FileArticle }) {
                 <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(prSplit[1]) }} />
               )}
             </>
+          ) : nextReadSplit && nextReadItems ? (
+            <>
+              <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(nextReadSplit[0]) }} />
+              <NextRead items={nextReadItems} />
+              <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(nextReadSplit[1]) }} />
+            </>
           ) : (
             inArticleAdSplit ? (
               <>
@@ -1485,11 +1503,13 @@ function FileArticleView({ article }: { article: FileArticle }) {
               title="この記事で紹介したアイテム"
               items={affiliateProducts}
               placement="article-end-picks"
+              amazonAlt={allowAmazonAlt(article.slug)}
             />
           ) : (
             <RelatedItemsCTA
               items={getRelatedItemsForArticle(article.slug, article.category, article.title)}
               placement="article-end-related"
+              amazonAlt={allowAmazonAlt(article.slug)}
             />
           )}
 
