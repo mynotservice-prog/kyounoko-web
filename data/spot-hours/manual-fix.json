@@ -212,7 +212,21 @@
   "closedQuote": "雨天の場合は中止"
  },
  "小田原こどもの森公園わんぱくらんど": {
-  "closedQuote": "公園はいつでも入園可。管理事務所と有料施設（こども列車・ロードトレイン）は原則として毎週月曜日（祝祭日の場合は翌日以降の最初の平日）と年末年始が休み"
+  "status": "ok",
+  "closedWeekdays": [
+   1
+  ],
+  "holidayOpen": true,
+  "shiftTo": "next-weekday",
+  "closedRanges": [
+   {
+    "from": "12-28",
+    "to": "01-03"
+   }
+  ],
+  "closedQuote": "月曜日（祝日を除く）、祝日の翌平日、年末年始",
+  "hoursQuote": "9:00〜16:30（大型遊具、こども列車、ロードトレインは16:00まで）",
+  "sourceUrl": "https://www.city.odawara.kanagawa.jp/public-i/park/wanpaku/"
  },
  "崎陽軒 横浜工場": {
   "closedQuote": "工場見学の開催日は火・水・金・土曜日（毎月の月末と年末年始を除く）"
