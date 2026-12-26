@@ -116,7 +116,7 @@ export function buildSpotInsight(spots: Spot[]): Insight {
 export function insightToSentence(insight: Insight, conditionLabel: string, unit = '店'): string {
   const { total, stats, priceText } = insight;
   if (total === 0) return '';
-  const head = `「${conditionLabel}」の該当は${total}${unit}`;
+  const head = `「${conditionLabel}」で確かめた店は${total}${unit}`;
   const breakdown =
     stats.length > 0
       ? `。内訳は${stats.map((s) => `${s.label}が${s.count}${unit}`).join('・')}`
