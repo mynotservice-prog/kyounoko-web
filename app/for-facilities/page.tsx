@@ -4,14 +4,28 @@ import { V2Frame } from '@/components/v2/V2Frame';
 import { CONTACT_EMAIL } from '@/lib/site-facts';
 
 export const metadata: Metadata = {
-  title: '施設・店舗のご担当者さまへ｜公式写真ご提供のお願い',
+  title: '施設・店舗のご担当者さまへ｜公式写真・設備や催しの情報ご提供のお願い',
   description:
-    '子育てメディア「きょうのこ」に掲載中の施設・店舗さま向けご案内。公式のお写真をご提供いただければ、掲載ページを無料でより魅力的に差し替えます。利用範囲・クレジット・確認フローを明記しています。',
+    '子育てメディア「きょうのこ」に掲載中の施設・店舗さま向けご案内。公式のお写真のほか、授乳室・おむつ替え台・ベビーカー貸出などの設備の新設・変更や、親子向けの催しのお知らせも無料で受け付けています。利用範囲・クレジット・確認フローを明記しています。',
   alternates: { canonical: '/for-facilities' },
 };
 
 const MAIL = CONTACT_EMAIL;
 const MAIL_SUBJECT = encodeURIComponent('【写真提供】施設名：');
+const INFO_SUBJECT = encodeURIComponent('【設備・催しの情報】施設名：');
+const INFO_BODY = encodeURIComponent(
+  [
+    '※下記をご記入のうえ送信してください',
+    '',
+    '・施設／店舗名：',
+    '・掲載ページURL（お分かりになれば）：',
+    '・ご担当者さま お名前：',
+    '・お知らせの種類：（設備の新設／設備の変更・終了／親子向けの催し など）',
+    '・内容：（例：2階に授乳室を新設、ベビーカーの貸出を終了、親子向けワークショップを開催）',
+    '・開始日・期間：',
+    '・内容が載っている公式ページのURL（公式サイト・公式SNSなど）：',
+  ].join('\n'),
+);
 const MAIL_BODY = encodeURIComponent(
   [
     '※下記をご記入のうえ送信してください（お写真は添付・ギガファイル便・Googleドライブ等いずれでも結構です）',
@@ -67,7 +81,40 @@ export default function ForFacilitiesPage() {
           </header>
 
           <article className="prose">
-            <h2>ご担当者さまにしていただくこと</h2>
+            <h2>設備の新設・変更、親子向けの催しのお知らせも受け付けています</h2>
+            <p>
+              きょうのこの読者がいちばん知りたいのは、<strong>子どもを連れて行って困らないか</strong>です。
+              次のようなお知らせを、無料で受け付けています。
+            </p>
+            <ul>
+              <li>授乳室・おむつ替え台・キッズトイレ・キッズスペースの新設や場所の変更</li>
+              <li>ベビーカーの貸出・ベビーチェア・離乳食の温めなど、子連れ向けのサービスの開始・変更・終了</li>
+              <li>親子向けの催し・ワークショップ・季節のイベント</li>
+            </ul>
+            <p>
+              いただいた情報は、<strong>貴施設の公式サイト・公式SNSなど公開されている情報で確かめてから</strong>、確認日を添えて掲載ページに反映します。
+              公開されている情報で確かめられないものは、反映を見送ることがあります（編集の決まりは
+              <Link href="/editorial-policy">編集方針</Link>をご覧ください）。
+            </p>
+            <p>
+              <a
+                className="btn-primary"
+                href={`mailto:${MAIL}?subject=${INFO_SUBJECT}&body=${INFO_BODY}`}
+                style={{
+                  display: 'inline-block',
+                  padding: '14px 24px',
+                  borderRadius: 'var(--radius-lg, 12px)',
+                  background: 'var(--accent, #ff7a59)',
+                  color: '#fff',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                }}
+              >
+                メールで設備・催しの情報を送る →
+              </a>
+            </p>
+
+            <h2>公式のお写真のご提供（ご担当者さまにしていただくこと）</h2>
             <p>
               <strong>公式のお写真（プレス用で構いません・3〜5枚）と、最新の情報をお送りいただくだけ</strong>です。
               リンクの設置・掲示・SNS投稿など、貴施設側の作業は一切お願いしません。
@@ -135,7 +182,7 @@ export default function ForFacilitiesPage() {
 
             <h2>よくあるご質問</h2>
             <h3>掲載は無料ですか？</h3>
-            <p>はい。掲載・差し替え・更新はすべて無料です。費用は一切いただきません。</p>
+            <p>はい。掲載・差し替え・更新、設備や催しの情報の反映はすべて無料です。費用は一切いただきません。</p>
 
             <h3>掲載をやめてほしい場合は？</h3>
             <p>
