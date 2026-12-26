@@ -15,6 +15,7 @@ import {
   getSameAreaStations,
   type AnyStation,
 } from '@/lib/all-stations';
+import { stationDuplicateTarget } from '@/lib/station-duplicates';
 import {
   getStationWithChains,
   CHAIN_CATEGORY_LABEL,
@@ -101,7 +102,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: `/station/${slug}` },
+    alternates: { canonical: `/station/${stationDuplicateTarget(slug) ?? slug}` },
     openGraph: {
       title,
       description,
