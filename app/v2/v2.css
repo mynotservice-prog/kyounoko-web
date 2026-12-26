@@ -236,7 +236,10 @@
 @keyframes v2-pop { 0%{transform:scale(.7);opacity:.4} 60%{transform:scale(1.18)} 100%{transform:scale(1);opacity:1} }
 .v2-pop { animation: v2-pop .28s ease; }
 @keyframes v2-fadeUp { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
-.v2-screen-enter { animation: v2-fadeUp .26s ease; }
+/* 画面全体を透明から出すと、最初の画面の写真と見出しが「表示された」と数えられるのが遅れる。
+   動き（下からの8px）だけ残し、透明度は変えない。 */
+@keyframes v2-screenUp { from{transform:translateY(8px)} to{transform:none} }
+.v2-screen-enter { animation: v2-screenUp .26s ease; }
 
 /* ---------- Header ---------- */
 .v2-app-header {

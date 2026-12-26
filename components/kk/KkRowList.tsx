@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { V2Img } from '@/components/v2/V2Base';
 import { KkIcon } from './KkIcon';
+import { THUMB_SIZES } from '@/lib/img-optimize';
 
 export type KkRowItem = {
   href: string;
@@ -50,7 +51,7 @@ export function KkRowList({
             ))}
           {variant === 'date' && (
             <span className="kk-row-thumb">
-              <V2Img src={it.img} seed={it.seed ?? it.href} alt="" />
+              <V2Img src={it.img} seed={it.seed ?? it.href} alt="" sizes={THUMB_SIZES} />
             </span>
           )}
           <span className="kk-row-body">
@@ -60,7 +61,7 @@ export function KkRowList({
           </span>
           {variant === 'rank' && it.img && (
             <span className="kk-row-thumb">
-              <V2Img src={it.img} seed={it.seed ?? it.href} alt="" />
+              <V2Img src={it.img} seed={it.seed ?? it.href} alt="" sizes={THUMB_SIZES} />
             </span>
           )}
           {variant === 'arrow' && (

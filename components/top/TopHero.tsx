@@ -45,6 +45,12 @@ export function TopHero({
           2026-09-10: 社長支給のファーストビュー写真に差し替え。スマホもPCも同じ1枚。
         */}
         <picture>
+          {/* 表示幅に合わせた軽い版（元の webp は AVIF 非対応の端末向けに残す） */}
+          <source
+            type="image/avif"
+            srcSet="/img/top/hero-1200.avif 1200w, /img/top/hero-1600.avif 1600w"
+            sizes="(max-width: 899px) 680px, 1120px"
+          />
           <V2Img
             src="/img/top/hero.webp"
             seed="hero-family"
