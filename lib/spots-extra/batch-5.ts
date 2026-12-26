@@ -66,8 +66,6 @@ export const SPOTS_EXTRA_5: Partial<Record<AreaSlug, Spot[]>> = {
       waterPlay: true, },
     { name: 'トンデミ愛媛', category: 'indoor', place: 'indoor', ages: ['4-6'], city: '伊予郡松前町', note: '全天候型の屋内アスレチック施設。雨の日でも体を思いきり動かせる', budget: 'mid',
       summerCool: true, },
-    { name: '鉄道歴史パーク in SAIJO', category: 'museum', place: 'mixed', ages: ['2-3', '4-6'], city: '西条市', note: '実物車両を展示する鉄道テーマの施設。電車好きの子どもにおすすめ', budget: 'free',
-      summerCool: true, },
     { name: 'タオル美術館', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '今治市', note: 'タオルの製造工程を見学できる体験型ミュージアム。庭園やショップも', budget: 'low',
       summerCool: true, },
     { name: 'ザキッズ 松山三越店', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '松山市', note: '0歳から遊べる全天候型の室内遊び場。多彩な遊具が揃う', budget: 'mid',
