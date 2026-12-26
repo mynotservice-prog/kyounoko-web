@@ -10,6 +10,7 @@ import { GUNMA_SHIZENSHI } from './gunma-shizenshi';
 import { TOCHIGI_BOUSAI } from './tochigi-bousai';
 import { SAGAMIHARA } from './sagamihara';
 import { ONOMICHI } from './onomichi';
+import { OSAFUNE } from './osafune';
 import { OSHIMA_EHONKAN } from './oshima-ehonkan';
 import { KIKUCHIJO } from './kikuchijo';
 import { NUMAZU } from './numazu';
@@ -24,6 +25,7 @@ export const SPOTS_EXTRA_OUTREACH_2027_01B: Partial<Record<AreaSlug, Spot[]>>[] 
   TOCHIGI_BOUSAI,
   SAGAMIHARA,
   ONOMICHI,
+  OSAFUNE,
   OSHIMA_EHONKAN,
   KIKUCHIJO,
   NUMAZU,
