@@ -23,6 +23,7 @@ import { NextPlanCTA } from '@/components/article/NextPlanCTA';
 import { InlineItemCTA } from '@/components/article/InlineItemCTA';
 import { getAffiliateProducts } from '@/lib/affiliate-products';
 import { pinImageUrl, pinImagePath } from '@/lib/pin-images';
+import { altForImage, imageNote, ldImage, ogImageAlt } from '@/lib/image-provenance';
 import {
   getRelatedItemsForArticle,
   getRestaurantBridgeOffer,
@@ -307,7 +308,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? (article.hero.startsWith('http') ? article.hero : `https://kyounoko.jp${article.hero}`)
     : `https://kyounoko.jp${dynamicOg}`;
   const ogImages = article.hero
-    ? [{ url: article.hero, width: 1600, height: 900 }]
+    ? [{ url: article.hero, width: 1600, height: 900, ...ogImageAlt(article.hero) }]
     : [{ url: dynamicOg, width: 1200, height: 630 }];
   // Pinterest 用の縦長(2:3)Pin画像。横長の「後」に og:image として追加で露出する。
   // 他SNSは1枚目(横長)を使うので共有カードは不変。Pinterestのピッカーで縦長が選べる。
@@ -961,7 +962,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
       url: 'https://kyounoko.jp',
       logo: { '@type': 'ImageObject', url: 'https://kyounoko.jp/img/ogp-default-v2.webp' },
     },
-    image: heroUrlAbsolute,
+    image: ldImage(heroUrlAbsolute),
     // canonical URL と一致した @id を持つ WebPage を mainEntityOfPage として参照
     mainEntityOfPage: {
       '@type': 'WebPage',
@@ -1033,7 +1034,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
           '@type': 'HowTo',
           name: article.title,
           description: article.tldr ?? article.metaDescription,
-          image: heroUrlAbsolute,
+          image: ldImage(heroUrlAbsolute),
           totalTime: article.quickInfo?.durationMin
             ? `PT${article.quickInfo.durationMin}M`
             : undefined,
@@ -1257,7 +1258,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
                 <img
                   {...optimizedImgAttrs(article.hero, HERO_IMG_SIZES)}
                   className="av3-hero-img"
-                  alt={article.title}
+                  alt={altForImage(article.hero, article.title)}
                   width={1600}
                   height={900}
                   fetchPriority="high"
@@ -1266,6 +1267,10 @@ function FileArticleView({ article }: { article: FileArticle }) {
                 />
                 {/* 提供写真のクレジット（編集方針 5-5: 提供を受けた写真には提供元名を明記） */}
                 {article.heroCredit && <p className="av3-hero-credit">{article.heroCredit}</p>}
+                {/* イメージ画像は実物の写真と取り違えないよう注記する（lib/image-provenance.ts） */}
+                {!article.heroCredit && imageNote(article.hero) && (
+                  <p className="av3-hero-credit">{imageNote(article.hero)}</p>
+                )}
               </div>
             )}
 
