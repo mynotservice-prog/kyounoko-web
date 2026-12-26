@@ -140,14 +140,17 @@ function mergeBase() {
   }
 }
 
+// 差分は改名をまとめず（改名＝削除＋追加として数える）、日本語のファイル名を引用符つきの形にしない
+const gitDiff = (...a) => git('-c', 'core.quotepath=false', 'diff', '--no-renames', ...a);
+
 function changedFiles(base) {
-  return git('diff', '--name-only', `${base}`, HEAD).split('\n').filter(Boolean);
+  return gitDiff('--name-only', `${base}`, HEAD).split('\n').filter(Boolean);
 }
 
 /** 追加行・削除行を {file, sign, text, newLine} で返す */
 function changedLines(base) {
   const out = [];
-  const diff = git('diff', '--unified=0', base, HEAD);
+  const diff = gitDiff('--unified=0', base, HEAD);
   let file = null;
   let deletedFile = null;
   let newLine = 0;
