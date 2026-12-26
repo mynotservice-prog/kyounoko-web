@@ -308,7 +308,7 @@ export default async function SpotPage({ params }: Props) {
 
   // この会場で毎年ひらかれるイベント。終了イベントを「毎年◯月ごろ」という未来向きの
   // 情報に変換して、永続資産であるこのページに畳み込む（過去アーカイブpage は作らない）。
-  const venueAnnualEvents = getVenueAnnualEvents(spot.name, 4);
+  const venueAnnualEvents = getVenueAnnualEvents(spot.name, entry.area, 4);
   const venueEventSlugs = new Set(venueAnnualEvents.map((e) => e.slug));
 
   // 近くで開催中・これからのイベント（会期切れは自動で消える鮮度部品）
