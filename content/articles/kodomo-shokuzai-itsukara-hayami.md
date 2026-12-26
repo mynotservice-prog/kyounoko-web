@@ -41,9 +41,9 @@ legacyHero: /hero/food-japan-01.webp
 
 | 食材 | 目安 | 詳しく |
 |---|---|---|
-| 卵（卵黄→全卵） | 卵黄は離乳食初期後半、全卵は後期〜 | [卵はいつから](/article/kodomo-tamago-itsukara) |
-| 卵かけご飯（生卵） | 加熱卵は1〜2歳〜／生卵は5〜6歳以降が安心 | [TKGはいつから](/article/kodomo-tkg-itsukara) |
-| 温泉卵・半熟卵 | 半熟は3歳以降を目安に | [温泉卵はいつから](/article/kodomo-onsen-tamago-itsukara) |
+| 卵（卵黄→全卵） | おかゆ・野菜・豆腐などに慣れたら固ゆで卵黄から（離乳食初期）、その後に全卵へ。湿疹がある子は先に医師へ相談（[授乳・離乳の支援ガイド](https://www.cfa.go.jp/policies/boshihoken/junyuu)） | [卵はいつから](/article/kodomo-tamago-itsukara) |
+| 卵かけご飯（生卵） | 生卵は5〜6歳以降がこのサイトの目安。2歳以下は十分に火を通した卵料理だけ | [TKGはいつから](/article/kodomo-tkg-itsukara) |
+| 温泉卵・半熟卵 | 2歳以下は避け、3歳以降を目安に | [温泉卵はいつから](/article/kodomo-onsen-tamago-itsukara) |
 | パスタ | 中期〜（細かくカット） | [パスタはいつから](/article/kodomo-pasta-itsukara) |
 | そば（アレルギー注意） | 1歳以降に少量から慎重に | [そばはいつから](/article/kodomo-soba-itsukara) |
 
@@ -70,7 +70,7 @@ legacyHero: /hero/food-japan-01.webp
 |---|---|---|
 | カレー | 幼児用甘口は完了期〜／大人カレーは3歳以降 | [カレーはいつから](/article/kodomo-curry-itsukara) |
 | 揚げ物 | 1歳以降に少量から（油控えめ） | [揚げ物はいつから](/article/kodomo-agemono-itsukara) |
-| ジュース | 1歳以降に薄めて少量 | [ジュースはいつから](/article/kodomo-juice-itsukara) |
+| ジュース | 1歳未満には与えない。1歳以降に少量 | [ジュースはいつから](/article/kodomo-juice-itsukara) |
 | 辛い物 | 3歳以降を目安に慎重に | [辛い物はいつから](/article/kodomo-karaimono-itsukara) |
 | キムチ | 洗って・刻んで3歳以降から少量 | [キムチはいつから](/article/kodomo-kimchi-itsukara) |
 

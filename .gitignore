@@ -78,3 +78,9 @@ public/new_image/
 
 # FUSE(Google Drive等)が残す削除済みファイルの残骸。2026-06-05に99個が誤ってコミットされた
 .fuse_hidden*
+
+# 調査メモ・集計の控えは手元で管理し、リポジトリには入れない。
+# 集計スクリプトの入力（公式サイトから写した表）だけを残す。追跡済みのファイルには影響しない
+/reports/*
+!/reports/rinyushoku-official-2026-09-25/
+!/reports/chain-onboarding-2026-09-25/
