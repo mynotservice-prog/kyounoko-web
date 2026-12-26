@@ -218,7 +218,7 @@ A. モール内・ロードサイド型は席間が広くソファ席が多い�
 
 **カフェ・ドリンククラスタ**
 
-- [カフェチェーン子連れランキング6社｜スタバ・タリーズ・コメダ・上島等を5軸採点](/article/cafe-chain-kodzure-ranking-2026-6sha)
+- [カフェチェーン子連れ比較6社｜子ども向けの商品・アレルゲンの表示・持ち帰り](/article/cafe-chain-kodzure-ranking-2026-6sha)
 - [コメダ珈琲店 子連れ完全攻略｜モーニング・取り分け・離乳食](/article/komeda-kodzure-koryaku)
 - [スタバは子連れOK？ベビーカー入店・キッズドリンク・モバイルオーダー](/article/starbucks-kodzure-koryaku)
 - [タリーズコーヒー 子連れ完全攻略｜ミルク系の取り分け・はちみつ/カフェインの安全](/article/tullys-coffee-kodzure-koryaku)
