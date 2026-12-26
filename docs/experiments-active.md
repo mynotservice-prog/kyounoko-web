@@ -2432,3 +2432,9 @@ A1の運用はこの前提の上で見直すこと。
 - **何を**: KFC公式FAQ「低アレルゲン対応メニューは現在販売しておりません。」に合わせ、販売しているように読める記述を訂正した。対象は `kfc-kodzure-koryaku`（lede・結論・表・見出し1つ・本文・FAQ・チェックリスト・出典）、`tei-allergen-menu-chain-hikaku`（本文1項目・FAQ 1件・出典）、`mcdonalds-kodzure-koryaku` と `mos-burger-kodzure-koryaku`（関連記事の行の文言だけ）、`lib/chain-facilities.ts` の KFC の1行。題・seoTitle・説明文・updatedAt は変えていない。
 - **凍結面**: `kfc-kodzure-koryaku` は実験13の対照（実験13は判定済み。凍結一覧に残っている）。
 - **判定への扱い**: この記事やこの訂正をまたぐ窓でほかの実験を読むときは、上の5ファイルに公開日の訂正が入ったことを併記する。`tei-allergen-menu-chain-hikaku` は定期便コホート 2026-12-09 の記事、`mcdonalds-kodzure-koryaku` は実験55で触れる記事。
+
+### 点数の記事の置き換え（便C・冷凍食品）で自動リンク2本が無くなる（反映 2027-01-05 以降）
+- **何を**: `reitou-shokuhin-ranking` の順位・星・体験の記述を外し、公式の表示の比較表に置き換えた。本文の「おやつ」「幼児食」の語が無くなり、描画時の自動リンク2本が無くなる。`rinyuushoku-frozen-gekkabetsu` へのリンクは行の位置と文言が変わる（本数は同じ）。
+- **どの実験の・どの面に**: `okashi-tezukuri-oyatsu-kodomo`（R1b 対23の処置・判定済み。自動リンクの都合で凍結を残している面）への被リンクが1本減る。`youjishoku-kanryouki-1week-rota`（実験22のガードレール）への被リンクが1本減る。
+- **判定での扱い**: この2面を読むときは、反映日からの被リンク1本減を併記する。
+- **関連記事の並び（2027-01-05 時点の試算・題の変更を含む）**: 6ページの「関連する記事」が変わる。うち `obentou-jitan-8patterns`（実験48の処置・判定 2027-01-17 の前）と `mugi-aleergi-meal-kodomo`（実験49の処置・判定窓 2027-01-02 の後）。実験48を読むときに `obentou-jitan-8patterns` を併記する。
