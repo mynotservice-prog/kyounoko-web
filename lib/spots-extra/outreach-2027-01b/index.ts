@@ -12,6 +12,7 @@ import { SAGAMIHARA } from './sagamihara';
 import { ONOMICHI } from './onomichi';
 import { OSHIMA_EHONKAN } from './oshima-ehonkan';
 import { KIKUCHIJO } from './kikuchijo';
+import { CUPNOODLES_IKEDA } from './cupnoodles-ikeda';
 import { NUMAZU } from './numazu';
 import { TORO } from './toro';
 import { KURASHIKI_BIJUTSUKAN } from './kurashiki-bijutsukan';
@@ -26,6 +27,7 @@ export const SPOTS_EXTRA_OUTREACH_2027_01B: Partial<Record<AreaSlug, Spot[]>>[] 
   ONOMICHI,
   OSHIMA_EHONKAN,
   KIKUCHIJO,
+  CUPNOODLES_IKEDA,
   NUMAZU,
   TORO,
   KURASHIKI_BIJUTSUKAN,
