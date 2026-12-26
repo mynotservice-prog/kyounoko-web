@@ -23,6 +23,7 @@
  */
 
 import { isRestaurantContext } from '@/lib/article-product-hints';
+import { ASOVIEW_ARTICLE_FACILITIES, getAsoviewFacilityLanding } from '@/lib/asoview-facilities';
 import {
   asoviewGenreForSpotCategory,
   buildAsoviewLanding,
@@ -382,6 +383,27 @@ export function getKidsMenuLeisureOffer(slug: string): ReservationOffer | null {
   return allowsKidsMenuLeisureOffer(slug) ? getLeisureBridgeOffer(slug) : null;
 }
 
+/**
+ * 1施設だけを扱う記事の末尾に出す、その施設の販売ページ（アソビュー！/VC）への導線。
+ * 一覧（ASOVIEW_ARTICLE_FACILITIES）に無い記事・env 未設定なら null。
+ * 末尾の枠は増やさず、この記事では宿予約などの代わりに出す（app/article/[slug]/page.tsx の endOffer）。
+ */
+export function getArticleFacilityTicketOffer(slug: string): ReservationOffer | null {
+  const facility = ASOVIEW_ARTICLE_FACILITIES[slug];
+  if (!facility) return null;
+  const landing = getAsoviewFacilityLanding(facility.spot);
+  const base = process.env.NEXT_PUBLIC_VC_ASOVIEW_URL?.trim();
+  if (!landing || !isValidUrl(base)) return null;
+  return {
+    href: buildVcDeepLink(base, landing),
+    eyebrow: 'チケットの購入',
+    heading: `${facility.name}のチケット`,
+    note: 'アソビュー！に、この施設のチケットの販売ページがあります。料金・販売期間・使える日は販売ページで確認してください。',
+    cta: 'アソビュー！でこの施設のチケットを見る →',
+    itemId: 'asoview-ticket-article-facility',
+  };
+}
+
 /** スポット詳細ページ向けの宿予約オファー（park/restaurant 以外のレジャー全般）。 */
 export function getSpotTravelOffer(category: string): ReservationOffer | null {
   if (category === 'park' || category === 'restaurant') return null;
@@ -547,7 +569,10 @@ export function getSpotOwnReservation(reservationUrl: string | undefined): SpotO
   return { kind: 'direct', href: url };
 }
 
-export function getSpotReservationOffer(category: string): ReservationOffer | null {
+export function getSpotReservationOffer(
+  category: string,
+  facility?: { slug: string; name: string },
+): ReservationOffer | null {
   if (category === 'restaurant') {
     const base = process.env.NEXT_PUBLIC_VC_HOTPEPPER_URL?.trim();
     if (!isValidUrl(base)) return null;
@@ -568,6 +593,22 @@ export function getSpotReservationOffer(category: string): ReservationOffer | nu
       base,
       buildAsoviewLanding(asoviewGenreForSpotCategory(category)),
     );
+    // アソビュー！にこの施設自身の販売ページがあるときは、全国の一覧ではなくそのページへ送る
+    // （lib/asoview-facilities.ts。2026-12-21 に1件ずつ実HTTPで確認した施設だけ）。
+    // 果物狩りの農園（harvest）は施設の券ではなく体験の一覧へ送るので対象にしない。
+    const facilityLanding =
+      facility && category !== 'harvest' ? getAsoviewFacilityLanding(facility.slug) : null;
+    if (facility && facilityLanding) {
+      return {
+        href: buildVcDeepLink(base, facilityLanding),
+        eyebrow: 'チケットの購入',
+        heading: `${facility.name}のチケット`,
+        // 販売期間・料金・割引は日々変わるので言い切らない。販売ページがあることだけを書く。
+        note: 'アソビュー！に、この施設のチケットの販売ページがあります。料金・販売期間・使える日は販売ページで確認してください。',
+        cta: 'アソビュー！でこの施設のチケットを見る →',
+        itemId: 'asoview-ticket-spot-facility',
+      };
+    }
     if (category === 'harvest') {
       // このスポット自体の予約ではなく、アソビュー掲載の果物狩り・収穫体験の一覧へ送る
       return {
