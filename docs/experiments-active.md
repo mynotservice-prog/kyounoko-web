@@ -1670,6 +1670,17 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - **判定での扱い**: 反映予定（12/12）は比較窓（11/02〜11/29）と判定日（12/02）の後なので、主判定の数字には入らない。判定不能で28日延ばした場合（11/30〜12/27）は、反映日から対1・対24の処置の被リンクが減るので、2対を延長の読みから外す（「主判定から外す条件」の当てはめ。20対→18対、合格は同じ 71.4% の読み替えで13対以上）。延長の読みでこの扱いを使うかは、12/02 の判定時に社長が決める。12/02 の判定で R1b の凍結を外した場合は、この記録は過去の記録として残るだけ。
 - `scripts/check-frozen.mjs` の [B]（凍結記事への被リンクの減少・描画層）10件に当たる。
 
+### 子どもの安全の書き方を、公的な資料に合わせて直した（34記事・変更案 2026-12-25・反映日は承認後に記入）— 実験48・49 の汚染の記録
+
+- **何を**: 「ソファ席に赤ちゃんを寝かせられる」「ベッドガードを設置（0〜2歳）」「浅いので安心」「抱っこ紐で自転車は推奨されない場面」「飴で耳抜き」「子どものお腹にカイロ」のような、公的な資料と合わない行だけを直した。もとにしたのは、こども家庭庁（事故防止ハンドブック・食材の一覧）、消費者庁（ベッドガードは生後18か月から）、日本小児科学会（解熱剤）、国立国際医療研究センター（ディート30%は12歳から）、経済産業省（床用のいす）、日本カイロ工業会。あわせて、休館中の所沢航空発祥記念館を勧める2か所に、休館と再開の予定（2027年5月1日）を書いた。いすの2記事（`royal-host-baby-chair`・`jonathan-baby-chair`）は、「腰がすわる前から座れる」を「腰がすわってから」に直し、説明文と冒頭の文もそろえた。家の事故の1記事（`kurasi-taisaku-kodomo-jidou-jiko`）は、窒息・やけど・頭のけがの手当ても公的な手順に合わせた。題・更新日・見出し・サイト内リンク・広告は変えていない（説明文と冒頭の文を変えたのは、いすの2記事だけ）。足したのは外部の出典リンクだけ
+- **どの実験の・どの群に**（`lib/inarticle-ad-pilot.ts`・`lib/next-read-pilot.ts` と突き合わせた。48の処置はリンク元だけを数えた）:
+  - 実験49 対照: `gaishoku-baby-chair-matome`・`tokyo-ginza-kodzure-lunch`・`xmas-market-kodzure`・`koyou-kanto-kodzure-20`・`parkku-pikku-nikku-hitsuyou-mono-list`・`puuru-mizuasobi-debut`・`1sai-pool-debut-motimono`・`hoikuen-sougei-jitan`
+  - 実験48 処置: `tokyo-ikebukuro-kodzure-lunch`・`natsuyasumi-kazoku-ryokou-kodzure-2026`
+  - 実験48 対照: `shabushabu-chain-kodzure-ranking-2026-5sha`・`tokyo-natsu-matsuri-kodzure-20`・`natsumatsuri-yatai-gourmet-kodzure-guide`
+  - 残りの21本は、どちらの群にも入っていない
+- **なぜ判定の後にしなかったか**: 転落・窒息・溺水・誤った薬につながる恐れのある書き方で、待つほど読んだ人に害が及ぶため
+- **判定での扱い**: ほとんどが1〜6行の直しで、順位やクリックを動かす狙いは無い。上の処置・対照の記事を外した値も並べて読む
+
 ### #464（実験42・群の外の中央区）から R1b 対21の処置 `tokyo-station-babyroom` へのリンク1本（作業 2026-11-20・反映予定 2026-11-25・社長の再承認待ち）— 実験26（R1b）・処置群
 - **何を**: `shitsunai-asobi-chuo-tokyo` の関連の一覧に「[東京駅の授乳室](/article/tokyo-station-babyroom)」を足す（#464 の承認時の中身のまま）。`tokyo-station-babyroom` 自体は変えない。
 - **どの実験の・どの群に**: 実験26（R1b・判定 2026-12-02・比較窓 11/02〜11/29）の対21の処置。
@@ -2042,6 +2053,15 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 （mikangari / mogitori / fureai-nouen）と比較基準 `imohori-kanto-kodzure` へのリンク本数は変えていない
 （imohori-kanto-kodzure は従来どおり特集の先頭に残っているだけ）。
 
+### 焼肉きんぐの個室の事実訂正（作業 2026-12-25・反映日は公開後に記入）— 実験48の対照と処置を含む
+- **何を**: 公式のよくある質問（https://www.yakiniku-king.jp/contact/ ）は「個室はございません」と答えている。`yakiniku-king-koshitsu`・`yakiniku-king-kodzure-koryaku`・`yakiniku-5chain-kodomo-2026`・`kodzure-yakiniku-shabu-7`・`yakiniku-king-time-system` と `lib/chain-facilities.ts` の焼肉きんぐの席の2行を合わせた。題は変えていない。`updatedAt` は5本とも上げた。
+- **どの実験の・どの群に**: 実験48の対照 `yakiniku-king-koshitsu`、実験48の処置 `kodzure-yakiniku-shabu-7`・`yakiniku-king-time-system`（どれも事実の訂正。「次に読む」の割り付けとリンク先は変えていない）。`yakiniku-king-kodzure-koryaku`・`yakiniku-5chain-kodomo-2026` は実験51・55の比較の群から外して読む。
+- **あわせて直したもの**: `yakiniku-king-kids-menu`（実験10の対照・判定済み）の「座敷席や半個室がある店舗もあり」の1文を外した。`kodzure-yakiniku-stroller-tokyo-20`（実験55の処置・#568）の、焼肉きんぐの個室とベビーカーのまま使える席、じゅうじゅうカルビのベビーカーの案内、牛角の都内の個室3店、かみむら牧場のキッズメニューを公式の答えに合わせた（題・見出し・`updatedAt` は変えていない）。
+- **描画で変わるもの**: `yakiniku-king-koshitsu` の検索結果用の説明文。見出しの語（koshitsu の H2 1つとよくある質問の問い3つ・5chain 1つ・shabu-7 1つ。並びと数は同じ）。`updatedAt` を上げるため、記事下の「関連する記事」が8記事で入れ替わる（実験48の処置 `kodzure-yakiniku-shabu-7` 自身と `hakone-yuryo-kodzure-kashikiri`、実験49の処置 `shabushabu-yakiniku-buffet-3chain`・`shokutaku-iyaiya-kodomo-taisaku`・`mugi-aleergi-meal-kodomo` を含む）。`yakiniku-king-koshitsu` から `rinyuushoku-frozen-gekkabetsu` への本文の自動リンクが1本消える。
+- **直していないもの**: 実験49の判定前のため `shabushabu-yakiniku-buffet-3chain`（処置）の「家族個室」の1文と、`koshitsu-kodzure-lunch`（対照）の焼肉きんぐの個室を「公式に記載なし」とする記述は、判定を読んだ後（2027-01-03以降）に直す。
+- **判定での扱い**: 実験48は上の3本を含めた値と外した値を併記する。実験55の `kodzure-yakiniku-stroller-tokyo-20`（事後登録・参考。比較窓 2026-12-15〜2027-01-11）は、主クエリの語「個室」に答える文が窓の途中で変わったと併記して読む（便の合否には数えない面）。
+- **凍結面へのリンク**: `kodzure-yakiniku-shabu-7` の `yakiniku-king-kodomo-ryokin` へのリンクがある段落は、同じ段落の個室の文を直したので周辺文が変わった（リンク先と文言は同じ）。
+
 ### `yakiniku-5chain-kodomo-2026` の事実訂正で凍結面リンクの周辺文が変わった（2026-10-02）— **本数は不変**
 
 焼肉5チェーン比較の事実訂正（安安・カルビ大将の子ども料金、焼肉きんぐの設備を公式の記載に置換）で、
@@ -2330,6 +2350,12 @@ PR #256 で関連記事に内部リンクを1行追加してしまった。実�
 **各実験の判定が終わったら `EXPERIMENT_FROZEN_SLUGS` から該当slugを外すこと。**
 外し忘れると、凍結記事だけ内部リンクが薄いまま固定される。
 
+
+### 閉鎖された公式サイトへのリンクの差し替え `tokyo-hanabi-taikai-kodzure-2026`（反映 2026-12-25）— 汚染の記録
+
+- **何を**: 2026年11月30日に閉鎖された花火大会の公式サイトの住所が、関係のない別のサイトへ転送されるようになったため、出典を中央区と港区の公式ページに差し替えた。10月24日の開催が済んだことに合わせて、日程の文も直した。題・見出し・内部リンク・広告は変えていない。この記事は実験の群に入っていない
+- **混ざるもの**: updatedAt を 2026-12-25 にしたので、記事下の関連記事欄（新しさの加点）で、18本の欄にこの記事が入るか、並びが変わる。うち実験の群は、実験48の処置 `halloween-isho-tedukuri-kazari-kodomo`・`nashigari-kawasaki-tokyo-kodzure`、実験48の対照 `halloween-kodzure-events-2026`・`tokyo-kakigori-kodzure-20`、実験49の処置 `obake-yashiki-kodzure-tokyo`、実験49の対照 `xmas-market-kodzure`。実験4（判定日は過ぎている）の処置 `fureai-nouen-setagaya-aki-kodzure`・`mogitori-nerima-aki-kodzure` と比較基準 `imohori-kanto-kodzure` も入る。判定のときに併記する
+- **変わる記事の一覧**（2026-12-26 の時点・本番と同じ計算で再現）: `1sai-han-odekake-tokyo`・`akachan-odekake-3months-1year`・`fruitgari-kanto-kodzure`・`fureai-nouen-setagaya-aki-kodzure`・`halloween-isho-tedukuri-kazari-kodomo`・`halloween-kodzure-events-2026`・`imohori-kanto-kodzure`・`kodzure-yakiniku-stroller-tokyo-20`・`mogitori-nerima-aki-kodzure`・`nashigari-kawasaki-tokyo-kodzure`・`obake-yashiki-kodzure-tokyo`・`shichigosan-fukusou-shashin-kanzen`・`tokyo-hanabi-kodzure-20`・`tokyo-kakigori-kodzure-20`・`tokyo-kawaasobi-spots-10`・`tokyo-kodomo-mushiyoke-spot`・`tokyo-shineibun-kodomo-museum`・`xmas-market-kodzure`
 
 ### サイト全体のテンプレート変更（2026-08-24）— 全実験に一様に適用
 
