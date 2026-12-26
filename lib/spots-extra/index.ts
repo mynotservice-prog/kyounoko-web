@@ -30,6 +30,7 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_C } from './outreach-2026-12-c';
 import { SPOTS_EXTRA_OUTREACH_2026_12_E } from './outreach-2026-12-e';
 import { SPOTS_EXTRA_OUTREACH_2026_12_B } from './outreach-2026-12-b';
 import { SPOTS_EXTRA_OUTREACH_2026_12_H1 } from './outreach-2026-12-h1';
+import { SPOTS_EXTRA_OUTREACH_2026_12_KURAGAIKE } from './outreach-2026-12-kuragaike';
 import { SPOTS_EXTRA_OUTREACH_2026_12_K } from './outreach-2026-12-k';
 import { SPOTS_EXTRA_OUTREACH_2026_12_M } from './outreach-2026-12-m';
 import { SPOTS_EXTRA_OUTREACH_2026_12_JUNGLIA } from './outreach-2026-12-junglia';
@@ -60,6 +61,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_OUTREACH_2026_12_E,
   SPOTS_EXTRA_OUTREACH_2026_12_B,
   SPOTS_EXTRA_OUTREACH_2026_12_H1,
+  SPOTS_EXTRA_OUTREACH_2026_12_KURAGAIKE,
   SPOTS_EXTRA_OUTREACH_2026_12_K,
   SPOTS_EXTRA_OUTREACH_2026_12_M,
   SPOTS_EXTRA_OUTREACH_2026_12_JUNGLIA,
