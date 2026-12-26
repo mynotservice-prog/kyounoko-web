@@ -1410,7 +1410,8 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
     },
     {
       name: '科学技術館（北の丸公園）', category: 'museum', place: 'indoor', ages: ['4-6'], city: '千代田区', ward: '千代田区', note: '体験型展示で4歳以上が楽しめる科学館', budget: 'low',
-      nearestStation: 'kudanshita',
+      // 最寄り駅は施設の回答（2026-12-26）: 竹橋駅 徒歩約7分
+      nearestStation: 'takebashi',
       walkMinutes: 7,
       // 2026-10-02 公式で確認: 大人950円・中高生600円・子ども（4歳以上）500円（一般料金・税込）
       pricing: { adult: '950円', elementary: '500円', preschool: '500円（4歳以上）', infant: '無料（3歳以下）' },
