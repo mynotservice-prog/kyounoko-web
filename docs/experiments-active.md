@@ -2021,6 +2021,13 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 （mikangari / mogitori / fureai-nouen）と比較基準 `imohori-kanto-kodzure` へのリンク本数は変えていない
 （imohori-kanto-kodzure は従来どおり特集の先頭に残っているだけ）。
 
+### 上野動物園のジャイアントパンダの記述の訂正（作業 2026-12-26・反映日は公開後に記入）— 実験48の処置と実験49の処置・対照を含む
+- **何を**: 上野動物園は現在ジャイアントパンダを飼育していない（公式 https://www.tokyo-zoo.net/ueno/panda/index.html ）。パンダを見られる前提の記述を直した。`ueno-zoo-kosodate` は、料金・営業時間・休園日・ベビールーム・動線・食事の説明も公式に合わせて書き直し、題の「パンダ予約」を「ベビーカー」に、説明文と冒頭の文も直した。H2 の見出しと並び、「関連記事」の節のリンクは変えていない。
+- **どの実験の・どの群に**: 実験48の処置 `ueno-zoo-kosodate`（題・説明文・本文）。実験49の処置 `kodomo-okiniiri-spot-mama-50-shounin`（1行の語の置き換え）、実験49の対照 `tokyo-ueno-kodzure-lunch`（1行の語の置き換え）。`kanto-doubutsuen-1sai-kara-ranking` の1行も同じ訂正。
+- **なぜ**: 事実の誤りで、読者が現地で見られないものを目当てに出かけるおそれがある。
+- **判定での扱い**: 実験48は `ueno-zoo-kosodate` を含めた値と外した値を併記する。実験49の2本は語の置き換えだけで、広告の枠の位置の前提（見出しと段落の並び）は変えていない。凍結面への本文の自動リンクの本数は変わらない（`check-frozen` で確認）。
+- **記事下の「関連する記事」**: 題の語が変わるため、`natsuyasumi-kazoku-ryokou-kodzure-2026`（実験48の母集団）と `hatsumoude-kodzure-kanto-15`（実験49の母集団）の2記事で1本ずつ入れ替わる（2026-12-28 時点の再現）。公開日に `ueno-zoo-kosodate` の `updatedAt` を上げる場合は、約25記事で入れ替わる（2026-12-29 時点の再現）。
+
 ### 焼肉きんぐの個室の事実訂正（作業 2026-12-25・反映日は公開後に記入）— 実験48の対照と処置を含む
 - **何を**: 公式のよくある質問（https://www.yakiniku-king.jp/contact/ ）は「個室はございません」と答えている。`yakiniku-king-koshitsu`・`yakiniku-king-kodzure-koryaku`・`yakiniku-5chain-kodomo-2026`・`kodzure-yakiniku-shabu-7`・`yakiniku-king-time-system` と `lib/chain-facilities.ts` の焼肉きんぐの席の2行を合わせた。題は変えていない。`updatedAt` は5本とも上げた。
 - **どの実験の・どの群に**: 実験48の対照 `yakiniku-king-koshitsu`、実験48の処置 `kodzure-yakiniku-shabu-7`・`yakiniku-king-time-system`（どれも事実の訂正。「次に読む」の割り付けとリンク先は変えていない）。`yakiniku-king-kodzure-koryaku`・`yakiniku-5chain-kodomo-2026` は実験51・55の比較の群から外して読む。
