@@ -105,7 +105,7 @@ lede: >-
 
 - **窒息は0歳に集中しています。** 「「窒息」は、0歳で圧倒的に多く発生」（[こども家庭庁 連絡会議資料 2022-03-23](https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/67dba719-175b-4d93-8f8c-32ecd4ea36a6/e5098069/20220323_child_safety_actions_review_meetings_2022_doc_02_1.pdf)）。すべての遊びは、親が横で見ている前提です。
 - **包み・袋は9か月がピークです。** 「0歳児は菓子の包みなどの「包み・袋」や「たばこ」が多く」「9か月が最も多く」（[東京消防庁](https://www.tfd.metro.tokyo.lg.jp/lfe/nichijo/children_tissoku.html)）。包装フィルムの破片は「誤飲・誤えんして、窒息することがあります」（[こども家庭庁 事故防止ハンドブック](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-1)）。センサリーバッグは二重にしてテープで留め、噛む子は親の目の前だけで遊びます。
-- **口に入る大きさの物を使わない。** 「子どもの口の大きさは直径約4cm。これより小さいものは子どもの口の中に入り、誤飲の原因になる可能性があります」（[消費者庁 子ども安全メール Vol.544](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210225/)）。ビーズやボタンはボトルや袋の中にだけ入れ、センサリーボトルのフタはテープで固定します。
+- **口に入る大きさの物を使わない。** 「3歳児の口の大きさは直径約4cmであり、これより小さいものは子どもの口の中に入り、誤飲や窒息の危険があります」（[消費者庁 子ども安全メール Vol.642](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231206/)）。ビーズやボタンはボトルや袋の中にだけ入れ、センサリーボトルのフタはテープで固定します。
 - **布を顔にかぶせたまま離れない。** 「掛布団は、子どもが払いのけられる軽いものを使用し、顔にかぶらないように」（[消費者庁 Vol.640](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231102/)）。布ひらひらは親の顔に布をかける遊びで、赤ちゃんの顔には置きません。
 - **万一のとき。** 「声を出せない、苦しそうな呼吸、顔色が急に青くなるなど窒息が疑われる変化が現れた場合は、すぐに背中を叩く「背部叩打法」などの応急処置」（[消費者庁 Vol.566](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210928/)）。感触遊びの春雨やプチプチは、口に入れたらすぐ出します。
 
@@ -136,7 +136,7 @@ A. Q&Aの回答は「買い足し不要」で一致していて、この記事�
 - 出典：[こども家庭庁 関係府省庁連絡会議資料（2022-03-23）](https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/67dba719-175b-4d93-8f8c-32ecd4ea36a6/e5098069/20220323_child_safety_actions_review_meetings_2022_doc_02_1.pdf)
 - 出典：[東京消防庁「乳幼児の窒息や誤飲に注意！」](https://www.tfd.metro.tokyo.lg.jp/lfe/nichijo/children_tissoku.html)
 - 出典：[こども家庭庁 事故防止ハンドブック（窒息・誤飲）](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-1)
-- 出典：[消費者庁 子ども安全メール Vol.544（子どもの口の大きさ）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210225/)
+- 出典：[消費者庁 子ども安全メール Vol.642（3歳児の口の大きさ）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231206/)
 - 出典：[消費者庁 子ども安全メール Vol.640（就寝時の窒息）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231102/)
 - 出典：[消費者庁 子ども安全メール Vol.566（窒息時の応急処置）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210928/)
 - 出典：[厚生労働省「平成22年乳幼児身体発育調査」（首すわり・寝返り・ひとりすわり・はいはい・つかまり立ち・ひとり歩きの90%通過月齢）](https://www.mhlw.go.jp/toukei/list/dl/73-22-01.pdf)
