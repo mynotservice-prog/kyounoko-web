@@ -29,6 +29,8 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_YOGI } from './outreach-2026-12-yogi';
 import { SPOTS_EXTRA_OUTREACH_2026_12_C } from './outreach-2026-12-c';
 import { SPOTS_EXTRA_OUTREACH_2026_12_E } from './outreach-2026-12-e';
 import { SPOTS_EXTRA_OUTREACH_2026_12_B } from './outreach-2026-12-b';
+// 2026-12 掲載依頼に応じた施設のスポット（係N2・11施設）
+import { SPOTS_EXTRA_OUTREACH_2026_12_N2 } from './outreach-2026-12-n2';
 import { SPOTS_EXTRA_OUTREACH_2026_12_H1 } from './outreach-2026-12-h1';
 import { SPOTS_EXTRA_OUTREACH_2026_12_K } from './outreach-2026-12-k';
 import { SPOTS_EXTRA_OUTREACH_2026_12_M } from './outreach-2026-12-m';
@@ -59,6 +61,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_OUTREACH_2026_12_C,
   SPOTS_EXTRA_OUTREACH_2026_12_E,
   SPOTS_EXTRA_OUTREACH_2026_12_B,
+  SPOTS_EXTRA_OUTREACH_2026_12_N2,
   SPOTS_EXTRA_OUTREACH_2026_12_H1,
   SPOTS_EXTRA_OUTREACH_2026_12_K,
   SPOTS_EXTRA_OUTREACH_2026_12_M,

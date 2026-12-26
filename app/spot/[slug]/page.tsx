@@ -489,6 +489,7 @@ export default async function SpotPage({ params }: Props) {
   const parking = spot.parking && spot.parking.exists !== 'unknown' ? spot.parking : null;
   const officialHost = (() => {
     if (!spot.officialUrl) return null;
+    if (spot.officialUrlLabel) return spot.officialUrlLabel;
     try {
       return new URL(spot.officialUrl).hostname.replace(/^www\./, '');
     } catch {
@@ -500,7 +501,7 @@ export default async function SpotPage({ params }: Props) {
     { icon: 'age', label: '対象年齢', value: spot.agesLabel ?? spot.ages.map((a) => AGE_LABEL[a]).join('・') },
     { icon: 'yen', label: '料金の目安', value: budgetLabel },
     // 営業時間・喫煙は値があるときだけ（2026-10-27 追加。既存データには無い＝既存ページは不変）
-    ...(spot.businessHours ? [{ icon: 'clock' as const, label: '営業時間', value: spot.businessHours }] : []),
+    ...(spot.businessHours ? [{ icon: 'clock' as const, label: spot.businessHoursLabel ?? '営業時間', value: spot.businessHours }] : []),
     ...(spot.smoking ? [{ icon: 'smoking' as const, label: '喫煙', value: SMOKING_LABEL[spot.smoking] }] : []),
     { icon: 'home', label: '屋内/屋外', value: placeLabel },
     { icon: 'umbrella', label: '雨の日', value: rainLabel },

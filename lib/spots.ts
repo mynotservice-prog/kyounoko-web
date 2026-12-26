@@ -174,6 +174,8 @@ export type Spot = {
    * rel="noopener"（sponsored は付けない=通常の引用リンク）。
    */
   officialUrl?: string;
+  /** 公式サイトの表示名をスポット単位で差し替える（例: 'www.kcf.or.jp/fukagawa/'）。未指定ならURLのホスト名から www を外して出す */
+  officialUrlLabel?: string;
   crowdLevel?: {
     weekday?: 'low' | 'mid' | 'high';
     holiday?: 'low' | 'mid' | 'high';
@@ -250,6 +252,8 @@ export type Spot = {
    * スポットページの「基本情報」に、値があるときだけ出す。
    */
   businessHours?: string;
+  /** 基本情報の表の見出しをスポット単位で差し替える（例: '開館時間'）。未指定なら「営業時間」 */
+  businessHoursLabel?: string;
   /**
    * 喫煙の扱い（公式に記載があるときだけ）。'no-smoking'=全席禁煙 / 'separated'=分煙（喫煙室・喫煙席あり）/ 'allowed'=喫煙可。
    * 「基本情報」に値があるときだけ出す。
