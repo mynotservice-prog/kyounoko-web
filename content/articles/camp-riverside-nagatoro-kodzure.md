@@ -80,7 +80,7 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://www.nagatoro-camp.com/（2026年8月23日確認）
+- 公式サイト: <https://www.nagatoro-camp.com/>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://www.nagatoro-camp.com/season_calendar/
   - https://www.nagatoro-camp.com/amenity/

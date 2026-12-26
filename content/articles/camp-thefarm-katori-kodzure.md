@@ -100,7 +100,7 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://www.thefarm.jp/（2026年8月23日確認）
+- 公式サイト: <https://www.thefarm.jp/>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://www.thefarm.jp/
   - https://www.thefarm.jp/access/

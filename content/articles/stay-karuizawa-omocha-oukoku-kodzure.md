@@ -99,8 +99,8 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://www.hgp.co.jp/karuizawa/（2026年8月23日確認）
-- 園の公式サイト: https://www.omochaoukoku.com/karuizawa/（2026年8月23日確認）
+- 公式サイト: <https://www.hgp.co.jp/karuizawa/>（2026年8月23日確認）
+- 園の公式サイト: <https://www.omochaoukoku.com/karuizawa/>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://www.omochaoukoku.com/karuizawa/hotel/
   - https://www.hgp.co.jp/karuizawa/plan/green/
