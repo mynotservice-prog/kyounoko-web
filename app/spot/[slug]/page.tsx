@@ -1011,7 +1011,7 @@ export default async function SpotPage({ params }: Props) {
               {crowdAvoidance && (
                 <details className="sv3-tip" open>
                   <summary className="sv3-tip-q">
-                    混雑を避けるコツ
+                    {spot.displayLabels?.crowdTips ?? '混雑を避けるコツ'}
                     <span className="sv3-tip-chev">
                       <V2Icon name="chevron-down" size={17} />
                     </span>
