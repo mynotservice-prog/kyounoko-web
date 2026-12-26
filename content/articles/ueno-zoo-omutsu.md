@@ -3,11 +3,11 @@ noindex: true
 slug: ueno-zoo-omutsu
 title: 上野動物園 オムツ替え｜ベビールーム3箇所・全マップ完全ガイド【2026年】
 metaDescription: >-
-  上野動物園のおむつ替え環境を全エリアごとに解説。東園・西園のベビールーム3箇所・授乳室・調乳設備・販売情報・多目的トイレまで、0〜2歳連れの「困った」を全部解決する保存版マップ。
+  上野動物園のおむつ替えと授乳の場所を、公式の案内にそって整理。東園・西園のベビールーム3か所の場所と設備、男性が利用できる条件、紙おむつ（Lサイズ）の販売、お弁当を食べられる場所まで。
 category: today-doko
 categoryName: 今日どこ行く？
 publishedAt: '2026-05-29T00:00:00.000Z'
-updatedAt: '2026-06-06'
+updatedAt: '2026-12-28'
 hero: /img/scenes/zoo-02.webp
 area: all
 quickInfo:
@@ -19,10 +19,10 @@ quickInfo:
     - outdoor
   weather:
     - any
-  durationMin: 240
+  durationMin: 180
   budget: low
 lede: >-
-  上野動物園のおむつ替えはベビールーム3箇所＋多目的トイレで対応。広大な敷地内で場所の把握が満足度を左右します。位置・設備・授乳室・調乳設備まで、0〜2歳連れに必要な情報を一気に整理しました。
+  上野動物園のおむつ替えは、ベビールーム3か所と、園内のトイレにあるベビーベッドでできます。ベビールームの場所と設備、男性が利用できる条件、紙おむつの販売を、公式の案内にそって整理しました。
 legacyHero: /hero/park-01.webp
 ---
 
@@ -36,7 +36,7 @@ legacyHero: /hero/park-01.webp
 
 ## ベビールームと授乳室の場所
 
-出典：[上野動物園 公式「乳幼児をお連れの方へ」](https://www.tokyo-zoo.net/ueno/visitor-info/infant-care/index.html)
+出典：[上野動物園 公式「乳幼児をお連れの方へ」](https://www.tokyo-zoo.net/ueno/visitor-info/infant-care/index.html)（2026年12月26日確認）
 
 | エリア | 場所 | 利用の条件・注意 |
 |---|---|---|
