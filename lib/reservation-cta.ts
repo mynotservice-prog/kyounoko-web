@@ -23,7 +23,7 @@
  */
 
 import { isRestaurantContext } from '@/lib/article-product-hints';
-import { getAsoviewFacilityLanding } from '@/lib/asoview-facilities';
+import { ASOVIEW_ARTICLE_FACILITIES, getAsoviewFacilityLanding } from '@/lib/asoview-facilities';
 import {
   asoviewGenreForSpotCategory,
   buildAsoviewLanding,
@@ -381,6 +381,27 @@ export function getLeisureBridgeOffer(
 /** @deprecated 面ベースの getLeisureBridgeOffer を使う。既存呼び出し互換のため残置。 */
 export function getKidsMenuLeisureOffer(slug: string): ReservationOffer | null {
   return allowsKidsMenuLeisureOffer(slug) ? getLeisureBridgeOffer(slug) : null;
+}
+
+/**
+ * 1施設だけを扱う記事の末尾に出す、その施設の販売ページ（アソビュー！/VC）への導線。
+ * 一覧（ASOVIEW_ARTICLE_FACILITIES）に無い記事・env 未設定なら null。
+ * 末尾の枠は増やさず、この記事では宿予約などの代わりに出す（app/article/[slug]/page.tsx の endOffer）。
+ */
+export function getArticleFacilityTicketOffer(slug: string): ReservationOffer | null {
+  const facility = ASOVIEW_ARTICLE_FACILITIES[slug];
+  if (!facility) return null;
+  const landing = getAsoviewFacilityLanding(facility.spot);
+  const base = process.env.NEXT_PUBLIC_VC_ASOVIEW_URL?.trim();
+  if (!landing || !isValidUrl(base)) return null;
+  return {
+    href: buildVcDeepLink(base, landing),
+    eyebrow: 'チケットの購入',
+    heading: `${facility.name}のチケット`,
+    note: 'アソビュー！に、この施設のチケットの販売ページがあります。料金・販売期間・使える日は販売ページで確認してください。',
+    cta: 'アソビュー！でこの施設のチケットを見る →',
+    itemId: 'asoview-ticket-article-facility',
+  };
 }
 
 /** スポット詳細ページ向けの宿予約オファー（park/restaurant 以外のレジャー全般）。 */
