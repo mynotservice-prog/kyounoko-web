@@ -9,7 +9,7 @@ export const YORO_HANTENCHI: Partial<Record<AreaSlug, Spot[]>> = {
     {
       name: '養老天命反転地',
       slug: '-ru98', // 最初に作った値で固定（名前を直しても URL を変えない）
-      category: 'seasonal',
+      category: 'park',
       categoryLabel: '体験型アート作品',
       place: 'outdoor',
       ages: ['4-6'],
