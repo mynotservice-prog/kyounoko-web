@@ -2314,6 +2314,19 @@ PR #256 で関連記事に内部リンクを1行追加してしまった。実�
 - **混ざるもの**: updatedAt を 2026-12-25 にしたので、記事下の関連記事欄（新しさの加点）で、18本の欄にこの記事が入るか、並びが変わる。うち実験の群は、実験48の処置 `halloween-isho-tedukuri-kazari-kodomo`・`nashigari-kawasaki-tokyo-kodzure`、実験48の対照 `halloween-kodzure-events-2026`・`tokyo-kakigori-kodzure-20`、実験49の処置 `obake-yashiki-kodzure-tokyo`、実験49の対照 `xmas-market-kodzure`。実験4（判定日は過ぎている）の処置 `fureai-nouen-setagaya-aki-kodzure`・`mogitori-nerima-aki-kodzure` と比較基準 `imohori-kanto-kodzure` も入る。判定のときに併記する
 - **変わる記事の一覧**（2026-12-26 の時点・本番と同じ計算で再現）: `1sai-han-odekake-tokyo`・`akachan-odekake-3months-1year`・`fruitgari-kanto-kodzure`・`fureai-nouen-setagaya-aki-kodzure`・`halloween-isho-tedukuri-kazari-kodomo`・`halloween-kodzure-events-2026`・`imohori-kanto-kodzure`・`kodzure-yakiniku-stroller-tokyo-20`・`mogitori-nerima-aki-kodzure`・`nashigari-kawasaki-tokyo-kodzure`・`obake-yashiki-kodzure-tokyo`・`shichigosan-fukusou-shashin-kanzen`・`tokyo-hanabi-kodzure-20`・`tokyo-kakigori-kodzure-20`・`tokyo-kawaasobi-spots-10`・`tokyo-kodomo-mushiyoke-spot`・`tokyo-shineibun-kodomo-museum`・`xmas-market-kodzure`
 
+### お正月・冬の記事で、餅・白玉・飴の年齢を国の手引きに合わせた（変更案 2026-12-25・反映日は承認後に記入）— 実験48・49 の汚染の記録
+
+- **何を**（記事10本）: 「餅は3歳未満だけ避ける」「餅の代わりに白玉団子」「飴は4歳から」などの書き方を、こども家庭庁の「こどもの事故防止ハンドブック」（0〜5歳にもち・白玉団子を使わない）と日本小児科学会の注意に合わせて直した。黒豆・りんご・はんぺん・のどに詰まったときの対応・はんぺんの卵の注意も、同じ節にある分だけ直した。題・説明文・H2とH3の数・サイト内のリンク・広告は変えていない（見出しの言葉は4か所変えた: `dessert-kodomo-tezukuri-5` の H3 1つ、`oshogatsu-asobi-kodomo-2026` の H2 1つと H3 2つ）
+- **どの実験の・どの群に**（`lib/inarticle-ad-pilot.ts`・`lib/next-read-pilot.ts`・実験50 の一覧と突き合わせた）:
+  - 実験49 処置: `osechi-kodomo-kantan-menu`
+  - 実験48 処置: `fuyu-2sai-sugoshikata`・`fuyu-3-6sai-sugoshikata`
+  - 実験48 対照: `fuyu-1sai-sugoshikata`・`fuyuyasumi-0-6sai`
+  - 群に入っていない: `oshogatsu-asobi-kodomo-2026`・`oshougatsu-kodomo-sugoshikata`・`nenmatsu-nenshi-0-6sai`（3本とも検索に出していない）・`dessert-kodomo-tezukuri-5`・`tokyo-station-kodzure-lunch`
+- **更新日**: 本文を大きく書き換えた4本（おせち・お正月の3本）だけを公開日にした。1〜数行の訂正の6本は、12/23 の安全の訂正（44本）と同じく動かしていない
+- **関連記事の欄の入れ替わり**（本番と同じ計算で再現・2026-12-27 の時点）: 12本。うち実験の群は、実験48の処置 `kodomo-biyoin-itsukara`、実験48の対照 `kodomo-kaigai-ryokou-itsukara`・`kodomo-doubutsuen-itsukara`・`kodomo-disney-itsukara`、実験49の対照 `undokai-bentou-mochimono-kamigata`・`otoshidama-souba-pochibukuro-tedukuri`。実験50の対照 `gusto-kids-menu`（並び順だけ）・`mos-burger-kids-menu`、実験40の処置 `shichigosan-fukusou-shashin-kanzen`。ほかは `ohsho-kids-menu`・`matsuya-omutsu`・`christmas-present-kodomo-nenrei-betsu`
+- **なぜ判定の後にしなかったか**: 餅の事故はお正月に集中し、待つほど読んだ人に害が及ぶ恐れがあるため
+- **判定での扱い**: 上の処置・対照の記事を外した値も並べて読む
+
 ### サイト全体のテンプレート変更（2026-08-24）— 全実験に一様に適用
 
 記事ページのレンダリング層に「同ジャンル他チェーン×同条件」への回遊モジュール
