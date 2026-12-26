@@ -449,3 +449,11 @@
   .spot-v3 .sv3-faq-a p,
   .spot-v3 .sv3-tip-a p { font-size: 16.5px; }
 }
+/* 「文字や他の画像と重ねない」条件の写真（imageNoCrop に 0）は、出典の表記を写真の外（下）に出す */
+.spot-v3 .sv3-hero-img.sv3-hero-img--nocrop { overflow: visible; padding-bottom: 26px; }
+.spot-v3 .sv3-hero-img.sv3-hero-img--nocrop img { border-radius: var(--kk-r-img); }
+.spot-v3 .sv3-hero-img.sv3-hero-img--nocrop .sv3-hero-credit { right: 0; bottom: 4px; background: transparent; color: var(--kk-ink-mute); padding: 0; }
+.spot-v3 .sv3-hero-fav-row { display: flex; justify-content: flex-end; margin-top: 4px; }
+.spot-v3 .sv3-hero-fav-row .v2-sd-hero-fav { position: static; box-shadow: none; }
+/* 「トリミング不可」の写真は、近くのスポットのカードでも切り取らない */
+.spot-v3 .sv3-nb-img--nocrop img { object-fit: contain; }
