@@ -642,15 +642,18 @@ export default async function SpotPage({ params }: Props) {
 
         {/* hero 画像（写真が色を持つ。軽い角丸だけで枠・影・オーバーレイはつけない。src は従来どおり） */}
         <div className="sv3-hero">
-          <div className="sv3-hero-img">
+          <div className={spot.imageNoCrop?.includes(0) ? 'sv3-hero-img sv3-hero-img--nocrop' : 'sv3-hero-img'}>
             <V2Img src={heroImg} seed={slug} alt={spot.name} priority />
             {/* §5-1: 画像の種別/出典（実在施設のAI偽写真の誤認を防ぐ / UGC昇格時はクレジット） */}
             {(heroNote.image || heroNote.credit) && (
               <span className="sv3-hero-credit">{heroNote.image ? '※イメージ' : heroNote.credit}</span>
             )}
-            {/* 保存ボタン（右上） */}
-            <V2SdHeroFav id={slug} />
+            {/* 保存ボタン（右上）。冒頭の画像を「重ねない」条件で載せるときは、画像の外（下）に出す */}
+            {!spot.imageNoCrop?.includes(0) && <V2SdHeroFav id={slug} />}
           </div>
+          {spot.imageNoCrop?.includes(0) && (
+            <div className="sv3-hero-fav-row"><V2SdHeroFav id={slug} /></div>
+          )}
           {/* 写真についての注記（施設からの依頼で入れる。例: 家具・設備が写真と異なる場合がある） */}
           {spot.imageNote && <p className="sv3-hero-note">{spot.imageNote}</p>}
         </div>
@@ -1063,7 +1066,7 @@ export default async function SpotPage({ params }: Props) {
                 const v = spotToV2(x.spot, i);
                 return (
                   <Link key={x.slug} href={`/spot/${x.slug}`} className="sv3-nb">
-                    <span className="sv3-nb-img">
+                    <span className={x.spot.imageNoCrop?.includes(0) ? 'sv3-nb-img sv3-nb-img--nocrop' : 'sv3-nb-img'}>
                       <V2Img src={v.img} seed={x.slug} alt={x.spot.name} />
                     </span>
                     <span className="sv3-nb-name">{x.spot.name}</span>
