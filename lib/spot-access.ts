@@ -496,7 +496,6 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "鶴ヶ城（会津若松城）": { nearestStation: "会津若松駅", accessNote: "JR会津若松駅からまちなか周遊バスで鶴ヶ城入口下車徒歩5分（約20分）。徒歩だと30〜40分" },
   "鶴岡市立加茂水族館": { nearestStation: "鶴岡駅", accessNote: "JR鶴岡駅から庄内交通バス「湯野浜温泉行き」約40分「加茂水族館」下車すぐ。徒歩圏外。" },
   "鉄道博物館": { nearestStation: "鉄道博物館駅", walkMinutes: 1, accessNote: "ニューシャトル（埼玉新都市交通）鉄道博物館（大成）駅から徒歩約1分" },
-  "鉄道歴史パーク in SAIJO": { nearestStation: "伊予西条駅", walkMinutes: 2, accessNote: "JR予讃線伊予西条駅東隣で徒歩約2分。" },
   "天王寺動物園": { nearestStation: "天王寺駅", walkMinutes: 10, accessNote: "JR・大阪メトロ天王寺駅から徒歩約5〜10分（てんしばゲート）" },
   "天童市子育て未来館 げんキッズ": { nearestStation: "天童南駅", walkMinutes: 15, accessNote: "JR奥羽本線天童南駅から徒歩約15分。" },
   "天保山大観覧車": { nearestStation: "大阪港駅", walkMinutes: 5, accessNote: "大阪メトロ中央線大阪港駅から徒歩約5分" },
