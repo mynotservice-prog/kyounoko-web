@@ -109,6 +109,7 @@ A. 行船公園（自然動物園）には駐車場がないため、北側隣�
 - 公益財団法人えどがわ環境財団「オリジナルグッズ」（https://www.edogawa-kankyozaidan.jp/zoo/236/ ）｜確認日 2026年9月26日 — サービスセンターでのグッズ販売
 - 公益財団法人えどがわ環境財団「自然動物園の案内冊子」（https://edogawa-kankyozaidan.jp/files/file/8da8330e84b9723483dd5459a5167286.pdf ）｜確認日 2026年12月27日 — 行船公園サービスセンターの授乳コーナー
 - 公益財団法人えどがわ環境財団「行船公園マップ」（https://edogawa-kankyozaidan.jp/files/file/dd3c37910cb78cd853debe7fee2434a3.pdf ）｜確認日 2026年12月27日 — サービスセンターの授乳室、おむつ交換台の場所
+- 東京の観光公式サイト GO TOKYO「江戸川区自然動物園」（https://www.gotokyo.org/jp/spot/706/index.html ）｜確認日 2026年12月27日 — 施設情報の「ベビーカー貸出」
 - 江戸川区「自然動物園」（https://www.city.edogawa.tokyo.jp/e066/kuseijoho/gaiyo/shisetsuguide/bunya/koendobutsuen/shizen.html ）｜確認日 2026年9月26日 — 開園時間・休園日・入園料無料、警報発令時の閉園、所在地
 - 江戸川区「おむつ替えできる公園」（https://www.city.edogawa.tokyo.jp/e066/kuseijoho/gaiyo/shisetsuguide/bunya/koendobutsuen/omutugaenodekirukouen.html ）｜確認日 2026年9月26日 — 行船公園3か所
 
