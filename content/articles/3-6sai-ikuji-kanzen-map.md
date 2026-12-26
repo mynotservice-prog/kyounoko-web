@@ -22,7 +22,7 @@ lede: >-
 legacyHero: /hero/classroom-01.webp
 ---
 
-[著者: ながみー（編集長）](/authors/nagamy)・最終更新 2026年5月
+[著者: ながみー（編集長）](/authors/nagamy)
 
 > **このページの使い方**：3〜6歳児の悩みを7つのカテゴリに整理しました。気になる項目から読んでください。各セクションの詳細記事リンクから、より深い情報にアクセスできます。
 
@@ -211,7 +211,7 @@ legacyHero: /hero/classroom-01.webp
 
 **Q. お友達と上手く遊べない**
 
-A. 3〜4歳は並行遊び中心、5〜6歳から協力遊び。発達の自然な段階を理解。
+A. 母子健康手帳では、3歳ごろにごっこ遊び、4歳ごろに友だちとのごっこ遊びを尋ねています。進み方には差があるので、気になるときは年齢を待たずに健診や保健師に相談を。
 
 **Q. 文字に興味を持たない**
 
@@ -232,6 +232,8 @@ A. 年中の春〜秋から検討、年長の春に予約・購入が主流。[�
 **Q. 小学校に上がる前にやっておくべきことは？**
 
 A. 「身の回りのこと自分で」「早寝早起き」「集中して座る」の3つができれば◎。
+
+友だちとの遊びの目安は、2026年12月に次の公的な資料と照らして直しました：[こども家庭庁 母子健康手帳の様式（2026年4月）](https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/909390f5-d0c0-47b9-9b9e-c343b88bde66/ce5b736e/20260409_policies_boshihoken_techou_25.pdf)、[こども家庭庁 掲載「改訂2版 乳幼児健康診査 身体診察マニュアル」](https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/d0eb1a48-cf1d-4f57-ac60-e55f28a5ab22/64c82150/20251028_policies_boshihoken_nyuyojikenshin_20.pdf)。
 
 ## 関連ピラーページ
 

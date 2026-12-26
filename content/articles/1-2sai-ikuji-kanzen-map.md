@@ -23,7 +23,7 @@ lede: >-
 legacyHero: /hero/baby-02.webp
 ---
 
-[著者: ながみー（編集長）](/authors/nagamy)・最終更新 2026年5月
+[著者: ながみー（編集長）](/authors/nagamy)
 
 > **このページの使い方**：1〜2歳児の悩みを8つのカテゴリに整理しました。気になる項目から読んでください。各セクションの詳細記事リンクから、より深い情報にアクセスできます。
 
@@ -47,7 +47,7 @@ legacyHero: /hero/baby-02.webp
 **「自分でやりたい」が爆発** する時期。イヤイヤ期が本格化。
 
 - 体重・身長：月平均100〜200g増
-- 主な発達：二語文、走る、ジャンプ
+- 主な発達：二語文、走る（両足ジャンプは2歳を過ぎてから）
 - 主な悩み：イヤイヤ期、言葉の遅れ心配、食事の偏り
 
 **この時期の重要記事**：
@@ -153,9 +153,9 @@ legacyHero: /hero/baby-02.webp
 
 1〜2歳児の主な予防接種：
 
-- 1歳：MR（麻しん・風しん）、水痘、おたふくかぜ
-- 1歳半：ヒブ・肺炎球菌・四種混合追加
-- 2歳：B型肝炎（任意）
+- 1歳：MR（麻しん・風しん）、水痘（2回。無料は3歳の誕生日の前日まで）、おたふくかぜ
+- 1歳〜1歳半ごろ：肺炎球菌・五種混合（ヒブを含む）の追加
+- B型肝炎の無料の接種は0歳のうち。受けていないときは小児科に相談
 
 詳細は自治体・かかりつけ医に従ってください。
 
@@ -198,7 +198,7 @@ A. 2歳児の発達の証。1日中いやだいやだは正常。本人の意思
 
 **Q. 言葉が遅い**
 
-A. 1歳半検診の指摘がなければ多くは個人差。指差し・視線でコミュニケーションが取れていれば焦らない。[詳しい解説](/article/kotoba-okureru-taiou-2sai)
+A. 1歳半健診で指摘がなければ、多くは個人差。2歳でもう一度、言葉の数を確かめます。指差し・視線でコミュニケーションが取れていれば焦らない。[詳しい解説](/article/kotoba-okureru-taiou-2sai)
 
 **Q. 食事をほとんど食べない**
 
@@ -224,6 +224,8 @@ A. 上の子最優先の時間を1日30分作る。「お兄ちゃん・お姉�
 - [子どもが喋らない 心配は何歳から？](/article/kodomo-shaberu-itsukara)
 - [おしゃぶり いつまで？](/article/akachan-oshaburi-itsumade)
 - [おもちゃ いつから？](/article/akachan-omosharya-itsukara)
+
+予防接種の時期と期限は、2026年12月に次の公的な資料と照らして直しました：[厚生労働省「水痘ワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/chickenpox/index.html)、[厚生労働省「1歳頃から推奨される予防接種」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/years-1.html)、[厚生労働省「5種混合ワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/dpt-ipv-hib/index.html)、[厚生労働省「B型肝炎ワクチン」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/hepatitis-b/index.html)。
 
 ## 関連ピラーページ
 
