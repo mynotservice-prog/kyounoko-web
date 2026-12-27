@@ -163,6 +163,10 @@ export type Spot = {
   officialVideo?: { label: string; url: string };
   /** 「持ち物のおすすめ」から外す商品のラベル（施設のルールに合わないもの。例: 靴下必須の施設で室内シューズ） */
   excludeRecommendedItems?: string[];
+  /** 雨の日の表示を施設ごとに指定する（未指定は place から自動）。note は表示に補足として添える。 */
+  rainyOverride?: { label: string; note?: string };
+  /** 基本情報の「屋内/屋外」の表示を施設ごとに指定する（未指定なら place から決める）。 */
+  placeLabelOverride?: string;
   // ---- Instagram人気アカウントから学んだ情報密度UP項目 ----
   pricing?: {
     adult?: string;      // '2,300円'
@@ -172,6 +176,8 @@ export type Spot = {
     preschool?: string;  // '400円（3歳以上）'
     infant?: string;     // '無料（3歳未満）'
   };
+  /** 「料金詳細」の表の下に出す注記（別料金・ほかの区間の案内など。値があるときだけ） */
+  pricingNote?: string;
   reservation?: 'required' | 'recommended' | 'none';  // 予約制の有無
   /**
    * 公式サイトURL（§P1-4）。詳細ページに「公式サイトで最新情報・料金を確認」の
@@ -184,6 +190,8 @@ export type Spot = {
     holiday?: 'low' | 'mid' | 'high';
   };
   hiddenTip?: string;    // 穴場ポイント「予約制で混雑回避」「平日午前が狙い目」等
+  /** hiddenTip を1段落あたり何文で区切るか（未指定は2文。大きい値で1段落にまとめる） */
+  hiddenTipPer?: number;
   nearby?: string;       // 近隣セット提案「徒歩10分の海の中道海浜公園と1日セット」等
   /**
    * 「近くのスポット」に表示する slug を運営者が手動指定する上書き。
