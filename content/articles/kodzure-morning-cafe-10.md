@@ -380,7 +380,7 @@ A. コメダには小学生以下限定の「だいすきプレート」（600�
 - [ジョナサンのモーニング 完全ガイド](/article/jonathan-morning-kosodate)
 - [デニーズのモーニング 完全ガイド](/article/dennys-morning-kosodate)
 - [ココスのモーニング 完全ガイド](/article/cocos-morning-kosodate)
-- [びっくりドンキーのモーニングは何時まで？未実施24店の全リスト・朝10時までおこさまメニューは頼めません](/article/bikkuri-donkey-morning-kosodate)
+- [びっくりドンキーのモーニングは何時から何時まで？県別の開始時刻と、やっていない17店](/article/bikkuri-donkey-morning-kosodate)
 - [ロイヤルホストのモーニングは何時まで？キッズメニューは10:30から・朝食ビュッフェ7店](/article/royalhost-morning-kosodate)
 - [やよい軒のモーニングは何時まで？朝食がある店は381店中304店](/article/yayoiken-morning-kosodate)
 - [すき家のモーニングは何時まで？公式は午前4:00〜11:00・ごはんミニ300円から](/article/sukiya-morning-kosodate)
