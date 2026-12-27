@@ -181,7 +181,7 @@ ISOFIXは**車のシートと直接金属で固定する**方式。
 
 ## 関連記事
 
-- [ジュニアシート 2-3歳 比較15機種](/article/junior-seat-2-3sai-hikaku-15)
+- [2歳からのチャイルドシート・ジュニアシートの比較](/article/junior-seat-2-3sai-hikaku-15)
 - [子供靴の選び方完全ガイド](/article/kodomogutsu-erabikata-kanzen-guide-2026)
 
 ## よくある質問
