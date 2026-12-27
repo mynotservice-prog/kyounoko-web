@@ -96,7 +96,7 @@ Q&Aサイトには「下の子の授乳中、上の子はどうしています�
 
 下の子が同じ部屋にいる授乳中は、上の子が使う小さい物がそのまま下の子の誤飲リスクになります。この記事の遊びに関係する公式の注意だけを挙げます。
 
-1. **口に入る大きさの物は下の子の手が届く範囲に置かない。** 消費者庁は「子どもの口の大きさは直径約4cm。これより小さいものは子どもの口の中に入り、誤飲の原因になる可能性があります」とし、「年上の子どもと一緒に遊ばせるときは、特に注意」と書いています（[消費者庁 子ども安全メール Vol.544](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210225/)）。紙コップの輪ゴム、洗濯ばさみ、ぽっとん落としのキャップは、遊び終わりに箱へ戻させ、親が最後に数を確認します。
+1. **口に入る大きさの物は下の子の手が届く範囲に置かない。** 消費者庁は「3歳児の口の大きさは直径約4cmであり、これより小さいものは子どもの口の中に入り、誤飲や窒息の危険があります」としています（[消費者庁 子ども安全メール Vol.642](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231206/)）。紙コップの輪ゴム、洗濯ばさみ、ぽっとん落としのキャップは、遊び終わりに箱へ戻させ、親が最後に数を確認します。
 2. **袋類は下の子の顔に近づけない。** 東京消防庁の集計では、0歳児の窒息・誤飲は「菓子の包みなどの「包み・袋」」が多く、「9か月が最も多く」なっています（[東京消防庁](https://www.tfd.metro.tokyo.lg.jp/lfe/nichijo/children_tissoku.html)）。センサリーバッグは二重にしてテープで留め、下の子のいる布団の上では使いません。
 3. **かじって破片が出る物は親の目の前で。** こども家庭庁は「包装フィルムを口に入れたり、かじったりしていると破片を誤飲・誤えんして、窒息することがあります」と注意しています（[こども家庭庁 事故防止ハンドブック](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-1)）。テープを噛む癖がある子にはセンサリーバッグや牛乳パックを渡しません。
 4. **宝探しで高い所・引き出し・キッチンに隠さない。** 消費者庁の集計では「家具等から転落し入院を要する事故は97件で、0歳が45件」です（[消費者庁「子どもの転落事故に注意！」](https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_061/assets/consumer_safety_cms205_220720_01.pdf)）。隠す場所は床の高さだけにします。
@@ -121,7 +121,7 @@ A. 日本小児科医会は「2歳までのテレビ・ビデオ視聴は控え�
 
 ## 出典
 
-- 出典：[消費者庁 子ども安全メール Vol.544（子どもの口の大きさ）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210225/)
+- 出典：[消費者庁 子ども安全メール Vol.642（3歳児の口の大きさ）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231206/)
 - 出典：[東京消防庁「乳幼児の窒息や誤飲に注意！」](https://www.tfd.metro.tokyo.lg.jp/lfe/nichijo/children_tissoku.html)
 - 出典：[こども家庭庁 事故防止ハンドブック（窒息・誤飲）](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-1)
 - 出典：[消費者庁「子どもの転落事故に注意！」](https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_061/assets/consumer_safety_cms205_220720_01.pdf)
