@@ -687,7 +687,7 @@ export default async function SpotPage({ params }: Props) {
         <div className="v2-section sv3-tags">
           <div className="kk-chips">
             {location && <span className="kk-chip">{location}</span>}
-            {spot.ages.map((age) => (
+            {!spot.displayLabels?.hideAgeChips && spot.ages.map((age) => (
               <span key={age} className="kk-chip">{AGE_LABEL[age]}</span>
             ))}
             {spot.place === 'indoor' && <span className="kk-chip">室内</span>}
