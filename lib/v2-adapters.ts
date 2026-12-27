@@ -18,6 +18,7 @@ import { findStationBySlug } from './all-stations';
 import { spotPriceLabel } from './spot-price-label';
 import type { FeaturePage } from './feature-pages';
 import type { FileArticleMeta } from './articles';
+import { plainLede } from './plain-lede';
 
 /** 既存 SpotCategory（zoo/aquarium/park等）の日本語ラベル */
 const CAT_LABEL: Record<string, string> = {
@@ -309,7 +310,7 @@ export function articleToV2(a: FileArticleMeta): V2Article {
     id: a.slug,
     title: a.title,
     img: a.hero || kkHero('art-' + a.slug),
-    sub: a.lede?.slice(0, 60),
+    sub: plainLede(a.lede).slice(0, 60),
     tags: [
       ...(a.quickInfo?.ageRanges?.length
         ? [
