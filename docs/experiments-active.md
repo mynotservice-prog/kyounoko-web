@@ -1772,13 +1772,14 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - **なぜ**: 社長指示（2026-10-24）「銚子丸・味の民芸は公式サイトの復旧後に再照合」。
 - **判定の扱い**: 本文に価格表とキッズメニューの語が増えたので、R1 本来の「事実だけの更新」より処置が強い。処置の時期も他の23本より8日遅い。対を除外はせず、判定で区別して読む。題・seoTitle・見出し構成・内部リンクの本数・updatedAt は変えていない。
 
-### 年末年始のチェーン営業の記事の更新で関連記事欄が変わる（作業 2026-12-27・反映予定 2026-12-27）— 実験48・49の処置2本
-- **何が**: `nenmatsu-nenshi-chain-eigyou` に公式の営業情報を追記し、更新日を 2026-12-17 から 2026-12-27 に上げた。関連記事の採点は更新日の新しさを使うので、ほかの5本の関連記事欄（section.av3-related）の枠か並びが変わる。5本の本文・題・見出し・広告の位置は変えていない。変更の前後の `content/articles` を `getRelatedFileArticles` と同じ採点で再現した（基準日 2026-12-27 と 12-28 で同じ結果）。
+### 年末年始のチェーン営業とロイヤルホストの朝食の記事の更新で関連記事欄が変わる（作業 2026-12-27・反映予定 2026-12-27）— 実験48・49の処置2本
+- **何が**: `nenmatsu-nenshi-chain-eigyou`（更新日 2026-12-17 → 2026-12-27）と `royalhost-morning-kosodate`（2026-09-21 → 2026-12-27）に公式の営業情報を追記した。関連記事の採点は更新日の新しさを使うので、ほかの11本の関連記事欄（section.av3-related）の枠か並びが変わる。11本の本文・題・見出し・広告の位置は変えていない。変更の前後の `content/articles` を `getRelatedFileArticles` と同じ採点で再現した（基準日 2026-12-27 と 12-28 で同じ結果）。
   - `hakone-yuryo-kodzure-kashikiri`（実験48 処置）: 3枠目が `kodzure-yakiniku-shabu-7` → `nenmatsu-nenshi-chain-eigyou`
   - `bikkuri-donkey-baby-chair`（実験49 処置）: 出る3本は同じで、並びだけが変わる（この記事が3番目 → 1番目）
-  - 実験の外: `happy-set-omocha-genzai`・`christmas-cake-kodzure-erabikata`・`tokyo-bunkyo-baby-cafe`
-- **本文の自動リンク**: この記事から `steak-no-don-kodzure-koryaku`・`ikinari-steak-kodzure-koryaku`・`subway-kodzure-koryaku`・`yomenya-goemon-kodzure-koryaku` へのリンクが1本ずつ増える。凍結・測定中の面に関係するリンクの数は変わらない（check-frozen）。
-- **判定の扱い**: 実験49 の期間は 2026-12-03〜12-30 なので、重なるのは最後の数日だけ。実験48 の期間は 2026-12-20〜2027-01-16。どちらも処置の1本なので外さず、区別して読む。
+  - 実験の外: `happy-set-omocha-genzai`・`christmas-cake-kodzure-erabikata`・`tokyo-bunkyo-baby-cafe`・`yayoiken-morning-kosodate`・`sukiya-morning-kosodate`・`bikkuri-donkey-morning-kosodate`・`bigboy-morning-kosodate`・`bamiyan-morning-kosodate`・`kaitenzushi-kids-menu`
+- **なぜ**: 年末年始の営業時間の公式発表が出そろい、朝食ビュッフェの実施店と料金も公式で変わったため（記事の記載が公式と食い違っていた）。
+- **本文の自動リンク**: 年末年始の記事から `steak-no-don-kodzure-koryaku`・`ikinari-steak-kodzure-koryaku`・`subway-kodzure-koryaku`・`yomenya-goemon-kodzure-koryaku` へのリンクが1本ずつ、ロイヤルホストの記事から `mugi-aleergi-meal-kodomo` へのリンクが1本増える。凍結・測定中の面に関係するリンクの数は変わらない（check-frozen）。
+- **判定の扱い**: 実験49 の判定窓は 2026-12-05〜2027-01-01 なので、重なるのは 12/27〜1/1 の6日。実験48 の期間は 2026-12-20〜2027-01-16。どちらも処置の1本なので外さず、区別して読む。
 
 ### 実験27の公開で関連記事欄が入れ替わった（2026-10-30・描画層）— 凍結面4本・137本コホート7本
 
