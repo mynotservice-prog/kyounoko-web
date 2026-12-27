@@ -11,6 +11,7 @@ import { isKvConfigured, kvGetForCache, kvGetStrict, kvSet } from './kv-store';
 import HERO_MANIFEST from './hero-manifest.json';
 import { pickHeroForSlug } from './hero-photos';
 import type { AgeRange, Budget, PlaceType, Weather } from './types';
+import { plainLede } from './plain-lede';
 
 // ==========================================================================
 // File-based article system (MicroCMS 未整備時のフォールバック兼、軽量ネイティブ記事用)
@@ -1419,7 +1420,7 @@ function articleToAnswer(amd: ArticleMatchDetail): TodayAnswerResult {
     kind: 'article',
     article: amd,
     title: amd.article.title,
-    shortAnswer: amd.article.lede?.slice(0, 120) ?? amd.article.metaDescription?.slice(0, 120) ?? '',
+    shortAnswer: plainLede(amd.article.lede ?? amd.article.metaDescription).slice(0, 120),
     reasons: amd.reasons,
     hero: amd.article.hero,
     href: `/article/${amd.article.slug}`,
