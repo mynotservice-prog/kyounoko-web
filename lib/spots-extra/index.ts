@@ -9,6 +9,7 @@
  * batch-8: 全国カバレッジ底上げ +160件（37都道府県を各10施設以上に）
  */
 import type { AreaSlug } from '../area';
+import { SPOTS_EXTRA_OUTREACH_2026_12_KYOTOMM } from './outreach-2026-12-kyotomm';
 import type { Spot } from '../spots';
 import { SPOTS_EXTRA_1 } from './batch-1';
 import { SPOTS_EXTRA_OUTREACH_2026_12_KUMAMON } from './outreach-2026-12-kumamon';
@@ -20,8 +21,10 @@ import { SPOTS_EXTRA_5 } from './batch-5';
 import { SPOTS_EXTRA_OUTREACH_2026_12_SIRIUS } from './outreach-2026-12-sirius';
 import { SPOTS_EXTRA_6 } from './batch-6';
 import { SPOTS_EXTRA_7 } from './batch-7';
+// 2026-12 掲載依頼に応じた施設（刈谷ハイウェイオアシス）
 import { SPOTS_EXTRA_8 } from './batch-8';
 import { SPOTS_EXTRA_10 } from './batch-10-shinagawa';
+import { SPOTS_EXTRA_OUTREACH_2026_12_KARIYA } from './outreach-2026-12-kariya';
 // 2026-11-27 関東のいちご狩り農園5件（定期便 12/04 第1便）
 import { SPOTS_EXTRA_ICHIGO_2026 } from './batch-11-ichigo';
 import { SPOTS_EXTRA_OUTREACH_2026_12_A } from './outreach-2026-12-a';
@@ -41,6 +44,7 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_CONFIRMED } from './outreach-2026-12-confi
 // 管理画面「新規スポット」で作成したスポット（/api/admin/spot-create が GitHub commit で追記）。
 // エリア(都道府県slug) → Spot[] の形。デプロイで本番反映される。
 import ADMIN_CREATED from './admin-created.json';
+import { SPOTS_EXTRA_OUTREACH_2026_12_HANEGI } from './outreach-2026-12-hanegi';
 
 const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_1,
@@ -54,6 +58,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_7,
   SPOTS_EXTRA_8,
   SPOTS_EXTRA_10,
+  SPOTS_EXTRA_OUTREACH_2026_12_KARIYA,
   SPOTS_EXTRA_ICHIGO_2026,
   SPOTS_EXTRA_OUTREACH_2026_12_A,
   SPOTS_EXTRA_OUTREACH_2026_12_YOGI,
@@ -70,10 +75,12 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_OUTREACH_2026_12_NIIGATA_REKISHI,
   SPOTS_EXTRA_OUTREACH_2026_12_CONFIRMED,
   ADMIN_CREATED as Partial<Record<AreaSlug, Spot[]>>,
+  SPOTS_EXTRA_OUTREACH_2026_12_KYOTOMM,
 ];
 
 /** 都道府県 slug → 追加スポット配列。全バッチを結合したもの。 */
 export const SPOTS_EXTRA: Partial<Record<AreaSlug, Spot[]>> = (() => {
+  BATCHES.push(SPOTS_EXTRA_OUTREACH_2026_12_HANEGI); // 一覧の行が他の追加とぶつからない位置で登録する
   const merged: Partial<Record<AreaSlug, Spot[]>> = {};
   for (const batch of BATCHES) {
     for (const [area, list] of Object.entries(batch) as [AreaSlug, Spot[]][]) {
