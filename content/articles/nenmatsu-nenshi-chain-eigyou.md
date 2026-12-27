@@ -298,7 +298,7 @@ speakableSummary: >-
 - ロイヤルホスト ニュース（https://www.royalhost.jp/news/ ）｜確認日 2026年12月27日
 - びっくりドンキー よくあるご質問「年末年始の営業について」（https://support.bikkuri-donkey.com/kb/article/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/ ）｜確認日 2026年12月27日
 - びっくりドンキー よくあるご質問「年末年始でもランチメニューを注文できますか？」（https://support.bikkuri-donkey.com/kb/article/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%A7%E3%82%82%E3%83%A9%E3%83%B3%E3%83%81%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%92%E6%B3%A8%E6%96%87%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F/ ）｜確認日 2026年12月27日
-- びっくりドンキー よくあるご質問「年末年始でもモーニングメニューを注文できますか？」（https://support.bikkuri-donkey.com/kb/article/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%A7%E3%82%82%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%92%E6%B3%A8%E6%96%87%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F/ ）｜確認日 2026年12月27日
+- びっくりドンキー よくあるご質問（年末年始の朝食メニューの注文）（https://support.bikkuri-donkey.com/kb/article/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%A7%E3%82%82%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%92%E6%B3%A8%E6%96%87%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F/ ）｜確認日 2026年12月27日
 - びっくりドンキー ニュース（https://www.bikkuri-donkey.com/news/ ）｜確認日 2026年12月27日 — 346店の年末年始のお知らせで、休む店と時間を変える店を数えた
 - 丸亀製麺 お知らせ（https://www.marugame.com/news/ ）｜確認日 2026年12月1日
 - 丸亀製麺 重要なお知らせ「2027年1月度の年始休業」（https://www.marugame.com/important/l3abh288e/ ）と一覧（https://www.marugame.com/important/ ）｜確認日 2026年12月27日
