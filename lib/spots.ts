@@ -147,6 +147,8 @@ export type Spot = {
   preVisitNote?: string;
   /** 「対象年齢」の表示をスポット単位で差し替える（例: '0歳〜12歳'）。絞り込みやタグは ages のまま */
   agesLabel?: string;
+  /** 「運営者のひとこと」の見出しをスポット単位で差し替える（施設の校正で指定があるときだけ） */
+  hiddenTipLabel?: string;
   /** 「料金の目安」の表示をスポット単位で差し替える（例: '〜1,500円'）。絞り込みは budget のまま */
   budgetLabel?: string;
   /**
