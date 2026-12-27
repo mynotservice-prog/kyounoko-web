@@ -29,6 +29,7 @@ import { SPOTS_EXTRA_10 } from './batch-10-shinagawa';
 import { SPOTS_EXTRA_OUTREACH_2026_12_KARIYA } from './outreach-2026-12-kariya';
 // 2026-11-27 関東のいちご狩り農園5件（定期便 12/04 第1便）
 import { SPOTS_EXTRA_ICHIGO_2026 } from './batch-11-ichigo';
+import { SPOTS_EXTRA_OUTREACH_2026_12_KAWAGUCHIKO_MUSIC } from './outreach-2026-12-kawaguchiko-music';
 import { SPOTS_EXTRA_OUTREACH_2026_12_A } from './outreach-2026-12-a';
 import { SPOTS_EXTRA_OUTREACH_2026_12_YOGI } from './outreach-2026-12-yogi';
 import { SPOTS_EXTRA_OUTREACH_2026_12_C } from './outreach-2026-12-c';
@@ -65,6 +66,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_10,
   SPOTS_EXTRA_OUTREACH_2026_12_KARIYA,
   SPOTS_EXTRA_ICHIGO_2026,
+  SPOTS_EXTRA_OUTREACH_2026_12_KAWAGUCHIKO_MUSIC,
   SPOTS_EXTRA_OUTREACH_2026_12_A,
   SPOTS_EXTRA_OUTREACH_2026_12_YOGI,
   SPOTS_EXTRA_OUTREACH_2026_12_C,
