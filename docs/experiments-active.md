@@ -1779,7 +1779,7 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
   - `kaitenzushi-kids-menu`（実験50 対照）: 3枠目の `christmas-cake-kodzure-erabikata` が外れ、2枠目に `royalhost-morning-kosodate` が入る
   - 実験の外: `happy-set-omocha-genzai`・`christmas-cake-kodzure-erabikata`・`tokyo-bunkyo-baby-cafe`・`yayoiken-morning-kosodate`・`sukiya-morning-kosodate`・`bikkuri-donkey-morning-kosodate`・`bigboy-morning-kosodate`・`bamiyan-morning-kosodate`
 - **なぜ**: 年末年始の営業時間の公式発表が出そろい、朝食ビュッフェの実施店と料金も公式で変わったため（記事の記載が公式と食い違っていた）。
-- **本文の自動リンク**: 年末年始の記事から `steak-no-don-kodzure-koryaku`・`ikinari-steak-kodzure-koryaku`・`subway-kodzure-koryaku`・`yomenya-goemon-kodzure-koryaku` へのリンクが1本ずつ、ロイヤルホストの記事から `mugi-aleergi-meal-kodomo` へのリンクが1本増える。凍結・測定中の面に関係するリンクの数は変わらない（check-frozen）。
+- **本文の自動リンク**: 年末年始の記事から `steak-no-don-kodzure-koryaku`・`ikinari-steak-kodzure-koryaku`・`subway-kodzure-koryaku`・`yomenya-goemon-kodzure-koryaku`・`kodzure-morning-cafe-10` へのリンクが1本ずつ、ロイヤルホストの記事から `mugi-aleergi-meal-kodomo` へのリンクが1本増える。凍結・測定中の面に関係するリンクの数は変わらない（check-frozen）。
 - **判定の扱い**: 実験49 の判定窓は 2026-12-05〜2027-01-01 なので、重なるのは 12/27〜1/1 の6日。実験48 の期間は 2026-12-20〜2027-01-16。実験50 の判定窓は 2026-12-14〜2027-01-10。どれも1本ずつで、最下部の関連記事だけの変化なので外さず、区別して読む。
 
 ### 実験27の公開で関連記事欄が入れ替わった（2026-10-30・描画層）— 凍結面4本・137本コホート7本
