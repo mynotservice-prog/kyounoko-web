@@ -22,9 +22,12 @@ import { SPOTS_EXTRA_5 } from './batch-5';
 // 2026-12 掲載依頼に応じた施設（シリウスの屋内こども広場）
 import { SPOTS_EXTRA_OUTREACH_2026_12_SIRIUS } from './outreach-2026-12-sirius';
 import { SPOTS_EXTRA_6 } from './batch-6';
+import { SPOTS_EXTRA_OUTREACH_2026_12_YAKUMOTATSU } from './outreach-2026-12-yakumotatsu';
 import { SPOTS_EXTRA_7 } from './batch-7';
 // 2026-12 掲載依頼に応じた施設（刈谷ハイウェイオアシス）
 import { SPOTS_EXTRA_8 } from './batch-8';
+// 2026-12 掲載依頼に応じた施設（京都文化博物館）
+import { SPOTS_EXTRA_OUTREACH_2026_12_KYOTO_BUNPAKU } from './outreach-2026-12-kyoto-bunpaku';
 import { SPOTS_EXTRA_10 } from './batch-10-shinagawa';
 import { SPOTS_EXTRA_OUTREACH_2026_12_KARIYA } from './outreach-2026-12-kariya';
 // 2026-11-27 関東のいちご狩り農園5件（定期便 12/04 第1便）
@@ -61,8 +64,10 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_5,
   SPOTS_EXTRA_OUTREACH_2026_12_SIRIUS,
   SPOTS_EXTRA_6,
+  SPOTS_EXTRA_OUTREACH_2026_12_YAKUMOTATSU,
   SPOTS_EXTRA_7,
   SPOTS_EXTRA_8,
+  SPOTS_EXTRA_OUTREACH_2026_12_KYOTO_BUNPAKU,
   SPOTS_EXTRA_10,
   SPOTS_EXTRA_OUTREACH_2026_12_KARIYA,
   SPOTS_EXTRA_ICHIGO_2026,
