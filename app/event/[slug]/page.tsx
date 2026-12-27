@@ -16,9 +16,13 @@ import {
   formatEventPeriod,
   getEventBySlug,
   getEventsByArea,
+  eventReviewKey,
   isEventDateReliable,
   isEventEnded,
+  isEventIndexable,
 } from '@/lib/events';
+import { getApprovedReviews } from '@/lib/reviews';
+import { ReviewSection } from '@/components/spot/ReviewSection';
 import { getRuntimeEventOverrides } from '@/lib/event-overrides';
 import { getAllSpotsWithSlug, isSpotIndexable } from '@/lib/spots';
 import { spotToV2 } from '@/lib/v2-adapters';
@@ -42,6 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ev = getEventBySlug(slug, await getRuntimeEventOverrides());
   if (!ev) return { title: 'イベントが見つかりません' };
   const ended = isEventEnded(ev);
+  const readerReports = (await getApprovedReviews(eventReviewKey(slug))).length;
   return {
     // 開催日が公式で未確認の回・営業終了は、タイトルに日付を入れない（2026-09-26）
     title: ev.datesUnverified || ev.closed
@@ -49,8 +54,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : `${ended ? '【終了】' : ''}${ev.title}｜${formatEventPeriod(ev)} ${ev.venue}`,
     description: ev.lede,
     alternates: { canonical: `/event/${slug}` },
-    // 会期終了後は検索対象から外す（古い情報の流入を防ぐ）。リンク切れ回避のためページ自体は残す。
-    robots: ended ? { index: false, follow: true } : INDEXABLE_ROBOTS,
+    // 索引に出すのは、実際に行った人の体験があるイベントだけ（lib/events.ts isEventIndexable・2026-12-13）。
+    // 公式の情報の言い換えだけのページと、会期が終わった単発のイベントは noindex。ページ自体は残す。
+    robots: isEventIndexable(ev, readerReports) ? INDEXABLE_ROBOTS : { index: false, follow: true },
     openGraph: {
       title: ev.title,
       description: ev.lede,
@@ -326,6 +332,66 @@ export default async function EventPage({ params }: Props) {
           </div>
         )}
 
+        {/* 主催者への問い合わせの回答（返信に書かれたことだけ） */}
+        {ev.organizerAnswers && ev.organizerAnswers.items.some((i) => i.text.trim()) && (
+          <div className="kk-sec ev3-sec">
+            <KkSectionTitle as="h2" title="主催者に子連れのことを聞きました" />
+            <div className="ev3-measure">
+              <span className="ev3-report-badge">
+                <KkIcon name="check" size={14} sw={2.2} />
+                {ev.organizerAnswers.organizer}の回答（{ev.organizerAnswers.answeredAt.replace(/-/g, '/')}）
+              </span>
+              <dl className="ev3-report">
+                {ev.organizerAnswers.items
+                  .filter((i) => i.text.trim())
+                  .map((i) => (
+                    <div key={i.label} className="ev3-report-row">
+                      <dt className="ev3-report-dt">{i.label}</dt>
+                      <dd className="ev3-report-dd">
+                        {toParagraphs(i.text).map((p, j) => (
+                          <p key={j}>{p}</p>
+                        ))}
+                      </dd>
+                    </div>
+                  ))}
+              </dl>
+            </div>
+          </div>
+        )}
+
+        {/* 前回までの開催の記録（出典つき。新しい回から） */}
+        {ev.pastRecords && ev.pastRecords.some((r) => r.facts.length > 0) && (
+          <div className="kk-sec ev3-sec">
+            <KkSectionTitle as="h2" title="前回までの記録" />
+            <div className="ev3-measure">
+              {ev.pastRecords
+                .filter((r) => r.facts.length > 0)
+                .map((r) => (
+                  <div key={r.edition} className="ev3-past">
+                    <h3 className="ev3-past-h">{r.edition}の開催</h3>
+                    <dl className="ev3-report">
+                      {r.facts.map((f, k) => (
+                        <div key={`${f.label}-${k}`} className="ev3-report-row">
+                          <dt className="ev3-report-dt">{f.label}</dt>
+                          <dd className="ev3-report-dd">
+                            <p>{f.text}</p>
+                            <p className="ev3-past-src">
+                              出典:{' '}
+                              <a href={f.sourceUrl} target="_blank" rel="noopener noreferrer">
+                                {f.sourceLabel}
+                              </a>
+                              （{f.checkedAt.replace(/-/g, '/')} 確認）
+                            </p>
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ))}
+            </div>
+          </div>
+        )}
+
         {/* 基本情報（罫線で組んだデータテーブル）＋公式サイト */}
         <div className="kk-sec ev3-sec">
           <KkSectionTitle as="div" title="基本情報" />
@@ -438,6 +504,15 @@ export default async function EventPage({ params }: Props) {
               ))}
             </div>
           </div>
+        )}
+
+        {/* 行った人の体験（読者の投稿・承認制）。体験が集まったイベントは索引に出る（isEventIndexable） */}
+        {!ev.closed && (
+          <ReviewSection
+            spotId={eventReviewKey(slug)}
+            spotName={ev.title}
+            kind="event"
+          />
         )}
 
         {/* 回遊・再訪モジュール（リニューアル2026-09） */}
