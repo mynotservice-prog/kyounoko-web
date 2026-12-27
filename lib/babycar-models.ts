@@ -23,7 +23,7 @@ export type BabycarModel = {
 
 export const BABYCAR_MODELS: Record<string, BabycarModel[]> = {
   lightA: [
-    { name: 'アップリカ ラクーナ クッション', keyword: 'アップリカ ラクーナ クッション ベビーカー', weight: '約5.4kg', ageFrom: '生後1ヶ月〜', note: '両対面・自立OK。段差ラクラク設計で電車移動に強い定番。' },
+    { name: 'アップリカ ラクーナ クッション', keyword: 'アップリカ ラクーナ クッション ベビーカー', weight: '約5.7kg', ageFrom: '生後1ヶ月〜', note: '両対面・自立OK。段差ラクラク設計で電車移動に強い定番。' },
     { name: 'コンビ スゴカルα', keyword: 'コンビ スゴカル ベビーカー', weight: '約4.9kg', ageFrom: '生後1ヶ月〜', note: '超軽量クラス。持ち上げやすく改札・階段の負担が少ない。' },
     { name: 'ピジョン ランフィ', keyword: 'ピジョン ランフィ ベビーカー', weight: '約5.4kg', ageFrom: '生後1ヶ月〜', note: '大径タイヤで押し心地が滑らか。軽量なのに走行安定。' },
   ],
