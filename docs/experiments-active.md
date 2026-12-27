@@ -2121,7 +2121,7 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - **何を**: `bikkuri-donkey-kids-menu` の本文・説明文・冒頭の文と、`quickInfo.place`（屋外→屋内）を書き直した。題と「我が家のリアル」の節は1字も変えていない。前の版は値段が無く、「印象」「店舗による」という書き方が中心で、公式と違う所（品名の表記・座敷は無いという記述）もあった。21品の値段・カロリー・食塩・卵と乳と小麦の有無、年齢の答え（「どなたでもご注文が可能」）、国の1日分の値との比較、完食の企画の条件、350店の設備の数を、公式の資料で 2026年12月27日に確かめて書いた。
 - **どの実験の・どの群に**: 実験2の対照（判定済み。凍結の登録だけが残っている）。実験48・49・50の処置・対照には入っていない。実験51の比較の群は「期間中に md の変更が無い -kids-menu／-kodzure-koryaku の記事」なので、この1本を比較の群から外して読む。
 - **なぜ**: 読者が知りたい値段と年齢の答えが公式にあるのに載せておらず、「座敷なし」など公式と合わない記述が残っていたため。
-- **記事下の「関連する記事」**: 更新日を 2026-12-30 にするので、25記事で1本が入れ替わるか並びが変わる（2026-12-30 時点の再現）。実験48の処置2本（`hakone-yuryo-kodzure-kashikiri`・`kodzure-famires-15sen`）、実験49の処置1本（`bikkuri-donkey-baby-chair`）と対照2本（`matsuya-kids-menu`・`sushimatsu-kids-menu`）、実験51の `bikkuri-donkey-kodzure-koryaku`・`torikizoku-kids-menu`・`bikkuri-donkey-rinyushoku-mochikomi` を含む。どれも3本のうち1本までで、本文と広告の枠の位置は変わらない。
+- **記事下の「関連する記事」**: 更新日を 2026-12-30 にするので、25記事で1本が入れ替わるか並びが変わる（2026-12-30 時点の再現）。実験48の処置2本（`hakone-yuryo-kodzure-kashikiri`・`kodzure-famires-15sen`）、実験49の処置1本（`bikkuri-donkey-baby-chair`）と対照2本（`matsuya-kids-menu`・`sushimatsu-kids-menu`）、実験50の処置1本（`kourakuen-rinyushoku-mochikomi`）と対照2本（`kaitenzushi-kids-menu`・`yuzuan-rinyushoku-mochikomi`）、実験51の `bikkuri-donkey-kodzure-koryaku`・`torikizoku-kids-menu`・`bikkuri-donkey-rinyushoku-mochikomi` を含む。どれも3本のうち1本までで、本文と広告の枠の位置は変わらない。
 - **本文の自動リンク**: この記事から `sukikirai-yasai-taisaku` と `shitanoko-junyu-uenoko-asobi` への2本が外れる（どちらも実験に入っていない）。凍結面へのリンクの本数は変わらない。
 
 
