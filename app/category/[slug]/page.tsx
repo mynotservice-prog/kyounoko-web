@@ -74,10 +74,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!category) return { title: 'カテゴリが見つかりません' };
 
   const description = category.description ?? `${category.name}に関する記事一覧です。`;
+
+  // 記事が1本も無いカテゴリ（フォールバック定義だけで microCMS にも記事が無いもの）は、
+  // 本文が数百字の枠だけの薄いページになるので索引に出さない。リンクはたどらせる。
+  // microCMS が取れなかったときは判定しない（一時的な障害で noindex を24時間キャッシュしないため）。
+  // 記事が入れば次の再生成で自動的に索引対象に戻る。
+  let isEmpty = getFileArticlesByCategory(slug).length === 0;
+  if (isEmpty) {
+    try {
+      const result = await getArticlesByCategory(slug, 1);
+      isEmpty = result.contents.length === 0;
+    } catch {
+      isEmpty = false;
+    }
+  }
+
   return {
     title: category.name,
     description,
     alternates: { canonical: `/category/${slug}` },
+    ...(isEmpty ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: `${category.name}｜きょうのこ`,
       description,
