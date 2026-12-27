@@ -220,7 +220,7 @@ legacyHero: /hero/kid-craft-03.webp
 ## 新宿駅で授乳・おむつ替えができる場所
 
 - **新宿髙島屋 9階・14階「赤ちゃん休憩室」**：おむつ替えや授乳ができる休憩室。**9階は個室の授乳室、調乳に適した温度のお湯が出る給湯設備、電子レンジ**があります。ベビーカー（A型）の貸出は1階明治通り口・2階JR口・9階赤ちゃん休憩室・駐車場A・Bロビー（2026年11月15日・[新宿髙島屋「サービス・施設」](https://www.takashimaya.co.jp/shinjuku/service/index.html)で確認）
-- **ニュウマン新宿**：授乳室は4F、ベビーカー貸出も4F（サービスカウンターに問い合わせ）（2026年11月15日・[ニュウマン新宿「サービス・施設案内」](https://www.newoman.jp/shinjuku/service/)で確認）
+- **ニュウマン新宿**：授乳室は4F、ベビーカー貸出も4F（サービスカウンターに問い合わせ）（2026年11月15日・[ニュウマン新宿「サービス・施設案内」](https://www.newoman.jp/shinjuku/information/)で確認）
 
 どちらも遊び場ではなく、授乳・おむつ替え・休憩の場所です。
 
@@ -338,7 +338,7 @@ A. 新宿中央公園・戸山公園・おとめ山公園・落合中央公園�
 - しゅみの森 東新宿店 公式サイト（https://www.shuminomori.jp/ ）— 所在地、営業時間・定休日・最終入店、平日料金、0歳無料、設備
 - パセラリゾーツ「べるべるパーク新宿本店」（https://www.pasela.co.jp/mamakai/beruberu-park/shop/shinjuku/ ）— 所在地、アクセス、営業時間・最終受付、料金、小学生以下の無料条件、0歳から、設備
 - 新宿髙島屋「サービス・施設」（https://www.takashimaya.co.jp/shinjuku/service/index.html ）— 9階・14階の赤ちゃん休憩室、9階の授乳室・給湯設備・電子レンジ、ベビーカー貸出の場所
-- ニュウマン新宿「サービス・施設案内」（https://www.newoman.jp/shinjuku/service/ ）— 授乳室4F、ベビーカー貸出4F
+- ニュウマン新宿「サービス・施設案内」（https://www.newoman.jp/shinjuku/information/ ）— 授乳室4F、ベビーカー貸出4F
 - ボーネルンド「キドキド 店舗一覧」（https://kidokid.bornelund.co.jp/ ）— 東京都の店舗はよみうりランド店・イオンモールむさし村山店・有明ガーデン店の3店
 - 小田急SC（https://www.odakyu-sc.com/ ）— 施設一覧に新宿ミロードの掲載なし（閉館の掲示は2026年9月4日に旧ページで確認）
 - 東京ドームシティ ASOBono!「営業時間・料金」（https://www.tokyo-dome.co.jp/asobono/information/ ）— 対象年齢、料金区分A〜Dのこども60分料金、2026年12月1日からの料金変更の告知
