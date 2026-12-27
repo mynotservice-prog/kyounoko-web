@@ -17,6 +17,8 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_KUMAMON } from './outreach-2026-12-kumamon
 import { SPOTS_EXTRA_2 } from './batch-2';
 import { SPOTS_EXTRA_OUTREACH_2026_12_TSUCHIYA_BUNMEI } from './outreach-2026-12-tsuchiya-bunmei';
 import { SPOTS_EXTRA_3 } from './batch-3';
+// 2026-12 掲載依頼に応じた施設（夢見ヶ崎動物公園）
+import { SPOTS_EXTRA_OUTREACH_2026_12_YUMEMIGASAKI } from './outreach-2026-12-yumemigasaki';
 import { SPOTS_EXTRA_4 } from './batch-4';
 import { SPOTS_EXTRA_5 } from './batch-5';
 // 2026-12 掲載依頼に応じた施設（シリウスの屋内こども広場）
@@ -57,6 +59,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_2,
   SPOTS_EXTRA_OUTREACH_2026_12_TSUCHIYA_BUNMEI,
   SPOTS_EXTRA_3,
+  SPOTS_EXTRA_OUTREACH_2026_12_YUMEMIGASAKI,
   SPOTS_EXTRA_4,
   SPOTS_EXTRA_5,
   SPOTS_EXTRA_OUTREACH_2026_12_SIRIUS,
