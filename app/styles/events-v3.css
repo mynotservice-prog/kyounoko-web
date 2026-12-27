@@ -286,6 +286,11 @@
 .events-v3 .ev3-report-dd { margin: 0; }
 .events-v3 .ev3-report-dd p { margin: 0 0 12px; font-size: var(--kk-body-size); font-weight: 400; line-height: var(--kk-body-lh); color: var(--kk-body-color); }
 .events-v3 .ev3-report-dd p:last-child { margin-bottom: 0; }
+/* 前回までの記録（2026-12-13）: 回ごとの小見出しと出典の行 */
+.events-v3 .ev3-past + .ev3-past { margin-top: 20px; }
+.events-v3 .ev3-past-h { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--kk-body-color); }
+.events-v3 .ev3-report-dd p.ev3-past-src { margin-top: 4px; font-size: 12px; line-height: 1.6; color: var(--v2-ink-mute); }
+.events-v3 .ev3-past-src a { color: inherit; text-decoration: underline; }
 
 /* 編集部のひとこと（塗り箱にしない・上下の罫線と余白で編集部コメントに見せる） */
 .events-v3 .ev3-note { padding-top: 16px; border-top: 1px solid var(--kk-rule-soft); }
