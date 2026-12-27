@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {
   FACILITY_LABELS,
   getAllChainFacilities,
+  getChainFacilitiesForSurvey,
   type ChainFacilities,
   type FacilityKey,
 } from '@/lib/chain-facilities';
@@ -50,7 +51,13 @@ function ChainLink({ c }: { c: ChainFacilities }) {
 export function ChainComparisonTable({ focus }: { focus: FacilityKey }) {
   const rank = (ok: boolean | 'partial' | 'unknown') => (ok === true ? 0 : ok === 'partial' ? 1 : 2);
   const byName = (a: ChainFacilities, b: ChainFacilities) => a.name.localeCompare(b.name, 'ja');
-  const withFocus = getAllChainFacilities().filter((c) => c.items[focus]);
+  // 離乳食の持ち込みは、公式に「持ち込める」と書いているチェーンの数を記事の結論にしている。
+  // 調査用（surveyOnly）のチェーンを落とすと表と本文の数が食い違うので、この項目だけは「ある」のチェーンを全件から拾う。
+  const chains =
+    focus === 'babyFoodBringIn'
+      ? getChainFacilitiesForSurvey().filter((c) => !c.surveyOnly || c.items[focus]?.ok === true)
+      : getAllChainFacilities();
+  const withFocus = chains.filter((c) => c.items[focus]);
   const isCounted = (c: ChainFacilities) =>
     c.items[focus]!.stores !== undefined && c.items[focus]!.storesTotal !== undefined;
 
