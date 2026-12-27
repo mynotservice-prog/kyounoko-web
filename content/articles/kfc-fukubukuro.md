@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-11-06T00:00:00.000Z'
-updatedAt: '2026-12-27'
+updatedAt: '2026-11-06'
 verifiedAt: '2026-12-27'
 area: all
 quickInfo:
