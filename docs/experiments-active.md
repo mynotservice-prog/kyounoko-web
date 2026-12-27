@@ -1605,7 +1605,7 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - **何を**: `bigboy-morning-kosodate` を、2026年12月27日の公式の店舗一覧（PDF）・モーニングメニュー・店舗検索・おこさま特典に合わせて書き直した。直した誤り: 北海道の13店の店名（ビッグボーイではなくヴィクトリアステーション）、地方別の見出しの店の数、単品ドリンクバーの値段（税込385円→429円）、公式の画面に出ていない注記の引用（HTMLのコメントの中の古い文だった）。足したもの: 土日と平日の答え、43店の設備の印（おむつ替え台・多目的トイレ・駐車場・スロープ）、キッズドリンクバーセット、未就学の子の特典。題（`title`）は変えていない。
 - **どの実験の・どの群に**: 実験8（2026-12-20 に判定済み・合格）の対象。進行中の実験の処置・対照には入っていない。
 - **記事下の「関連する記事」**: 更新日を 2027-01-06 にするので、20記事で1本が入れ替わるか並びが変わる（2027-01-06 時点の再現）。実験48の処置4本（`jonathan-morning-kosodate`・`kura-sushi-bikkurapon-real`・`jonathan-morning-real`・`hakone-yuryo-kodzure-kashikiri`）と、実験49の処置1本（`gusto-kodzure-koryaku`。測定の窓は 2027-01-01 まで）を含む。
-- **本文の自動リンク**: 2本増えて2本減る。増えるのは `babycar-ranking-2026`（実験49の処置・測定の窓の後）と `omocha-year-by-age`、減るのは `gaisyoku-ko-ga-taberu`（同じく実験49の処置）と `asagohan-5pun-pattern-10`。
+- **本文の自動リンク**: 3本増えて2本減る。増えるのは `babycar-ranking-2026`・`mugi-aleergi-meal-kodomo`（どちらも実験49の処置・測定の窓の後）と `omocha-year-by-age`、減るのは `gaisyoku-ko-ga-taberu`（同じく実験49の処置）と `asagohan-5pun-pattern-10`。
 
 ### 実際には無かった訪問の記述を外した・23区の室内遊び場6本（作業 2026年12月25日・公開は2026年12月27日の予定）— 実験42の対照群6本
 - **何を**: `shitsunai-asobi-shibuya-tokyo`・`shitsunai-asobi-nerima-tokyo`・`shitsunai-asobi-setagaya-tokyo`・`shitsunai-asobi-edogawa-tokyo`・`shitsunai-asobi-minato-tokyo`・`shitsunai-asobi-itabashi-tokyo` の体験の節を見出しごと外した。`shitsunai-asobi-edogawa-tokyo` はまとめの2か所、`shitsunai-asobi-itabashi-tokyo` はまとめの1文（体験を前提にした文と語）も外した。題・説明文・冒頭文・更新日・掲載施設・リンクは変えていない。同じ日に、下の「冬休み・年末年始まわりの事実訂正」の8本も出す。
