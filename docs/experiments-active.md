@@ -1738,7 +1738,7 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 
 ### お祝い膳の7本に、一升餅とそばの安全の注意を足す（作業 2026-12-27・反映予定 2027-01-08）— 実験49の処置2本・対照5本に触る（窓の後）
 
-- **何を**: 一升餅を1歳の子と5歳までの上の子に食べさせない注意（こども家庭庁の手引き）を `kisoji-okuizome-shichigosan`・`tonden-okuizome-shichigosan`・`shoya-okuizome-shichigosan`・`kora-honten-okuizome-shichigosan`・`umenohana-okuizome-shichigosan` に、うどんとそばを同じ釜でゆでている注意（各社の公式）を `kagonoya-okuizome-shichigosan`・`aiya-okuizome-shichigosan` に足した。あわせて、公式と違っていた所を直した: かごの屋の早見表（すき焼きの肉は関東が黒毛和牛・関西と東海が国産牛、コースの予約は2日前まで、小町コースに茶碗蒸し、味覚コースと慶事会席の行、賑プランは関西と東海の店だけ。見出しの月・結論・七五三の節・予約の節・質問の答え1つも）。題・説明文・更新日は変えていない。
+- **何を**: 一升餅を1歳の子と5歳までの上の子に食べさせない注意（こども家庭庁の手引き）を `kisoji-okuizome-shichigosan`・`tonden-okuizome-shichigosan`・`shoya-okuizome-shichigosan`・`kora-honten-okuizome-shichigosan`・`umenohana-okuizome-shichigosan` に、うどんとそばを同じ釜でゆでている注意（各社の公式）を `kagonoya-okuizome-shichigosan`・`aiya-okuizome-shichigosan` に足した（かごの屋には、賑プランの〆の麺がそばの可能性があることと、キャンセル料も書いた）。あわせて、公式と違っていた所を直した: かごの屋の早見表（すき焼きの肉は関東が黒毛和牛・関西と東海が国産牛、コースの予約は2日前まで、小町コースに茶碗蒸し、味覚コースと慶事会席の行、賑プランは関西と東海の店だけ。見出しの月・結論・七五三の節・予約の節・質問の答え1つも）。題・説明文・更新日は変えていない。
 - **どの実験の・どの群に**: 実験49の処置2本（`kagonoya-okuizome-shichigosan`・`kora-honten-okuizome-shichigosan`）と対照5本（木曽路・とんでん・庄屋・梅の花・藍屋）。測定の窓は 2027-01-01 までなので、判定には影響しない。反映が早まったときは、判定で7本を外した値も並べて読む。`tanjoubi-iwai-1sai`（実験40の処置・判定 2027-01-25）は、測定中なのでこの変更に入れず、別の変更案に分けた。
 - **記事下の「関連する記事」**: 更新日を変えていないので、増減なし。
 - **本文の自動リンク**: 増減なし。
