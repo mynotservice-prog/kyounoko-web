@@ -49,7 +49,7 @@ export const SPOT_TEMP_CLOSED: Record<string, TempClosure> = {
   日本科学未来館: {
     from: '2026-10-01',
     to: '2027-04-22',
-    note: '施設整備のため全館休館します（2026年10月1日〜2027年4月22日）。再開日は公式サイトでご確認ください。',
+    note: '施設整備のため全館休館します（2026年10月1日〜2027年4月22日）。再開館に関する詳細は公式サイトでご確認ください。',
     source: 'https://www.miraikan.jst.go.jp/',
   },
 };
