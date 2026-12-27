@@ -140,22 +140,34 @@ function mergeBase() {
   }
 }
 
+// 差分は改名をまとめず（改名＝削除＋追加として数える）、日本語のファイル名を引用符つきの形にしない
+const gitDiff = (...a) => git('-c', 'core.quotepath=false', 'diff', '--no-renames', ...a);
+
 function changedFiles(base) {
-  return git('diff', '--name-only', `${base}`, HEAD).split('\n').filter(Boolean);
+  return gitDiff('--name-only', `${base}`, HEAD).split('\n').filter(Boolean);
 }
 
 /** 追加行・削除行を {file, sign, text, newLine} で返す */
 function changedLines(base) {
   const out = [];
-  const diff = git('diff', '--unified=0', base, HEAD);
+  const diff = gitDiff('--unified=0', base, HEAD);
   let file = null;
+  let deletedFile = null;
   let newLine = 0;
   for (const line of diff.split('\n')) {
+    // ファイルごと削除の差分は「+++ /dev/null」。直前のファイル名を引き継がず、消したファイルの名前で数える
+    if (line === '+++ /dev/null') {
+      file = deletedFile;
+      continue;
+    }
     if (line.startsWith('+++ b/')) {
       file = line.slice(6);
       continue;
     }
-    if (line.startsWith('--- ')) continue;
+    if (line.startsWith('--- ')) {
+      if (line.startsWith('--- a/')) deletedFile = line.slice(6);
+      continue;
+    }
     const hunk = line.match(/^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/);
     if (hunk) {
       newLine = Number(hunk[1]);
