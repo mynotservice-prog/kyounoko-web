@@ -44,8 +44,8 @@ youtubeSearch: ゼッテリア 子連れ キッズメニュー おもちゃ 絶�
 - [ゼッテリア 公式サイト（ZETTERIA）](https://www.zetteria.jp/)
 - [ゼッテリア キッズメニュー（公式）](https://www.zetteria.jp/menu/kids.html)
 - [ゼッテリア 店舗情報（公式）](https://www.zetteria.jp/shop/)
-- [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)
-- [消費者庁「食品による子供の窒息事故」](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/210127_1.pdf)
+- [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」（こども家庭庁掲載）](https://www.cfa.go.jp/policies/boshihoken/junyuu/)
+- [消費者庁 子ども安全メール Vol.644「硬い豆やナッツ類をはじめとする食品での窒息や誤嚥に注意!」](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20240122/)
 
 **最終更新日**：2026年5月22日。本ページは家族の利用体験と公開情報の要約を中心にまとめており、医療や栄養の最終判断は**かかりつけ医・管理栄養士・保健師**にご相談ください。
 
@@ -168,17 +168,17 @@ youtubeSearch: ゼッテリア 子連れ キッズメニュー おもちゃ 絶�
 2. **ふるポテ・ポテトは小さくちぎる。** 細長いまま与えず、喉に詰まらない大きさに。味付きの粉は塩分が多いので控えめに。
 3. **量は控えめに。** 塩分が多いので、子の分はあくまで少量に留める。
 
-離乳の進め方は厚生労働省「[授乳・離乳の支援ガイド](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)」も参考にしてください。離乳食の持ち込みがしやすいチェーンを横断で知りたい方は[離乳食の持ち込みOKなチェーン15選](/article/rinyuushoku-mochikomi-chain-15)もどうぞ。
+離乳の進め方は厚生労働省「[授乳・離乳の支援ガイド](https://www.cfa.go.jp/policies/boshihoken/junyuu/)」も参考にしてください。離乳食の持ち込みがしやすいチェーンを横断で知りたい方は[離乳食の持ち込みOKなチェーン15選](/article/rinyuushoku-mochikomi-chain-15)もどうぞ。
 
 ## 安全と医師相談｜0-2歳のハンバーガー外食で気をつけること
 
 外食はラクな一方で、0-2歳には注意点もあります。公式情報ベースで整理しました。**子の体調や月齢に少しでも不安がある場合は、外食前に必ずかかりつけ医に相談してください。**
 
-**1. 塩分・脂質に注意。** バーガー・ポテト・ふるポテは塩分・脂質が多めです。子の分は**プレーンな部分を少量だけ**にし、1歳未満は基本的に取り分け不可、1-2歳でも控えめが安全です。離乳の目安は厚生労働省「[授乳・離乳の支援ガイド](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)」を参照してください。
+**1. 塩分・脂質に注意。** バーガー・ポテト・ふるポテは塩分・脂質が多めです。子の分は**プレーンな部分を少量だけ**にし、1歳未満は基本的に取り分け不可、1-2歳でも控えめが安全です。離乳の目安は厚生労働省「[授乳・離乳の支援ガイド](https://www.cfa.go.jp/policies/boshihoken/junyuu/)」を参照してください。
 
 **2. アレルゲンの初摂取はお店で行わない。** 卵・乳・小麦などの初摂取は、急変時に医療機関へアクセスしやすい**自宅・平日午前中**に行うのが原則です。ゼッテリアはアレルゲン・栄養成分情報を開示していますが、コンタミの可能性はゼロではないため、重いアレルギーがある場合は**担当医に相談のうえ最終判断**してください。
 
-**3. 誤嚥・窒息リスクのある食材。** 消費者庁「[食品による子供の窒息事故](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/210127_1.pdf)」では、ミニトマト・ぶどう・ナッツ類などが0-3歳の窒息事故食材として挙げられています。ポテトや丸い形状の食材は**月齢に合わせて小さくカット**してから与え、必ず目を離さないでください。冷たいシェーキも一気飲みさせず少量ずつに。
+**3. 誤嚥・窒息リスクのある食材。** 消費者庁は「[子ども安全メール Vol.644](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20240122/)」で、硬い豆やナッツ類は5歳以下の子どもに食べさせないこと、口に入る大きさの丸くてつるっとしたもの・粘着性が高いもの・かみ切りにくいものに注意することを呼びかけています。ポテトや丸い形状の食材は**月齢に合わせて小さくカット**してから与え、必ず目を離さないでください。冷たいシェーキも一気飲みさせず少量ずつに。
 
 **4. 暑い季節の来店。** 夏場は来店前後の車内・屋外で熱中症に注意。水分補給と無理のないスケジュールを心がけましょう（[0-6歳の熱中症予防](/article/nettyusho-yobou-0-6sai)）。
 
