@@ -171,6 +171,8 @@ export type Spot = {
     preschool?: string;  // '400円（3歳以上）'
     infant?: string;     // '無料（3歳未満）'
   };
+  /** 「料金詳細」の表の下に出す注記（別料金・ほかの区間の案内など。値があるときだけ） */
+  pricingNote?: string;
   reservation?: 'required' | 'recommended' | 'none';  // 予約制の有無
   /**
    * 公式サイトURL（§P1-4）。詳細ページに「公式サイトで最新情報・料金を確認」の
@@ -183,6 +185,8 @@ export type Spot = {
     holiday?: 'low' | 'mid' | 'high';
   };
   hiddenTip?: string;    // 穴場ポイント「予約制で混雑回避」「平日午前が狙い目」等
+  /** hiddenTip を1段落あたり何文で区切るか（未指定は2文。大きい値で1段落にまとめる） */
+  hiddenTipPer?: number;
   nearby?: string;       // 近隣セット提案「徒歩10分の海の中道海浜公園と1日セット」等
   /**
    * 「近くのスポット」に表示する slug を運営者が手動指定する上書き。
@@ -2357,7 +2361,7 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
     },
     {
       name: '小田原こどもの森公園わんぱくらんど', category: 'park', place: 'outdoor', ages: ['2-3', '4-6'], city: '小田原市', note: '無料の大型公園、SLや遊具豊富', budget: 'free',
-      pricing: { adult: '無料', elementary: '無料', preschool: '無料', infant: '無料' },
+      budgetLabel: '入園無料',
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'mid' },
       hiddenTip: '入園無料、列車・ロードトレイン（大人300円・小学生100円/片道、未就学児無料）と自然遊具で1日遊べる',
