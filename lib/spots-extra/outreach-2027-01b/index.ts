@@ -7,6 +7,7 @@ import type { Spot } from '../../spots';
 import { YAMAGUCHI_PAM } from './yamaguchi-pam';
 import { BUNSHOKAN } from './bunshokan';
 import { GUNMA_SHIZENSHI } from './gunma-shizenshi';
+import { KISOGAWA } from './kisogawa';
 import { TOCHIGI_BOUSAI } from './tochigi-bousai';
 import { SAGAMIHARA } from './sagamihara';
 import { ONOMICHI } from './onomichi';
@@ -21,6 +22,7 @@ export const SPOTS_EXTRA_OUTREACH_2027_01B: Partial<Record<AreaSlug, Spot[]>>[] 
   YAMAGUCHI_PAM,
   BUNSHOKAN,
   GUNMA_SHIZENSHI,
+  KISOGAWA,
   TOCHIGI_BOUSAI,
   SAGAMIHARA,
   ONOMICHI,
