@@ -814,7 +814,7 @@ export default async function TodayPage({ searchParams }: Props) {
                 </Link>
               ))}
             </div>
-            <div className="td3-stgroup-lab">子育て世帯に人気の駅</div>
+            <div className="td3-stgroup-lab">子連れ向けに選んだ駅</div>
             <div className="td3-stlist">
               {familyChips.map((st) => (
                 <Link key={st.slug} href={stationHref(st.slug)} prefetch={false} className="td3-stitem" data-ev="today_plan_create" data-ev-method="chip" data-ev-station_slug={st.slug}>
