@@ -291,7 +291,7 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "岩手県立児童館いわて子どもの森": { nearestStation: "奥中山高原駅", accessNote: "IGRいわて銀河鉄道奥中山高原駅から県北バス。滝沢ICより車約50分" },
   "岩手県立美術館": { nearestStation: "盛岡駅", walkMinutes: 20, accessNote: "JR盛岡駅西口から徒歩約20分。盛南ループ200バスで「県立美術館前」下車も可。" },
   "岐阜かかみがはら航空宇宙博物館": { nearestStation: "各務原市役所前駅", accessNote: "名鉄各務原市役所前駅からふれあいバスで約15分。車利用が一般的" },
-  "岐阜県こどもの国": { nearestStation: "養老駅", walkMinutes: 10, accessNote: "養老鉄道養老駅から養老公園入口まで徒歩約10分（園内のこどもの国まではさらに歩く）。" },
+  "岐阜県こどもの国": { nearestStation: "養老駅", walkMinutes: 10, accessNote: "養老鉄道養老駅から徒歩約10分。" },
   "亀鶴公園": { nearestStation: "造田駅", accessNote: "JR高徳線造田駅から車約10分。長尾駅からは約3kmで徒歩圏外。さぬき市コミュニティバス利用可。" },
   "吉香公園": { nearestStation: "川西駅", walkMinutes: 22, accessNote: "JR岩徳線川西駅から徒歩約20分強。JR岩国駅からバス約20分「錦帯橋」下車も可。" },
   "吉祥寺アトレ・キラリナ京王吉祥寺": { nearestStation: "吉祥寺駅", accessNote: "JR・京王井の頭線吉祥寺駅直結" },
