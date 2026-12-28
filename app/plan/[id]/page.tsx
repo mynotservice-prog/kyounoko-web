@@ -27,6 +27,7 @@ import { getItemsForPlan } from '@/lib/items-catalog';
 import { PlanTimeline } from '@/components/plan/PlanTimeline';
 import { ShareBar } from '@/components/article/ShareBar';
 import { articleCategoryLabel } from '@/lib/article-categories';
+import { plainLede } from '@/lib/plain-lede';
 
 // hero 画像の自動マッチング更新を即時反映するため revalidate を短縮（5分）
 export const revalidate = 86400;
@@ -363,7 +364,7 @@ export default async function PlanPage({ params }: Props) {
             <div className="kk-rows">
               {crossLinkedArticles.map((a) => {
                 const eyebrow = articleCategoryLabel(a.category, a.categoryName) || 'Article';
-                const description = a.lede || a.metaDescription;
+                const description = plainLede(a.lede || a.metaDescription);
                 return (
                   <Link key={a.slug} href={`/article/${a.slug}`} className="kk-row">
                     <span className="kk-row-thumb">
