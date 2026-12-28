@@ -28,6 +28,8 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_ANAN } from './outreach-2026-12-anan';
 import { SPOTS_EXTRA_7 } from './batch-7';
 // 2026-12 掲載依頼に応じた施設（刈谷ハイウェイオアシス）
 import { SPOTS_EXTRA_8 } from './batch-8';
+// 2026-12 掲載依頼に応じた施設（京都文化博物館）
+import { SPOTS_EXTRA_OUTREACH_2026_12_KYOTO_BUNPAKU } from './outreach-2026-12-kyoto-bunpaku';
 import { SPOTS_EXTRA_10 } from './batch-10-shinagawa';
 import { SPOTS_EXTRA_OUTREACH_2026_12_KARIYA } from './outreach-2026-12-kariya';
 // 2026-11-27 関東のいちご狩り農園5件（定期便 12/04 第1便）
@@ -35,6 +37,7 @@ import { SPOTS_EXTRA_ICHIGO_2026 } from './batch-11-ichigo';
 import { SPOTS_EXTRA_OUTREACH_2026_12_KAWAGUCHIKO_MUSIC } from './outreach-2026-12-kawaguchiko-music';
 import { SPOTS_EXTRA_OUTREACH_2026_12_A } from './outreach-2026-12-a';
 import { SPOTS_EXTRA_OUTREACH_2026_12_YOGI } from './outreach-2026-12-yogi';
+import { SPOTS_EXTRA_OUTREACH_2026_12_TEIEN } from './outreach-2026-12-teien';
 import { SPOTS_EXTRA_OUTREACH_2026_12_C } from './outreach-2026-12-c';
 import { SPOTS_EXTRA_OUTREACH_2026_12_E } from './outreach-2026-12-e';
 import { SPOTS_EXTRA_OUTREACH_2026_12_MIBU } from './outreach-2026-12-mibu';
@@ -69,12 +72,14 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_OUTREACH_2026_12_ANAN,
   SPOTS_EXTRA_7,
   SPOTS_EXTRA_8,
+  SPOTS_EXTRA_OUTREACH_2026_12_KYOTO_BUNPAKU,
   SPOTS_EXTRA_10,
   SPOTS_EXTRA_OUTREACH_2026_12_KARIYA,
   SPOTS_EXTRA_ICHIGO_2026,
   SPOTS_EXTRA_OUTREACH_2026_12_KAWAGUCHIKO_MUSIC,
   SPOTS_EXTRA_OUTREACH_2026_12_A,
   SPOTS_EXTRA_OUTREACH_2026_12_YOGI,
+  SPOTS_EXTRA_OUTREACH_2026_12_TEIEN,
   SPOTS_EXTRA_OUTREACH_2026_12_C,
   SPOTS_EXTRA_OUTREACH_2026_12_E,
   SPOTS_EXTRA_OUTREACH_2026_12_MIBU,
@@ -97,7 +102,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
 export const SPOTS_EXTRA: Partial<Record<AreaSlug, Spot[]>> = (() => {
   BATCHES.push(SPOTS_EXTRA_OUTREACH_2026_12_HANEGI); // 一覧の行が他の追加とぶつからない位置で登録する
   const merged: Partial<Record<AreaSlug, Spot[]>> = {};
-  for (const batch of BATCHES) {
+  for (const batch of [...BATCHES, ...SPOTS_EXTRA_OUTREACH_2027_01B]) {
     for (const [area, list] of Object.entries(batch) as [AreaSlug, Spot[]][]) {
       if (!list) continue;
       merged[area] = [...(merged[area] ?? []), ...list];
@@ -105,3 +110,6 @@ export const SPOTS_EXTRA: Partial<Record<AreaSlug, Spot[]>> = (() => {
   }
   return merged;
 })();
+
+// 1施設1ファイルの置き場所（2つ目）。ほかの変更案と同じ行を触らないよう、読み込みはファイルの末尾に置く。
+import { SPOTS_EXTRA_OUTREACH_2027_01B } from './outreach-2027-01b';
