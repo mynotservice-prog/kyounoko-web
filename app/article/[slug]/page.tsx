@@ -13,7 +13,7 @@ import {
   type FileArticle,
   type FileArticleMeta,
 } from '@/lib/articles';
-import { displayTitle } from '@/lib/display-title';
+import { displayDescription, displayTitle } from '@/lib/display-title';
 import { ShareBar } from '@/components/article/ShareBar';
 import { TableOfContents } from '@/components/article/TableOfContents';
 import { ArticleAccordionAnchors } from '@/components/article/ArticleAccordionAnchors';
@@ -304,9 +304,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   // file-based
   const article = resolved.data;
-  const description = article.metaDescription ?? article.lede?.substring(0, 120);
+  const description = displayDescription(article.metaDescription ?? article.lede?.substring(0, 120) ?? '');
   // hero がある記事は記事画像優先、無ければ /api/og で動的生成。
-  const dynamicOg = `/api/og?title=${encodeURIComponent(article.title)}&cat=${encodeURIComponent(article.category)}`;
+  const dynamicOg = `/api/og?title=${encodeURIComponent(displayTitle(article.title, article.slug))}&cat=${encodeURIComponent(article.category)}`;
   const heroAbsolute = article.hero
     ? (article.hero.startsWith('http') ? article.hero : `https://kyounoko.jp${article.hero}`)
     : `https://kyounoko.jp${dynamicOg}`;
@@ -321,10 +321,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : ogImages;
   return {
     // seoTitle は <title> だけに効かせる（H1・OG・JSON-LD は title のまま）。実験11（docs/experiments-active.md §11）
-    title: displayTitle(article.seoTitle ?? article.title),
+    title: displayTitle(article.seoTitle ?? article.title, article.slug),
     description,
     openGraph: {
-      title: displayTitle(article.title),
+      title: displayTitle(article.title, article.slug),
       description,
       url: `https://kyounoko.jp/article/${slug}`,
       type: 'article',
@@ -334,7 +334,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: displayTitle(article.title),
+      title: displayTitle(article.title, article.slug),
       description,
       images: ogImages.map((i) => i.url),
     },
@@ -343,7 +343,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       'pinterest-rich-pin': 'true',
       'pinterest:image': pinImg ?? heroAbsolute,
       'pinterest:description': description ?? '',
-      'pinterest:title': displayTitle(article.title),
+      'pinterest:title': displayTitle(article.title, article.slug),
     },
     alternates: { canonical: `/article/${slug}` },
     robots: article.noindex
@@ -767,7 +767,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
   // 記事 → プラン（クロスリンク）。記事の category / area / 年齢で最大3件
   const relatedPlans = getRelatedPlansForArticle(article, { limit: 3 });
   // 画面・構造化データに出す題。採点や商品枠の判定には article.title をそのまま使う
-  const shownTitle = displayTitle(article.title);
+  const shownTitle = displayTitle(article.title, article.slug);
   const publishedLabel = formatJaDate(article.publishedAt);
   const updatedLabel = formatJaDate(article.updatedAt);
   const showUpdated = publishedLabel !== updatedLabel;
@@ -1266,7 +1266,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
                 <img
                   {...optimizedImgAttrs(article.hero, HERO_IMG_SIZES)}
                   className="av3-hero-img"
-                  alt={altForImage(article.hero, article.title)}
+                  alt={altForImage(article.hero, shownTitle)}
                   width={1600}
                   height={900}
                   fetchPriority="high"
@@ -1469,7 +1469,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
                 src={pinImagePath(article.slug) as string}
                 width={1000}
                 height={1500}
-                alt={article.title}
+                alt={shownTitle}
                 loading="lazy"
                 style={{ width: 280, maxWidth: '100%', height: 'auto', borderRadius: 'var(--kk-r-img)', display: 'inline-block' }}
               />
@@ -1478,7 +1478,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
 
           {/* YouTube 埋め込み（frontmatter `youtube:` が指定された記事のみ） */}
           {article.youtube && (
-            <YouTubeEmbed videoId={article.youtube} title={article.title} />
+            <YouTubeEmbed videoId={article.youtube} title={shownTitle} />
           )}
 
           {/* YouTube 検索リンク（frontmatter `youtubeSearch:` が指定された記事のみ） */}
@@ -1618,7 +1618,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
           <KkGoogleFavorite />
 
           {/* Share bar (author 直下) */}
-          <ShareBar url={articleUrl} title={article.title} label="記事をシェアする" />
+          <ShareBar url={articleUrl} title={shownTitle} label="記事をシェアする" />
 
           {/* タグはヘッダー（メタ直下）へ移動済み（2026-09 リニューアル） */}
 

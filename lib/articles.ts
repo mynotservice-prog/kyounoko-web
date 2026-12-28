@@ -734,7 +734,14 @@ function stripInlineMarkup(text: string): string {
 function cutAtSentence(text: string, max: number): string {
   if (text.length <= max) return text;
   const head = text.slice(0, max);
-  const end = head.lastIndexOf('。');
+  // かっこの中の「。」では切らない
+  let depth = 0;
+  let end = -1;
+  for (let i = 0; i < head.length; i++) {
+    if ('（(「『'.includes(head[i])) depth++;
+    else if ('）)」』'.includes(head[i])) depth = Math.max(0, depth - 1);
+    else if (head[i] === '。' && depth === 0) end = i;
+  }
   return end >= 40 ? head.slice(0, end + 1) : head;
 }
 
@@ -783,6 +790,7 @@ function extractItemList(
       ),
     );
     const name = stripInlineMarkup(m[2])
+      .replace(/^[｜|\s]+/, '')
       .replace(/\s+/g, ' ')
       .trim();
 
