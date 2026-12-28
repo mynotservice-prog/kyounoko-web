@@ -22,6 +22,8 @@ import { SPOTS_EXTRA_5 } from './batch-5';
 // 2026-12 掲載依頼に応じた施設（シリウスの屋内こども広場）
 import { SPOTS_EXTRA_OUTREACH_2026_12_SIRIUS } from './outreach-2026-12-sirius';
 import { SPOTS_EXTRA_6 } from './batch-6';
+// 2026-12 掲載依頼に応じた施設（阿南市科学センター）
+import { SPOTS_EXTRA_OUTREACH_2026_12_ANAN } from './outreach-2026-12-anan';
 import { SPOTS_EXTRA_7 } from './batch-7';
 // 2026-12 掲載依頼に応じた施設（刈谷ハイウェイオアシス）
 import { SPOTS_EXTRA_8 } from './batch-8';
@@ -61,6 +63,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_5,
   SPOTS_EXTRA_OUTREACH_2026_12_SIRIUS,
   SPOTS_EXTRA_6,
+  SPOTS_EXTRA_OUTREACH_2026_12_ANAN,
   SPOTS_EXTRA_7,
   SPOTS_EXTRA_8,
   SPOTS_EXTRA_10,
