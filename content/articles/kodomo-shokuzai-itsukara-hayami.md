@@ -31,7 +31,7 @@ legacyHero: /hero/food-japan-01.webp
 
 1. **初めての食材は「平日の午前中」に「少量から」**。万一アレルギー症状が出ても小児科の診療時間内に対応できます。
 2. **新しい食材は1日1種類**。複数を同時に試すと原因の特定ができません。
-3. **形状の誤嚥に注意**。ぶどう・プチトマト・ナッツなど丸くてつるっとしたものは、4〜5歳ごろまで小さく切る・つぶすのが基本です。
+3. **形状の誤嚥に注意**。ぶどう・プチトマトなど丸くてつるっとしたものは、4等分に切るのが基本です（[消費者庁の案内](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210408/)）。硬い豆・ナッツは、小さく砕いても5歳以下には食べさせません（[消費者庁の案内](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20230124/)）。
 
 > ⚠️ 本記事の月齢は一般的な目安です。発育やアレルギーには個人差があります。卵・小麦・そば・甲殻類などのアレルギー食材や、初めての食材で不安がある場合は、かかりつけの小児科医に相談してください。
 
@@ -41,9 +41,9 @@ legacyHero: /hero/food-japan-01.webp
 
 | 食材 | 目安 | 詳しく |
 |---|---|---|
-| 卵（卵黄→全卵） | 卵黄は離乳食初期後半、全卵は後期〜 | [卵はいつから](/article/kodomo-tamago-itsukara) |
-| 卵かけご飯（生卵） | 加熱卵は1〜2歳〜／生卵は5〜6歳以降が安心 | [TKGはいつから](/article/kodomo-tkg-itsukara) |
-| 温泉卵・半熟卵 | 半熟は3歳以降を目安に | [温泉卵はいつから](/article/kodomo-onsen-tamago-itsukara) |
+| 卵（卵黄→全卵） | おかゆ・野菜・豆腐などに慣れたら固ゆで卵黄から（離乳食初期）、その後に全卵へ。湿疹がある子は先に医師へ相談（[授乳・離乳の支援ガイド](https://www.cfa.go.jp/policies/boshihoken/junyuu)） | [卵はいつから](/article/kodomo-tamago-itsukara) |
+| 卵かけご飯（生卵） | 生卵は5〜6歳以降がこのサイトの目安。2歳以下は十分に火を通した卵料理だけ | [TKGはいつから](/article/kodomo-tkg-itsukara) |
+| 温泉卵・半熟卵 | 2歳以下は避け、3歳以降を目安に | [温泉卵はいつから](/article/kodomo-onsen-tamago-itsukara) |
 | パスタ | 中期〜（細かくカット） | [パスタはいつから](/article/kodomo-pasta-itsukara) |
 | そば（アレルギー注意） | 1歳以降に少量から慎重に | [そばはいつから](/article/kodomo-soba-itsukara) |
 
@@ -70,14 +70,14 @@ legacyHero: /hero/food-japan-01.webp
 |---|---|---|
 | カレー | 幼児用甘口は完了期〜／大人カレーは3歳以降 | [カレーはいつから](/article/kodomo-curry-itsukara) |
 | 揚げ物 | 1歳以降に少量から（油控えめ） | [揚げ物はいつから](/article/kodomo-agemono-itsukara) |
-| ジュース | 1歳以降に薄めて少量 | [ジュースはいつから](/article/kodomo-juice-itsukara) |
+| ジュース | 1歳未満には与えない。1歳以降に少量 | [ジュースはいつから](/article/kodomo-juice-itsukara) |
 | 辛い物 | 3歳以降を目安に慎重に | [辛い物はいつから](/article/kodomo-karaimono-itsukara) |
 | キムチ | 洗って・刻んで3歳以降から少量 | [キムチはいつから](/article/kodomo-kimchi-itsukara) |
 
 ## 迷ったときの考え方
 
 - **生もの（刺身・生卵・半熟）**：食中毒・寄生虫のリスクがあるため、抵抗力がつく3歳以降が安心。
-- **アレルギー特定原材料（卵・小麦・そば・えび・かに・落花生・乳・くるみ）**：初回はごく少量、平日午前に。
+- **アレルギー特定原材料（卵・小麦・そば・えび・かに・落花生・乳・くるみ・カシューナッツ）**：初回はごく少量、平日午前に。
 - **誤嚥しやすい形状（丸い・つるっと・硬い）**：4〜5歳ごろまで小さく切る／つぶす。
 - **味の濃いもの・刺激物**：内臓に負担。薄味・少量・遅めスタートが基本。
 
