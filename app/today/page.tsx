@@ -2,6 +2,7 @@ import '@/app/styles/today-v3.css';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { V2Frame } from '@/components/v2/V2Frame';
+import { altForImage } from '@/lib/image-provenance';
 import {
   getTodayAnswer,
   getRelatedArticlesForQuery,
@@ -321,7 +322,7 @@ function AnswerCard({ answer, featured = false }: { answer: TodayAnswerResult; f
         {answer.hero && (
           <img
             {...optimizedImgAttrs(answer.hero)}
-            alt={answer.title}
+            alt={altForImage(answer.hero, answer.title)}
             loading="lazy"
             decoding="async"
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
@@ -814,7 +815,7 @@ export default async function TodayPage({ searchParams }: Props) {
                 </Link>
               ))}
             </div>
-            <div className="td3-stgroup-lab">子育て世帯に人気の駅</div>
+            <div className="td3-stgroup-lab">子連れ向けに選んだ駅</div>
             <div className="td3-stlist">
               {familyChips.map((st) => (
                 <Link key={st.slug} href={stationHref(st.slug)} prefetch={false} className="td3-stitem" data-ev="today_plan_create" data-ev-method="chip" data-ev-station_slug={st.slug}>
@@ -1062,6 +1063,7 @@ export default async function TodayPage({ searchParams }: Props) {
                   <div className="today-items-grid">
                     {relatedItems.map((item) => (
                       <AffiliateLink
+                        amazonAlt={false}
                         key={item.id}
                         href={item.href}
                         title={item.name}

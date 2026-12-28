@@ -234,6 +234,7 @@ export function getCoverageFigureRows(): CoverageSummary['byFacility'] {
 export const COVERAGE_HISTORY: Array<{ date: string; text: string }> = [
   { date: '2026-09-11', text: '65チェーンを集計して公開' },
   { date: '2026-09-25', text: '25チェーンを追加集計（計90チェーン）' },
+  { date: '2026-12-24', text: '大戸屋を国内の322店だけで数え直し（以前の454店は海外の店を含んでいました）' },
 ];
 
 /** 結論の見出しに使う設備（子ども用椅子）。数字は getFacilityStats から引く */
