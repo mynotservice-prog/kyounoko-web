@@ -385,7 +385,6 @@ export const SPOT_VERIFICATION: Record<string, SpotVerification> = {
   "チームラボボーダレス（麻布台ヒルズ）": { verifiedAt: '2026-08-19', method: 'official' },
   "ハイジの村": { verifiedAt: '2026-08-19', method: 'official' },
   "マリンワールド海の中道": { verifiedAt: '2026-08-19', method: 'official' },
-  "マルイファミリー溝口": { verifiedAt: '2026-08-19', method: 'official' },
   "モヤヒルズ": { verifiedAt: '2026-08-19', method: 'official' },
   "ラ チッタデッラ": { verifiedAt: '2026-08-19', method: 'official' },
   "ららテラス武蔵小杉": { verifiedAt: '2026-08-19', method: 'official' },
