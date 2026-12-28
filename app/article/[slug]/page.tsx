@@ -326,7 +326,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `https://kyounoko.jp/article/${slug}`,
       type: 'article',
       publishedTime: article.publishedAt,
-      modifiedTime: article.updatedAt,
+      modifiedTime: article.contentUpdatedAt,
       images: ogImagesWithPin,
     },
     twitter: {
@@ -764,7 +764,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
   // 記事 → プラン（クロスリンク）。記事の category / area / 年齢で最大3件
   const relatedPlans = getRelatedPlansForArticle(article, { limit: 3 });
   const publishedLabel = formatJaDate(article.publishedAt);
-  const updatedLabel = formatJaDate(article.updatedAt);
+  const updatedLabel = formatJaDate(article.contentUpdatedAt);
   const showUpdated = publishedLabel !== updatedLabel;
   const affiliateProducts = getAffiliateProducts(article.slug);
   // hasAffiliate は次のいずれかで true:
@@ -937,7 +937,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
     description: article.tldr ?? article.metaDescription,
     abstract: article.tldr ?? undefined,
     datePublished: article.publishedAt,
-    dateModified: article.updatedAt,
+    dateModified: article.contentUpdatedAt,
     wordCount: articleWordCount,
     timeRequired: `PT${article.readingTimeMin}M`,
     ...(mentions.length > 0 ? { mentions } : {}),
@@ -1212,7 +1212,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
                 <>
                   <span className="article-meta-sep" aria-hidden="true">·</span>
                   <span className="article-meta-item">
-                    <time dateTime={article.updatedAt}>更新 {updatedLabel}</time>
+                    <time dateTime={article.contentUpdatedAt}>更新 {updatedLabel}</time>
                   </span>
                 </>
               )}
