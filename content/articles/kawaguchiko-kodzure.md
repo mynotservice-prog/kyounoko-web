@@ -70,7 +70,7 @@ legacyHero: /hero/autumn-01.webp
 
 ### 6. 富士急ハイランド・トーマスランド（隣接エリア）
 
-2〜6歳向けの「トーマスランド」併設。**身長制限緩和の乗り物多数**。詳細は[富士五湖エリア 子連れ](/article/fuji-q-area-kosodate)へ。
+2〜6歳向けの「トーマスランド」併設。**身長制限緩和の乗り物多数**。詳細は[富士五湖エリア 子連れ](/article/fuji-q-area-kosodate)へ。回り方・予算・持ち物は[富士急トーマスランドの子連れ攻略](/article/fujiq-thomas-land-kosodate)へ。
 
 ### 7. 西湖いやしの里根場
 

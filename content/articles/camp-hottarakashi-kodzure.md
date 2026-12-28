@@ -86,6 +86,7 @@ lede: >-
 - [河口湖の子連れスポット](/article/kawaguchiko-kodzure) — 同じ山梨県内
 - [関東のフルーツ狩り（子連れ）](/article/fruitgari-kanto-kodzure) — 山梨の農園を含む
 - [関東・甲信の子連れキャンプ場まとめ](/article/camp-kodzure-kanto-koshin-2026)
+- [ふもとっぱらは子連れOK？](/article/camp-fumotoppara-kodzure) — トイレ・大浴場・車の移動の決まり
 
 ## 公式情報
 

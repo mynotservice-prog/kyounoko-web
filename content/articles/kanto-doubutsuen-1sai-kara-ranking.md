@@ -91,6 +91,7 @@ legacyHero: /hero-ai/cat-nature-01.webp
 - **ベビーカー貸出**：あり（300円・台数限定）
 - **授乳・おむつ替え**：○
 - **歩く距離**：1〜2時間で十分回れる
+- **詳しく**：[井の頭自然文化園の子連れガイド](/article/inokashira-shizen-bunkaen-kosodate)
 
 ### 6位 江戸川区自然動物園（東京・葛西）
 
