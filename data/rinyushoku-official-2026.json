@@ -1236,10 +1236,10 @@
       "name": "ビッグボーイ",
       "group": "main",
       "sourceFile": "reports/rinyushoku-official-2026-09-25/H.tsv",
-      "quote": "和風ベビーランチ しらすの雑炊、彩り野菜の汁椀 ¥300（税込¥330）［キッズメニュー・2026-12-24確認］",
+      "quote": "和風ベビーランチ しらすの雑炊、彩り野菜の汁椀 ¥300（税込¥330）［キッズメニュー・2026-12-24確認］。同じ運営のヴィクトリアステーションのおこさまメニューにはベビーフード ¥150（税込¥165）［2026-12-24確認］",
       "sourceUrl": "https://www.bigboyjapan.co.jp/menu/kids",
       "positiveControl": "https://www.bigboyjapan.co.jp/menu/kids/",
-      "checkedAt": "2026-09-25",
+      "checkedAt": "2026-12-24",
       "cells": {
         "mochikomi": {
           "value": "記載なし"
