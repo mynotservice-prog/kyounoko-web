@@ -71,7 +71,6 @@ export const YOKOSUKA_MOA: Partial<Record<AreaSlug, Spot[]>> = {
         },
       ],
       faqComplete: true,
-      relatedArticleSlugs: ['shitsunai-asobi-yokosuka'],
       verification: {
         verifiedAt: '2026-12-28',
         method: 'official',
