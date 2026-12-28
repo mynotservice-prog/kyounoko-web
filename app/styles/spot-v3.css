@@ -130,7 +130,7 @@
 .spot-v3 .kk-info th { font-size: 14px; }
 .spot-v3 .kk-info td { line-height: 1.85; }
 .spot-v3 .sv3-pricing th { width: 40%; font-weight: 700; }
-.spot-v3 .sv3-pricing td { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.spot-v3 .sv3-pricing td { text-align: right; white-space: pre-line; font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* ---------- 年齢別の楽しみ方（§3-1 6.）----------
    表でもカード3枚でもなく、年齢を強く出した編集本文。段落で改行して壁にしない。 */
