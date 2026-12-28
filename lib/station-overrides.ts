@@ -286,7 +286,7 @@ export const STATION_OVERRIDES: Record<string, StationOverride> = {
       {
         href: '/article/mizonokuchi-kodzure-lunch',
         label: '溝の口 子連れランチ完全ガイド',
-        value: 'マルイファミリー溝口10Fと8Fのベビー休憩室（ベビーカー貸出あり）',
+        value: 'ノクティの飲食店と駅前のファミレス、授乳室の場所',
       },
     ],
   },
