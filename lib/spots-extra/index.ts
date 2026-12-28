@@ -18,10 +18,13 @@ import { SPOTS_EXTRA_2 } from './batch-2';
 import { SPOTS_EXTRA_OUTREACH_2026_12_TSUCHIYA_BUNMEI } from './outreach-2026-12-tsuchiya-bunmei';
 import { SPOTS_EXTRA_3 } from './batch-3';
 import { SPOTS_EXTRA_4 } from './batch-4';
+import { SPOTS_EXTRA_OUTREACH_2026_12_KAWARA } from './outreach-2026-12-kawara';
 import { SPOTS_EXTRA_5 } from './batch-5';
 // 2026-12 掲載依頼に応じた施設（シリウスの屋内こども広場）
 import { SPOTS_EXTRA_OUTREACH_2026_12_SIRIUS } from './outreach-2026-12-sirius';
 import { SPOTS_EXTRA_6 } from './batch-6';
+// 2026-12 掲載依頼に応じた施設（阿南市科学センター）
+import { SPOTS_EXTRA_OUTREACH_2026_12_ANAN } from './outreach-2026-12-anan';
 import { SPOTS_EXTRA_7 } from './batch-7';
 // 2026-12 掲載依頼に応じた施設（刈谷ハイウェイオアシス）
 import { SPOTS_EXTRA_8 } from './batch-8';
@@ -39,6 +42,7 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_B } from './outreach-2026-12-b';
 import { SPOTS_EXTRA_OUTREACH_2026_12_H1 } from './outreach-2026-12-h1';
 import { SPOTS_EXTRA_OUTREACH_2026_12_KURAGAIKE } from './outreach-2026-12-kuragaike';
 import { SPOTS_EXTRA_OUTREACH_2026_12_K } from './outreach-2026-12-k';
+import { SPOTS_EXTRA_OUTREACH_2026_12_SAITAMA_SHIZEN } from './outreach-2026-12-saitama-shizen';
 import { SPOTS_EXTRA_OUTREACH_2026_12_M } from './outreach-2026-12-m';
 import { SPOTS_EXTRA_OUTREACH_2026_12_JUNGLIA } from './outreach-2026-12-junglia';
 import { SPOTS_EXTRA_OUTREACH_2026_12_BUSENA } from './outreach-2026-12-busena';
@@ -58,9 +62,11 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_OUTREACH_2026_12_TSUCHIYA_BUNMEI,
   SPOTS_EXTRA_3,
   SPOTS_EXTRA_4,
+  SPOTS_EXTRA_OUTREACH_2026_12_KAWARA,
   SPOTS_EXTRA_5,
   SPOTS_EXTRA_OUTREACH_2026_12_SIRIUS,
   SPOTS_EXTRA_6,
+  SPOTS_EXTRA_OUTREACH_2026_12_ANAN,
   SPOTS_EXTRA_7,
   SPOTS_EXTRA_8,
   SPOTS_EXTRA_10,
@@ -76,6 +82,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_OUTREACH_2026_12_H1,
   SPOTS_EXTRA_OUTREACH_2026_12_KURAGAIKE,
   SPOTS_EXTRA_OUTREACH_2026_12_K,
+  SPOTS_EXTRA_OUTREACH_2026_12_SAITAMA_SHIZEN,
   SPOTS_EXTRA_OUTREACH_2026_12_M,
   SPOTS_EXTRA_OUTREACH_2026_12_JUNGLIA,
   SPOTS_EXTRA_OUTREACH_2026_12_BUSENA,

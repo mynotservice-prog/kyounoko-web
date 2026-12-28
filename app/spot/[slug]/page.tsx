@@ -508,7 +508,7 @@ export default async function SpotPage({ params }: Props) {
     ...(spot.smoking ? [{ icon: 'smoking' as const, label: '喫煙', value: SMOKING_LABEL[spot.smoking] }] : []),
     { icon: 'home', label: '屋内/屋外', value: placeLabel },
     { icon: 'umbrella', label: '雨の日', value: rainLabel },
-    ...(stationWalkLabel ? [{ icon: 'train' as const, label: '最寄り駅', value: stationWalkLabel }] : []),
+    ...(stationWalkLabel ? [{ icon: 'train' as const, label: '最寄り駅', value: spot.stationNote ? `${stationWalkLabel}（${spot.stationNote}）` : stationWalkLabel }] : []),
     ...(parking
       ? [
           {
@@ -627,7 +627,16 @@ export default async function SpotPage({ params }: Props) {
         {/* カテゴリ＋H1＋所在地行（DOM順: パンくず→H1→画像。JSON-LD・title は不変） */}
         <div className="sv3-head">
           <span className="sv3-cat">{category}</span>
-          <h1 className="sv3-h1">{spot.name}</h1>
+          <h1 className="sv3-h1">
+            {spot.nameBreakAfter && spot.name.startsWith(spot.nameBreakAfter) ? (
+              <>
+                <span style={{ display: 'inline-block' }}>{spot.nameBreakAfter}</span>
+                <span style={{ display: 'inline-block' }}>{spot.name.slice(spot.nameBreakAfter.length)}</span>
+              </>
+            ) : (
+              spot.name
+            )}
+          </h1>
           {(location || stationWalkLabel) && (
             <div className="sv3-loc">
               <KkIcon name="pin" size={15} sw={2} />
