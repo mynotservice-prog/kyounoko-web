@@ -153,6 +153,8 @@ export type Spot = {
   displayLabels?: {
     /** 基本情報の「対象年齢」の行を出さない */
     hideAges?: boolean;
+    /** 年齢のタグと「年齢別の楽しみ方」の見出し（例: { '2-3': '1〜3歳' }）。絞り込みは ages のまま */
+    ages?: Partial<Record<AgeTag, string>>;
     /** 「運営者のひとこと」の見出し */
     hiddenTip?: string;
     /** 「運営者のひとこと」の段落の区切り（未指定なら2文ずつの自動の区切り）。つなげると hiddenTip と同じ文になること */
