@@ -1719,9 +1719,9 @@ function FileArticleView({ article }: { article: FileArticle }) {
                 label="関連する記事"
                 items={relatedArticles.map((a) => ({
                   href: `/article/${a.slug}`,
-                  title: a.title,
+                  title: displayTitle(a.title, a.slug),
                   img: a.hero,
-                  imgAlt: a.title,
+                  imgAlt: displayTitle(a.title, a.slug),
                   // カテゴリ名を出して「同ジャンルの深掘り/別軸の発見」を区別させる
                   sub: a.category || a.categoryName ? articleCategoryLabel(a.category, a.categoryName) : undefined,
                 }))}

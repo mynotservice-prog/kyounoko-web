@@ -18,6 +18,7 @@ import { KkAddToHomeCard } from '@/components/kk/KkAddToHomeCard';
 import { KkLineCard } from '@/components/kk/KkLineCard';
 import { KkFooter } from '@/components/kk/KkFooter';
 import { plainLede } from '@/lib/plain-lede';
+import { displayTitle } from '@/lib/display-title';
 
 export const revalidate = 86400;
 
@@ -150,8 +151,8 @@ export default async function CategoryPage({ params }: Props) {
 
   const listedSources: Array<{ slug: string; title: string }> =
     articles.length > 0
-      ? articles.slice(0, 20).map((a) => ({ slug: a.slug, title: a.title }))
-      : fileArticles.slice(0, 20).map((a) => ({ slug: a.slug, title: a.title }));
+      ? articles.slice(0, 20).map((a) => ({ slug: a.slug, title: displayTitle(a.title, a.slug) }))
+      : fileArticles.slice(0, 20).map((a) => ({ slug: a.slug, title: displayTitle(a.title, a.slug) }));
 
   const jsonLdCollection = {
     '@context': 'https://schema.org',
@@ -198,14 +199,14 @@ export default async function CategoryPage({ params }: Props) {
     articles.length > 0
       ? articles.map((a) => ({
           slug: a.slug,
-          title: a.title,
+          title: displayTitle(a.title, a.slug),
           img: a.hero?.url || categoryHero(slug),
           sub: plainLede(a.lede),
           tags: [],
         }))
       : fileArticles.map((a) => {
           const v = articleToV2(a);
-          return { slug: a.slug, title: a.title, img: v.img, sub: plainLede(a.lede), tags: v.tags || [] };
+          return { slug: a.slug, title: displayTitle(a.title, a.slug), img: v.img, sub: plainLede(a.lede), tags: v.tags || [] };
         });
 
   return (

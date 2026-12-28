@@ -28,6 +28,7 @@ import { PlanTimeline } from '@/components/plan/PlanTimeline';
 import { ShareBar } from '@/components/article/ShareBar';
 import { articleCategoryLabel } from '@/lib/article-categories';
 import { plainLede } from '@/lib/plain-lede';
+import { displayTitle } from '@/lib/display-title';
 
 // hero 画像の自動マッチング更新を即時反映するため revalidate を短縮（5分）
 export const revalidate = 86400;
@@ -368,11 +369,11 @@ export default async function PlanPage({ params }: Props) {
                 return (
                   <Link key={a.slug} href={`/article/${a.slug}`} className="kk-row">
                     <span className="kk-row-thumb">
-                      {a.hero && <V2Img src={a.hero} seed={a.slug} alt={a.title} />}
+                      {a.hero && <V2Img src={a.hero} seed={a.slug} alt={displayTitle(a.title, a.slug)} />}
                     </span>
                     <span className="kk-row-body">
                       <span className="pv3-kicker">{eyebrow}</span>
-                      <span className="kk-row-title">{a.title}</span>
+                      <span className="kk-row-title">{displayTitle(a.title, a.slug)}</span>
                       {description && <span className="kk-row-sub">{description}</span>}
                     </span>
                     <span className="kk-row-arrow">

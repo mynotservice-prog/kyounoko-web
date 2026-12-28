@@ -1634,7 +1634,7 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - **汚染の内容**: `cocos-kids-menu` は実験2の処置（判定日は過ぎている）。本文が1文短くなる（事実の訂正）。`kodzure-famires-zenkoku-kanzen-2026` は測定に入っていない。
 
 ### 題の「2026年版」の印を外す・4本を2027年版にする（作業 2026-12-28・PR #901・反映予定 2027-01-01・社長承認 2026-12-28）— 進行中の実験すべて
-- **何を**: 検索向けの題・見出し・共有用の題・構造化データの版の印（【2026】【2026年版】など）を、表示のときに外す（約500本）。`hoshino-morning-kosodate`・`misdo-kodzure-koryaku`・`nakau-kids-menu`・`yoshinoya-kids-menu` は公式で確かめ直して本文を直し、【2027年版】にする。frontmatter の `title` は、本文を直した `yoshinoya-kids-menu`・`hoshino-morning-kosodate` のほかは変えていない。
+- **何を**: 検索向けの題・見出し・共有用の題・構造化データと、一覧・関連記事などに出る記事名の版の印（【2026】【2026年版】など）を、表示のときに外す（約500本）。`hoshino-morning-kosodate`・`misdo-kodzure-koryaku`・`nakau-kids-menu`・`yoshinoya-kids-menu` は公式で確かめ直して本文を直し、【2027年版】にする。frontmatter の `title` は、本文を直した `yoshinoya-kids-menu`・`hoshino-morning-kosodate` のほかは変えていない。
 - **汚染の内容**: 題が変わる本数は、実験48 が処置80・対照75、実験49 が処置75・対照70、実験50 が処置8・対照8、実験42 が15本、凍結の一覧が9本。どの実験も処置と対照に同じ規則で掛かる。判定のときは反映日の前後の不連続を確かめ、題が変わった記事と変わらない記事を分けて読む。
 - **例外: 実験43（#499）と同じ日に反映する（社長承認 2026-12-28）**: 触るページが重なる測定中の変更は、ふだんは同じ日に2本出さない。今回は実験43 の開始日に題の変更をそろえ、測定の途中で題が変わらないようにするための例外。実験43 の6本のうち題の【2026】が外れるのは4本（処置 `ohsho-kids-menu`・`kurasushi-kids-menu`、対照 `hamasushi-kids-menu`・`tenkaippin-kodzure-koryaku`）。`isomaru-suisan-kodzure-koryaku`（処置）と `rairaitei-kodzure-koryaku`（対照）は変わらない。対01 は処置だけ、対03 は対照だけが変わり、両方変わるのは対02 だけなので、判定では対01・対03 に題の年号の差が混ざると明記する。
 

@@ -69,6 +69,7 @@ import { INDEXABLE_ROBOTS } from '@/lib/robots-meta';
 import { getSpotSponsor } from '@/lib/pr-placements';
 import { PRBadge } from '@/components/affiliate/PRBadge';
 import { plainLede } from '@/lib/plain-lede';
+import { displayTitle } from '@/lib/display-title';
 
 export const revalidate = 86400;
 
@@ -1216,10 +1217,10 @@ export default async function SpotPage({ params }: Props) {
                 return (
                   <Link key={a.slug} href={`/article/${a.slug}`} className="kk-row">
                     <span className="kk-row-thumb">
-                      <V2Img src={v.img} seed={a.slug} alt={a.title} />
+                      <V2Img src={v.img} seed={a.slug} alt={displayTitle(a.title, a.slug)} />
                     </span>
                     <span className="kk-row-body">
-                      <span className="kk-row-title">{a.title}</span>
+                      <span className="kk-row-title">{displayTitle(a.title, a.slug)}</span>
                       {a.lede && <span className="kk-row-sub">{plainLede(a.lede).slice(0, 60)}</span>}
                     </span>
                     <span className="kk-row-arrow">
