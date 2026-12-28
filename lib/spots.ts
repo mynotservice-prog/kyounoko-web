@@ -147,6 +147,20 @@ export type Spot = {
   preVisitNote?: string;
   /** 「対象年齢」の表示をスポット単位で差し替える（例: '0歳〜12歳'）。絞り込みやタグは ages のまま */
   agesLabel?: string;
+  /** 施設ページの見出し・表示名をスポット単位で差し替える（施設の希望があるときだけ。未指定なら共通の表示） */
+  displayLabels?: {
+    /** 基本情報の「対象年齢」の行を出さない */
+    hideAges?: boolean;
+    /** 「運営者のひとこと」の見出し */
+    hiddenTip?: string;
+    /** 「運営者のひとこと」の段落の区切り（未指定なら2文ずつの自動の区切り）。つなげると hiddenTip と同じ文になること */
+    hiddenTipParagraphs?: string[];
+    /** 料金詳細の「小学生」「幼児」の見出し */
+    elementary?: string;
+    preschool?: string;
+    /** 公式サイトの表示（未指定ならURLのホスト名から www を外して出す） */
+    officialUrl?: string;
+  };
   /** 「料金の目安」の表示をスポット単位で差し替える（例: '〜1,500円'）。絞り込みは budget のまま */
   budgetLabel?: string;
   /**
@@ -172,6 +186,8 @@ export type Spot = {
     preschool?: string;  // '400円（3歳以上）'
     infant?: string;     // '無料（3歳未満）'
   };
+  /** 「料金詳細」の表の下に出す注記（別料金・ほかの区間の案内など。値があるときだけ） */
+  pricingNote?: string;
   reservation?: 'required' | 'recommended' | 'none';  // 予約制の有無
   /**
    * 公式サイトURL（§P1-4）。詳細ページに「公式サイトで最新情報・料金を確認」の
@@ -184,6 +200,8 @@ export type Spot = {
     holiday?: 'low' | 'mid' | 'high';
   };
   hiddenTip?: string;    // 穴場ポイント「予約制で混雑回避」「平日午前が狙い目」等
+  /** hiddenTip を1段落あたり何文で区切るか（未指定は2文。大きい値で1段落にまとめる） */
+  hiddenTipPer?: number;
   nearby?: string;       // 近隣セット提案「徒歩10分の海の中道海浜公園と1日セット」等
   /**
    * 「近くのスポット」に表示する slug を運営者が手動指定する上書き。
