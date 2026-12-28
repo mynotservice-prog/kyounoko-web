@@ -84,6 +84,7 @@ import { KkSectionTitle } from '@/components/kk/KkSectionTitle';
 import { KkIcon } from '@/components/kk/KkIcon';
 import { KkAddToHomeCard } from '@/components/kk/KkAddToHomeCard';
 import { KkFooter } from '@/components/kk/KkFooter';
+import { KkGoogleFavorite } from '@/components/kk/KkGoogleFavorite';
 import { allowAmazonAlt } from '@/lib/amazon-alt';
 import { KkFacilityInquiryLink } from '@/components/kk/KkFacilityInquiryLink';
 import { getArticlePr } from '@/lib/pr-placements';
@@ -396,7 +397,7 @@ export default async function ArticlePage({ params }: Props) {
       '@id': 'https://kyounoko.jp/#organization',
       name: 'きょうのこ',
       url: 'https://kyounoko.jp',
-      logo: { '@type': 'ImageObject', url: 'https://kyounoko.jp/img/ogp-default-v2.webp' },
+      logo: { '@type': 'ImageObject', url: 'https://kyounoko.jp/icons/icon-512.png', width: 512, height: 512 },
     },
     image: article.hero?.url,
     mainEntityOfPage: {
@@ -964,7 +965,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
       '@id': 'https://kyounoko.jp/#organization',
       name: 'きょうのこ',
       url: 'https://kyounoko.jp',
-      logo: { '@type': 'ImageObject', url: 'https://kyounoko.jp/img/ogp-default-v2.webp' },
+      logo: { '@type': 'ImageObject', url: 'https://kyounoko.jp/icons/icon-512.png', width: 512, height: 512 },
     },
     image: ldImage(heroUrlAbsolute),
     // canonical URL と一致した @id を持つ WebPage を mainEntityOfPage として参照
@@ -1425,7 +1426,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
           ) : prSplit && articlePr ? (
             <>
               <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(prSplit[0]) }} />
-              <PrCard pr={articlePr.pr} />
+              <PrCard pr={articlePr.pr} pageSlug={article.slug} placement="article-body-pr" />
               {prSplit[1] && (
                 <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(prSplit[1]) }} />
               )}
@@ -1611,6 +1612,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
               </p>
             </div>
           </section>
+          <KkGoogleFavorite />
 
           {/* Share bar (author 直下) */}
           <ShareBar url={articleUrl} title={article.title} label="記事をシェアする" />
