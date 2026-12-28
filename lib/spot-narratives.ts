@@ -33,7 +33,7 @@ export function buildEnjoyByAgeBlocks(
   for (const age of spot.ages) {
     const text = spot.ageGuide?.[age]?.trim();
     if (!text) continue;
-    out.push({ age, label: AGE_LABEL[age] ?? age, text });
+    out.push({ age, label: spot.displayLabels?.ages?.[age] ?? AGE_LABEL[age] ?? age, text });
   }
   return out;
 }

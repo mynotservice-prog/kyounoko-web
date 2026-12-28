@@ -28,6 +28,8 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_ANAN } from './outreach-2026-12-anan';
 import { SPOTS_EXTRA_7 } from './batch-7';
 // 2026-12 掲載依頼に応じた施設（刈谷ハイウェイオアシス）
 import { SPOTS_EXTRA_8 } from './batch-8';
+// 2026-12 掲載依頼に応じた施設（京都文化博物館）
+import { SPOTS_EXTRA_OUTREACH_2026_12_KYOTO_BUNPAKU } from './outreach-2026-12-kyoto-bunpaku';
 import { SPOTS_EXTRA_10 } from './batch-10-shinagawa';
 import { SPOTS_EXTRA_OUTREACH_2026_12_KARIYA } from './outreach-2026-12-kariya';
 // 2026-11-27 関東のいちご狩り農園5件（定期便 12/04 第1便）
@@ -45,6 +47,7 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_K } from './outreach-2026-12-k';
 import { SPOTS_EXTRA_OUTREACH_2026_12_SAITAMA_SHIZEN } from './outreach-2026-12-saitama-shizen';
 import { SPOTS_EXTRA_OUTREACH_2026_12_M } from './outreach-2026-12-m';
 import { SPOTS_EXTRA_OUTREACH_2026_12_JUNGLIA } from './outreach-2026-12-junglia';
+import { SPOTS_EXTRA_OUTREACH_2027_01_ATHOME } from './outreach-2027-01-athome';
 import { SPOTS_EXTRA_OUTREACH_2026_12_BUSENA } from './outreach-2026-12-busena';
 import { SPOTS_EXTRA_OUTREACH_2026_12_CHIKATSU_ASUKA } from './outreach-2026-12-chikatsu-asuka';
 import { SPOTS_EXTRA_OUTREACH_2026_12_NIIGATA_REKISHI } from './outreach-2026-12-niigata-rekishi';
@@ -69,6 +72,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_OUTREACH_2026_12_ANAN,
   SPOTS_EXTRA_7,
   SPOTS_EXTRA_8,
+  SPOTS_EXTRA_OUTREACH_2026_12_KYOTO_BUNPAKU,
   SPOTS_EXTRA_10,
   SPOTS_EXTRA_OUTREACH_2026_12_KARIYA,
   SPOTS_EXTRA_ICHIGO_2026,
@@ -85,6 +89,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_OUTREACH_2026_12_SAITAMA_SHIZEN,
   SPOTS_EXTRA_OUTREACH_2026_12_M,
   SPOTS_EXTRA_OUTREACH_2026_12_JUNGLIA,
+  SPOTS_EXTRA_OUTREACH_2027_01_ATHOME,
   SPOTS_EXTRA_OUTREACH_2026_12_BUSENA,
   SPOTS_EXTRA_OUTREACH_2026_12_CHIKATSU_ASUKA,
   SPOTS_EXTRA_OUTREACH_2026_12_NIIGATA_REKISHI,
