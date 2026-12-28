@@ -508,7 +508,7 @@ export default async function SpotPage({ params }: Props) {
     ...(spot.smoking ? [{ icon: 'smoking' as const, label: '喫煙', value: SMOKING_LABEL[spot.smoking] }] : []),
     { icon: 'home', label: '屋内/屋外', value: placeLabel },
     { icon: 'umbrella', label: '雨の日', value: rainLabel },
-    ...(stationWalkLabel ? [{ icon: 'train' as const, label: '最寄り駅', value: stationWalkLabel }] : []),
+    ...(stationWalkLabel ? [{ icon: 'train' as const, label: '最寄り駅', value: spot.stationNote ? `${stationWalkLabel}（${spot.stationNote}）` : stationWalkLabel }] : []),
     ...(parking
       ? [
           {
