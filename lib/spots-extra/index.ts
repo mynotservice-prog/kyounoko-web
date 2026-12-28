@@ -17,7 +17,6 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_KUMAMON } from './outreach-2026-12-kumamon
 import { SPOTS_EXTRA_2 } from './batch-2';
 import { SPOTS_EXTRA_OUTREACH_2026_12_TSUCHIYA_BUNMEI } from './outreach-2026-12-tsuchiya-bunmei';
 import { SPOTS_EXTRA_3 } from './batch-3';
-import { SPOTS_EXTRA_OUTREACH_2026_12_TEIEN } from './outreach-2026-12-teien';
 import { SPOTS_EXTRA_4 } from './batch-4';
 import { SPOTS_EXTRA_OUTREACH_2026_12_KAWARA } from './outreach-2026-12-kawara';
 import { SPOTS_EXTRA_5 } from './batch-5';
@@ -38,6 +37,7 @@ import { SPOTS_EXTRA_ICHIGO_2026 } from './batch-11-ichigo';
 import { SPOTS_EXTRA_OUTREACH_2026_12_KAWAGUCHIKO_MUSIC } from './outreach-2026-12-kawaguchiko-music';
 import { SPOTS_EXTRA_OUTREACH_2026_12_A } from './outreach-2026-12-a';
 import { SPOTS_EXTRA_OUTREACH_2026_12_YOGI } from './outreach-2026-12-yogi';
+import { SPOTS_EXTRA_OUTREACH_2026_12_TEIEN } from './outreach-2026-12-teien';
 import { SPOTS_EXTRA_OUTREACH_2026_12_C } from './outreach-2026-12-c';
 import { SPOTS_EXTRA_OUTREACH_2026_12_E } from './outreach-2026-12-e';
 import { SPOTS_EXTRA_OUTREACH_2026_12_MIBU } from './outreach-2026-12-mibu';
@@ -64,7 +64,6 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_2,
   SPOTS_EXTRA_OUTREACH_2026_12_TSUCHIYA_BUNMEI,
   SPOTS_EXTRA_3,
-  SPOTS_EXTRA_OUTREACH_2026_12_TEIEN,
   SPOTS_EXTRA_4,
   SPOTS_EXTRA_OUTREACH_2026_12_KAWARA,
   SPOTS_EXTRA_5,
@@ -80,6 +79,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_OUTREACH_2026_12_KAWAGUCHIKO_MUSIC,
   SPOTS_EXTRA_OUTREACH_2026_12_A,
   SPOTS_EXTRA_OUTREACH_2026_12_YOGI,
+  SPOTS_EXTRA_OUTREACH_2026_12_TEIEN,
   SPOTS_EXTRA_OUTREACH_2026_12_C,
   SPOTS_EXTRA_OUTREACH_2026_12_E,
   SPOTS_EXTRA_OUTREACH_2026_12_MIBU,
