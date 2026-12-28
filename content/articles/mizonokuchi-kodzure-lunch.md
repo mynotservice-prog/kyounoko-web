@@ -1,12 +1,12 @@
 ---
 slug: mizonokuchi-kodzure-lunch
-title: 溝の口 子連れランチ｜ノクティの飲食店と駅前ファミレス・授乳室の場所【2026年12月 公式確認】
+title: 溝の口 子連れランチ｜ノクティ9Fと駅近の店、赤ちゃん休憩室とベビールーム【2026年12月 公式確認】
 metaDescription: >-
   溝の口の子連れランチは、駅からすぐのノクティプラザ（9Fのレストランと1Fのフードコート）と、駅前のファミレスで選べます。おむつ替え台のある店と、イトーヨーカドー溝ノ口店の赤ちゃん休憩室、高津区役所のベビールームの場所を公式で整理しました。
 category: today-taberu
 categoryName: 今日何食べる？
 publishedAt: '2026-11-06'
-updatedAt: '2026-12-28'
+updatedAt: '2026-11-06'
 hero: /img/scenes/meal-18.webp
 heroAlt: 駅前の商業施設のレストランフロアで子どもと食事をする家族の様子（イラスト）
 area: kanagawa
