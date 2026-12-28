@@ -1819,7 +1819,7 @@ input, select { font: inherit; color: inherit; }
 }
 .tried-btn:hover { background: var(--sage-soft); }
 .tried-btn.is-tried { background: var(--sage); color: var(--paper); border-color: var(--sage-deep); }
-.tried-count {
+.tried-note {
   font-size: 11.5px;
   color: var(--ink-sub);
   font-family: var(--font-sans), sans-serif;
