@@ -4,8 +4,7 @@ import { useTriedCounter, type TriedKind } from '@/hooks/useTriedCounter';
 import { trackEvent } from '@/lib/analytics';
 
 /**
- * 「やってみた」ボタン & 表示。
- * 自分のカウント + 全体カウント（擬似）を出す。
+ * 「やってみた」ボタン。押した本人の記録をこの端末に残す。
  */
 export function TriedButton({
   kind,
@@ -16,14 +15,14 @@ export function TriedButton({
   id: string;
   variant?: 'inline' | 'card';
 }) {
-  const { myCount, totalCount, increment } = useTriedCounter(kind, id);
+  const { myCount, increment } = useTriedCounter(kind, id);
 
   return (
     <div className={`tried-block tried-${variant}`}>
       <button
         type="button"
         className={`tried-btn ${myCount > 0 ? 'is-tried' : ''}`}
-        aria-label={`やってみた（現在 ${totalCount} 人がチェック）`}
+        aria-pressed={myCount > 0}
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -36,7 +35,7 @@ export function TriedButton({
         </svg>
         <span className="tried-label">{myCount > 0 ? 'やった' : 'やってみた'}</span>
       </button>
-      <span className="tried-count">{totalCount + myCount} 人がチェック</span>
+      {myCount > 0 && <span className="tried-note">この端末に記録しました</span>}
     </div>
   );
 }
