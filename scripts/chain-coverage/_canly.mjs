@@ -28,8 +28,9 @@ function nextData(html, url) {
  * @param {string} p.categoryTitle カテゴリ名（検証用）
  * @param {Record<string,string>} p.labels 設備キー → 公式表記（そのまま）
  * @param {string} [p.note]
+ * @param {(shop: object) => boolean} [p.include] 数える店の条件（海外の店を除くときなど）
  */
-export async function crawlCanly({ chain, name, source, companyId, categoryId, categoryTitle, labels, note }) {
+export async function crawlCanly({ chain, name, source, companyId, categoryId, categoryTitle, labels, note, include }) {
   // 1. トップの絞り込み条件で表記を検証
   const top = nextData(await fetchText(source), source);
   const cat = (top.props.pageProps.categories || []).find((c) => c.id === categoryId);
@@ -42,14 +43,16 @@ export async function crawlCanly({ chain, name, source, companyId, categoryId, c
   // 2. 店舗一覧
   const list = await fetchJson(`${API}/v2/companies/${companyId}/shops/search`, { headers: { Referer: source } });
   if (!Array.isArray(list.shops) || !list.shops.length) throw new Error('店舗一覧が空');
+  const targets = include ? list.shops.filter(include) : list.shops;
+  if (!targets.length) throw new Error('数える店が0件');
   const status = {};
-  for (const s of list.shops) status[s.businessStatus] = (status[s.businessStatus] || 0) + 1;
+  for (const s of targets) status[s.businessStatus] = (status[s.businessStatus] || 0) + 1;
 
   // 3. 各店舗の詳細ページから checked を集計
   const stores = [];
   const missing = []; // 一覧にはあるが詳細ページが 404 の店舗（設備値が取れないので total から除外）
   let noItem = 0;
-  for (const s of list.shops) {
+  for (const s of targets) {
     const url = `${source}detail/${s.storeCode}/`;
     let html;
     try {
@@ -75,7 +78,7 @@ export async function crawlCanly({ chain, name, source, companyId, categoryId, c
     method: `公式店舗検索（MEO Cloud製）の店舗一覧API（/v2/companies/${companyId}/shops/search）で全店舗を取得し、各店舗の詳細ページ（/detail/<storeCode>/）の __NEXT_DATA__ にある絞り込み条件「${categoryTitle}」の checked を集計`,
     note: [
       `絞り込み条件「${categoryTitle}」の項目: ${catLabels.join('・')}`,
-      `店舗一覧の businessStatus: ${Object.entries(status).map(([k, v]) => `${k}=${v}`).join('、')}（一覧 ${list.shops.length} 件）`,
+      `店舗一覧の businessStatus: ${Object.entries(status).map(([k, v]) => `${k}=${v}`).join('、')}（一覧 ${list.shops.length} 件${include ? `・うち数える対象 ${targets.length} 件` : ''}）`,
       missing.length ? `詳細ページが 404 のため除外: ${missing.join('、')}` : null,
       noItem ? `詳細ページに「${categoryTitle}」の値が無い店舗 ${noItem} 件（設備なしとして集計）` : null,
       '公式の絞り込みはブラウザ側で行われサーバ側の件数が無いため、絞り込み件数との突き合わせは未実施',
