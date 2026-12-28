@@ -161,18 +161,6 @@
       "note": "2026-10-11 の検査の強化で検出。下書きPR #317 で節を外す（反映は 10/22 の案）。#317 が先に入れば、この行は「もう当たっていない行」になる"
     },
     {
-      "slug": "doutor-kodzure-koryaku",
-      "rule": "rank",
-      "until": "2026-12-03",
-      "note": "便3・カフェの採点の順位と点数を1文で引用"
-    },
-    {
-      "slug": "doutor-kodzure-koryaku",
-      "rule": "score",
-      "until": "2026-12-03",
-      "note": "便3・カフェの採点の順位と点数を1文で引用"
-    },
-    {
       "slug": "famires-kodzure-ranking-2026-10sen",
       "rule": "rank",
       "until": "2027-03-31",
