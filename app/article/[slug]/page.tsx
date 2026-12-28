@@ -13,6 +13,7 @@ import {
   type FileArticle,
   type FileArticleMeta,
 } from '@/lib/articles';
+import { displayTitle } from '@/lib/display-title';
 import { ShareBar } from '@/components/article/ShareBar';
 import { TableOfContents } from '@/components/article/TableOfContents';
 import { ArticleAccordionAnchors } from '@/components/article/ArticleAccordionAnchors';
@@ -320,10 +321,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : ogImages;
   return {
     // seoTitle は <title> だけに効かせる（H1・OG・JSON-LD は title のまま）。実験11（docs/experiments-active.md §11）
-    title: article.seoTitle ?? article.title,
+    title: displayTitle(article.seoTitle ?? article.title),
     description,
     openGraph: {
-      title: article.title,
+      title: displayTitle(article.title),
       description,
       url: `https://kyounoko.jp/article/${slug}`,
       type: 'article',
@@ -333,7 +334,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: article.title,
+      title: displayTitle(article.title),
       description,
       images: ogImages.map((i) => i.url),
     },
@@ -342,7 +343,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       'pinterest-rich-pin': 'true',
       'pinterest:image': pinImg ?? heroAbsolute,
       'pinterest:description': description ?? '',
-      'pinterest:title': article.title,
+      'pinterest:title': displayTitle(article.title),
     },
     alternates: { canonical: `/article/${slug}` },
     robots: article.noindex
@@ -765,6 +766,8 @@ function FileArticleView({ article }: { article: FileArticle }) {
   );
   // 記事 → プラン（クロスリンク）。記事の category / area / 年齢で最大3件
   const relatedPlans = getRelatedPlansForArticle(article, { limit: 3 });
+  // 画面・構造化データに出す題。採点や商品枠の判定には article.title をそのまま使う
+  const shownTitle = displayTitle(article.title);
   const publishedLabel = formatJaDate(article.publishedAt);
   const updatedLabel = formatJaDate(article.updatedAt);
   const showUpdated = publishedLabel !== updatedLabel;
@@ -935,7 +938,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
     '@type': 'Article',
     '@id': `${articleUrl}#article`,
     inLanguage: 'ja',
-    headline: article.title,
+    headline: shownTitle,
     description: article.tldr ?? article.metaDescription,
     abstract: article.tldr ?? undefined,
     datePublished: article.publishedAt,
@@ -992,7 +995,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
         name: categoryName,
         item: `https://kyounoko.jp/category/${article.category}`,
       },
-      { '@type': 'ListItem', position: 3, name: article.title },
+      { '@type': 'ListItem', position: 3, name: shownTitle },
     ],
   };
 
@@ -1037,7 +1040,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
       ? {
           '@context': 'https://schema.org',
           '@type': 'HowTo',
-          name: article.title,
+          name: shownTitle,
           description: article.tldr ?? article.metaDescription,
           image: ldImage(heroUrlAbsolute),
           totalTime: article.quickInfo?.durationMin
@@ -1057,7 +1060,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
       ? {
           '@context': 'https://schema.org',
           '@type': 'ItemList',
-          name: article.title,
+          name: shownTitle,
           description: article.tldr ?? article.metaDescription,
           numberOfItems: article.itemList.length,
           itemListOrder: 'https://schema.org/ItemListOrderAscending',
@@ -1150,7 +1153,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
           <span className="sep">/</span>
           <Link href={`/category/${article.category}`}>{categoryName}</Link>
           <span className="sep">/</span>
-          <span>{article.title}</span>
+          <span>{shownTitle}</span>
         </nav>
       </div>
 
@@ -1183,7 +1186,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
               </div>
             )}
 
-            <h1>{article.title}</h1>
+            <h1>{shownTitle}</h1>
 
             {/* 記事メタ（著者・読了時間・公開日・更新日）
                 E-E-A-T 強化: 著者表示を最前面に置き、誰が書いた記事かを明示する。 */}
