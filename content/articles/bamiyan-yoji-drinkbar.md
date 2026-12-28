@@ -82,7 +82,8 @@ A. 公式メニュー（2026年12月8日に確かめた）では、料理とセ�
 
 - メニュー・価格: [すかいらーく公式｜バーミヤン キッズメニュー](https://www.skylark.co.jp/bamiyan/menu/menu_category.html?cid=200)
 - 3歳以下は無料の一文: [すかいらーく公式｜キッズドリンクバイキング（４歳から小学生のお客様）](https://www.skylark.co.jp/bamiyan/menu/menu_detail.html?mid=200_80713)（2026年12月8日に確かめた）
-- アレルゲン・最新クーポン: [すかいらーく公式アプリ](https://www.skylark.co.jp/skylarkapp/)
+- アレルゲン: [すかいらーく公式｜アレルギー情報](https://allergy.skylark.co.jp/)
+- 最新クーポン: [すかいらーく公式アプリ](https://www.skylark.co.jp/skpoint/campaign/)
 
 ## 関連記事
 
