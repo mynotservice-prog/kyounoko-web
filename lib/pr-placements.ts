@@ -17,6 +17,10 @@ export type PrPlacement = {
   id: string;
   /** 提供元名（PR表示に使う） */
   sponsor: string;
+  /**
+   * リンク先。自社ページは `/` 始まりのパス。掲載主の外部サイトは `https://` 始まりの URL
+   * （記事・駅ページの枠だけ。トップの行リストには出さない）。
+   */
   href: string;
   title: string;
   sub: string;
@@ -32,6 +36,25 @@ export type PrPlacement = {
    * 対価を払う関係が続く間は、無料のスポットページも自主的な表示とは言いにくいため）。
    */
   sponsorSpotSlugs?: string[];
+};
+
+/**
+ * 試験環境（VERCEL_ENV=preview）だけで出る表示確認用の見本。本番の設定には含まれない。
+ * 1つの掲載を複数の記事の指定見出しの後に出す例でもある。
+ */
+const PREVIEW_SAMPLE: PrPlacement = {
+  id: 'preview-sample',
+  sponsor: '見本の広告主',
+  href: 'https://example.com/',
+  title: '見本：ここにPR枠が入ります',
+  sub: '試験環境だけで表示される見本です',
+  img: '',
+  start: '2000-01-01',
+  end: '2999-12-31',
+  places: [
+    { kind: 'article', slug: 'cocos-kids-menu', afterHeading: /./ },
+    { kind: 'article', slug: 'dennys-kids-menu', afterHeading: /./ },
+  ],
 };
 
 export const PR_PLACEMENTS: PrPlacement[] = [
@@ -52,7 +75,12 @@ export const PR_PLACEMENTS: PrPlacement[] = [
     ],
     sponsorSpotSlugs: ['Kids-Base-9vb4'],
   },
+  ...(process.env.VERCEL_ENV === 'preview' ? [PREVIEW_SAMPLE] : []),
 ];
+
+export function isExternalHref(href: string): boolean {
+  return href.startsWith('https://');
+}
 
 function todayJst(now: Date = new Date()): string {
   return new Date(now.getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -66,7 +94,12 @@ function isActive(p: PrPlacement, now?: Date): boolean {
 }
 
 export function getTopPr(now?: Date): PrPlacement | null {
-  return PR_PLACEMENTS.find((p) => isActive(p, now) && p.places.some((x) => x.kind === 'top')) ?? null;
+  // トップの枠は行リストで rel="sponsored" を付けられないので、外部リンクの掲載は出さない
+  return (
+    PR_PLACEMENTS.find(
+      (p) => isActive(p, now) && !isExternalHref(p.href) && p.places.some((x) => x.kind === 'top'),
+    ) ?? null
+  );
 }
 
 export function getArticlePr(

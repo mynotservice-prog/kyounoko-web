@@ -9,6 +9,7 @@ import { getAllSpotsWithSlug } from '@/lib/spots';
 import { getRuntimeSpotOverrides } from '@/lib/spot-overrides';
 import { EVENTS } from '@/lib/events';
 import { articleToV2, spotToV2 } from '@/lib/v2-adapters';
+import { plainLede } from '@/lib/plain-lede';
 
 export const dynamic = 'force-dynamic';
 
@@ -380,7 +381,7 @@ export default async function SearchPage({ searchParams }: Props) {
                 <div className="v2-card-row-body">
                   <div className="v2-card-row-title">{a.title}</div>
                   {a.lede && (
-                    <div className="v2-art-sub">{a.lede.slice(0, 70)}</div>
+                    <div className="v2-art-sub">{plainLede(a.lede).slice(0, 70)}</div>
                   )}
                   {v.tags && v.tags.length > 0 && (
                     <div className="v2-tag-row">
