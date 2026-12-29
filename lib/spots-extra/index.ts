@@ -99,7 +99,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
 export const SPOTS_EXTRA: Partial<Record<AreaSlug, Spot[]>> = (() => {
   BATCHES.push(SPOTS_EXTRA_OUTREACH_2026_12_HANEGI); // 一覧の行が他の追加とぶつからない位置で登録する
   const merged: Partial<Record<AreaSlug, Spot[]>> = {};
-  for (const batch of BATCHES) {
+  for (const batch of [...BATCHES, ...SPOTS_EXTRA_OUTREACH_2027_01B]) {
     for (const [area, list] of Object.entries(batch) as [AreaSlug, Spot[]][]) {
       if (!list) continue;
       merged[area] = [...(merged[area] ?? []), ...list];
@@ -107,3 +107,6 @@ export const SPOTS_EXTRA: Partial<Record<AreaSlug, Spot[]>> = (() => {
   }
   return merged;
 })();
+
+// 1施設1ファイルの置き場所（2つ目）。ほかの変更案と同じ行を触らないよう、読み込みはファイルの末尾に置く。
+import { SPOTS_EXTRA_OUTREACH_2027_01B } from './outreach-2027-01b';
