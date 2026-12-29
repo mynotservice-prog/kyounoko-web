@@ -571,6 +571,19 @@ URLを知っているがクロール順を待たせている状態。したが�
 - **他の実験との関係**: 5本は137本コホート・ほかの実験の処置・対照に含まれない。本文から137本のページ（東京の動物園・水族館ガイド7本ほか）と凍結面へリンクしない。
 - **関連記事欄**: 公開前後に本番で凍結面・137本・ガードレール2本の関連欄を取得し、入れ替わりを「汚染の記録」に残す。
 
+### 54. K6 URL の直後の（確認日）までリンクに入っていた40か所の修正（31本・#530）— 害が無いことの確認（2026-12-18 登録・社長「3本の実験を台帳に登録して登録し直して」/ **反映日 案 2026-12-29**（効果測定あり・12/29 の1本目の測定の枠・2本目は実験53〔#569〕・pair_ok）／**判定日 = 反映日 +28日**（12/29 反映なら比較窓 12/30〜2027-01-26・GSC final が揃う 1/29 ごろに読む））対照なし（比較の群つき）
+
+- **処置（31本・40か所）**: 本文に裸で書いた URL の直後の全角の括弧・句読点までリンクに入って404になっていた箇所を `<URL>` で囲み、リンクを URL だけで止めた。「よくある質問」の2か所（小石川後楽園・六義園）は構造化データの回答文に山かっこを残さないよう `[URL](URL)` にした。表示される文字・確認日・出典・題・updatedAt は変えない。記事: `camp-akarupa-nasu-kodzure`・`camp-arinomien-sammu-kodzure`・`camp-bub-resort-chosei-kodzure`・`camp-campandcabins-nasu-kodzure`・`camp-deainomori-kanuma-kodzure`・`camp-doshinomori-kodzure`・`camp-greenvila-daigo-kodzure`・`camp-hikawa-okutama-kodzure`・`camp-kennys-hanno-kodzure`・`camp-muji-tsumagoi-kodzure`・`camp-naritayumebokujo-kodzure`・`camp-pica-chichibu-kodzure`・`camp-pica-fujiyoshida-kodzure`・`camp-rising-field-karuizawa-kodzure`・`camp-riverside-nagatoro-kodzure`・`camp-shimizukoen-noda-kodzure`・`camp-showanomori-forestvillage-kodzure`・`camp-soleil-no-oka-kodzure`・`camp-sweetgrass-kodzure`・`camp-thefarm-katori-kodzure`・`camp-togakushi-kodzure`・`camp-well-nishitanzawa-kodzure`・`camp-wildbeach-kisarazu-kodzure`・`koishikawa-korakuen-kodzure`・`rikugien-kodzure`・`stay-fuji-safari-kodzure`・`stay-izu-animal-kingdom-kodzure`・`stay-karuizawa-omocha-oukoku-kodzure`・`stay-mother-farm-kodzure`・`stay-reoma-kodzure`・`stay-yomiuriland-kodzure`
+- **何を確かめるか**: 壊れた外部リンクを直すことで検索の評価が下がらないこと（害の確認）。押し上げは期待しない
+- **主指標（GSC final・page equals）**: 31本のページのクリックの合計
+- **比較の群**: 2026-12-01〜判定日に md の変更が無く、凍結・ほかの実験の処置と対照に入っていない記事全部。31本のクリックの比（後/前）をこの群の比で割って読む
+- **基準窓**: 2026-11-10〜12-07（28日・final）。値は判定のときに同じ窓で引く（final の値は後から変わらない）。基準窓の期間は動かさない
+- **合格線（公開前に固定）**: 31本のクリックの比 ÷ 比較の群の比が **0.90以上** で「害なし」＝同じ型の残り（下の外したもの）を後の便で直す。**0.90未満** なら害の疑い（1本ずつ見て、リンクの直しと関係のある下がり方かを確かめる。直しは戻さない＝壊れたリンクに戻すことはしない）
+- **外したもの（同じ型の残り・後の便）**: 凍結中の6本（`hamasushi-rinyushoku-mochikomi`・`haneda-rinyushoku-milk`・`haneda-t1-babyroom`・`showa-kinen-koen-kodzure`・`komazawa-koen-jabujabuike`・`mizumoto-koen-jabujabuike`）と、承認済みの変更案と同じ行の2本（`kushikatsu-tanaka-kodzure-koryaku`・`uotami-kodzure-koryaku`）
+- **交絡・汚染（ほかの実験への影響）**: 31本のうち8本が実験49（記事中の広告枠・#522・反映 2026-12-05）の割り付けに入っている。処置5本: `camp-hikawa-okutama-kodzure`・`camp-showanomori-forestvillage-kodzure`・`rikugien-kodzure`・`stay-izu-animal-kingdom-kodzure`・`stay-yomiuriland-kodzure`。対照3本: `stay-karuizawa-omocha-oukoku-kodzure`・`stay-mother-farm-kodzure`・`stay-reoma-kodzure`。変わるのは外部リンクの href と FAQ の回答文の山かっこだけで、広告枠・本文の文字・内部リンクは変わらないので、実験49の読みへの影響は小さいとみる。実験49の判定では、この8本の 12/29 以降を交絡として併記する。開いている #532（台帳なし）が `camp-pica-chichibu-kodzure`・`camp-thefarm-katori-kodzure`・`rikugien-kodzure` を触る（別の行。後に出る方が main を取り込んで確かめる）。年末年始と12月のコアアップデート（12/16 開始）が窓に入る
+- **反映の後にやること（COO）**: 31パスの CF パージと IndexNow（無人の回は CF パージ不可）
+- **登録が遅れた理由**: 12/01 の承認（D-21）のときに台帳への登録が漏れ、12/18 の前日準備が「実験の未登録」で止めた。反映日を 12/18 から 12/29 に移した
+
 ### 51. 4〜10位の面に自社だけの一次情報を足す 第1便（鳥貴族・串カツ田中・サガミ＋びっくりドンキーの分け合いの解消）（2026-11-30 登録・社長方針「4〜10位を1〜3位へ」（勝ち筋プラン 柱①の初回）・fn-serp の競合ブリーフ 2026-11-30 の「既存に追記」の面 / **反映日 案 2026-12-11**（効果測定あり・社長承認のあと fn-release）／**判定日 = 反映日 +28日**（12/11 反映なら比較窓 12/12〜2027-01-08・GSC final が揃う 1/11 ごろに読む）・**再読 = 反映日 +56日**）対照なし（比較の群つき）
 
 - **処置（4面）**: 題・seoTitle・H1 は変えない（11/30 D-7）。各面に、上位の競合と公式が持っていない一次情報を足し、最大の意図の答えを本文の前の方へ出す。
