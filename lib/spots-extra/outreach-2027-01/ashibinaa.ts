@@ -19,6 +19,7 @@ export const ASHIBINAA: Partial<Record<AreaSlug, Spot[]>> = {
       budgetLabel: '飲食・買い物は各店の料金',
       officialUrl: 'https://www.ashibinaa.com/',
       reservation: 'none',
+      rainyOverride: { label: '○', note: 'フードテラスなどは屋内です。屋外のスペースが多い施設です' },
       facilities: {
         bathroom: 'yes',
         diaperChange: 'yes',
@@ -26,7 +27,7 @@ export const ASHIBINAA: Partial<Record<AreaSlug, Spot[]>> = {
         strollerRental: 'yes',
         note: '授乳室は1階の3か所（エントランス付近・区画番号415付近・インフォメーションセンター付近の救護室）にあり、間仕切りとおむつ替え台があります。調乳用の給湯器は、エントランス付近とインフォメーションセンター付近の2か所にあります。ベビーカーの貸出は1階のインフォメーションセンターで、予約はできず、数に限りがあります。',
       },
-      accessTips: '所在地は沖縄県豊見城市豊崎1-188です。電話は0120-15-1427です。車は、那覇空港・那覇方面から国道331号を南下し、県道249号の交差点を左折します。駐車場は約1,000台です。バスは、那覇空港から那覇バス95番で約18分です。モノレール赤嶺駅前からは、琉球バス56番・256番で約17分です。',
+      accessTips: '所在地は沖縄県豊見城市豊崎1-188です。電話は0120-15-1427です。車は、那覇空港・那覇方面から国道331号を南下し、県道249号の交差点を左折します。駐車場は約1,000台で、無料です。バスは、那覇空港から那覇バス95番で約18分です。モノレール赤嶺駅前からは、琉球バス56番・256番で約17分です。',
       hiddenTip: '屋外の「グリーンテラス」は、緑の芝生が広がる場所です。だれでも遊べて、買い物の合間に過ごせます。2階のフードテラス「ちゅふぁーら」と隣り合っています。',
       ageGuide: {
         '0-1': '生後2か月から使えるベビーカーを、インフォメーションセンターで無料で借りられます。1階の授乳室は3か所です。',
@@ -50,7 +51,7 @@ export const ASHIBINAA: Partial<Record<AreaSlug, Spot[]>> = {
         },
         {
           q: '駐車場はありますか？',
-          a: '約1,000台の駐車場があります。',
+          a: '約1,000台の駐車場があり、無料です。',
         },
       ],
       faqComplete: true,
@@ -74,7 +75,7 @@ export const ASHIBINAA: Partial<Record<AreaSlug, Spot[]>> = {
       verification: {
         verifiedAt: '2026-12-25',
         method: 'official',
-        note: 'ashibinaa.com の /page/services.html（授乳室・おむつ替え・給湯器・ベビーカー・飲食店）、/page/access.html、/page/business_hours.html、/about.html（グリーンテラス・フードテラスの席）を2026-12-25に確認。施設名の表記は施設の指定（2026-12-18）。',
+        note: 'ashibinaa.com の /page/services.html（授乳室・おむつ替え・給湯器・ベビーカー・飲食店）、/page/access.html、/page/business_hours.html、/about.html（グリーンテラス・フードテラスの席）を2026-12-25に確認。施設名の表記は施設の指定（2026-12-18）。駐車場が無料であることと、雨の日の表示は、施設の回答（2026-12-29）による。',
       },
     },
   ],
