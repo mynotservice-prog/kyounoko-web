@@ -16,6 +16,9 @@
 .top-v3 .tv3-ev-img,
 .top-v3 .tv3-feature-img { background: #F2F2F2; }
 
+/* AVIF 切り替え用の <picture> はレイアウトに影響させない */
+.top-v3 picture.tv3-picture { display: contents; }
+
 /* v2.css の `.v2-root a { color: inherit }` に負けないようボタン文字色を復元 */
 .top-v3 a.kk-btn { color: #fff; }
 .top-v3 a.kk-btn.outline { color: var(--kk-ink); }
