@@ -12,7 +12,14 @@ export function TopPlanCard({ plan }: { plan: PlanMeta | null }) {
   return (
     <div className="tv3-plan">
       <Link href="/today" className="tv3-plan-img" aria-label="今日の流れをつくる">
-        <V2Img src="/img/top/today-plan.webp" seed="top-plan" alt="今日の1日プラン" />
+        <picture className="tv3-picture">
+          <source
+            type="image/avif"
+            srcSet="/img/top/today-plan-720.avif 720w, /img/top/today-plan-1000.avif 1000w"
+            sizes="(max-width: 899px) 100vw, 560px"
+          />
+          <V2Img src="/img/top/today-plan.webp" seed="top-plan" alt="今日の1日プラン" />
+        </picture>
         <span className="tv3-plan-tag">1日プラン</span>
       </Link>
       <div className="tv3-plan-body">

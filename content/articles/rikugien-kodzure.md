@@ -185,7 +185,7 @@ lede: >-
 
 **出典：東京都公園協会「公園へ行こう！」（tokyo-park.or.jp）｜確認日 2026年7月27日**
 
-> 出典：東京都公園協会「庭紅葉の六義園 夜間特別観賞」（https://www.tokyo-park.or.jp/special/rikugien_lighting/index.html）。2026年7月28日に確認。公式には「小学生以下は無料で入園できますが、夜間特別観賞券をお持ちの保護者の付添が必要です」と記載されています。開催期間・料金は年度ごとに変わるため、行く前に公式で確認してください。
+> 出典：東京都公園協会「庭紅葉の六義園 夜間特別観賞」（[https://www.tokyo-park.or.jp/special/rikugien_lighting/index.html](https://www.tokyo-park.or.jp/special/rikugien_lighting/index.html)）。2026年7月28日に確認。公式には「小学生以下は無料で入園できますが、夜間特別観賞券をお持ちの保護者の付添が必要です」と記載されています。開催期間・料金は年度ごとに変わるため、行く前に公式で確認してください。
 
 > 出典：同じ特設ページの2026年11月17日時点の掲載（https://www.tokyo-park.or.jp/special/rikugien_lighting/index.html ）— 令和8年の開催日時（11月25日〜12月6日・18時〜20時30分）、前売券・当日券の値段と販売期間、小学生以下は無料（保護者の付添が必要）、園内の注意事項。六義園の公式ページ（https://www.tokyo-park.or.jp/park/rikugien/index.html ）のお知らせ欄にも、2026年9月3日付で「庭紅葉の六義園 夜間特別観賞」【2026年11月25日(水)～12月6日(日)】が載っています。イベント検索ページ（https://www.tokyo-park.or.jp/event_search/special_nighttime_viewing_in_autumn.html ）は、同じ時点で令和6年の日程のままでした。
 
