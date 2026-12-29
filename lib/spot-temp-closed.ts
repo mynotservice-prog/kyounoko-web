@@ -52,6 +52,12 @@ export const SPOT_TEMP_CLOSED: Record<string, TempClosure> = {
     note: '施設整備のため全館休館します（2026年10月1日〜2027年4月22日）。再開日は公式サイトでご確認ください。',
     source: 'https://www.miraikan.jst.go.jp/',
   },
+  宝塚市立手塚治虫記念館: {
+    from: '2026-12-01',
+    to: '2027-03-04',
+    note: 'エレベーターの更新工事と館内整備のため休館中です（2026年12月1日〜2027年3月4日）。2027年3月5日に再開すると公式発表。最新の情報は公式サイトでご確認ください。',
+    source: 'https://www.city.takarazuka.hyogo.jp/tezuka/4000018/4000466.html',
+  },
 };
 
 function todayString(): string {
