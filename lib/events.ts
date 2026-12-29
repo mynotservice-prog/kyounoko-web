@@ -7215,6 +7215,8 @@ const BASE_EVENTS: EventEntry[] = [
     venue: '遊園地よみうりランド', area: 'tokyo', city: '稲城市',
     price: 'よみうりランド／HANA・BIYORIの入園料が必要',
     officialUrl: 'https://www.yomiuriland.com/sp/2026/pokemon-yomiuriland/',
+    // 「噴水」の語でプールの写真に自動で割り当たるため、遊園地の場面を指定
+    hero: '/img/scenes/park-train-01.webp',
     tags: ['ポケモン', '遊園地', 'ラリー', '噴水ショー'],
     note: '公式に「2026年12月28日（月）〜2027年2月27日（土）」、休園日あり、一部の催しは期間が異なると明記。景品のステッカーはなくなり次第終了。観覧車は5歳未満に中学生以上の付き添いが必要（2026-12-28照合）。',
   },

@@ -11,6 +11,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import { KkSectionTitle } from '@/components/kk/KkSectionTitle';
 import { KkRowList } from '@/components/kk/KkRowList';
+import { altForImage } from '@/lib/image-provenance';
 
 export type CrossLinkItem = {
   href: string;
@@ -130,7 +131,7 @@ export function CrossLinkCards({
               {it.hero && (
                 <img
                   src={it.hero}
-                  alt={it.title}
+                  alt={altForImage(it.hero, it.title)}
                   loading="lazy"
                   decoding="async"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
@@ -150,7 +151,7 @@ export function CrossLinkCards({
               >
                 {it.eyebrow ?? defaultEyebrow ?? ''}
               </span>
-              <h4
+              <div
                 style={{
                   fontFamily: 'var(--font-mincho), "Shippori Mincho", serif',
                   fontSize: 15,
@@ -160,7 +161,7 @@ export function CrossLinkCards({
                 }}
               >
                 {it.title}
-              </h4>
+              </div>
               {it.description && (
                 <p
                   style={{
