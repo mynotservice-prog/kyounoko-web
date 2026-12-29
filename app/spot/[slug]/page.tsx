@@ -64,9 +64,11 @@ import { EventDayPlanSection } from '@/components/event/EventDayPlanSection';
 import { getAreaName } from '@/lib/area';
 import { getTempClosure } from '@/lib/spot-temp-closed';
 import { getSpotHours } from '@/lib/spot-hours';
+import { SpotBabyRoomTable } from '@/components/spot/SpotBabyRoomTable';
 import { INDEXABLE_ROBOTS } from '@/lib/robots-meta';
 import { getSpotSponsor } from '@/lib/pr-placements';
 import { PRBadge } from '@/components/affiliate/PRBadge';
+import { plainLede } from '@/lib/plain-lede';
 
 export const revalidate = 86400;
 
@@ -490,8 +492,10 @@ export default async function SpotPage({ params }: Props) {
     : null;
   // 料金の目安は lib/spot-price-label.ts で全ての面と同じ規則で決める（大人の料金があれば実額）
   const budgetLabel = spotPriceLabel(spot) ?? '—';
-  const placeLabel = spot.place === 'indoor' ? '屋内' : spot.place === 'outdoor' ? '屋外' : '一部屋外';
-  const rainLabel = spot.place === 'indoor' || spot.place === 'mixed' ? '◎ おすすめ' : '△';
+  const placeLabel = spot.placeLabelOverride ?? (spot.place === 'indoor' ? '屋内' : spot.place === 'outdoor' ? '屋外' : '一部屋外');
+  const rainLabel = spot.rainyOverride
+    ? `${spot.rainyOverride.label}${spot.rainyOverride.note ? `（${spot.rainyOverride.note}）` : ''}`
+    : spot.place === 'indoor' || spot.place === 'mixed' ? '◎ おすすめ' : '△';
   // 駐車場: lib/spot-parking.ts の構造化データを忠実に出す。'unknown'（公式で確認できていない）は出さない。
   const parking = spot.parking && spot.parking.exists !== 'unknown' ? spot.parking : null;
   const officialHost = (() => {
@@ -511,7 +515,7 @@ export default async function SpotPage({ params }: Props) {
     ...(spot.smoking ? [{ icon: 'smoking' as const, label: '喫煙', value: SMOKING_LABEL[spot.smoking] }] : []),
     { icon: 'home', label: '屋内/屋外', value: placeLabel },
     { icon: 'umbrella', label: '雨の日', value: rainLabel },
-    ...(stationWalkLabel ? [{ icon: 'train' as const, label: '最寄り駅', value: stationWalkLabel }] : []),
+    ...(stationWalkLabel ? [{ icon: 'train' as const, label: '最寄り駅', value: spot.stationNote ? `${stationWalkLabel}（${spot.stationNote}）` : stationWalkLabel }] : []),
     ...(parking
       ? [
           {
@@ -630,7 +634,16 @@ export default async function SpotPage({ params }: Props) {
         {/* カテゴリ＋H1＋所在地行（DOM順: パンくず→H1→画像。JSON-LD・title は不変） */}
         <div className="sv3-head">
           <span className="sv3-cat">{category}</span>
-          <h1 className="sv3-h1">{spot.name}</h1>
+          <h1 className="sv3-h1">
+            {spot.nameBreakAfter && spot.name.startsWith(spot.nameBreakAfter) ? (
+              <>
+                <span style={{ display: 'inline-block' }}>{spot.nameBreakAfter}</span>
+                <span style={{ display: 'inline-block' }}>{spot.name.slice(spot.nameBreakAfter.length)}</span>
+              </>
+            ) : (
+              spot.name
+            )}
+          </h1>
           {(location || stationWalkLabel) && (
             <div className="sv3-loc">
               <KkIcon name="pin" size={15} sw={2} />
@@ -748,7 +761,7 @@ export default async function SpotPage({ params }: Props) {
           <div className="kk-sec sv3-sec">
             <div className="sv3-lab">運営者のひとこと</div>
             <div className="sv3-voice sv3-measure">
-              {toParagraphs(spot.hiddenTip).map((p, i) => (
+              {toParagraphs(spot.hiddenTip, spot.hiddenTipPer).map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
@@ -769,6 +782,9 @@ export default async function SpotPage({ params }: Props) {
             <KkSectionTitle as="h2" title="料金詳細" />
             <div className="sv3-measure">
               <KkInfoTable rows={pricingRows} className="sv3-pricing" />
+              {spot.pricingNote && (
+                <p style={{ fontSize: 13.5, margin: '8px 2px 0', color: 'var(--kk-ink-mute)' }}>{spot.pricingNote}</p>
+              )}
             </div>
           </div>
         )}
@@ -904,6 +920,8 @@ export default async function SpotPage({ params }: Props) {
 
         {/* 季節営業の会期（SPOT_SEASON: 年つき。lib/spot-season.ts）。「〇〇農園 ぶどう狩り」クエリに答える節。 */}
         {spot.season && spot.season.length > 0 && <SpotSeasonBox spotName={spot.name} windows={spot.season} />}
+
+        <SpotBabyRoomTable slug={slug} />
 
         {/* 遊具・アスレチック（SPOT_PLAYGROUND: 公式確認の本文。lib/spot-playground.ts）。
             「〇〇公園 遊具」クエリに答える節。事実はデータ層からのみ描画し、ここに直書きしない。 */}
@@ -1223,7 +1241,7 @@ export default async function SpotPage({ params }: Props) {
                     </span>
                     <span className="kk-row-body">
                       <span className="kk-row-title">{a.title}</span>
-                      {a.lede && <span className="kk-row-sub">{a.lede.slice(0, 60)}</span>}
+                      {a.lede && <span className="kk-row-sub">{plainLede(a.lede).slice(0, 60)}</span>}
                     </span>
                     <span className="kk-row-arrow">
                       <KkIcon name="arrow-right" size={16} />

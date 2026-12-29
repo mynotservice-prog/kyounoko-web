@@ -51,6 +51,7 @@ import {
   getCoopOffer,
   getTravelOffer,
   getLeisureBridgeOffer,
+  getArticleFacilityTicketOffer,
   isTieupArticle,
 } from '@/lib/reservation-cta';
 import { ReservationCTA } from '@/components/article/ReservationCTA';
@@ -83,6 +84,7 @@ import { KkSectionTitle } from '@/components/kk/KkSectionTitle';
 import { KkIcon } from '@/components/kk/KkIcon';
 import { KkAddToHomeCard } from '@/components/kk/KkAddToHomeCard';
 import { KkFooter } from '@/components/kk/KkFooter';
+import { KkGoogleFavorite } from '@/components/kk/KkGoogleFavorite';
 import { allowAmazonAlt } from '@/lib/amazon-alt';
 import { KkFacilityInquiryLink } from '@/components/kk/KkFacilityInquiryLink';
 import { getArticlePr } from '@/lib/pr-placements';
@@ -194,6 +196,11 @@ function prepareBody(html: string): string {
 
 // パーソナライズ枠を出すカテゴリ（今日の◯◯系のみ）
 const PERSONALIZED_HINT_CATEGORIES = new Set(['today-doko', 'today-nani', 'today-taberu']);
+
+/** 要約ボックス内の h3〜h6 は段落にする（本文の最初の h2 より前に見出しを置かない）。見た目は .tldr-sub で保つ。 */
+function demoteHeadings(html: string): string {
+  return html.replace(/<h[3-6]([^>]*)>/g, '<p class="tldr-sub"$1>').replace(/<\/h[3-6]>/g, '</p>');
+}
 
 export const revalidate = 86400; // 24hごとに再生成（編集は on-demand revalidation で即時反映）
 // 未知 slug（KVのみ存在する新規記事など）は初回アクセス時にオンデマンド生成する
@@ -395,7 +402,7 @@ export default async function ArticlePage({ params }: Props) {
       '@id': 'https://kyounoko.jp/#organization',
       name: 'きょうのこ',
       url: 'https://kyounoko.jp',
-      logo: { '@type': 'ImageObject', url: 'https://kyounoko.jp/img/ogp-default-v2.webp' },
+      logo: { '@type': 'ImageObject', url: 'https://kyounoko.jp/icons/icon-512.png', width: 512, height: 512 },
     },
     image: article.hero?.url,
     mainEntityOfPage: {
@@ -725,9 +732,9 @@ export default async function ArticlePage({ params }: Props) {
                     )}
                   </div>
                   <div style={{ padding: '16px 18px 20px' }}>
-                    <h4 style={{ fontFamily: 'var(--font-mincho)', fontSize: 15, fontWeight: 600, margin: 0, lineHeight: 1.55 }}>
+                    <div style={{ fontFamily: 'var(--font-mincho)', fontSize: 15, fontWeight: 600, margin: 0, lineHeight: 1.55 }}>
                       {a.title}
-                    </h4>
+                    </div>
                   </div>
                 </Link>
               ))}
@@ -837,9 +844,12 @@ function FileArticleView({ article }: { article: FileArticle }) {
     article.noindex || isTieupArticle(article.slug) ? null : getApplyOffer(article.slug);
 
   // 読了後の高単価CTAは1枚だけ（UX/AdSense対策: PRブロック過密の解消）。
-  // 優先度: 申込型(明示の一覧) > 生協(資料請求) > 宿予約 > 幼児食宅配ブリッジ。
+  // 優先度: 申込型(明示の一覧) > 施設のチケット(明示の一覧) > 生協(資料請求) > 宿予約 > 幼児食宅配ブリッジ。
   // 申込型は新しい枠を足さず、この1枚の枠に入る（ページあたりの上限は変えない）。
-  const endOffer = applyOffer ?? coopOffer ?? travelOffer ?? null;
+  // 1施設だけを扱う記事（lib/asoview-facilities.ts の一覧）は、その施設の販売ページへの導線を出す。
+  const facilityTicketOffer =
+    article.noindex || isTieupArticle(article.slug) ? null : getArticleFacilityTicketOffer(article.slug);
+  const endOffer = applyOffer ?? facilityTicketOffer ?? coopOffer ?? travelOffer ?? null;
   // 通常は末尾の高単価CTAは1枚に絞る(endOffer優先)。ただし離乳食/幼児食の濃い意図面
   // (GSC実流入あり・明示allowlist)では、生協(資料請求)と冷凍宅配ブリッジ(高EPC・年齢一致で
   // ファーストスプーン/mogumo)は補完関係のため両方を1枠ずつ併載する。allowlist外は従来どおり。
@@ -960,7 +970,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
       '@id': 'https://kyounoko.jp/#organization',
       name: 'きょうのこ',
       url: 'https://kyounoko.jp',
-      logo: { '@type': 'ImageObject', url: 'https://kyounoko.jp/img/ogp-default-v2.webp' },
+      logo: { '@type': 'ImageObject', url: 'https://kyounoko.jp/icons/icon-512.png', width: 512, height: 512 },
     },
     image: ldImage(heroUrlAbsolute),
     // canonical URL と一致した @id を持つ WebPage を mainEntityOfPage として参照
@@ -1320,7 +1330,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
               {article.tldrHtml ? (
                 <div
                   className="tldr-text prose"
-                  dangerouslySetInnerHTML={{ __html: wrapTables(article.tldrHtml) }}
+                  dangerouslySetInnerHTML={{ __html: wrapTables(demoteHeadings(article.tldrHtml)) }}
                 />
               ) : (
                 <p className="tldr-text">{article.tldr}</p>
@@ -1421,7 +1431,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
           ) : prSplit && articlePr ? (
             <>
               <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(prSplit[0]) }} />
-              <PrCard pr={articlePr.pr} />
+              <PrCard pr={articlePr.pr} pageSlug={article.slug} placement="article-body-pr" />
               {prSplit[1] && (
                 <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(prSplit[1]) }} />
               )}
@@ -1607,6 +1617,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
               </p>
             </div>
           </section>
+          <KkGoogleFavorite />
 
           {/* Share bar (author 直下) */}
           <ShareBar url={articleUrl} title={article.title} label="記事をシェアする" />
