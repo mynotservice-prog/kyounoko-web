@@ -12,6 +12,7 @@
  *   それ以外は「エリア内・移動あり」と明示する。
  */
 
+import { spotHref } from './spot-href';
 import {
   getAllSpotsWithSlug,
   isSpotIndexable,
@@ -124,6 +125,8 @@ export function buildSpotDayPlan(entry: {
   if (SPOT_CLOSED[axis.name]) return null;
   const override = axis.dayPlanOverride ?? DAY_PLAN_OVERRIDE_BY_SLUG[entry.slug];
   if (override) {
+    // steps が空の上書き＝このスポットでは1日の流れを出さない
+    if (override.steps.length === 0) return null;
     return {
       steps: override.steps.map((s) => ({ ...s, kind: 'spot' as const })),
       usedSlugs: [],
@@ -221,7 +224,7 @@ export function buildSpotDayPlan(entry: {
         kind: 'restaurant',
         title: lunch.spot.name,
         note: lunch.spot.note,
-        href: `/spot/${lunch.slug}`,
+        href: spotHref(lunch.slug),
         facets: facetsOf(lunch.spot).slice(0, 3),
         move: localLunch
           ? moveLabel(lunch.spot)
@@ -253,7 +256,7 @@ export function buildSpotDayPlan(entry: {
       kind: 'spot',
       title: play.spot.name,
       note: play.spot.note,
-      href: `/spot/${play.slug}`,
+      href: spotHref(play.slug),
       move: moveLabel(play.spot),
     });
   }
