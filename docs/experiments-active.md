@@ -575,6 +575,19 @@ URLを知っているがクロール順を待たせている状態。したが�
 - **他の実験との関係**: 5本は137本コホート・ほかの実験の処置・対照に含まれない。本文から137本のページ（東京の動物園・水族館ガイド7本ほか）と凍結面へリンクしない。
 - **関連記事欄**: 公開前後に本番で凍結面・137本・ガードレール2本の関連欄を取得し、入れ替わりを「汚染の記録」に残す。
 
+### 54. K6 URL の直後の（確認日）までリンクに入っていた40か所の修正（31本・#530）— 害が無いことの確認（2026-12-18 登録・社長「3本の実験を台帳に登録して登録し直して」/ **反映日 案 2026-12-29**（効果測定あり・12/29 の1本目の測定の枠・2本目は実験53〔#569〕・pair_ok）／**判定日 = 反映日 +28日**（12/29 反映なら比較窓 12/30〜2027-01-26・GSC final が揃う 1/29 ごろに読む））対照なし（比較の群つき）
+
+- **処置（31本・40か所）**: 本文に裸で書いた URL の直後の全角の括弧・句読点までリンクに入って404になっていた箇所を `<URL>` で囲み、リンクを URL だけで止めた。「よくある質問」の2か所（小石川後楽園・六義園）は構造化データの回答文に山かっこを残さないよう `[URL](URL)` にした。表示される文字・確認日・出典・題・updatedAt は変えない。記事: `camp-akarupa-nasu-kodzure`・`camp-arinomien-sammu-kodzure`・`camp-bub-resort-chosei-kodzure`・`camp-campandcabins-nasu-kodzure`・`camp-deainomori-kanuma-kodzure`・`camp-doshinomori-kodzure`・`camp-greenvila-daigo-kodzure`・`camp-hikawa-okutama-kodzure`・`camp-kennys-hanno-kodzure`・`camp-muji-tsumagoi-kodzure`・`camp-naritayumebokujo-kodzure`・`camp-pica-chichibu-kodzure`・`camp-pica-fujiyoshida-kodzure`・`camp-rising-field-karuizawa-kodzure`・`camp-riverside-nagatoro-kodzure`・`camp-shimizukoen-noda-kodzure`・`camp-showanomori-forestvillage-kodzure`・`camp-soleil-no-oka-kodzure`・`camp-sweetgrass-kodzure`・`camp-thefarm-katori-kodzure`・`camp-togakushi-kodzure`・`camp-well-nishitanzawa-kodzure`・`camp-wildbeach-kisarazu-kodzure`・`koishikawa-korakuen-kodzure`・`rikugien-kodzure`・`stay-fuji-safari-kodzure`・`stay-izu-animal-kingdom-kodzure`・`stay-karuizawa-omocha-oukoku-kodzure`・`stay-mother-farm-kodzure`・`stay-reoma-kodzure`・`stay-yomiuriland-kodzure`
+- **何を確かめるか**: 壊れた外部リンクを直すことで検索の評価が下がらないこと（害の確認）。押し上げは期待しない
+- **主指標（GSC final・page equals）**: 31本のページのクリックの合計
+- **比較の群**: 2026-12-01〜判定日に md の変更が無く、凍結・ほかの実験の処置と対照に入っていない記事全部。31本のクリックの比（後/前）をこの群の比で割って読む
+- **基準窓**: 2026-11-10〜12-07（28日・final）。値は判定のときに同じ窓で引く（final の値は後から変わらない）。基準窓の期間は動かさない
+- **合格線（公開前に固定）**: 31本のクリックの比 ÷ 比較の群の比が **0.90以上** で「害なし」＝同じ型の残り（下の外したもの）を後の便で直す。**0.90未満** なら害の疑い（1本ずつ見て、リンクの直しと関係のある下がり方かを確かめる。直しは戻さない＝壊れたリンクに戻すことはしない）
+- **外したもの（同じ型の残り・後の便）**: 凍結中の6本（`hamasushi-rinyushoku-mochikomi`・`haneda-rinyushoku-milk`・`haneda-t1-babyroom`・`showa-kinen-koen-kodzure`・`komazawa-koen-jabujabuike`・`mizumoto-koen-jabujabuike`）と、承認済みの変更案と同じ行の2本（`kushikatsu-tanaka-kodzure-koryaku`・`uotami-kodzure-koryaku`）
+- **交絡・汚染（ほかの実験への影響）**: 31本のうち8本が実験49（記事中の広告枠・#522・反映 2026-12-05）の割り付けに入っている。処置5本: `camp-hikawa-okutama-kodzure`・`camp-showanomori-forestvillage-kodzure`・`rikugien-kodzure`・`stay-izu-animal-kingdom-kodzure`・`stay-yomiuriland-kodzure`。対照3本: `stay-karuizawa-omocha-oukoku-kodzure`・`stay-mother-farm-kodzure`・`stay-reoma-kodzure`。変わるのは外部リンクの href と FAQ の回答文の山かっこだけで、広告枠・本文の文字・内部リンクは変わらないので、実験49の読みへの影響は小さいとみる。実験49の判定では、この8本の 12/29 以降を交絡として併記する。開いている #532（台帳なし）が `camp-pica-chichibu-kodzure`・`camp-thefarm-katori-kodzure`・`rikugien-kodzure` を触る（別の行。後に出る方が main を取り込んで確かめる）。年末年始と12月のコアアップデート（12/16 開始）が窓に入る
+- **反映の後にやること（COO）**: 31パスの CF パージと IndexNow（無人の回は CF パージ不可）
+- **登録が遅れた理由**: 12/01 の承認（D-21）のときに台帳への登録が漏れ、12/18 の前日準備が「実験の未登録」で止めた。反映日を 12/18 から 12/29 に移した
+
 ### 51. 4〜10位の面に自社だけの一次情報を足す 第1便（鳥貴族・串カツ田中・サガミ＋びっくりドンキーの分け合いの解消）（2026-11-30 登録・社長方針「4〜10位を1〜3位へ」（勝ち筋プラン 柱①の初回）・fn-serp の競合ブリーフ 2026-11-30 の「既存に追記」の面 / **反映日 案 2026-12-11**（効果測定あり・社長承認のあと fn-release）／**判定日 = 反映日 +28日**（12/11 反映なら比較窓 12/12〜2027-01-08・GSC final が揃う 1/11 ごろに読む）・**再読 = 反映日 +56日**）対照なし（比較の群つき）
 
 - **処置（4面）**: 題・seoTitle・H1 は変えない（11/30 D-7）。各面に、上位の競合と公式が持っていない一次情報を足し、最大の意図の答えを本文の前の方へ出す。
@@ -1120,6 +1133,16 @@ URLを知っているがクロール順を待たせている状態。したが�
 - **交絡**: 年末年始（12月下旬〜1月上旬）が判定窓に入るので差の差で読む。12月のコアアップデート（開始日未定）が窓に入れば記録する。基準窓の中の 12/03 に実験49、12/07・12/12 に家族の記述の便が反映される（処置・対照の記事は触らない。ただし**リンク先5本**（`kodzure-saize-koryaku` `shabuyou-kodzure-koryaku` `ringer-hut-kodzure-koryaku` `hanamaru-udon-kodzure-koryaku` `dennys-stroller`）は #491 が体験の節を書き換える。反映は #491 の後の 12/14 で変えない）
 - **道具**: `scripts/context-link-candidates.mjs`（候補を出すだけで本文は書き換えない。人が `"ok": true` を付けたファイルを `--apply` に渡したときだけ差し込む）。対応表はチェーン名と姉妹記事（`lib/article-cluster-links.ts`）・室内遊び場と区のランチ・駅ランチの題の地名・題の先頭の施設名から作る
 
+### 53. 4〜10位の改稿 第2便の高輪ゲートウェイの子連れランチ（#569・1面）（2026-12-18 登録・社長「3本の実験を台帳に登録して登録し直して」/ **反映日 案 2026-12-29**（効果測定あり・12/29 の2本目の測定の枠・1本目は実験54〔#530〕・pair_ok）／**判定日 = 反映日 +28日**（12/29 反映なら比較窓 12/30〜2027-01-26・GSC final が揃う 1/29 ごろに読む）・**再読 = 反映日 +56日**）対照なし（比較の群つき）
+
+- **処置（1面）**: `takanawa-gateway-kodzure-lunch` に、高輪ゲートウェイシティ公式のベビールーム（地下1階・8:00〜20:00）とベビーカーレンタルの節・表、TL;DR と FAQ を答えから書き直し、FAQ「朝早く着いたとき、授乳やミルクはどこでできる？」を追加。肩書きを家族の設定に合わせた（#576 を取り込み）。題・seoTitle・metaDescription・updatedAt・分類・quickInfo・体験の節・内部リンク・広告とアフィリの枠は変えない（実験51と同じ型：題を変えず答えを前へ）
+- **主指標（GSC final・page equals）**: 主クエリの平均順位（表示で重みづけ）とページのクリック。主クエリの定義（判定でも同じ正規表現で引く）: `高輪ゲートウェイ|高輪ゲート|ニュウマン高輪|高輪` かつ `授乳|ベビールーム|ベビーカー|おむつ|赤ちゃん|子連れ|子供|子ども|キッズ`
+- **事前凍結値（基準窓 2026-11-10〜12-07・28日・final・#行除外）**: ページ 529表示・16クリック。主な語は「授乳室」8.1位・146表示、「ベビーカー ランチ」6.0位・103表示。正規表現で定めた主クエリの値は、判定のときに同じ基準窓を page×query で引く（final の値は後から変わらない）。基準窓の期間は動かさない
+- **比較の群**: 駅・エリアの子連れランチの記事（`-kodzure-lunch`）のうち、2026-12-08〜判定日に md の変更が無く、凍結・ほかの実験の処置と対照に入っていないもの全部。ページのクリックの比（後/前）をこの群の比で割って読む（年末年始と12月のコアアップデートの分を差し引くため）
+- **合格線（公開前に固定・実験51と同じ線）**: ①主クエリの平均順位が **3.5位以内**、または基準窓から **2.0位以上の改善**、かつ ②ページのクリックの比 ÷ 比較の群の比が **1.2以上** で合格。②が **0.9未満** なら害（答えの前出しを戻す案を出す）。どちらでもなければ保留（+56日で同じ線で読む）。1面なので合格しても型の一般化はしない（同じ型の残り9本の結果と合わせて読む）
+- **交絡**: 年末年始（12月下旬〜1月上旬）と12月のコアアップデート（12/16 開始）が窓に入る。同じ日に実験54（#530・URL の後ろの確認日までリンクに入っていた31本の修正）が出るが、この記事は31本に入っていない。#555（12/22）・#556（12/23）は描画の層でこの記事の名前に触れるが、ぶつかりの点検の既知の誤検知（分岐元が古いだけで、今の main に対してこの記事に触れる行は0）。ニュウマン高輪の公式は 12/04 から一時停止中で、ニュウマン側の表は 8/18 時点のまま（再開したら照合。事実の更新は処置の条件の範囲）
+- **登録が遅れた理由**: 12/08 の承認時に台帳への登録が漏れ、12/18 の前日準備が「実験の未登録」で止めた。反映日を 12/18 から 12/29 に移した。同じ便（4〜10位の改稿10本・#565〜#574）のうち #566・#565・#568 は登録なしで 12/12〜12/14 に反映済み、#567・#571・#572・#570・#573・#574 も未登録（この節は #569 だけを扱う）
+
 ## 機械可読ブロック（`scripts/check-frozen.mjs` が読む正本）
 
 CIの凍結ガードは、上の各節から凍結slug・凍結URLを機械的に拾う。
@@ -1571,6 +1594,23 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 
 ## 汚染の記録
 
+### サイゼリヤのキッズメニュー記事の事実の訂正（作業 2026-12-24・反映日は社長承認後に記入）— 実験2（判定済み）の処置 `saizeriya-kids-menu`
+- **何を**: コーンクリームスープの熱量と食塩相当量、公式に掲載の無いデザートの記述、設備の表とFAQの断定を公式の記載に合わせた。キッズのドリンクバーの料金と、0〜1歳の項のアレルゲンの注意、出典の節を足した。題・見出しの並び・体験の節・内部リンクのリンク先は変えていない。
+- **どの実験の・どの群に**: 実験2の処置群。判定日（2026-09-16・2026-10-21）はどちらも過ぎている。凍結の登録は外していない。凍結の例外（事実誤りの修正）。
+- **判定での扱い**: 影響なし（判定済み）。
+
+### 公式の価格に合わせた事実の訂正3本（作業 2026-12-12・反映日は社長承認後に記入）— 実験13の対照 `kfc-kids-menu`（判定済み）・実験8の `yayoiken-morning-kosodate`（凍結中）・実験2の処置群 `saizeriya-kids-menu`（判定済み）
+- **何を**: 公式サイトの2026年12月12日の表示に合わせて、価格と品名だけを直した。題・見出しの構成・内部リンク・体験の節・広告の位置は変えていない。
+  - `kfc-kids-menu`: 「骨なしケンタッキー（単品1ピース330円）」を公式の「骨なしオリジナルチキン」350円に直した（330円は骨ありの「オリジナルチキン１ピース」の価格）。出典 https://www.kfc.co.jp/menu/ ・キッズページ（590円）は変わらず。
+  - `yayoiken-morning-kosodate`: 「サバの塩焼朝食」600円（税抜546円）を640円（税抜582円）に直した。ほかの朝食5品は同日の公式と一致。出典 https://www.yayoiken.com/menu_list/index/13
+  - `saizeriya-kids-menu`: ミラノ風ドリア300円→320円〜、辛味チキン300円→320円〜、ハンバーグステーキ400円→430円〜（税込・公式「人気メニュー」）と、メニューブックの冊数の注記（公式の一覧は9冊）。さらにコーンクリームスープ150円→160円、ポップコーンシュリンプ300円→320円、ポテトのグリル300円→320円、小エビのサラダ350円→370円〜、たっぷりコーンのピザ400円→420円、タラコフォッカチオ228円→260円（いずれも税込・公式のグランドメニュー2026年10月版と「人気メニュー」で確認）。出典 https://www.saizeriya.co.jp/menu-popular/ ・ https://www.saizeriya.co.jp/menu/
+- **どの実験の・どの群に**:
+  - `kfc-kids-menu`: 実験13（判定日 2026-12-01・判定済み）の対照。判定は 2026-12-07 に読み終えている（牛角は測定不能・CoCo壱は不合格）ので、判定には影響しない。凍結の登録は外していない（外すかどうかは別の判断）。
+  - `yayoiken-morning-kosodate`: 実験8（判定 2026-11-20 の60日・2026-12-20 の90日）の対象7本のうち1本。事実誤りの修正は台帳の例外として許されている（「例外的に触ってよいのは、事実誤り・安全・法令の修正」）。90日の判定（12/20）では、この記事を除いた6本の合計も併記する。
+  - `saizeriya-kids-menu`: 実験2（判定日 2026-09-16・2026-10-21）の処置群。どちらの判定日も過ぎている。凍結の登録は外していない。
+- **描画層の変化（check-frozen）**: 本文の価格と品名の訂正だけ。内部リンクは足していない。結果は変更案の本文に書く。
+- **判定での扱い**: 実験13・実験2は影響なし（判定済み）。実験8の90日は、`yayoiken-morning-kosodate` を除いた6本の合計を併記する。
+
 ### #645 アンパンマンこどもミュージアム4館の削除で実験49の4本を直した（反映予定 2026-12-20・社長 2026-12-19「12/20に出す」）— 実験49（処置1本・対照3本）
 - **何を**: 横浜・名古屋・神戸・福岡のアンパンマンこどもミュージアムのスポットと専用プランを削除し、記事12本から施設の言及を外した（版権元の許諾の問題で仙台を #632 で削除したのと同じ理由・同じ消し方）。そのうち実験49の記事は次の4本。
   - 実験49 処置: `shitsunai-asobi-yokohama`（題「5選」→「4選」・説明文・結論・一覧表・施設の節1つ・年齢別の表・FAQ 1問を削除または書き換え）
@@ -1643,6 +1683,20 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - **描画層の変化（check-frozen）**: 本文の語の差し替えだけで、本文キーワード自動リンクの対象語は増減しない（検査の数字は PR 本文に書く）。
 - **判定での扱い**: 実験2の判定日（2026-09-16・2026-10-21）はどちらも過ぎているので補正しない。凍結は解除しない。
 
+### 救急の案内・食品の切り方・アレルギー表示の品目数を公的資料に合わせて直した（変更案 2026-12-23・公開日は未定）— 実験22・48・49
+- **何を**（記事44本）: ①けいれん・呼吸困難・意識の異常・血便・止まらない嘔吐などを #7119 や日中の受診へ案内していた文を、総務省消防庁の子ども向け案内に合わせて119番に直した。②ぶどう・ミニトマトの「半分」「丸のまま」の書き方を、消費者庁の注意喚起に合わせて「乳幼児には4等分」にした。③硬い豆・ナッツ・福豆・落花生は、日本小児科学会などの注意に合わせて「5歳以下には食べさせない」と分けて書いた。④特定原材料の「7品目」「8品目」を、消費者庁の令和8年4月時点の9品目（くるみ・カシューナッツを追加）に直した。⑤相談窓口の名称と番号の書き方をそろえた。題・説明文・H2の数・サイト内のリンク・updatedAt は変えていない。見出しは、救急受診の9本、アレルギーの1本、誤嚥の1本、節分の代替案の1本の文言だけを変えた。箇条書きは年齢で分けるために行を増やし、節分の代替案から2項目を外した。
+- **どの実験の・どの群に**（`lib/inarticle-ad-pilot.ts`・`lib/next-read-pilot.ts`・実験50 の一覧と機械で突き合わせた）:
+  - 実験49 処置（9本）: `aki-iro-asobi-kodomo` `cafe-chain-kodzure-ranking-2026-6sha` `kakigori-kodomo-tezukuri-recipe` `kodomo-marshmallow-chocolate-bar-5min` `kodomo-mizuboso-taisho` `kodomo-renji-mushipan-3pattern-oyatsu` `kodomo-rs-virus-symptoms` `kodomo-tashukubyou-taisho` `kodzure-restaurant-erabikata-kanzen-guide`
+  - 実験49 対照（10本）: `asagohan-hoikuen-15pun` `eiyou-bento-hoikuen-1week` `ikuji-noiroze-sign` `kodomo-adeno-symptoms` `kodomo-icho-en-taisho` `kodomo-pick-omoshiro-obento-kazarigiri-fuyou` `kodomo-toppatsuhasshin-taisho` `kodomo-yobou` `tanabata-kazari-tedukuri-kodomo` `tsuyu-obento-itamanai-kufuu-7`
+  - 実験48 処置（3本）: `halloween-isho-tedukuri-kazari-kodomo` `kodomo-houchou-itsukara` `kodzure-famires-15sen`
+  - 実験48 対照（2本）: `kodomo-hitori-de-taberareru-5` `kodomo-no-hi-kyaraben`
+  - 実験50: 処置・対照とも無し
+  - 実験22 ガードレール（凍結）: `youjishoku-kanryouki-1week-rota`（献立の表の1か所だけ。「半分カット」→「4等分にカット」）
+- **実験48の「次に読む」のリンク先を直した関係**（元の記事→直した記事）: `sango-nukege-taisaku`→`sango-mental-care`、`natsu-kodomo-shokuyoku-nai-recipe-10`→`kakigori-kodomo-tezukuri-recipe`、`tanabata-kazari-tedukuri-0-6sai-7shurui`→`tanabata-kazari-tedukuri-kodomo`。ほかに `cafe-chain-kodzure-ranking-2026-6sha`・`halloween-isho-tedukuri-kazari-kodomo`・`hoikuen-kaeri-15min`・`kodzure-famires-15sen` も処置の記事のリンク先。
+- **直していないもの**: 凍結中の `bamiyan-kodzure-koryaku` `okashi-tezukuri-oyatsu-kodomo` `rinyuushoku-frozen-gekkabetsu` `shumatsu-gohan-tsukurioki-nashi` の同じ型の記述は、凍結が外れた後に直す。
+- **なぜ判定の後にしなかったか**: 子どもの救急と窒息に関わる誤りで、待つほど読んだ人に害が及ぶ恐れがあるため。
+- **判定での扱い**: どれも本文の数文字〜数行で、広告枠・「次に読む」・リンクの数は変わらない。実験48・49 は上の記事を外した値も並べて読む。実験22 のガードレールの確認では、公開日を注記する。
+
 ### R1b の判定後に保留分を直す（作業 2026-12-04・反映日は社長承認後に記入）— 実験26（R1b・判定済み）対17の対照・対20の処置
 - **何を**: `ikea-smaland`（対17の対照）の凍結中に保留した6件を、IKEA 公式（スモーランドの案内ページ・福岡新宮／長久手／立川／船橋／新三郷のストアページ・2026年12月4日）で照合して直した。題・説明文・lede の「福岡新宮のみ予約制」を長久手の事前時間受付も含む書き方に、店舗表に新三郷・立川・長久手を追加、関連記事のアンカーの「離乳食無料」を現行の題に合わせて変更（リンク先と本数は不変）、出典 URL を現行の案内ページに更新、公式に記載のない設備の断定（設備表・呼び出し機・ベビーカー置き場・服の色の申告など）を外した。updatedAt を 2026-12-04 に。`fujiq-thomas-land-kosodate`（対20の処置）は「我が家のリアル」直下の保留の注記1文を削除（社長決定：体験の2段落は削除のまま）。
 - **どの実験の・どの群に**: 実験26（R1b）。2026-12-02 判定済みの後の変更で、判定には影響しない。凍結の登録は外していない（外すと自動内部リンクの描画が変わるため、解除は別に判断する）。
@@ -1653,6 +1707,13 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 - **何が**: 新記事4本の公開後、関連記事欄（section.av3-related）に新記事が入った。`tokyo-station-babyroom`・`haneda-t1-babyroom` ← `nagoya-station-babyroom`／`takanawa-gateway-kodzure-lunch`・`tokyo-kichijoji-kodzure-lunch`・`tokyo-station-kodzure-lunch` ← `kahaku-ueno-kodzure-lunch`／`haneda-rinyushoku-milk` ← `tetsudo-hakubutsukan-kodzure-lunch`。#506 の本文の予測どおり。
 - **判定での扱い**: R1b の比較窓（11/02〜11/29）の後の反映なので、判定には重ならない。延長して読む場合は 12/04 以降を交絡として併記する。
 - 凍結リスト（機械可読ブロック）の他の面と 137本には、新記事4本の入り込みは見つからなかった（取得できた面のみ・関連欄の無い短いslug 9件は対象外）。
+
+### `2sai-kanshaku-koekake-top10` の調査の体裁を外して書き直す（作業 2026-12-25・反映は社長承認後、2026-12-29 以降）— 実験48・49 のどちらの群でもない記事
+- 中身: 記録の無い人数の集計・順位（TOP10）・目安の数字を外し、こども家庭庁が掲載する資料の内容に置き換えた。題・説明文・本文・見出しを変えた。slug と「関連記事」の節のリンクは変えていない。
+- 実験48 への影響: 処置の `1sai-hankou-ki`・`kodomo-donaru-taisho` の「次に読む」のリンク先の1本。リンク先は同じで、題が変わるためリンクの文言が変わる。判定ではこの2本の 2026-12-29 以降を併記する。
+- 描画層の変化（check-frozen）: 本文から「おやつ」の語が無くなり、この記事から `okashi-tezukuri-oyatsu-kodomo`（実験26 対23の処置・判定済み）への本文キーワード自動リンク1本が消える。
+- 関連記事の欄（relsim・作業日のデータで now=2026-12-29）: 3本が入れ替わる（`2sai-kanshaku-koekake-top10`・`hoikuen-sougei-jitan`・`tsuyu-obento-itamanai-kufuu-7`）。
+- 実験49 への影響: 入れ替わる欄のうち `hoikuen-sougei-jitan`・`tsuyu-obento-itamanai-kufuu-7` は対照。2026-12-29 に出すと判定窓（〜2027-01-02）の中で2本の欄が1本ずつ以上変わる。実験48の記事の欄は変わらない。2027-01-03 以降に出せば判定窓には入らない。
 
 ### `bamiyan-yoji-drinkbar` の記録のない体験の節を外す（作業 2026-12-08・反映日は社長承認後に記入）— 実験2（判定済み）の処置 `bamiyan-kodzure-koryaku` へのリンクの周辺文
 - **何を**: `bamiyan-yoji-drinkbar` の節「体験メモ｜2歳児と4歳児で行く場合」（見出しと、書き手の家族の人数・注文・金額の目安の段落）を外した。その段落にあった `bamiyan-kodzure-koryaku` へのリンクは、残した案内の1文（前の節の末尾）に移した。`bamiyan-kodzure-koryaku` 自体は変えない。
@@ -1945,6 +2006,18 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 
 `kisoji-okuizome-shichigosan`（凍結外・137本コホート外・どの実験の処置・対照でもない）。「お食い初め膳の単品名・料金は公式に確認できませんでした」等の記述が、公式「お子様料理」ページ（お食い初め膳 税込3,850円・一歳お祝いプラン 税込8,800円・お子様御膳 税込2,200円・ぼんぼり 税込1,100円）と食い違っていたため、公式の記載に合わせて本文・早見表・FAQ・出典を訂正する（社長承認 2026-10-18「事実訂正なので通常のSEO実験とは区別」）。**title・H1・metaDescription・updatedAt は変えない**（表示の「情報確認」日＝verifiedAt だけを 2026-10-18 に）。実験として合否は作らない。updatedAt を据え置くので、関連記事の選定（更新7日以内の加点）で他ページの関連欄は動かない。
 
+### 根拠の記録が無い順位・点数・比率の一言を16本から外した（便A・作業 2026-12-25・反映日は社長承認後に記入）— 事実の訂正
+- **何を**: 「総合◯位」「◯/50点」「5軸採点」「No.1」「約◯%」や、順位の根拠が無い見出しの「◯位」を外した。題・見出しの並び・内部リンクの本数と行き先・updatedAt は変えていない（updatedAt を動かすと関連記事欄が凍結面と実験の記事で入れ替わるため）。関連記事欄の変化は0。
+- **見出し・リンクの文字を変えた記事**: `yuzuan-kodzure-koryaku`（見出し1本の「No.1」を削除）・`seal-book-ranking`（見出し5本の「◯位：」）・`halloween-kasou-junbi`（見出し5本の「ランキング」「◯位：」「番外：」）・`kanto-doubutsuen-1sai-kara-ranking`（見出し11本）・`tullys-coffee-kodzure-koryaku`／`kourakuen-kodzure-koryaku`（関連記事の一覧のリンクの文字から点数・順位の語を削除。行き先は同じ）。
+- **実験48（次に読む）の処置群**: `jonathan-morning-kosodate`・`takeout-bento-kodzure-anzen-guide`・`halloween-kasou-junbi`。
+- **実験48の対照群**: `yuzuan-kodzure-koryaku`・`kourakuen-kodzure-koryaku`・`onyasai-kodzure-koryaku`。
+- **実験49（記事中の広告枠）の処置群**: `gyudon-4chain-kodzure-hayami`・`seal-book-ranking`。**対照群**: `udon-soba-3chain-kodzure`。
+- **凍結中**: `tullys-coffee-kodzure-koryaku`（実験17の対照。計画中の KY-GROW-NEWVSRETITLE の対照でもある）。順位の1文と関連記事の一覧のリンクの文字だけ。
+- **描画で変わるもの**: `seal-book-ranking` は見出しの「◯位」が無くなるため、構造化データの ItemList（5項目）が出なくなる。`seal-book-ranking`・`udon-soba-3chain-kodzure`・`cafe-3chain-kodzure-hikaku` は、順位が無くなったので「ランキング・No.1等の表記」の注記を出さない（`hideRankingDisclosure`）。
+- **どの実験にも入らない記事**: `yakiniku-5chain-kodomo-2026`・`sanmarc-cafe-kodzure-koryaku`・`hottomotto-kodzure-koryaku`・`ringer-hut-kodzure-koryaku`・`cafe-3chain-kodzure-hikaku`・`kanto-doubutsuen-1sai-kara-ranking`。
+- **判定での扱い**: 各実験の主判定からは外さない。反映日以降をまたぐ窓で読むときは、上の記事に本文の小さな訂正が入ったことを併記する。
+- **今回は残した箇所（先に出る変更案と隣り合うため、その公開の後に直す）**: `gyudon-4chain-kodzure-hayami` の冒頭の一覧の「子連れ総合1位」「取り分け最強」（#796 の後）・`jonathan-morning-kosodate` の冒頭の一覧の「約76%」（#795 の後）・`yakiniku-5chain-kodomo-2026` の冒頭の一覧の「総合1位」（#834 の後）。
+
 ### 実験13の仕上げ（2026-10-17・赤から/神座のPRに同梱）— 統合元へ残っていた描画リンクの除去
 
 `lib/article-product-hints.ts` のチェーン横断チップ（「同じお店・チェーン比較で迷わない」）が、統合で消えた `gyukaku-kids-menu`（牛角攻略から）と `cocoichi-baby-chair`（CoCo壱 kids-menu から・301で自分自身へ戻る）へのリンクを描画し続けていたため、両チェーンを `CHAIN_DISPLAY_NAMES`・`CHAINS_WITH_KIDS_MENU` から外した。凍結中の処置ページ2本の描画リンクが各1本減る（実験13の処置の一部。対照 kfc は不変）。
@@ -2039,6 +2112,13 @@ PR #412 とその追加修正（全589駅の台帳更新、対応表の廃止、
 **判定への影響の見立て**: 入れ替わったのは各ページの末尾の関連リンク1本で、被リンク側は公開直後の新規ページ。137本の判定（page equals のクリック）・実験15の判定への影響は小さいと見るが、判定時に「関連欄の入れ替わりあり（2026-10-18）」と注記する。
 
 **再発防止の案（未実施・社長判断）**: 凍結面・137本コホートの関連欄を固定する（凍結 slug の記事では `FROZEN_INBOUND_CUTOFF` 以降に公開・更新された記事を候補から外す）。描画層のコード変更なので別PR・別承認。サンマルクのPR（実験17）は、この仕組みを踏まないよう updatedAt を据え置いた。 **2026-10-18 社長判断: 一律固定の実装は承認しない。まず、どのページで関連リンクが変動し、各実験の測定にどの程度影響するかを調査する。**
+
+### 年末年始の案内の事実訂正3記事（作業 2026-12-25・反映予定 2026-12-29）— 汚染の記録
+
+- **何を**: 室内遊び場2記事に、冬休みは平日も土日祝の料金になる期間を足した（柏のスキッズガーデン 12月21日〜1月8日、一宮のちきゅうのにわ 12月24日〜1月11日。運営会社のお知らせで確認）。お正月の遊びの記事は、食べ物の一覧の2行を国の手引き（餅・白玉・飴は5歳まで使わない）に合わせた。
+- **対象の群**: `shitsunai-asobi-kashiwa`（実験49の対照）・`shitsunai-asobi-ichinomiya`（実験48の対照）。`oshogatsu-asobi-kodomo-2026` は群の外。
+- **変えていないもの**: 題・説明文・更新日・見出し・サイト内のリンク・広告。関連記事の欄は動かない。
+- **判定での扱い**: 2記事は対照のまま数える。
 
 ### 実験16の処置の実施（2026-10-18・焼肉トラジのPR）— 汚染ではなく処置そのもの
 
@@ -2325,6 +2405,19 @@ PR #256 で関連記事に内部リンクを1行追加してしまった。実�
   料金見出しの併記セクションを本文に追加＝「タイトルのみ変更」の単一変数が崩れた。
   **9/30の判定はこの3本を除外し、`cocoichi-kids-menu` `mos-burger-kids-menu` `gusto-kids-menu` の3本で行う。**
 
+### 医療・応急・発達の記事40本を、公的な資料に合わせて直した（変更案 2026-12-25・反映日は承認後に記入）— 実験48・49 の汚染の記録
+
+- **何を**（記事40本。うち11本は、赤ちゃんの寝かせ方の行が中心。その中の4本は、せき・発熱・RS の119番の目安も直した）: 誤飲・窒息・やけど・けが・発熱・熱中症・感染症の「119番の目安」と手当て、予防接種の期限、寝かせ方、心がつらいときの相談先、発達を相談する目安などを、消防庁・厚生労働省・こども家庭庁・日本小児科学会・日本中毒情報センターなどの資料と1文ずつ照らして直した。関連記事の節の前に、照らした範囲と資料へのリンクを1行足した（寝かせ方の11本と `sango-nukege-taisaku` は無し）。題を変えたのは `kodomo-misui-taisho` だけ（「吐かせ方」の語を外した）。説明文を変えたのは `kodomo-misui-taisho`・`ikuji-noiroze-sign`・`ikuji-noroze-sign` の3本、書き出しの文を変えたのは `kodomo-misui-taisho`・`honyuubin-shoudoku`・`sango-mental-care` の3本。見出しは19か所の言葉を直した（H2とH3の数・並びは同じ）。サイト内のリンク・広告は変えていない
+- **どの実験の・どの群に**（`lib/inarticle-ad-pilot.ts`・`lib/next-read-pilot.ts` と突き合わせた。48の処置はリンク元だけを数えた）:
+  - 実験49 処置: `akachan-nekashitsuke-kanzen-guide-0-1sai`・`kodomo-koushuu-genin-keacare`・`kodomo-mizuboso-taisho`・`kodomo-rs-virus-symptoms`・`kodomo-shaberu-itsukara`・`kodomo-tashukubyou-taisho`・`mugi-aleergi-meal-kodomo`・`wanope-tsurai-taisho`
+  - 実験49 対照: `ikuji-noiroze-sign`・`ikuji-noroze-sign`・`kodomo-toppatsuhasshin-taisho`・`kodomo-yakedo-taisho`・`kodomo-yobou`
+  - 実験48 処置: `3-6sai-ikuji-kanzen-map`・`honyuubin-shoudoku`・`sango-nukege-taisaku`
+  - 実験48 対照: `1-2sai-ikuji-kanzen-map`・`2sai-jump-dekinai-shinpai`・`2sai-tomodachi-asobenai-taisho`・`sango-haircare`・`sango-sex-less`・`sango-taikei-modoshi`
+  - 群に入っていない: `0sai-ikuji-kanzen-map`・`9gatsu-yobosesshu-4sai-made-checklist`・`hatattsu-mileage-0-6sai-checklist`・`kodomo-allergy-bien`・`kodomo-hatsunetsu-kyu-taisho`・`kodomo-ichouen-taisho`・`kodomo-kega-oukyu`・`kodomo-misui-taisho`・`sango-mental-care`・`akachan-yoku-haku-genin-taisho`・`oyasumi-ato-oya-jikan`・`kodomo-rs-shoujou`・`kodomo-seki-tomaranai`・`kodomo-kaze-hayaku-naosu-kanzen-guide`・`kodomo-no-kaze-hatsunetsu-taiou`・`kodomo-hanamizu-tsuduku-byouin`・`yonaki-taisaku-0-1sai`・`ohirune-nansai-made`
+- **更新日**: 40本とも動かしていない（12/23 の安全の訂正44本と同じ）。動かすと関連記事の欄が100本以上で入れ替わり、実験48・49 の面に広く及ぶため。関連記事の欄が変わるのは、題を直した `kodomo-misui-taisho` の1本だけ（本番と同じ計算で再現）
+- **なぜ判定の後にしなかったか**: 通報や受診が遅れる・手当てを誤る恐れのある書き方があり、待つほど読んだ人に害が及ぶため
+- **判定での扱い**: 上の処置・対照の記事を外した値も並べて読む
+
 ### 実験4の処置群3本 — FAQセクションが公開時から未描画だった（2026-09-01に修正）
 
 **処置群3本すべてで、`## よくある質問` セクションが本番にまったく出ていなかった。** 原因は
@@ -2409,6 +2502,11 @@ PR #256 で関連記事に内部リンクを1行追加してしまった。実�
 群間比較は歪まない判断だが、判定時に絶対値の不連続（2026-08-24前後）が見えたら
 このテンプレ変更を原因候補に入れること。
 
+### イメージ画像の注記と alt の変更（作業 2026-12-25・反映日は承認後に記入）— サイト全体・進行中の全実験の処置と対照
+- **何を**: 記事・イベント・スポットのうちイメージ画像（生成AIで作ったと記録で確かめた画像と、汎用のイメージ画像）を使うページで、画像の alt を汎用の説明に変え、メイン画像に「※イメージ（AIで作成）」「※イメージ」を表示する。構造化データの image に同じ説明（caption）を付け、og:image に alt を付ける。本文・題・見出し・updatedAt・広告の枠は変えない。
+- **どの実験の・どの群に**: 同じ規則でサイト全体に掛かり、処置と対照の片方を選んで直していない。記事のメイン画像の下に注記が1行増えるぶん、本文の開始位置は少し下がる。
+- **判定での扱い**: 反映日を境に全群に掛かる変更として併記する。群ごとのイメージ画像の割合は同じとは限らないので、差が小さい判定ではこの日の前後の不連続を確かめる。
+
 ### `tokyo-kodomo-mushiyoke-spot.md` — 実験1から除外（2026-08-19）
 一次情報の監査で、この記事が**採集を公式に禁止している場所を最上位で推していた**こと
 （滝山公園「採集は原則禁止」・高尾山「動植物を採集・採取することはやめましょう」）と、
@@ -2484,6 +2582,15 @@ PR #256 で関連記事に内部リンクを1行追加してしまった。実�
 - **交絡として残すもの**: 基準日 2027-01-18 の計算では、なだ万・美濃吉の関連欄はうかいが無ければ `kitaohji-okuizome`・`daishogun-kodzure-koryaku` に入れ替わるはずだった。うかいが入るので、**137本の `daishogun-kodzure-koryaku` は1月中旬以降に付くはずだった関連欄からのリンク2本（なだ万・美濃吉）が付かない**（今あるリンクが減るのではない）。凍結面・対照群・実験49 の記事の関連欄は、どの基準日でも変わっていない。
 - **本文の自動リンク**: 公開前の記録（定期便コホート 12/09・12/11）のとおりで、追加の補正はしない。
 - **送信**: 12/19 に2本を Google（Indexing API・2件成功）と IndexNow（200）へ送った（`docs/indexing-submitted.log`・`docs/indexnow-submitted.log`）。
+
+### 名古屋駅の子連れランチのベビーカー貸出・調乳の事実訂正（作業 2026-12-23・反映は 2026-12-29 以降の案）— 実験31・処置C／実験61（#714）の処置
+
+- **何を**: `nagoya-kodzure-lunch` の本文・表・よくある質問・要約で、同じ駅ビルのタカシマヤ ゲートタワーモール（jr-tgm.com/faq）とジェイアール名古屋タカシマヤ（jr-takashimaya.co.jp/faq/）のベビーカー貸出・授乳室・調乳・おむつ交換の記載を足し、貸出を「記載なし」として別の施設だけを案内していた箇所と、タカシマヤの公式サイトが停止中とする記述を直した（2026-12-23 照合）。2026-27年の年末年始の休業・営業（モール・タカシマヤ・レストラン街・ミッドランドスクエア・大名古屋ビルヂング）も足した。
+- **説明文**: 1語だけ直した（「調乳用の熱湯」→「調乳用温水器」・公式の表記・社長の承認 2026-12-23）。実験61の処置の題は変えていない。
+- **変えていないもの**: title・seoTitle・updatedAt・見出し・内部リンク。外部の出典リンクは8本増えた（うち4本は2026-27年の年末年始の営業案内）。ほかに、同じ出典への本文内リンクが1か所。
+- **実験31**: 処置C（公開後は事実修正のみ）。記事の窓が閉じた後に反映し、記事の判定は反映日より前の日付だけで読む。対照側の博多・仙台は変えていない。
+- **実験61**: 題の変更の前の窓（2026-12-21〜2027-01-17）の途中で、処置の本文だけが変わる混ざり。対照2本は変えていない。判定では反映日を併記し、反映日の前後で処置の表示と順位に段差がないかを確かめる。題の効果と本文の訂正の効果は、前の窓の中の分だけ分けきれない。
+- **同じ変更案の授乳室の記事（`nagoya-station-babyroom`）**: タカシマヤ ゲートタワーモールの階の記載を公式のフロアガイドに合わせて B1F〜8F に直し、モールの2026-27年の年末年始の休業と出典を足した。title・updatedAt・見出し・内部リンクは変えていない。
 
 ## ゲートA1の例外（表示ゼロのクエリへの新規URL）
 
