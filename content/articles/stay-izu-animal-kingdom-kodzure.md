@@ -98,8 +98,8 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://izu-resort-villa.com/（2026年8月23日確認）
-- 園の公式サイト: https://izu-animal-kingdom.com/（2026年8月23日確認）
+- 公式サイト: <https://izu-resort-villa.com/>（2026年8月23日確認）
+- 園の公式サイト: <https://izu-animal-kingdom.com/>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://izu-animal-kingdom.com/news-and-topics/news-and-topics-2654/
   - https://izu-resort-villa.com/animal-villa
