@@ -4,6 +4,7 @@
  */
 import type { AreaSlug } from '../../area';
 import type { Spot } from '../../spots';
+import { SPOTS_EXTRA_OUTREACH_2026_12_NOGATA } from '../outreach-2026-12-nogata';
 import { KOFUNKAN } from './kofunkan';
 import { KUMAMOTO_BIJUTSUKAN } from './kumamoto-bijutsukan';
 import { UMIKAJI } from './umikaji';
@@ -14,6 +15,7 @@ import { SAITAMA_SUIZOKUKAN } from './saitama-suizokukan';
 import { SPOTS_EXTRA_OUTREACH_2026_12_OSASA } from '../outreach-2026-12-osasa';
 
 export const SPOTS_EXTRA_OUTREACH_2027_01: Partial<Record<AreaSlug, Spot[]>>[] = [
+  SPOTS_EXTRA_OUTREACH_2026_12_NOGATA,
   KOFUNKAN,
   KUMAMOTO_BIJUTSUKAN,
   UMIKAJI,
