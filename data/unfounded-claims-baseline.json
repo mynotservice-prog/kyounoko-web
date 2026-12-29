@@ -29,24 +29,6 @@
   ],
   "entries": [
     {
-      "slug": "2sai-kanshaku-koekake-top10",
-      "rule": "aggregate",
-      "until": "2027-03-04",
-      "note": "2026-10-11 の検査の強化で検出（集計の記録が見当たらない「約N件の声を分析／〜という声が約N%」）。便の案 未割当"
-    },
-    {
-      "slug": "2sai-kanshaku-koekake-top10",
-      "rule": "rank",
-      "until": "2027-01-31",
-      "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
-    },
-    {
-      "slug": "2sai-kanshaku-koekake-top10",
-      "rule": "survey",
-      "until": "2027-01-31",
-      "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
-    },
-    {
       "slug": "baby-jama-iwareta",
       "rule": "anon-voice",
       "until": "2027-01-07",
