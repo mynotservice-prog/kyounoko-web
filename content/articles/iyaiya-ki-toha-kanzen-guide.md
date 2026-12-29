@@ -104,7 +104,7 @@ legacyHero: /hero/baby-03.webp
 9. **「ぎゅっと抱っこしよう」**：物理的安心感
 10. **「気分を変えようか、外行く？」**：気分転換
 
-詳しくは [2歳児癇癪 声かけTOP10](/article/2sai-kanshaku-koekake-top10) で。
+詳しくは [2歳のかんしゃくと声かけ](/article/2sai-kanshaku-koekake-top10) で。
 
 ## 親の心構え
 
@@ -174,23 +174,6 @@ legacyHero: /hero/baby-03.webp
 
 自治体の発達相談・小児科に。
 
-## 我が家のリアル
-
-娘の2歳半〜3歳のイヤイヤ期、本当に消耗しました。
-
-**特に大変だった出来事**：
-- スーパーで床に寝そべって30分泣く
-- 朝の着替えに毎日1時間
-- 食事中に皿をひっくり返す
-
-**効いた工夫**：
-- 選択肢2つ提示（赤いシャツと青いシャツどっち？）
-- 時間に余裕（朝は30分前倒し）
-- 「いやなんだね」共感
-- 私のメンタル維持（休日は妻と交代）
-
-3歳になった瞬間、嘘のように落ち着きました。「永遠に続くと思った」けど終わるんです。
-
 ## まとめ
 
 イヤイヤ期は「子どもの自立心の芽生え」。**発達の証であり、悪いことではない**。
@@ -209,7 +192,7 @@ legacyHero: /hero/baby-03.webp
 
 ## 関連記事
 
-- [2歳児癇癪 声かけTOP10](/article/2sai-kanshaku-koekake-top10)
+- [2歳のかんしゃくと声かけ](/article/2sai-kanshaku-koekake-top10)
 - [兄妹喧嘩 仲直りのテクニック](/article/kyoudai-kenka-naka-naoshi-natsuyasumi)
 - [1〜2歳の育児 完全マップ](/article/1-2sai-ikuji-kanzen-map)
 - [人見知り・後追いはいつまで？](/article/hitomishiri-atooi-itsumade)

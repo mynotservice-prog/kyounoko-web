@@ -75,62 +75,31 @@ const EXPERIMENT_FROZEN_SLUGS = new Set([
  */
 export const FROZEN_INBOUND_CUTOFF = '2026-09-25';
 export const FROZEN_TARGET_SLUGS = new Set([
-  'bamiyan-kids-menu', 'bamiyan-kodzure-koryaku', 'bamiyan-morning-kosodate', 'bigboy-morning-kosodate',
-  'bikkuri-donkey-kids-menu', 'bikkuri-donkey-kodzure-koryaku', 'bikkuri-donkey-morning-kosodate',
-  'cocos-kids-menu', 'dennys-morning-kosodate', 'fureai-nouen-setagaya-aki-kodzure',
-  'gusto-morning-kosodate', 'hoshino-morning-kosodate',
-  'komazawa-koen-jabujabuike', 'komeda-morning-kosodate',
+  'bamiyan-kids-menu', 'bamiyan-kodzure-koryaku',
+  'bikkuri-donkey-kids-menu', 'bikkuri-donkey-kodzure-koryaku',
+  'cocos-kids-menu', 'fureai-nouen-setagaya-aki-kodzure',
+  'komazawa-koen-jabujabuike',
   'mikangari-musashimurayama-kodzure', 'mizumoto-koen-jabujabuike', 'mogitori-nerima-aki-kodzure',
-  'mos-burger-morning-kosodate', 'ootoya-morning-kosodate',
-  'royalhost-morning-kosodate', 'saizeriya-kids-menu',
-  'sukiya-morning-kosodate', 'yayoiken-kodzure-koryaku',
-  'yayoiken-morning-kosodate',
-  // 実験11（デニーズ title 語彙併記・2026-10-17）: 処置1本＋対照1本
-  'dennys-kids-menu', 'royal-host-kids-menu',
+  'saizeriya-kids-menu',
+  'yayoiken-kodzure-koryaku',
   // 実験10（一蘭301・2026-10-17）: 処置1本＋対照ペア2本
   'ichiran-kodzure-koryaku', 'yakiniku-king-kids-menu', 'yakiniku-king-kodomo-ryokin',
-  // 実験12（五右衛門型の先行2本・2026-10-17）
-  'machida-shoten-kodzure-koryaku', 'tadokoro-shoten-kodzure-koryaku',
-  // 実験15（五右衛門型 第2陣・2026-10-17）
-  'akakara-kodzure-koryaku', 'kamukura-kodzure-koryaku',
-  // 実験16（五右衛門型 第3陣・焼肉トラジ・2026-10-18）
-  'toraji-kodzure-koryaku',
-  // 実験17（サンマルクカフェ 店舗別キッズセット・2026-10-18）: 処置1本＋対照1本
-  'sanmarc-cafe-kodzure-koryaku', 'tullys-coffee-kodzure-koryaku',
-  // 実験19（華屋与兵衛 title 語彙併記・2026-10-18）: 処置1本＋対照2本
-  'hanaya-yohei-kodzure-koryaku', 'washoku-sato-kodzure-koryaku', 'nakau-kodzure-koryaku',
-  // 実験18（ステーキガスト料金記事の title・2026-10-18）: 処置1本＋測定対象1本＋対照2本
-  'steak-gusto-kodomo-ryokin', 'steakgusto-kids-menu', 'bigboy-kids-menu', 'bigboy-kodomo-ryokin',
-  // 実験20（五右衛門型 第4陣・やまなか家・2026-10-18）
-  'yamanakaya-kodzure-koryaku',
-  // 実験21（五右衛門型 第5陣・ラーメン横綱・2026-10-19）
-  'yokozuna-ramen-kodzure-koryaku',
+  // 実験17（サンマルクカフェ・11/25 合格）: 処置は外した。対照のタリーズは横断台帳 KY-GROW-NEWVSRETITLE（計画中）の対照なので残す
+  'tullys-coffee-kodzure-koryaku',
   // 実験22（1歳の献立1週間・2026-10-23）: 処置1本＋ガードレール（勝ち記事・不変）1本
   'youjishoku-1sai-kondate-1week', 'youjishoku-kanryouki-1week-rota',
   // 実験23（船橋市の遊具のある公園・公開予定2026-11-13）: 処置1本＋ガードレール2本
   'kouen-yugu-funabashi', 'shitsunai-asobi-funabashi', 'mizuasobi-funabashi',
   // 実験27（廻転鮨 銀座おのでら・子連れ・2026-10-30登録）
   'ginza-onodera-kaitensushi-kodzure',
-  // 実験24（年齢別お出かけ 東京5本・2026-10-23登録）: 処置5本＋ガードレール2本
-  '1sai-odekake-tokyo', '1sai-han-odekake-tokyo', '2sai-odekake-tokyo', '3sai-odekake-tokyo', '4sai-odekake-tokyo',
-  'akachan-odekake-3months-1year', 'kosodate-muryou-spots-tokyo',
   // 実験13（牛角・CoCo壱の301・2026-10-17）: 処置2本＋対照ペア2本
   'gyukaku-kodzure-koryaku', 'cocoichi-kids-menu', 'kfc-kids-menu', 'kfc-kodzure-koryaku',
-  // R1b（事実だけの更新便・作り直し・24対・2026-10-24 登録）: 処置24本＋対照24本
-  'reitou-shokuhin-ranking', 'kodomo-grape-itsukara', 'gyuuniku-ryouri-kodomo-okiniiri', 'babyfuku-tatami',
-  'kodzure-deli-takeout-10', 'tokyo-kodomo-mushiyoke-spot', 'jiyugaoka-muse-square-kodzure',
-  'kurasushi-stroller', 'kodomo-nuts-itsukara', 'puroland-kosodate-guide', 'haneda-t1-babyroom',
-  'takaosan-kodzure-route', 'karuizawa-shopping-mall', 'kasai-aquarium-kosodate',
-  'hamasushi-rinyushoku-mochikomi', 'moony-vs-goon', 'pampers-vs-merries',
-  'tokyo-babycar-kodzure-gaishoku-50', 'sakana-kodomo-tabete-kureru', 'shinjuku-gyoen-kodzure',
-  'yurakucho-kodzure-lunch', 'costco-kodzure-koryaku', 'dessert-kodomo-tezukuri-5', 'yayoiken-kids-menu',
-  'fuji-safari-park-kosodate', 'shabuyo-koshitsu', 'tokyo-station-kodzure-lunch', 'kodomo-lemon-itsukara',
-  'kodomo-tkg-itsukara', 'takanawa-gateway-kodzure-lunch', 'kodomo-kamareta-taisho', 'junior-seat-2-3sai-hikaku-15',
-  'chichinohi-3sai-dekiru-tedukuri-10', 'ikea-smaland', 'tobu-zoo-kodzure', 'kodomo-ramen-itsukara',
-  'haneda-rinyushoku-milk', 'yoshinoya-kids-menu', 'fujiq-thomas-land-kosodate', 'ergo-vs-aprica-dakkohimo',
-  'tokyo-station-babyroom', 'kodomo-renji-mushipan-5min-asa', 'tokyo-kichijoji-kodzure-lunch',
-  'kodomo-shokuji-tachiaruki-taisho', 'okashi-tezukuri-oyatsu-kodomo', 'showa-kinen-koen-kodzure',
-  'rinyuushoku-frozen-gekkabetsu', 'tokyo-fuwafuwa-park-20',
+  // R1b（実験26・12/04 判定 不合格）の残り2本: 外すと進行中の実験の記事から自動リンクが新しく張られるため残す
+  //   rinyuushoku-frozen-gekkabetsu ← 実験27の処置（おのでら・12/28 判定）の「離乳食」
+  //   okashi-tezukuri-oyatsu-kodomo ← 実験34の処置3本・実験48/49の母集団4本の「おやつ」
+  'rinyuushoku-frozen-gekkabetsu', 'okashi-tezukuri-oyatsu-kodomo',
+  // 2026-12-22 案: 判定の済んだ実験8・8B（モーニング8本）・12・15・16・20・21・24 と、閉じた題の変更の測定のモーニング4本、計26本を外した（docs/experiments-active.md の released）。実験22の2本はガードレール未確認のため残す
+  // 2026-12-04 案: 判定の済んだ実験11・17（対照のタリーズは KY-GROW-NEWVSRETITLE の対照なので残す）・18・19・26（R1b・2本を除く）の56本を外した（docs/experiments-active.md「凍結の解除（2026-12-04 案）」）
 ]);
 
 /**

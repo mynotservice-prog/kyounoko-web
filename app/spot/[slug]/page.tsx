@@ -24,6 +24,7 @@ import {
 } from '@/lib/spots';
 import type { Spot } from '@/lib/spots';
 import { getRuntimeSpotOverrides } from '@/lib/spot-overrides';
+import { spotPriceLabel } from '@/lib/spot-price-label';
 import { findStationBySlug } from '@/lib/all-stations';
 import { SPOT_CLOSED } from '@/lib/spot-closed';
 import { getSpotFreshness, freshnessLabel } from '@/lib/spot-verification';
@@ -43,6 +44,7 @@ import { VisitedReport } from '@/components/spot/VisitedReport';
 import { SpotMap } from '@/components/spot/SpotMap';
 import { ReviewSection } from '@/components/spot/ReviewSection';
 import { getRating, getUgcImage, getApprovedReviews } from '@/lib/reviews';
+import { imageNote } from '@/lib/image-provenance';
 import { getPublishedSpotReports } from '@/lib/spot-reports';
 import { V2SaveButton, V2SdHeroFav } from '@/components/v2/V2SaveButton';
 import { getRecommendedItems } from '@/lib/recommended-items';
@@ -57,14 +59,16 @@ import { getRuntimeEventOverrides } from '@/lib/event-overrides';
 import { UpcomingEventsNearby } from '@/components/event/UpcomingEventsNearby';
 import { getVenueAnnualEvents } from '@/lib/annual-events';
 import { VenueAnnualEvents } from '@/components/event/VenueAnnualEvents';
-import { buildSpotDayPlan, resolveSpotStationSlug } from '@/lib/spot-day-plan';
+import { buildSpotDayPlan, DAY_PLAN_OVERRIDE_BY_SLUG, resolveSpotStationSlug } from '@/lib/spot-day-plan';
 import { EventDayPlanSection } from '@/components/event/EventDayPlanSection';
 import { getAreaName } from '@/lib/area';
 import { getTempClosure } from '@/lib/spot-temp-closed';
 import { getSpotHours } from '@/lib/spot-hours';
+import { SpotBabyRoomTable } from '@/components/spot/SpotBabyRoomTable';
 import { INDEXABLE_ROBOTS } from '@/lib/robots-meta';
 import { getSpotSponsor } from '@/lib/pr-placements';
 import { PRBadge } from '@/components/affiliate/PRBadge';
+import { plainLede } from '@/lib/plain-lede';
 
 export const revalidate = 86400;
 
@@ -259,7 +263,7 @@ export default async function SpotPage({ params }: Props) {
       ? ownReservation?.kind === 'affiliate'
         ? ownReservation.offer
         : null
-      : getSpotReservationOffer(spot.category);
+      : getSpotReservationOffer(spot.category, { slug, name: spot.name });
   const directReservationHref = ownReservation?.kind === 'direct' ? ownReservation.href : null;
 
   // レジャースポット向け子連れ宿予約CTA（じゃらん/A8・park/restaurant除く）。env 未設定なら null。
@@ -429,6 +433,11 @@ export default async function SpotPage({ params }: Props) {
   const ugc = await getUgcImage(slug);
   const heroImg = ugc?.url ?? v2Spot.img;
   const heroNote = ugc ? { image: false, credit: ugc.credit } : heroImageNote;
+  // 中段・下段の追加画像（spot.images）にも出典を出す。施設の「写真使用の際はクレジットを明記」の条件を、
+  // hero 以外の写真でも満たすため。hero が UGC 写真に替わっていても spot.images の出典を使う。
+  // 出典がない追加画像がイメージ画像なら、下の imageNote で注記する。
+  const galleryNoteText = heroImageNote.credit;
+  const heroImageNoteText = imageNote(heroImg);
 
   // P1-4: おすすめアイテムを楽天商品API（RAKUTEN_APP_ID）で実商品に解決。
   // env未設定なら product=null で従来の検索リンクにフォールバック（もしも変換は共通適用）。
@@ -474,15 +483,14 @@ export default async function SpotPage({ params }: Props) {
       ]
     : [];
   const stationWalkLabel = nearestStationName
-    ? `${nearestStationName}${spot.walkMinutes ? ` 徒歩${spot.walkMinutes}分` : ''}`
+    ? `${nearestStationName}${spot.walkMinutes ? ` 徒歩${spot.walkApprox ? '約' : ''}${spot.walkMinutes}分` : ''}`
     : null;
-  const budgetLabel = spot.budgetLabel ? spot.budgetLabel :
-    spot.budget === 'free' ? '無料'
-      : spot.budget === 'low' ? '〜1,000円'
-        : spot.budget === 'mid' ? '1,000〜3,000円'
-          : spot.budget === 'high' ? '3,000円〜' : '—';
-  const placeLabel = spot.place === 'indoor' ? '屋内' : spot.place === 'outdoor' ? '屋外' : '一部屋外';
-  const rainLabel = spot.place === 'indoor' || spot.place === 'mixed' ? '◎ おすすめ' : '△';
+  // 料金の目安は lib/spot-price-label.ts で全ての面と同じ規則で決める（大人の料金があれば実額）
+  const budgetLabel = spotPriceLabel(spot) ?? '—';
+  const placeLabel = spot.placeLabelOverride ?? (spot.place === 'indoor' ? '屋内' : spot.place === 'outdoor' ? '屋外' : '一部屋外');
+  const rainLabel = spot.rainyOverride
+    ? `${spot.rainyOverride.label}${spot.rainyOverride.note ? `（${spot.rainyOverride.note}）` : ''}`
+    : spot.place === 'indoor' || spot.place === 'mixed' ? '◎ おすすめ' : '△';
   // 駐車場: lib/spot-parking.ts の構造化データを忠実に出す。'unknown'（公式で確認できていない）は出さない。
   const parking = spot.parking && spot.parking.exists !== 'unknown' ? spot.parking : null;
   const officialHost = (() => {
@@ -502,7 +510,7 @@ export default async function SpotPage({ params }: Props) {
     ...(spot.smoking ? [{ icon: 'smoking' as const, label: '喫煙', value: SMOKING_LABEL[spot.smoking] }] : []),
     { icon: 'home', label: '屋内/屋外', value: placeLabel },
     { icon: 'umbrella', label: '雨の日', value: rainLabel },
-    ...(stationWalkLabel ? [{ icon: 'train' as const, label: '最寄り駅', value: stationWalkLabel }] : []),
+    ...(stationWalkLabel ? [{ icon: 'train' as const, label: '最寄り駅', value: spot.stationNote ? `${stationWalkLabel}（${spot.stationNote}）` : stationWalkLabel }] : []),
     ...(parking
       ? [
           {
@@ -541,10 +549,18 @@ export default async function SpotPage({ params }: Props) {
                 ) : null}
                 {spotHours.hoursText && <div>時間: {spotHours.hoursText}</div>}
                 <div className="sv3-parking-src">
-                  {spotHours.checkedAt}確認・公式サイトの記載（臨時の休みは公式でご確認ください）・
-                  <a href={spotHours.source} target="_blank" rel="noopener noreferrer">
-                    出典
-                  </a>
+                  {spotHours.sourceLinkLabel ? (
+                    <a href={spotHours.source} target="_blank" rel="noopener noreferrer">
+                      {spotHours.sourceLinkLabel}
+                    </a>
+                  ) : (
+                    <>
+                      {spotHours.checkedAt}確認・公式サイトの記載（臨時の休みは公式でご確認ください）・
+                      <a href={spotHours.source} target="_blank" rel="noopener noreferrer">
+                        出典
+                      </a>
+                    </>
+                  )}
                 </div>
               </div>
             ),
@@ -613,7 +629,16 @@ export default async function SpotPage({ params }: Props) {
         {/* カテゴリ＋H1＋所在地行（DOM順: パンくず→H1→画像。JSON-LD・title は不変） */}
         <div className="sv3-head">
           <span className="sv3-cat">{category}</span>
-          <h1 className="sv3-h1">{spot.name}</h1>
+          <h1 className="sv3-h1">
+            {spot.nameBreakAfter && spot.name.startsWith(spot.nameBreakAfter) ? (
+              <>
+                <span style={{ display: 'inline-block' }}>{spot.nameBreakAfter}</span>
+                <span style={{ display: 'inline-block' }}>{spot.name.slice(spot.nameBreakAfter.length)}</span>
+              </>
+            ) : (
+              spot.name
+            )}
+          </h1>
           {(location || stationWalkLabel) && (
             <div className="sv3-loc">
               <KkIcon name="pin" size={15} sw={2} />
@@ -632,15 +657,24 @@ export default async function SpotPage({ params }: Props) {
 
         {/* hero 画像（写真が色を持つ。軽い角丸だけで枠・影・オーバーレイはつけない。src は従来どおり） */}
         <div className="sv3-hero">
-          <div className="sv3-hero-img">
+          <div className={spot.imageNoCrop?.includes(0) ? 'sv3-hero-img sv3-hero-img--nocrop' : 'sv3-hero-img'}>
             <V2Img src={heroImg} seed={slug} alt={spot.name} priority />
             {/* §5-1: 画像の種別/出典（実在施設のAI偽写真の誤認を防ぐ / UGC昇格時はクレジット） */}
             {(heroNote.image || heroNote.credit) && (
-              <span className="sv3-hero-credit">{heroNote.image ? '※イメージ' : heroNote.credit}</span>
+              <span className="sv3-hero-credit">
+                {heroNote.image ? (heroImageNoteText ?? '※イメージ') : heroNote.credit}
+              </span>
             )}
-            {/* 保存ボタン（右上） */}
-            <V2SdHeroFav id={slug} />
+            {/* 管理画面でアップロードした画像のうち生成AIで作ったもの（lib/generated-image-uploads.json）にも注記する */}
+            {!heroNote.image && !heroNote.credit && heroImageNoteText && (
+              <span className="sv3-hero-credit">{heroImageNoteText}</span>
+            )}
+            {/* 保存ボタン（右上）。冒頭の画像を「重ねない」条件で載せるときは、画像の外（下）に出す */}
+            {!spot.imageNoCrop?.includes(0) && <V2SdHeroFav id={slug} />}
           </div>
+          {spot.imageNoCrop?.includes(0) && (
+            <div className="sv3-hero-fav-row"><V2SdHeroFav id={slug} /></div>
+          )}
           {/* 写真についての注記（施設からの依頼で入れる。例: 家具・設備が写真と異なる場合がある） */}
           {spot.imageNote && <p className="sv3-hero-note">{spot.imageNote}</p>}
         </div>
@@ -721,7 +755,7 @@ export default async function SpotPage({ params }: Props) {
           <div className="kk-sec sv3-sec">
             <div className="sv3-lab">運営者のひとこと</div>
             <div className="sv3-voice sv3-measure">
-              {toParagraphs(spot.hiddenTip).map((p, i) => (
+              {toParagraphs(spot.hiddenTip, spot.hiddenTipPer).map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
@@ -742,6 +776,9 @@ export default async function SpotPage({ params }: Props) {
             <KkSectionTitle as="h2" title="料金詳細" />
             <div className="sv3-measure">
               <KkInfoTable rows={pricingRows} className="sv3-pricing" />
+              {spot.pricingNote && (
+                <p style={{ fontSize: 13.5, margin: '8px 2px 0', color: 'var(--kk-ink-mute)' }}>{spot.pricingNote}</p>
+              )}
             </div>
           </div>
         )}
@@ -777,8 +814,11 @@ export default async function SpotPage({ params }: Props) {
         {/* 追加画像（中段） */}
         {galleryImages[1] && (
           <div className="v2-section">
-            <div className="sv3-figure">
+            <div className={spot.imageNoCrop?.includes(1) ? 'sv3-figure sv3-figure--nocrop' : 'sv3-figure'}>
               <V2Img src={galleryImages[1]} seed={`${slug}-1`} alt={`${spot.name}の様子`} />
+              {(galleryNoteText ?? imageNote(galleryImages[1])) && (
+                <span className="sv3-figure-credit">{galleryNoteText ?? imageNote(galleryImages[1])}</span>
+              )}
             </div>
           </div>
         )}
@@ -860,6 +900,8 @@ export default async function SpotPage({ params }: Props) {
 
         {/* 季節営業の会期（SPOT_SEASON: 年つき。lib/spot-season.ts）。「〇〇農園 ぶどう狩り」クエリに答える節。 */}
         {spot.season && spot.season.length > 0 && <SpotSeasonBox spotName={spot.name} windows={spot.season} />}
+
+        <SpotBabyRoomTable slug={slug} />
 
         {/* 遊具・アスレチック（SPOT_PLAYGROUND: 公式確認の本文。lib/spot-playground.ts）。
             「〇〇公園 遊具」クエリに答える節。事実はデータ層からのみ描画し、ここに直書きしない。 */}
@@ -1009,11 +1051,11 @@ export default async function SpotPage({ params }: Props) {
 
         {/* 地図・アクセス（P1-6） */}
         <SpotMap
-          name={spot.name}
-          area={spot.ward ?? spot.city}
+          name={spot.mapQuery ?? spot.name}
+          area={spot.mapQuery ? undefined : (spot.ward ?? spot.city)}
           stationLabel={
             nearestStationName
-              ? `${nearestStationName}${spot.walkMinutes ? ` 徒歩${spot.walkMinutes}分` : ''}`
+              ? `${nearestStationName}${spot.walkMinutes ? ` 徒歩${spot.walkApprox ? '約' : ''}${spot.walkMinutes}分` : ''}`
               : undefined
           }
         />
@@ -1052,7 +1094,7 @@ export default async function SpotPage({ params }: Props) {
                 const v = spotToV2(x.spot, i);
                 return (
                   <Link key={x.slug} href={`/spot/${x.slug}`} className="sv3-nb">
-                    <span className="sv3-nb-img">
+                    <span className={x.spot.imageNoCrop?.includes(0) ? 'sv3-nb-img sv3-nb-img--nocrop' : 'sv3-nb-img'}>
                       <V2Img src={v.img} seed={x.slug} alt={x.spot.name} />
                     </span>
                     <span className="sv3-nb-name">{x.spot.name}</span>
@@ -1079,8 +1121,10 @@ export default async function SpotPage({ params }: Props) {
               cityLabel={spot.ward ?? spot.city ?? getAreaName(entry.area)}
               heading={`${spot.name}を軸にした1日の流れ`}
               intro={
-                spot.dayPlanOverride?.intro ??
-                `編集部が設備・料金を確認した実在スポットだけで組んでいます。時間は目安です。混雑や子どものお昼寝にあわせて前後を入れ替えてください。`
+                (spot.dayPlanOverride ?? DAY_PLAN_OVERRIDE_BY_SLUG[slug])?.intro ??
+                // 2026-12-18: 「編集部が設備・料金を確認した」と書いていたが、立ち寄り先は自動で選んでおり
+                // 確認日の無い施設も入るため、自動で組んだ例であることを書く。
+                `近くのきょうのこ掲載の施設・お店から自動で組んだ一例です。立ち寄り先の営業時間・設備は、それぞれのページと公式サイトで確かめてから出かけてください。時間は目安です。`
               }
               footer={
                 stationSlug ? (
@@ -1153,8 +1197,11 @@ export default async function SpotPage({ params }: Props) {
         {/* 追加画像（下段） */}
         {galleryImages[2] && (
           <div className="v2-section">
-            <div className="sv3-figure">
+            <div className={spot.imageNoCrop?.includes(2) ? 'sv3-figure sv3-figure--nocrop' : 'sv3-figure'}>
               <V2Img src={galleryImages[2]} seed={`${slug}-2`} alt={`${spot.name}の様子`} />
+              {(galleryNoteText ?? imageNote(galleryImages[2])) && (
+                <span className="sv3-figure-credit">{galleryNoteText ?? imageNote(galleryImages[2])}</span>
+              )}
             </div>
           </div>
         )}
@@ -1173,7 +1220,7 @@ export default async function SpotPage({ params }: Props) {
                     </span>
                     <span className="kk-row-body">
                       <span className="kk-row-title">{a.title}</span>
-                      {a.lede && <span className="kk-row-sub">{a.lede.slice(0, 60)}</span>}
+                      {a.lede && <span className="kk-row-sub">{plainLede(a.lede).slice(0, 60)}</span>}
                     </span>
                     <span className="kk-row-arrow">
                       <KkIcon name="arrow-right" size={16} />

@@ -105,9 +105,9 @@ export const SPOTS_EXTRA_2: Partial<Record<AreaSlug, Spot[]>> = {
       playgroundFeatures: ['athletic'], },
   ],
   toyama: [
-    { name: '富山県こどもみらい館', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '射水市', note: '太閤山ランド内。球体遊具や全長100mのトンネルがある屋内体験施設', budget: 'low',
+    { name: '富山県こどもみらい館', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '射水市', note: '太閤山ランド内。球体遊具や全長100mのトンネルがある大型児童館', budget: 'low',
       summerCool: true, },
-    { name: '県民公園太閤山ランド', category: 'park', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: '射水市', note: '複合遊具やターザンロープ、広い芝生があり入場無料で一日遊べる公園', budget: 'free',
+    { name: '県民公園太閤山ランド', category: 'park', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: '射水市', note: '複合遊具やターザンロープ、広い芝生の広場があり入園無料（駐車場は有料）で一日遊べる公園', budget: 'free',
       playgroundFeatures: ['athletic', 'tarzan'], },
     { name: '富山あそびマーレ', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '射水市', note: '0〜12歳向けに30種以上の遊具がそろう北陸最大規模の室内遊園地', budget: 'mid',
       summerCool: true, },
