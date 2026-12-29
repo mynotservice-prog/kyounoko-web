@@ -482,7 +482,7 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "長岡市寺泊水族博物館": { nearestStation: "寺泊駅", accessNote: "JR越後線「寺泊駅」から越後交通バスで約10分、寺泊水族館前下車すぐ。徒歩は非現実的" },
   "長崎ペンギン水族館": { nearestStation: "長崎駅", accessNote: "JR長崎駅前から長崎県営バス約30分、「ペンギン水族館前」下車徒歩約4分" },
   "長崎県立総合運動公園": { nearestStation: "諫早駅", walkMinutes: 24, accessNote: "JR・島原鉄道諫早駅から約2.0km、徒歩約20〜25分" },
-  "長崎市科学館": { nearestStation: "大橋駅", walkMinutes: 10, accessNote: "長崎電気軌道（路面電車）大橋電停から徒歩約10分。" },
+  "長崎市科学館": { nearestStation: "大橋駅", accessNote: "長崎電気軌道（路面電車）「大橋」電停から徒歩15〜20分。" },
   "長門おもちゃ美術館": { nearestStation: "仙崎駅", walkMinutes: 5, accessNote: "JR山陰本線仙崎駅から徒歩約5分（道の駅センザキッチン内）。" },
   "鳥羽水族館": { nearestStation: "鳥羽駅", walkMinutes: 10, accessNote: "JR・近鉄鳥羽駅から徒歩約10分。" },
   "鳥海山 木のおもちゃ館": { nearestStation: "鮎川駅", accessNote: "由利高原鉄道鳥海山ろく線鮎川駅からシャトルバス約5分。徒歩圏外。" },
