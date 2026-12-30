@@ -112,7 +112,7 @@ legacyHero: /hero-ai/kodzure-morning-cafe-10.webp
 | [魚べい](/article/uobei-kodzure-koryaku) | **明記あり** | 記載なし | 記載なし | 記載なし | [公式FAQ](https://faq.genki-gdc.co.jp/%E9%A3%B2%E9%A3%9F%E7%89%A9%E3%81%AE%E6%8C%81%E3%81%A1%E8%BE%BC%E3%81%BF%E3%81%AF%E5%8F%AF%E8%83%BD%E3%81%A7%E3%81%99%E3%81%8B%EF%BC%9F-677ce1f7ebcdc3f8c9b40b2e) |
 | [すし銚子丸](/article/choushimaru-kodzure-koryaku) | 未確認 | 未確認 | 未確認 | 未確認 | [公式](https://stores.choushimaru.co.jp/138) |
 
-※スシローは、テーブルのお茶用のお湯での調乳について**以前の掲載を取り下げた**とお知らせしています（お湯が70℃を下回ることがあるため）。お茶用のお湯を調乳に使えると考えないでください。
+※スシローは、テーブルのお茶用のお湯での調乳について**以前の掲載を取り下げた**とお知らせしています（お湯が70℃を下回ることがあるため）。お茶用のお湯を調乳に使えると考えないでください。スシローの公式FAQには、持ち込み・温め・ベビーフードの記載を確認できませんでした（2026年12月22日時点。FAQのみで、ほかのページは含みません）。
 ※かっぱ寿司の「温めも承ります」は店で出す離乳食の案内に続く文言で、持ち込んだ離乳食も対象かは文言からは分かりません。
 
 ### うどん・定食・ラーメン
@@ -350,7 +350,7 @@ A. **ゆず庵・丸源ラーメン**は、食物アレルギーのお子さま�
 - ロイヤルホスト「おこさまメニュー」（https://www.royalhost.jp/menu/kids/ ）・ベビーフード（https://www.royalhost.jp/menu/kids/post_854.html ）
 - 丸源ラーメン「キッズメニュー」（https://www.syodai-marugen.jp/menu/kids ）
 - デニーズ「おこさまメニュー」（https://www.dennys.jp/menu/kids/ ）｜確認日 2026年12月24日 — 乳児向けベビーフード おかゆ しらすとにんじん（生後7～8ヶ月）300円（税込330円）
-- ココス「しらすの雑炊＆彩り野菜の汁椀」（https://www.cocos-jpn.co.jp/menu/kids/jr_zosui2109.html ・2026年11月4日確認。旧名「しらすの雑炊」税込165円）
+- ココス「しらすの雑炊＆彩り野菜の汁椀」（https://www.cocos-jpn.co.jp/menu/kids/jr_zosui2109.html ・2026年11月4日確認）
 - ビッグボーイ「キッズメニュー」（https://www.bigboyjapan.co.jp/menu/kids/ ）｜確認日 2026年12月24日 — 和風ベビーランチ しらすの雑炊、彩り野菜の汁椀 ¥300（税込¥330）
 - 炭焼きレストランさわやか「よくあるご質問」（https://www.genkotsu-hb.com/faq/ ）
 - スシロー「お知らせ」（調乳に関する掲載の取り下げ）（https://www.akindo-sushiro.co.jp/news/detail.php?id=3517 ）
