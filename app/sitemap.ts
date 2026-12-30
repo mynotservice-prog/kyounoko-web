@@ -30,10 +30,11 @@ import { getIndieRestaurantsByStation } from '@/lib/indie-restaurants';
 import { STATION_CONDITIONS, hasMatchingItems, getConditionKind, filterChainsByCondition, filterIndiesByCondition } from '@/lib/station-conditions';
 import { getSpotsForStation, hasMatchingSpots, filterSpotsByCondition, getSpotConditionCanonicalSlug } from '@/lib/station-spots';
 import { isStationConditionIndexable } from '@/lib/station-cond-index';
+import { isStationAsobibaLive, getStationAsobiba } from '@/lib/station-asobiba';
 import { getConditionStores } from '@/lib/station-cond-stores';
 import { FEATURE_PAGES } from '@/lib/feature-pages';
 import { AFFILIATE_TARGET_SLUGS } from '@/lib/affiliate-products';
-import { getAllEvents, isEventEnded } from '@/lib/events';
+import { getAllEvents, isEventIndexable } from '@/lib/events';
 
 const BASE = 'https://kyounoko.jp';
 
@@ -342,7 +343,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const cond of STATION_CONDITIONS) {
       const k = getConditionKind(cond.slug);
       // 剪定(2026-06): スポット系条件は90日ほぼ表示0のため index/sitemapから除外。
-      if (k === 'spot') continue;
+      if (k === 'spot' && !(cond.slug === 'asobiba' && isStationAsobibaLive(s.slug))) continue;
       let matchedCount = 0;
       if (k === 'restaurant') {
         // 店単位で作り直した面（2026-10-28 Phase 2）は、配信の判定（isStationConditionIndexable→
@@ -351,6 +352,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         const cMatched = filterChainsByCondition(chains, cond.slug);
         const iMatched = filterIndiesByCondition(indies, cond.slug);
         matchedCount = cMatched.length + iMatched.length;
+      } else if (cond.slug === 'asobiba' && isStationAsobibaLive(s.slug)) {
+        // 施設台帳型（実験47）: 台帳の件数で数え、同区の代表駅への集約はしない（駅ごとに中身が違う）
+        matchedCount = getStationAsobiba(s.slug)!.counts.total;
       } else {
         if (!hasMatchingSpots(spotsAll, cond.slug)) continue;
         matchedCount = filterSpotsByCondition(spotsAll, cond.slug).length;
@@ -430,10 +434,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 個別イベントページ（/event/[slug]）。
   // 2026-08-27: sitemap にイベントが1本も入っていなかった（記事810・スポット787・駅2,092に対し
   // event は0）。内部リンク経由でしか発見されておらず、それでも90日で25,954impある面なので入れる。
-  // **会期が終了したものは page.tsx 側で noindex にしているので除外する**
-  // （終了イベントを送ると「送信済みだがnoindex」がGSCに積み上がる）。
+  // **page.tsx で noindex にしているものは除外する**（「送信済みだがnoindex」がGSCに積み上がる）。
+  // 2026-12-13: 索引に出すのは一次情報（体験・主催者の回答・前回の記録）があるイベントだけ（isEventIndexable）。
+  // ここでは読者の体験を除いて判定する（読者の体験の件数はKVにあり、sitemap で366件読まない）。
+  // 読者の体験で索引に入ったページは、一覧・内部リンクから見つけてもらう。
   const eventPages: MetadataRoute.Sitemap = getAllEvents()
-    .filter((e) => !isEventEnded(e))
+    .filter((e) => isEventIndexable(e))
     .map((e) => ({
       url: `${BASE}/event/${e.slug}`,
       lastModified: clampLastMod(new Date(e.startDate)),

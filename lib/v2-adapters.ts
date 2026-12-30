@@ -15,8 +15,10 @@ import type {
 } from '@/components/v2/V2Cards';
 import type { Spot } from './spots';
 import { findStationBySlug } from './all-stations';
+import { spotPriceLabel } from './spot-price-label';
 import type { FeaturePage } from './feature-pages';
 import type { FileArticleMeta } from './articles';
+import { plainLede } from './plain-lede';
 
 /** 既存 SpotCategory（zoo/aquarium/park等）の日本語ラベル */
 const CAT_LABEL: Record<string, string> = {
@@ -245,16 +247,7 @@ export function spotToV2(s: Spot, idx?: number): V2Spot {
         ? '2〜6歳'
         : '4〜6歳',
     img: s.images?.[0] || s.image || pickHero(s.category, s.name),
-    price:
-      s.budget === 'free'
-        ? '無料'
-        : s.budget === 'low'
-        ? '1,000円以下'
-        : s.budget === 'mid'
-        ? '1,000〜3,000円'
-        : s.budget === 'high'
-        ? '3,000円〜'
-        : undefined,
+    price: spotPriceLabel(s) ?? undefined,
     tags: buildSpotTags(s),
     desc: s.note,
   };
@@ -317,7 +310,7 @@ export function articleToV2(a: FileArticleMeta): V2Article {
     id: a.slug,
     title: a.title,
     img: a.hero || kkHero('art-' + a.slug),
-    sub: a.lede?.slice(0, 60),
+    sub: plainLede(a.lede).slice(0, 60),
     tags: [
       ...(a.quickInfo?.ageRanges?.length
         ? [

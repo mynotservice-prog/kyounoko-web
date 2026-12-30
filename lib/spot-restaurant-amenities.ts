@@ -85,6 +85,7 @@ export const RESTAURANT_VENUE: Record<string, { type: RestaurantVenueType; basis
   'ロイズチョコレートワールド': { type: 'shop', basis: '新千歳空港内の1施設（ロイズ直営）' },
   '元祖長浜屋': { type: 'shop', basis: '福岡市長浜の1店舗' },
   'ひょうたん寿司': { type: 'shop', basis: '福岡市天神の1店舗（ホットペッパー店舗ページ strJ000805352 と住所一致）' },
+  'YOGI LABO TOKYO（ヨギ ラボ トーキョー）': { type: 'shop', basis: '渋谷区神宮前の1店舗（2026-11-16開業・無料掲載）' },
   'JRタワー T38 展望レストラン': { type: 'shop', basis: 'JRタワー38階の展望室（1施設）' },
   'IKEA 立川 レストラン': { type: 'shop', basis: 'IKEA直営・立川店のレストラン' },
   'IKEA 港北 レストラン': { type: 'shop', basis: 'IKEA直営・港北店のレストラン' },
@@ -205,6 +206,28 @@ export const RESTAURANT_VENUE: Record<string, { type: RestaurantVenueType; basis
 const LEDGER = '~/.claude/company/tieup-ledger.md';
 
 export const RESTAURANT_AMENITY_EVIDENCE: Record<string, AmenityEvidenceMap> = {
+  'YOGI LABO TOKYO（ヨギ ラボ トーキョー）': {
+    strollerAccess: {
+      kind: 'official-site',
+      url: 'https://prtimes.jp/main/html/rd/p/000000001.000193787.html',
+      checkedAt: '2026-12-15',
+      quote: 'ベビーカーをそのまま横に置ける広めの席を用意しました。',
+      displayText: '横に置ける席あり',
+    },
+    kidsMenu: {
+      kind: 'owner-reply',
+      ref: 'お店からの案内 2026-12-14（お子様メニューの内容）',
+      checkedAt: '2026-12-14',
+      quote: 'お子様メニュー：ナポリタンかチキンライスを選ぶセット',
+    },
+    babyChair: {
+      kind: 'owner-reply',
+      ref: 'お店からの案内 2026-12（ベビーチェアは普通の席でも利用可能・バウンサーは個室用）',
+      checkedAt: '2026-12-15',
+      quote: 'ベビーチェアは普通の席でも利用可能',
+      displayText: '普通の席でも利用可',
+    },
+  },
   '子育てカフェeatoco（イイトコ）': {
     kidsSpace: {
       kind: 'official-site',

@@ -28,6 +28,12 @@ export type TempClosure = {
 };
 
 export const SPOT_TEMP_CLOSED: Record<string, TempClosure> = {
+  群馬県立自然史博物館: {
+    from: '2026-12-14',
+    to: '2027-01-08',
+    note: '2026年12月14日〜2027年1月1日と、1月4日〜1月8日は休館します（1月2日・3日は開館）。ご来館前に公式の開館カレンダーでご確認ください。',
+    source: 'https://www.gmnh.pref.gunma.jp/calendar/',
+  },
   ヤンマーミュージアム: {
     from: '2026-12-07',
     to: '2027-01-02',
@@ -40,11 +46,23 @@ export const SPOT_TEMP_CLOSED: Record<string, TempClosure> = {
     note: '大規模改修工事のため休館中です（2025年9月1日から。2027年5月1日にリニューアルオープン予定と公式発表）。最新の情報は公式サイトでご確認ください。',
     source: 'https://tam-web.jsf.or.jp/',
   },
+  'みやじマリン 宮島水族館': {
+    from: '2026-12-01',
+    to: '2027-03-31',
+    note: '施設修繕のため休館中です（2026年12月1日〜2027年3月31日）。4月1日の再開時は入館料が変わる可能性が高く、新しい料金はまだ決まっていません。掲載している料金は休館前のものです。',
+    source: 'https://www.miyajima-aqua.jp/',
+  },
   日本科学未来館: {
     from: '2026-10-01',
     to: '2027-04-22',
     note: '施設整備のため全館休館します（2026年10月1日〜2027年4月22日）。再開日は公式サイトでご確認ください。',
     source: 'https://www.miraikan.jst.go.jp/',
+  },
+  直方谷尾美術館: {
+    from: '2026-12-07',
+    to: '2027-01-23',
+    note: '展示入替と年末年始のため休館しています（2026年12月7日〜2027年1月23日。公式のカレンダーの表示）。再開後も、耐震上の問題で本館は休館中で、開いているのは新館だけです。',
+    source: 'https://yumenity.com/nogata-tanio-art-museum/',
   },
 };
 

@@ -23,6 +23,7 @@ import { NextPlanCTA } from '@/components/article/NextPlanCTA';
 import { InlineItemCTA } from '@/components/article/InlineItemCTA';
 import { getAffiliateProducts } from '@/lib/affiliate-products';
 import { pinImageUrl, pinImagePath } from '@/lib/pin-images';
+import { altForImage, imageNote, ldImage, ogImageAlt } from '@/lib/image-provenance';
 import {
   getRelatedItemsForArticle,
   getRestaurantBridgeOffer,
@@ -36,16 +37,21 @@ import {
 } from '@/lib/article-product-hints';
 import { getClusterNav } from '@/lib/article-cluster-links';
 import { ClusterNav } from '@/components/article/ClusterNav';
+import { NextRead } from '@/components/article/NextRead';
+import { getNextRead, splitBodyForNextRead } from '@/lib/next-read';
 import { getChainFacilitiesForArticle, FACILITY_LABELS, type FacilityKey } from '@/lib/chain-facilities';
 import { ChainFacilitiesBox } from '@/components/article/ChainFacilitiesBox';
 import { HomePlayCards } from '@/components/article/HomePlayCards';
 import { getHomePlays } from '@/lib/home-play';
 import { ChainComparisonTable } from '@/components/article/ChainComparisonTable';
+import { ParentEasePanel } from '@/components/article/ParentEasePanel';
+import { getParentEaseForArticle } from '@/lib/parent-ease';
 import {
   getRestaurantReservationOffer,
   getCoopOffer,
   getTravelOffer,
   getLeisureBridgeOffer,
+  getArticleFacilityTicketOffer,
   isTieupArticle,
 } from '@/lib/reservation-cta';
 import { ReservationCTA } from '@/components/article/ReservationCTA';
@@ -78,6 +84,8 @@ import { KkSectionTitle } from '@/components/kk/KkSectionTitle';
 import { KkIcon } from '@/components/kk/KkIcon';
 import { KkAddToHomeCard } from '@/components/kk/KkAddToHomeCard';
 import { KkFooter } from '@/components/kk/KkFooter';
+import { KkGoogleFavorite } from '@/components/kk/KkGoogleFavorite';
+import { allowAmazonAlt } from '@/lib/amazon-alt';
 import { KkFacilityInquiryLink } from '@/components/kk/KkFacilityInquiryLink';
 import { getArticlePr } from '@/lib/pr-placements';
 import { PrCard } from '@/components/pr/PrCard';
@@ -188,6 +196,11 @@ function prepareBody(html: string): string {
 
 // パーソナライズ枠を出すカテゴリ（今日の◯◯系のみ）
 const PERSONALIZED_HINT_CATEGORIES = new Set(['today-doko', 'today-nani', 'today-taberu']);
+
+/** 要約ボックス内の h3〜h6 は段落にする（本文の最初の h2 より前に見出しを置かない）。見た目は .tldr-sub で保つ。 */
+function demoteHeadings(html: string): string {
+  return html.replace(/<h[3-6]([^>]*)>/g, '<p class="tldr-sub"$1>').replace(/<\/h[3-6]>/g, '</p>');
+}
 
 export const revalidate = 86400; // 24hごとに再生成（編集は on-demand revalidation で即時反映）
 // 未知 slug（KVのみ存在する新規記事など）は初回アクセス時にオンデマンド生成する
@@ -302,7 +315,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? (article.hero.startsWith('http') ? article.hero : `https://kyounoko.jp${article.hero}`)
     : `https://kyounoko.jp${dynamicOg}`;
   const ogImages = article.hero
-    ? [{ url: article.hero, width: 1600, height: 900 }]
+    ? [{ url: article.hero, width: 1600, height: 900, ...ogImageAlt(article.hero) }]
     : [{ url: dynamicOg, width: 1200, height: 630 }];
   // Pinterest 用の縦長(2:3)Pin画像。横長の「後」に og:image として追加で露出する。
   // 他SNSは1枚目(横長)を使うので共有カードは不変。Pinterestのピッカーで縦長が選べる。
@@ -389,7 +402,7 @@ export default async function ArticlePage({ params }: Props) {
       '@id': 'https://kyounoko.jp/#organization',
       name: 'きょうのこ',
       url: 'https://kyounoko.jp',
-      logo: { '@type': 'ImageObject', url: 'https://kyounoko.jp/img/ogp-default-v2.webp' },
+      logo: { '@type': 'ImageObject', url: 'https://kyounoko.jp/icons/icon-512.png', width: 512, height: 512 },
     },
     image: article.hero?.url,
     mainEntityOfPage: {
@@ -719,9 +732,9 @@ export default async function ArticlePage({ params }: Props) {
                     )}
                   </div>
                   <div style={{ padding: '16px 18px 20px' }}>
-                    <h4 style={{ fontFamily: 'var(--font-mincho)', fontSize: 15, fontWeight: 600, margin: 0, lineHeight: 1.55 }}>
+                    <div style={{ fontFamily: 'var(--font-mincho)', fontSize: 15, fontWeight: 600, margin: 0, lineHeight: 1.55 }}>
                       {a.title}
-                    </h4>
+                    </div>
                   </div>
                 </Link>
               ))}
@@ -831,9 +844,12 @@ function FileArticleView({ article }: { article: FileArticle }) {
     article.noindex || isTieupArticle(article.slug) ? null : getApplyOffer(article.slug);
 
   // 読了後の高単価CTAは1枚だけ（UX/AdSense対策: PRブロック過密の解消）。
-  // 優先度: 申込型(明示の一覧) > 生協(資料請求) > 宿予約 > 幼児食宅配ブリッジ。
+  // 優先度: 申込型(明示の一覧) > 施設のチケット(明示の一覧) > 生協(資料請求) > 宿予約 > 幼児食宅配ブリッジ。
   // 申込型は新しい枠を足さず、この1枚の枠に入る（ページあたりの上限は変えない）。
-  const endOffer = applyOffer ?? coopOffer ?? travelOffer ?? null;
+  // 1施設だけを扱う記事（lib/asoview-facilities.ts の一覧）は、その施設の販売ページへの導線を出す。
+  const facilityTicketOffer =
+    article.noindex || isTieupArticle(article.slug) ? null : getArticleFacilityTicketOffer(article.slug);
+  const endOffer = applyOffer ?? facilityTicketOffer ?? coopOffer ?? travelOffer ?? null;
   // 通常は末尾の高単価CTAは1枚に絞る(endOffer優先)。ただし離乳食/幼児食の濃い意図面
   // (GSC実流入あり・明示allowlist)では、生協(資料請求)と冷凍宅配ブリッジ(高EPC・年齢一致で
   // ファーストスプーン/mogumo)は補完関係のため両方を1枠ずつ併載する。allowlist外は従来どおり。
@@ -878,6 +894,11 @@ function FileArticleView({ article }: { article: FileArticle }) {
   const prSplit = articlePr
     ? splitBodyAtSection(renderBodyHtml, articlePr.afterHeading) ?? [renderBodyHtml, '']
     : null;
+
+  // 実験48「次に読む」: 処置の記事（lib/next-read-pilot.ts）だけ、本文の 1/3 を過ぎた最初の H2 の直前に1枠。
+  // おうち遊びのカード・有償PR枠で本文を分けている記事には出さない（差し込みを重ねない）。
+  const nextReadItems = homePlaySplit || prSplit ? null : getNextRead(article.slug, getAllFileArticles());
+  const nextReadSplit = nextReadItems ? splitBodyForNextRead(renderBodyHtml) : null;
 
   // 末尾CTA用の関連商品（3点）。
   const endRelatedItems = getRelatedItemsForArticle(
@@ -949,9 +970,9 @@ function FileArticleView({ article }: { article: FileArticle }) {
       '@id': 'https://kyounoko.jp/#organization',
       name: 'きょうのこ',
       url: 'https://kyounoko.jp',
-      logo: { '@type': 'ImageObject', url: 'https://kyounoko.jp/img/ogp-default-v2.webp' },
+      logo: { '@type': 'ImageObject', url: 'https://kyounoko.jp/icons/icon-512.png', width: 512, height: 512 },
     },
-    image: heroUrlAbsolute,
+    image: ldImage(heroUrlAbsolute),
     // canonical URL と一致した @id を持つ WebPage を mainEntityOfPage として参照
     mainEntityOfPage: {
       '@type': 'WebPage',
@@ -1023,7 +1044,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
           '@type': 'HowTo',
           name: article.title,
           description: article.tldr ?? article.metaDescription,
-          image: heroUrlAbsolute,
+          image: ldImage(heroUrlAbsolute),
           totalTime: article.quickInfo?.durationMin
             ? `PT${article.quickInfo.durationMin}M`
             : undefined,
@@ -1247,7 +1268,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
                 <img
                   {...optimizedImgAttrs(article.hero, HERO_IMG_SIZES)}
                   className="av3-hero-img"
-                  alt={article.title}
+                  alt={altForImage(article.hero, article.title)}
                   width={1600}
                   height={900}
                   fetchPriority="high"
@@ -1256,6 +1277,10 @@ function FileArticleView({ article }: { article: FileArticle }) {
                 />
                 {/* 提供写真のクレジット（編集方針 5-5: 提供を受けた写真には提供元名を明記） */}
                 {article.heroCredit && <p className="av3-hero-credit">{article.heroCredit}</p>}
+                {/* イメージ画像は実物の写真と取り違えないよう注記する（lib/image-provenance.ts） */}
+                {!article.heroCredit && imageNote(article.hero) && (
+                  <p className="av3-hero-credit">{imageNote(article.hero)}</p>
+                )}
               </div>
             )}
 
@@ -1305,7 +1330,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
               {article.tldrHtml ? (
                 <div
                   className="tldr-text prose"
-                  dangerouslySetInnerHTML={{ __html: wrapTables(article.tldrHtml) }}
+                  dangerouslySetInnerHTML={{ __html: wrapTables(demoteHeadings(article.tldrHtml)) }}
                 />
               ) : (
                 <p className="tldr-text">{article.tldr}</p>
@@ -1373,6 +1398,12 @@ function FileArticleView({ article }: { article: FileArticle }) {
           {/* 比較ハブ記事: チェーン別早見表(DB駆動)。frontmatter chainComparison 指定時のみ */}
           {comparisonKey && <ChainComparisonTable focus={comparisonKey} />}
 
+          {/* 親のラクさ早見表（lib/parent-ease.ts に載せた施設の記事だけ。公式で確かめた6項目＋行ってみた記録） */}
+          {(() => {
+            const ease = getParentEaseForArticle(article.slug);
+            return ease ? <ParentEasePanel entry={ease} /> : null;
+          })()}
+
           {/* ランキング・比較記事には景表法対応の評価基準開示。
               frontmatter の hideRankingDisclosure: true を付けた記事だけ出さない（順位を外した記事用。既定は出す） */}
           {!article.hideRankingDisclosure && (article.slug.includes('ranking') || article.slug.includes('hikaku') || article.title.includes('ランキング') || article.title.includes('比較')) && (
@@ -1400,10 +1431,16 @@ function FileArticleView({ article }: { article: FileArticle }) {
           ) : prSplit && articlePr ? (
             <>
               <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(prSplit[0]) }} />
-              <PrCard pr={articlePr.pr} />
+              <PrCard pr={articlePr.pr} pageSlug={article.slug} placement="article-body-pr" />
               {prSplit[1] && (
                 <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(prSplit[1]) }} />
               )}
+            </>
+          ) : nextReadSplit && nextReadItems ? (
+            <>
+              <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(nextReadSplit[0]) }} />
+              <NextRead items={nextReadItems} />
+              <div className="prose" dangerouslySetInnerHTML={{ __html: prepareBody(nextReadSplit[1]) }} />
             </>
           ) : (
             inArticleAdSplit ? (
@@ -1477,11 +1514,13 @@ function FileArticleView({ article }: { article: FileArticle }) {
               title="この記事で紹介したアイテム"
               items={affiliateProducts}
               placement="article-end-picks"
+              amazonAlt={allowAmazonAlt(article.slug)}
             />
           ) : (
             <RelatedItemsCTA
               items={getRelatedItemsForArticle(article.slug, article.category, article.title)}
               placement="article-end-related"
+              amazonAlt={allowAmazonAlt(article.slug)}
             />
           )}
 
@@ -1578,6 +1617,7 @@ function FileArticleView({ article }: { article: FileArticle }) {
               </p>
             </div>
           </section>
+          <KkGoogleFavorite />
 
           {/* Share bar (author 直下) */}
           <ShareBar url={articleUrl} title={article.title} label="記事をシェアする" />

@@ -67,7 +67,7 @@ export const KANAGAWA_STATIONS: KanagawaStation[] = [
     lines: ['みなとみらい線'],
     scale: 'major',
     familyFriendly: true,
-    description: 'クイーンズスクエア・ランドマークプラザ・MARK IS等の大型モールが集中。アンパンマンミュージアム・カップヌードルミュージアムが徒歩圏。',
+    description: 'クイーンズスクエア・ランドマークプラザ・MARK IS等の大型モールが集中。カップヌードルミュージアムが徒歩圏。',
   },
   {
     slug: 'sakuragicho',
