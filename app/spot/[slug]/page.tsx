@@ -432,7 +432,12 @@ export default async function SpotPage({ params }: Props) {
   // P1-8b: 承認済みUGC写真が代表画像に昇格されていれば、ヒーローに使う（imageKind=UGC）。
   const ugc = await getUgcImage(slug);
   const heroImg = ugc?.url ?? v2Spot.img;
-  const heroNote = ugc ? { image: false, credit: ugc.credit } : heroImageNote;
+  // 写真ごとの説明と出典（spot.imageCaptions）。ある写真は、文字を重ねずに写真のすぐ下へ出す。
+  const imageCaption = (i: number) => (galleryImages[i] ? spot.imageCaptions?.[i] : undefined);
+  const heroCaption = ugc ? undefined : imageCaption(0);
+  const heroNote: { image?: boolean; credit?: string } = ugc
+    ? { image: false, credit: ugc.credit }
+    : heroCaption ? {} : heroImageNote;
   // 中段・下段の追加画像（spot.images）にも出典を出す。施設の「写真使用の際はクレジットを明記」の条件を、
   // hero 以外の写真でも満たすため。hero が UGC 写真に替わっていても spot.images の出典を使う。
   // 出典がない追加画像がイメージ画像なら、下の imageNote で注記する。
@@ -677,6 +682,7 @@ export default async function SpotPage({ params }: Props) {
           )}
           {/* 写真についての注記（施設からの依頼で入れる。例: 家具・設備が写真と異なる場合がある） */}
           {spot.imageNote && <p className="sv3-hero-note">{spot.imageNote}</p>}
+          {heroCaption && <p className="sv3-hero-note">{heroCaption}</p>}
         </div>
 
         {/* 閉館バナー（小さなステータスなので枠を許す。文言は従来どおり） */}
@@ -816,10 +822,11 @@ export default async function SpotPage({ params }: Props) {
           <div className="v2-section">
             <div className={spot.imageNoCrop?.includes(1) ? 'sv3-figure sv3-figure--nocrop' : 'sv3-figure'}>
               <V2Img src={galleryImages[1]} seed={`${slug}-1`} alt={`${spot.name}の様子`} />
-              {(galleryNoteText ?? imageNote(galleryImages[1])) && (
+              {!imageCaption(1) && (galleryNoteText ?? imageNote(galleryImages[1])) && (
                 <span className="sv3-figure-credit">{galleryNoteText ?? imageNote(galleryImages[1])}</span>
               )}
             </div>
+            {imageCaption(1) && <p className="sv3-hero-note">{imageCaption(1)}</p>}
           </div>
         )}
 
@@ -866,6 +873,19 @@ export default async function SpotPage({ params }: Props) {
             >
               <KkIcon name="link" size={16} sw={1.8} />
               公式サイトで最新情報・料金を確認
+              <span className="sv3-official-arrow">
+                <KkIcon name="chevron-right" size={15} sw={2} />
+              </span>
+            </a>
+          </div>
+        )}
+
+        {/* 施設の公式動画（施設から「URLを載せてほしい」と案内があったとき） */}
+        {spot.officialVideo && (
+          <div className="v2-section" style={{ marginTop: 12 }}>
+            <a href={spot.officialVideo.url} target="_blank" rel="noopener noreferrer" className="kk-btn outline block sv3-official">
+              <KkIcon name="link" size={16} sw={1.8} />
+              {spot.officialVideo.label}
               <span className="sv3-official-arrow">
                 <KkIcon name="chevron-right" size={15} sw={2} />
               </span>
@@ -1199,10 +1219,11 @@ export default async function SpotPage({ params }: Props) {
           <div className="v2-section">
             <div className={spot.imageNoCrop?.includes(2) ? 'sv3-figure sv3-figure--nocrop' : 'sv3-figure'}>
               <V2Img src={galleryImages[2]} seed={`${slug}-2`} alt={`${spot.name}の様子`} />
-              {(galleryNoteText ?? imageNote(galleryImages[2])) && (
+              {!imageCaption(2) && (galleryNoteText ?? imageNote(galleryImages[2])) && (
                 <span className="sv3-figure-credit">{galleryNoteText ?? imageNote(galleryImages[2])}</span>
               )}
             </div>
+            {imageCaption(2) && <p className="sv3-hero-note">{imageCaption(2)}</p>}
           </div>
         )}
 
