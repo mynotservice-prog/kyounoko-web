@@ -578,6 +578,7 @@ const NO_ADVANCE_TICKET_SLUGS: ReadonlySet<string> = new Set([
   '-vuc8', // 直方谷尾美術館（公式：入館料の支払いは現金のみ。前売り券の案内なし・2026-12-30）
   '-z7vb', // 山形県郷土館「文翔館」（公式：入館料は無料）
   '-k0f3', // 栃木県防災館（公式：入館は無料）
+  '-88e5', // 沖縄アウトレットモール あしびなー（商業施設で、入場券そのものが無い）
 ]);
 
 export function getSpotReservationOffer(
