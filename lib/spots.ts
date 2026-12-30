@@ -1318,15 +1318,6 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       summerCool: true,
     },
     {
-      name: 'マルイファミリー溝口', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '川崎市', note: '駅直結で「ファミリー」と名がつく通り子育て層向き', budget: 'low',
-      nearestStation: 'mizonokuchi',
-      walkMinutes: 1,
-      reservation: 'none',
-      crowdLevel: { weekday: 'low', holiday: 'mid' },
-      hiddenTip: '4階のキッズフロア、ベビーカー貸出と授乳室の場所が分かりやすい',
-      summerCool: true,
-    },
-    {
       name: 'ルミネ町田', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '町田市', note: '駅直結のファッション系モール、子連れ動線あり', budget: 'low',
       reservation: 'none',
       crowdLevel: { weekday: 'mid', holiday: 'high' },
@@ -2142,8 +2133,9 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
     {
       // 2026-08-13追加。設備は錦糸町マルイ公式のサービス・施設情報（0101.co.jp/054/facility/）から。
       name: '錦糸町マルイ', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], ward: '墨田区',
-      note: '錦糸町駅北口直結。4Fにベビールーム（授乳室）。ベビーキープ付きオムツ交換台はB1F・2F〜7Fに設置',
-      nearestStation: 'kinshicho', walkMinutes: 1,
+      note: '錦糸町駅南口から徒歩約3分。4Fにベビールーム（授乳室）。ベビーキープ付きオムツ交換台はB1F・2F〜7Fに設置',
+      budgetLabel: '入館無料（4階の遊び場「NICOPA & nico ground」は有料）', // 施設の回答（2026-12-28）
+      nearestStation: 'kinshicho', walkMinutes: 3,
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'mid' },
       hiddenTip: 'ベビーカーは1Fエレベーターホールで貸出、生後1ヵ月〜4才（48ヵ月）まで対応と対象月齢が広い。ベビーチェア付きトイレは3F〜7Fの女子トイレ内',
