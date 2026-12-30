@@ -263,7 +263,7 @@ export default async function SpotPage({ params }: Props) {
       ? ownReservation?.kind === 'affiliate'
         ? ownReservation.offer
         : null
-      : getSpotReservationOffer(spot.category, { slug, name: spot.name });
+      : getSpotReservationOffer(spot.category, { slug, name: spot.name, budget: spot.budget });
   const directReservationHref = ownReservation?.kind === 'direct' ? ownReservation.href : null;
 
   // レジャースポット向け子連れ宿予約CTA（じゃらん/A8・park/restaurant除く）。env 未設定なら null。

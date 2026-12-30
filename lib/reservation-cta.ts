@@ -583,7 +583,7 @@ const NO_ADVANCE_TICKET_SLUGS: ReadonlySet<string> = new Set([
 
 export function getSpotReservationOffer(
   category: string,
-  facility?: { slug: string; name: string },
+  facility?: { slug: string; name: string; budget?: string },
 ): ReservationOffer | null {
   if (category === 'restaurant') {
     const base = process.env.NEXT_PUBLIC_VC_HOTPEPPER_URL?.trim();
@@ -632,6 +632,9 @@ export function getSpotReservationOffer(
         itemId: 'asoview-harvest-spot',
       };
     }
+    // 料金の区分が無料の施設（児童センター・商業施設・無料の科学館など）には、前売り券の案内を出さない。
+    // 送り先は全国の一覧で、その施設の券ではない。施設自身の販売ページがある施設は上で返している。
+    if (facility?.budget === 'free') return null;
     return {
       href,
       heading: 'チケット・前売りをチェック',
