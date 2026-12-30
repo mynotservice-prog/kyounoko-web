@@ -333,7 +333,7 @@ lede: >-
 
 ## 関連記事
 
-- [東京駅の授乳室は改札内2か所だけ｜設備なら大丸9階](/article/tokyo-station-babyroom)
+- [東京駅の授乳室は改札内に2〜3か所｜設備なら大丸9階](/article/tokyo-station-babyroom)
 - [京都の室内あそび場](/article/shitsunai-asobi-kyoto)
 - [京都の水あそびスポット](/article/mizuasobi-kyoto)
 - [東京駅周辺の子連れランチ10選](/article/tokyo-station-kodzure-lunch)
