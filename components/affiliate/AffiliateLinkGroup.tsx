@@ -34,7 +34,7 @@ export function AffiliateLinkGroup({
         <span>※本エリアは広告を含みます。リンク経由で購入があった場合、運営に収益が発生することがあります。</span>
       </p>
       {heading && <span className="affiliate-group-eyebrow">{heading}</span>}
-      {title && <h3 className="affiliate-group-title">{title}</h3>}
+      {title && <div className="affiliate-group-title">{title}</div>}
       <div className="affiliate-group-list">
         {items.map((item) => (
           <AffiliateLink key={item.href + item.title} {...item} placement={placement} amazonAlt={amazonAlt} />

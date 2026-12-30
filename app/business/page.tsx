@@ -321,7 +321,7 @@ export default function BusinessPage() {
               </tbody>
             </table>
             <p>
-              独自調査として、外食チェーン90社の公式店舗検索から38,957店を全数集計した
+              独自調査として、外食チェーン90社の公式店舗検索から38,825店を全数集計した
               <Link href="/data/chain-facility-coverage">「外食チェーン 子連れ設備カバー率調査2026」</Link>
               も公開しています。推測ではなく公式情報を数えて書く、という方針で記事を作っています。
             </p>
