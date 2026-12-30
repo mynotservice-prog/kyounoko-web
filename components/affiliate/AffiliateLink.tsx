@@ -143,7 +143,7 @@ export function AffiliateLink({
           <span className="affiliate-provider-tag">{providerLabel}</span>
           {pr && <span className="pr-label">PR</span>}
         </div>
-        <h4 className="affiliate-card-title">{title}</h4>
+        <div className="affiliate-card-title">{title}</div>
         {subtitle && <p className="affiliate-card-subtitle">{subtitle}</p>}
         <div className="affiliate-card-footer">
           {price && <span className="affiliate-card-price">{price}</span>}
