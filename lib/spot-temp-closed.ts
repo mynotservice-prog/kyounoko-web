@@ -21,6 +21,8 @@ export type TempClosure = {
   from: string;
   /** 休館終了日（YYYY-MM-DD、この日を含む） */
   to: string;
+  /** 見出し（省略時は「現在このスポットは休館中です。」）。開業前の施設などで使う */
+  title?: string;
   /** 表示する説明文 */
   note: string;
   /** 出典（公式サイト） */
@@ -39,6 +41,13 @@ export const SPOT_TEMP_CLOSED: Record<string, TempClosure> = {
     to: '2027-04-30',
     note: '大規模改修工事のため休館中です（2025年9月1日から。2027年5月1日にリニューアルオープン予定と公式発表）。最新の情報は公式サイトでご確認ください。',
     source: 'https://tam-web.jsf.or.jp/',
+  },
+  '堀田湯 上目黒': {
+    from: '2026-12-15',
+    to: '2027-02-13',
+    title: '開業前です。',
+    note: '2027年2月14日（日）に開業する予定です。',
+    source: 'https://hottayu.com/kamimeguro/',
   },
   'みやじマリン 宮島水族館': {
     from: '2026-12-01',

@@ -580,6 +580,7 @@ const NO_ADVANCE_TICKET_SLUGS: ReadonlySet<string> = new Set([
   '-k0f3', // 栃木県防災館（公式：入館は無料）
   '-88e5', // 沖縄アウトレットモール あしびなー（商業施設で、入場券そのものが無い）
   '-t9lx', // 錦糸町マルイ（商業施設で、入場券そのものが無い。料金の区分は空欄の表示）
+  '-oyq9', // 堀田湯 上目黒（銭湯。前売り券の案内なし・2026-12-30）
 ]);
 
 export function getSpotReservationOffer(

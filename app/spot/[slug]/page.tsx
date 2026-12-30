@@ -691,7 +691,7 @@ export default async function SpotPage({ params }: Props) {
         {/* 一時休館バナー（期間つき。恒久閉館とは別扱いで、期間が明ければ自動で消える） */}
         {!closedNotice && tempClosure && (
           <div className="sv3-banner warn" role="status">
-            <strong>現在このスポットは休館中です。</strong>
+            <strong>{tempClosure.title ?? '現在このスポットは休館中です。'}</strong>
             <br />
             {tempClosure.note}
             <br />
