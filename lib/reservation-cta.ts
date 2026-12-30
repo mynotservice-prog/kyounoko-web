@@ -579,6 +579,7 @@ const NO_ADVANCE_TICKET_SLUGS: ReadonlySet<string> = new Set([
   '-z7vb', // 山形県郷土館「文翔館」（公式：入館料は無料）
   '-k0f3', // 栃木県防災館（公式：入館は無料）
   '-88e5', // 沖縄アウトレットモール あしびなー（商業施設で、入場券そのものが無い）
+  '-t9lx', // 錦糸町マルイ（商業施設で、入場券そのものが無い。料金の区分は空欄の表示）
 ]);
 
 export function getSpotReservationOffer(
