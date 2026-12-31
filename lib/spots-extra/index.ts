@@ -28,6 +28,7 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_ANAN } from './outreach-2026-12-anan';
 import { SPOTS_EXTRA_7 } from './batch-7';
 // 2026-12 掲載依頼に応じた施設（刈谷ハイウェイオアシス）
 import { SPOTS_EXTRA_8 } from './batch-8';
+import { SPOTS_EXTRA_OUTREACH_2026_12_N3 } from './outreach-2026-12-n3';
 import { SPOTS_EXTRA_10 } from './batch-10-shinagawa';
 import { SPOTS_EXTRA_OUTREACH_2026_12_KARIYA } from './outreach-2026-12-kariya';
 // 2026-11-27 関東のいちご狩り農園5件（定期便 12/04 第1便）
@@ -71,6 +72,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_OUTREACH_2026_12_ANAN,
   SPOTS_EXTRA_7,
   SPOTS_EXTRA_8,
+  SPOTS_EXTRA_OUTREACH_2026_12_N3,
   SPOTS_EXTRA_10,
   SPOTS_EXTRA_OUTREACH_2026_12_KARIYA,
   SPOTS_EXTRA_ICHIGO_2026,
