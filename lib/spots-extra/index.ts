@@ -17,6 +17,7 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_KUMAMON } from './outreach-2026-12-kumamon
 import { SPOTS_EXTRA_2 } from './batch-2';
 import { SPOTS_EXTRA_OUTREACH_2026_12_TSUCHIYA_BUNMEI } from './outreach-2026-12-tsuchiya-bunmei';
 import { SPOTS_EXTRA_3 } from './batch-3';
+import { SPOTS_EXTRA_OUTREACH_2026_12_OMACHI } from './outreach-2026-12-omachi';
 import { SPOTS_EXTRA_4 } from './batch-4';
 import { SPOTS_EXTRA_OUTREACH_2026_12_KAWARA } from './outreach-2026-12-kawara';
 import { SPOTS_EXTRA_5 } from './batch-5';
@@ -65,6 +66,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_2,
   SPOTS_EXTRA_OUTREACH_2026_12_TSUCHIYA_BUNMEI,
   SPOTS_EXTRA_3,
+  SPOTS_EXTRA_OUTREACH_2026_12_OMACHI,
   SPOTS_EXTRA_4,
   SPOTS_EXTRA_OUTREACH_2026_12_KAWARA,
   SPOTS_EXTRA_5,
