@@ -64,9 +64,11 @@ import { EventDayPlanSection } from '@/components/event/EventDayPlanSection';
 import { getAreaName } from '@/lib/area';
 import { getTempClosure } from '@/lib/spot-temp-closed';
 import { getSpotHours } from '@/lib/spot-hours';
+import { SpotBabyRoomTable } from '@/components/spot/SpotBabyRoomTable';
 import { INDEXABLE_ROBOTS } from '@/lib/robots-meta';
 import { getSpotSponsor } from '@/lib/pr-placements';
 import { PRBadge } from '@/components/affiliate/PRBadge';
+import { plainLede } from '@/lib/plain-lede';
 
 export const revalidate = 86400;
 
@@ -498,6 +500,7 @@ export default async function SpotPage({ params }: Props) {
   const parking = spot.parking && spot.parking.exists !== 'unknown' ? spot.parking : null;
   const officialHost = (() => {
     if (!spot.officialUrl) return null;
+    if (spot.displayLabels?.officialUrl) return spot.displayLabels.officialUrl;
     try {
       return new URL(spot.officialUrl).hostname.replace(/^www\./, '');
     } catch {
@@ -506,7 +509,9 @@ export default async function SpotPage({ params }: Props) {
   })();
   const spotHours = getSpotHours(spot.name);
   const infoRows: KkInfoRow[] = [
-    { icon: 'age', label: '対象年齢', value: spot.agesLabel ?? spot.ages.map((a) => AGE_LABEL[a]).join('・') },
+    ...(spot.displayLabels?.hideAges
+      ? []
+      : [{ icon: 'age' as const, label: '対象年齢', value: spot.agesLabel ?? spot.ages.map((a) => AGE_LABEL[a]).join('・') }]),
     { icon: 'yen', label: '料金の目安', value: budgetLabel },
     // 営業時間・喫煙は値があるときだけ（2026-10-27 追加。既存データには無い＝既存ページは不変）
     ...(spot.businessHours ? [{ icon: 'clock' as const, label: '営業時間', value: spot.businessHours }] : []),
@@ -589,8 +594,8 @@ export default async function SpotPage({ params }: Props) {
         [
           ['大人', spot.pricing.adult],
           ['子ども', spot.pricing.child],
-          ['小学生', spot.pricing.elementary],
-          ['幼児', spot.pricing.preschool],
+          [spot.displayLabels?.elementary ?? '小学生', spot.pricing.elementary],
+          [spot.displayLabels?.preschool ?? '幼児', spot.pricing.preschool],
           ['乳児', spot.pricing.infant],
         ] as Array<[string, string | undefined]>
       )
@@ -632,7 +637,16 @@ export default async function SpotPage({ params }: Props) {
         {/* カテゴリ＋H1＋所在地行（DOM順: パンくず→H1→画像。JSON-LD・title は不変） */}
         <div className="sv3-head">
           <span className="sv3-cat">{category}</span>
-          <h1 className="sv3-h1">{spot.name}</h1>
+          <h1 className="sv3-h1">
+            {spot.nameBreakAfter && spot.name.startsWith(spot.nameBreakAfter) ? (
+              <>
+                <span style={{ display: 'inline-block' }}>{spot.nameBreakAfter}</span>
+                <span style={{ display: 'inline-block' }}>{spot.name.slice(spot.nameBreakAfter.length)}</span>
+              </>
+            ) : (
+              spot.name
+            )}
+          </h1>
           {(location || stationWalkLabel) && (
             <div className="sv3-loc">
               <KkIcon name="pin" size={15} sw={2} />
@@ -748,10 +762,10 @@ export default async function SpotPage({ params }: Props) {
             元からある「運営者のひとこと」に戻した（社長指示）。文は段落に割って読みやすくする。 */}
         {spot.hiddenTip && (
           <div className="kk-sec sv3-sec">
-            <div className="sv3-lab">運営者のひとこと</div>
+            <div className="sv3-lab">{spot.displayLabels?.hiddenTip ?? '運営者のひとこと'}</div>
             <div className="sv3-voice sv3-measure">
-              {toParagraphs(spot.hiddenTip).map((p, i) => (
-                <p key={i}>{p}</p>
+              {(spot.displayLabels?.hiddenTipParagraphs ?? toParagraphs(spot.hiddenTip, spot.hiddenTipPer)).map((p, i) => (
+                <p key={i} style={spot.displayLabels?.hiddenTipParagraphs ? { whiteSpace: 'pre-line' } : undefined}>{p}</p>
               ))}
             </div>
           </div>
@@ -771,6 +785,9 @@ export default async function SpotPage({ params }: Props) {
             <KkSectionTitle as="h2" title="料金詳細" />
             <div className="sv3-measure">
               <KkInfoTable rows={pricingRows} className="sv3-pricing" />
+              {spot.pricingNote && (
+                <p style={{ fontSize: 13.5, margin: '8px 2px 0', color: 'var(--kk-ink-mute)' }}>{spot.pricingNote}</p>
+              )}
             </div>
           </div>
         )}
@@ -906,6 +923,8 @@ export default async function SpotPage({ params }: Props) {
 
         {/* 季節営業の会期（SPOT_SEASON: 年つき。lib/spot-season.ts）。「〇〇農園 ぶどう狩り」クエリに答える節。 */}
         {spot.season && spot.season.length > 0 && <SpotSeasonBox spotName={spot.name} windows={spot.season} />}
+
+        <SpotBabyRoomTable slug={slug} />
 
         {/* 遊具・アスレチック（SPOT_PLAYGROUND: 公式確認の本文。lib/spot-playground.ts）。
             「〇〇公園 遊具」クエリに答える節。事実はデータ層からのみ描画し、ここに直書きしない。 */}
@@ -1225,7 +1244,7 @@ export default async function SpotPage({ params }: Props) {
                     </span>
                     <span className="kk-row-body">
                       <span className="kk-row-title">{a.title}</span>
-                      {a.lede && <span className="kk-row-sub">{a.lede.slice(0, 60)}</span>}
+                      {a.lede && <span className="kk-row-sub">{plainLede(a.lede).slice(0, 60)}</span>}
                     </span>
                     <span className="kk-row-arrow">
                       <KkIcon name="arrow-right" size={16} />

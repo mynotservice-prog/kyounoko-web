@@ -209,7 +209,7 @@ export const SPOTS_EXTRA_8: Partial<Record<AreaSlug, Spot[]>> = {
   kagawa: [
     { name: '沙弥島', category: 'park', place: 'outdoor', ages: ['2-3', '4-6'], city: '坂出市', budget: 'free', note: '瀬戸大橋を望む海辺の景勝地。潮干狩りや磯遊びができ橋の眺めとともに海の自然を満喫できる。' },
     { name: '亀鶴公園', category: 'park', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: 'さぬき市', budget: 'free', note: '池に浮かぶ島と桜・花菖蒲が美しい憩いの公園。遊具と広場があり四季の散策が親子に人気。' },
-    { name: '香川県立ミュージアム', category: 'museum', place: 'indoor', ages: ['4-6'], city: '高松市', budget: 'low', note: '高松城跡そばの歴史美術館。よろい着付けなど体験コーナーがあり遊びながら昔の暮らしを学べる。' },
+    { name: '香川県立ミュージアム', category: 'museum', place: 'indoor', ages: ['4-6'], city: '高松市', budget: 'low', note: '高松城跡そばの歴史美術館。よろい着付けなど体験コーナーがあり遊びながら昔の暮らしを学べる。', excludeRecommendedItems: ['子供用室内シューズ（軽量）'] },
     { name: '高松市こども未来館', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '高松市', budget: 'low', note: 'プラネタリウムや科学体験室を備えた複合施設。雨の日も多彩な展示で一日中知的な遊びが楽しめる。' },
   ],
   ehime: [
