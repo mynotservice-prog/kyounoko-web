@@ -134,6 +134,20 @@ const HOTPEPPER_STATIONS: Record<string, IndieRestaurant[]> = Object.fromEntries
     list.filter((r) => !isHotpepperGone(r.hpId)),
   ]),
 );
+const HOTPEPPER_NET = HOTPEPPER_STATUS.net as Record<string, boolean>;
+const HOTPEPPER_NET_CHECKED = HOTPEPPER_STATUS.netCheckedAt as Record<string, string>;
+/** ネット予約の可否を確かめた日（確かめていない駅は undefined） */
+export function hotpepperNetCheckedAt(slug: string): string | undefined {
+  return HOTPEPPER_NET_CHECKED[slug];
+}
+export function isHotpepperNetReservable(r: IndieRestaurant): boolean {
+  return r.hpId !== undefined && HOTPEPPER_NET[r.hpId] === true;
+}
+/** 可否を確かめた駅だけ、ネット予約できる店を先に並べる（同じ組の中は元の順＝駅に近い順） */
+export function netReservableFirst(slug: string, list: IndieRestaurant[]): IndieRestaurant[] {
+  if (!hotpepperNetCheckedAt(slug)) return list;
+  return [...list.filter(isHotpepperNetReservable), ...list.filter((r) => !isHotpepperNetReservable(r))];
+}
 export const HOTPEPPER_GENERATED_AT: string = (HOTPEPPER as { generatedAt: string }).generatedAt;
 /**
  * 旧 chunk-*.ts のうち、各館の公式ショップリストで1店ずつ確認した駅（station-overrides の indieLabels を持つ）。
