@@ -714,6 +714,7 @@ export default async function StationPage({ params }: Props) {
                   ))}
                   <small className="stv3-lead-note">
                     {hotpepperNetCheckedAt(slug) && `ジャンルごとに、ネット予約できるお店を先に並べています（予約の可否は${hotpepperNetCheckedAt(slug)}確認）。`}
+                    {isHotpepperStation(slug) && 'お店へのリンクには広告を含みます。'}
                     {isHotpepperStation(slug)
                       ? `※ ホットペッパーグルメの店舗掲載情報（${HOTPEPPER_GENERATED_AT}取得）。ベビーカーでの入店可否やキッズメニューは掲載がないため、店舗へ事前確認をおすすめします。`
                       : '※ 設備情報は公式情報ベース。お子様連れ利用は店舗への事前確認をおすすめします。'}
@@ -741,7 +742,7 @@ export default async function StationPage({ params }: Props) {
                           {r.description}
                         </p>
                         <div className="kk-chips">
-                          {isHotpepperNetReservable(r) && <span className="kk-chip">ネット予約可</span>}
+                          {hotpepperNetCheckedAt(slug) && isHotpepperNetReservable(r) && <span className="kk-chip">ネット予約可</span>}
                           {r.childNote && <span className="kk-chip">{r.childNote}</span>}
                           {r.strollerOk && <span className="kk-chip">ベビーカー◎</span>}
                           {r.kidsMenu && <span className="kk-chip">キッズメニュー</span>}

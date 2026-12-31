@@ -56,14 +56,16 @@ if (process.argv.includes('--gone')) {
 const stations = process.argv.find((a) => a.startsWith('--stations='))?.split('=')[1]?.split(',') ?? [];
 const gone = new Set(out.gone);
 await pool(stations, 3, async (st) => {
+  let failed = 0;
   for (const s of main[st] ?? []) {
     if (gone.has(s.hpId)) continue;
     const res = await fetch(s.url.split('?')[0]);
-    if (!res.ok) { console.log('読めない', st, s.name, res.status); await sleep(1000); continue; }
+    if (!res.ok) { failed++; console.log('読めない', st, s.name, res.status); await sleep(1000); continue; }
     const h = await res.text();
     out.net[s.hpId] = h.includes('＜ネット予約可＞') && !h.includes('現在ネット予約を受け付けていません');
     await sleep(1000);
   }
-  out.netCheckedAt[st] = today;
+  // 1軒でも読めなければ、駅に確認日を付けない
+  if (failed === 0) out.netCheckedAt[st] = today;
 });
 writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');
