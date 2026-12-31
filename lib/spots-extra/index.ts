@@ -17,6 +17,7 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_KUMAMON } from './outreach-2026-12-kumamon
 import { SPOTS_EXTRA_2 } from './batch-2';
 import { SPOTS_EXTRA_OUTREACH_2026_12_TSUCHIYA_BUNMEI } from './outreach-2026-12-tsuchiya-bunmei';
 import { SPOTS_EXTRA_3 } from './batch-3';
+import { SPOTS_EXTRA_OUTREACH_2026_12_OMACHI } from './outreach-2026-12-omachi';
 import { SPOTS_EXTRA_4 } from './batch-4';
 import { SPOTS_EXTRA_OUTREACH_2026_12_KAWARA } from './outreach-2026-12-kawara';
 import { SPOTS_EXTRA_5 } from './batch-5';
@@ -28,6 +29,8 @@ import { SPOTS_EXTRA_OUTREACH_2026_12_ANAN } from './outreach-2026-12-anan';
 import { SPOTS_EXTRA_7 } from './batch-7';
 // 2026-12 掲載依頼に応じた施設（刈谷ハイウェイオアシス）
 import { SPOTS_EXTRA_8 } from './batch-8';
+// 2026-12 掲載依頼に応じた施設（京都文化博物館）
+import { SPOTS_EXTRA_OUTREACH_2026_12_KYOTO_BUNPAKU } from './outreach-2026-12-kyoto-bunpaku';
 import { SPOTS_EXTRA_10 } from './batch-10-shinagawa';
 import { SPOTS_EXTRA_OUTREACH_2026_12_KARIYA } from './outreach-2026-12-kariya';
 // 2026-11-27 関東のいちご狩り農園5件（定期便 12/04 第1便）
@@ -63,6 +66,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_2,
   SPOTS_EXTRA_OUTREACH_2026_12_TSUCHIYA_BUNMEI,
   SPOTS_EXTRA_3,
+  SPOTS_EXTRA_OUTREACH_2026_12_OMACHI,
   SPOTS_EXTRA_4,
   SPOTS_EXTRA_OUTREACH_2026_12_KAWARA,
   SPOTS_EXTRA_5,
@@ -71,6 +75,7 @@ const BATCHES: Partial<Record<AreaSlug, Spot[]>>[] = [
   SPOTS_EXTRA_OUTREACH_2026_12_ANAN,
   SPOTS_EXTRA_7,
   SPOTS_EXTRA_8,
+  SPOTS_EXTRA_OUTREACH_2026_12_KYOTO_BUNPAKU,
   SPOTS_EXTRA_10,
   SPOTS_EXTRA_OUTREACH_2026_12_KARIYA,
   SPOTS_EXTRA_ICHIGO_2026,
