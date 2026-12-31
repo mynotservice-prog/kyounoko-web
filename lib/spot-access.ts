@@ -420,7 +420,7 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "諏訪公園": { nearestStation: "大牟田駅", walkMinutes: 16, accessNote: "西鉄大牟田駅から徒歩約16分、JR大牟田駅から徒歩約17分" },
   "須坂市動物園": { nearestStation: "須坂駅", accessNote: "長野電鉄須坂駅から市営バス約7〜10分、臥竜公園入口下車徒歩約5分。徒歩圏外。" },
   "須磨シーワールド": { nearestStation: "須磨海浜公園駅", walkMinutes: 5, accessNote: "JR「須磨海浜公園」駅から徒歩約5分" },
-  "水とやすらぎの広場（大宮配水場内）": { nearestStation: "北与野駅", walkMinutes: 19, accessNote: "JR北与野駅から徒歩約19分、大宮駅からも徒歩約20分" },
+  "水とやすらぎの広場（大宮配水場内）": { nearestStation: "大宮駅", walkMinutes: 20, accessNote: "JR大宮駅から徒歩約20分" },
   "水のめぐみ館 アクア琵琶": { nearestStation: "石山駅", accessNote: "JR石山駅からバス約15分「南郷洗堰」下車徒歩5分、徒歩圏外" },
   "水元公園": { nearestStation: "金町駅", accessNote: "JR常磐線金町駅から京成バス「水元公園」下車徒歩7分。駅からの徒歩は遠くバス利用。" },
   "水元公園 水遊び場": { nearestStation: "金町駅", accessNote: "JR金町駅・京成金町駅から京成バスで水元公園下車徒歩7分。駅から園内まで徒歩圏外" },

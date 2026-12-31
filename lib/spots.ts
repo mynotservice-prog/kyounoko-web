@@ -149,6 +149,20 @@ export type Spot = {
   nameBreakAfter?: string;
   /** 「対象年齢」の表示をスポット単位で差し替える（例: '0歳〜12歳'）。絞り込みやタグは ages のまま */
   agesLabel?: string;
+  /** 施設ページの見出し・表示名をスポット単位で差し替える（施設の希望があるときだけ。未指定なら共通の表示） */
+  displayLabels?: {
+    /** 基本情報の「対象年齢」の行を出さない */
+    hideAges?: boolean;
+    /** 「運営者のひとこと」の見出し */
+    hiddenTip?: string;
+    /** 「運営者のひとこと」の段落の区切り（未指定なら2文ずつの自動の区切り）。つなげると hiddenTip と同じ文になること */
+    hiddenTipParagraphs?: string[];
+    /** 料金詳細の「小学生」「幼児」の見出し */
+    elementary?: string;
+    preschool?: string;
+    /** 公式サイトの表示（未指定ならURLのホスト名から www を外して出す） */
+    officialUrl?: string;
+  };
   /** 「料金の目安」の表示をスポット単位で差し替える（例: '〜1,500円'）。絞り込みは budget のまま */
   budgetLabel?: string;
   /** 「最寄り駅」の表示の後ろに（ ）で添える注記（例: '土日祝のみ市営バス運行あり'） */
@@ -158,6 +172,13 @@ export type Spot = {
    * 作品画像など、施設が「トリミング不可」と指定したものに使う。元の縦横比のまま全体を見せる。
    */
   imageNoCrop?: number[];
+  /**
+   * 写真ごとの説明と出典（images と同じ順）。写真に文字を重ねず、すぐ下に出す（その写真には imageCredit を重ねない）。
+   * 施設が「画像ごとに説明と出典を書く」「文字を重ねない」と指定した写真に使う。切り取りも不可なら imageNoCrop も指定する。
+   */
+  imageCaptions?: string[];
+  /** 施設の公式動画へのリンク（公式サイトのボタンの下に出す）。施設が掲載を希望したものだけ */
+  officialVideo?: { label: string; url: string };
   /** 「持ち物のおすすめ」から外す商品のラベル（施設のルールに合わないもの。例: 靴下必須の施設で室内シューズ） */
   excludeRecommendedItems?: string[];
   /** 雨の日の表示を施設ごとに指定する（未指定は place から自動）。note は表示に補足として添える。 */
@@ -1311,15 +1332,6 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       summerCool: true,
     },
     {
-      name: 'マルイファミリー溝口', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '川崎市', note: '駅直結で「ファミリー」と名がつく通り子育て層向き', budget: 'low',
-      nearestStation: 'mizonokuchi',
-      walkMinutes: 1,
-      reservation: 'none',
-      crowdLevel: { weekday: 'low', holiday: 'mid' },
-      hiddenTip: '4階のキッズフロア、ベビーカー貸出と授乳室の場所が分かりやすい',
-      summerCool: true,
-    },
-    {
       name: 'ルミネ町田', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '町田市', note: '駅直結のファッション系モール、子連れ動線あり', budget: 'low',
       reservation: 'none',
       crowdLevel: { weekday: 'mid', holiday: 'high' },
@@ -2135,8 +2147,9 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
     {
       // 2026-08-13追加。設備は錦糸町マルイ公式のサービス・施設情報（0101.co.jp/054/facility/）から。
       name: '錦糸町マルイ', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], ward: '墨田区',
-      note: '錦糸町駅北口直結。4Fにベビールーム（授乳室）。ベビーキープ付きオムツ交換台はB1F・2F〜7Fに設置',
-      nearestStation: 'kinshicho', walkMinutes: 1,
+      note: '錦糸町駅南口から徒歩約3分。4Fにベビールーム（授乳室）。ベビーキープ付きオムツ交換台はB1F・2F〜7Fに設置',
+      budgetLabel: '入館無料（4階の遊び場「NICOPA & nico ground」は有料）', // 施設の回答（2026-12-28）
+      nearestStation: 'kinshicho', walkMinutes: 3,
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'mid' },
       hiddenTip: 'ベビーカーは1Fエレベーターホールで貸出、生後1ヵ月〜4才（48ヵ月）まで対応と対象月齢が広い。ベビーチェア付きトイレは3F〜7Fの女子トイレ内',
