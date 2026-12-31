@@ -14,7 +14,7 @@
  */
 import { CHAINS, CHAIN_CATEGORY_LABEL as CATEGORY_LABEL, type Chain } from './station-restaurants';
 import { getVerifiedStores, type VerifiedStore } from './station-verified-stores';
-import { getIndieRestaurantsByStation, INDIE_GENRE_LABEL } from './indie-restaurants';
+import { getIndieRestaurantsByStation, INDIE_GENRE_LABEL, isHotpepperGone } from './indie-restaurants';
 import { evidenceForStore, storeDisplayName, type EvidenceNeed } from './station-evidence';
 import HOTPEPPER_COND from './indie-restaurants/hotpepper-cond.json';
 import RAINY_BUILDINGS from './station-rainy-buildings.json';
@@ -227,6 +227,7 @@ export function getConditionStores(stationSlug: string, condition: string): Cond
     }
   }
   for (const s of HP_COND[stationSlug]?.[condition] ?? []) {
+    if (isHotpepperGone(s.hpId)) continue;
     if (!childNoteSupports(condition, s.evidence)) continue;
     pushIndie(s, s.evidence ? `店のコメント: ${s.evidence}` : condition === 'private-room' ? '個室あり（店の掲載）' : undefined);
   }
