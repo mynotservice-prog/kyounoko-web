@@ -307,7 +307,7 @@ export default function KuraSushiPage() {
               <li><Link href="/article/kura-sushi-zenkoku-47">くら寿司は全国47都道府県にある｜エリア別の探し方</Link></li>
               <li><Link href="/article/kura-sushi-kodzure-koryaku">くら寿司は子連れOK？ベビーカー・キッズメニュー完全ガイド</Link></li>
               <li><Link href="/article/kurasushi-kids-menu">くら寿司のキッズメニュー徹底解説</Link></li>
-              <li><Link href="/article/kura-sushi-bikkurapon-real">くら寿司ビッくらポンの子連れリアル｜3-6歳の反応</Link></li>
+              <li><Link href="/article/kura-sushi-bikkurapon-real">くら寿司「ビッくらポン！」の仕組み</Link></li>
               <li><Link href="/article/kaiten-sushi-4chain-comparison">回転寿司4チェーン子連れ比較｜8項目</Link></li>
             </ul>
           </section>
