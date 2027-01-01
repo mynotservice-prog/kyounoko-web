@@ -11,6 +11,8 @@ import { WARD_NAMES } from '@/lib/tokyo-stations';
 import { AREAS } from '@/lib/area';
 import { spotToV2, articleToV2 } from '@/lib/v2-adapters';
 import { AdSlot } from '@/components/ads/AdSlot';
+import { plainLede } from '@/lib/plain-lede';
+import { displayTitle } from '@/lib/display-title';
 
 export const revalidate = 86400;
 
@@ -295,11 +297,11 @@ export default async function AreaDetailPage({ params }: Props) {
                 return (
                   <Link key={a.slug} href={`/article/${a.slug}`} className="v2-art-row">
                     <div className="v2-imgwrap r" style={{ width: 76, minWidth: 76, height: 60 }}>
-                      <V2Img src={v.img} seed={a.slug} alt={a.title} />
+                      <V2Img src={v.img} seed={a.slug} alt={displayTitle(a.title, a.slug)} />
                     </div>
                     <div className="v2-art-body">
-                      <div className="v2-art-title">{a.title}</div>
-                      {a.lede && <div className="v2-art-sub">{a.lede.slice(0, 60)}</div>}
+                      <div className="v2-art-title">{displayTitle(a.title, a.slug)}</div>
+                      {a.lede && <div className="v2-art-sub">{plainLede(a.lede).slice(0, 60)}</div>}
                     </div>
                     <V2Icon name="chevron-right" size={20} color="#cfcfcf" />
                   </Link>

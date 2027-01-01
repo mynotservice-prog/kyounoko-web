@@ -92,7 +92,7 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://www.camp-cabins.com/（2026年8月23日確認）
+- 公式サイト: <https://www.camp-cabins.com/>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://www.camp-cabins.com/guide/
   - https://www.camp-cabins.com/qa/
