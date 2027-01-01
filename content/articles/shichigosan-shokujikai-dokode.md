@@ -56,7 +56,7 @@ lede: >-
 
 「格式より完走」を選ぶ家庭には、個室・座敷のあるチェーンが強い味方です。子ども対応設備の実態は店舗ごとに違うので、当サイトの実食レポート付きガイドを参考にしてください。
 
-- [個室で子連れランチ完全ガイド｜泣いても気兼ねしない店15選](/article/koshitsu-kodzure-lunch)
+- [個室で子連れランチ｜15チェーンの個室・座敷を公式で確認](/article/koshitsu-kodzure-lunch)
 - [しゃぶ葉の個室・子連れ対応](/article/shabuyo-koshitsu)：しゃぶしゃぶ食べ放題は祖父母世代との会食で満足度が高い定番
 - [ロイヤルホストの個室・子連れ対応](/article/royal-host-koshitsu)：ファミレスの中では「お祝い感」を出しやすい
 - [スシローの子連れ攻略](/article/sushiro-kodzure-koryaku)／[くら寿司の子連れ攻略](/article/kura-sushi-kodzure-koryaku)：子どもの食いつき最強。家族だけの祝いに

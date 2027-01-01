@@ -279,7 +279,7 @@ area: all
 
 ## 関連データ・記事
 
-- [野菜嫌い完食レシピ5選](/article/sukikirai-yasai-taisaku)
+- [野菜嫌いの工夫と混ぜ込みレシピ5つ](/article/sukikirai-yasai-taisaku)
 - [食卓イヤイヤ対処法7選](/article/shokutaku-iyaiya-kodomo-taisaku)
 - [作り置き5分レシピ10選](/article/tsukurioki-5pun-recipes-10)
 - [離乳食フリージング月齢別](/article/rinyuushoku-frozen-gekkabetsu)
