@@ -106,7 +106,7 @@ youtubeSearch: くら寿司 鮮度くん 回転レーン 子連れ
 - **平日コスパ重視 → はま寿司**
 - **王道の安心感・失敗の少なさ → スシロー**
 
-スシロー・くら寿司・はま寿司・かっぱ寿司を8項目で比べた詳細は[回転寿司4チェーン子連れ比較](/article/kaiten-sushi-4chain-comparison)をどうぞ。ビッくらポンを子と楽しんだ家庭のリアルは[くら寿司ビッくらポンの子連れリアル](/article/kura-sushi-bikkurapon-real)に集計しています。
+スシロー・くら寿司・はま寿司・かっぱ寿司を8項目で比べた詳細は[回転寿司4チェーン子連れ比較](/article/kaiten-sushi-4chain-comparison)をどうぞ。ビッくらポンの仕組みは[くら寿司「ビッくらポン！」の仕組み](/article/kura-sushi-bikkurapon-real)にまとめています。
 
 ## くら寿司は全国どこでも使える
 
@@ -136,7 +136,7 @@ A. スシローは2023年2月以降、原則として注文した品だけがレ
 
 - [くら寿司 子連れガイド｜全国の店舗・回る楽しさ・鮮度くんカバー](/kura-sushi)
 - [くら寿司は子連れOK？ベビーカー・キッズメニュー完全ガイド](/article/kura-sushi-kodzure-koryaku)
-- [くら寿司ビッくらポンの子連れリアル｜3-6歳の反応](/article/kura-sushi-bikkurapon-real)
+- [くら寿司「ビッくらポン！」の仕組み](/article/kura-sushi-bikkurapon-real)
 - [くら寿司のキッズメニュー徹底解説](/article/kurasushi-kids-menu)
 - [回転寿司4チェーン子連れ比較｜8項目](/article/kaiten-sushi-4chain-comparison)
 - [くら寿司は全国47都道府県にある｜エリア別の探し方](/article/kura-sushi-zenkoku-47)

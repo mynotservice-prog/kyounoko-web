@@ -282,7 +282,7 @@ A. 移動中に使うおもちゃは、選ぶ基準が変わります。[帰省�
 
 - [帰省・旅行に持っていくおもちゃ｜車内・実家・ホテル別5選](/article/kisei-ryokou-omocha-ikisaki-betsu)
 - [【2026年】トイサブ！料金・解約・デメリットまで徹底解説](/article/toysub-tettei-kaisetsu-2026)
-- [【2026年】知育玩具サブスク 5社徹底比較](/article/chiiku-omocha-subsc-5sha-hikaku-2026)
+- [知育玩具サブスク4社比較](/article/chiiku-omocha-subsc-5sha-hikaku-2026)
 
 ## 出典
 

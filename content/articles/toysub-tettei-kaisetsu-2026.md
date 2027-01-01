@@ -173,6 +173,6 @@ A. 通常は初回課金から60日経過後です。スタンダードなら初
 ## あわせて読みたい
 
 - [知育玩具サブスク4社比較【0-6歳】月額3000円から](/article/chiiku-subsc-hikaku-4sha)
-- [知育玩具サブスク5社徹底比較（2026年版）](/article/chiiku-omocha-subsc-5sha-hikaku-2026)
+- [知育玩具サブスク4社比較](/article/chiiku-omocha-subsc-5sha-hikaku-2026)
 - [子育てサブスク3社比較：絵本・おもちゃ・服どれが続く？](/article/kosodate-subsc-3sha-hikaku)
 - [買ってよかった幼児向けおもちゃ10選（年齢別：0〜6歳）](/article/omocha-year-by-age)

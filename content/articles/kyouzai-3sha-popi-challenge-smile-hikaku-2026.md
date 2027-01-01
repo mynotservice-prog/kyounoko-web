@@ -158,7 +158,7 @@ legacyHero: /v2/articles/kk-31.webp
 ## 関連記事
 
 - [既存比較：知育サブスク3社（こどもちゃれんじ/Z会/ワンダーボックス）](/article/chiiku-subsc-3sha-2026-comparison)
-- [知育玩具サブスク5社比較](/article/chiiku-omocha-subsc-5sha-hikaku-2026)
+- [知育玩具サブスク4社比較](/article/chiiku-omocha-subsc-5sha-hikaku-2026)
 - [通信教材比較](/article/tsuushin-kyouzai-hikaku)
 - [子供のオンライン英会話](/article/kodomo-online-eikaiwa-osusume-2026)
 

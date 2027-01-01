@@ -89,7 +89,7 @@ hero: "https://nwzch5rk8bhdnraw.public.blob.vercel-storage.com/articles/kaiten-s
 - キッズメニューの詳細は[スシローのキッズメニュー](/article/sushiro-kids-menu)・[くら寿司のキッズメニュー](/article/kurasushi-kids-menu)・[はま寿司のはまっこセット](/article/hamasushi-kids-menu)・[かっぱ寿司のキッズメニュー](/article/kappa-sushi-kids-menu)、離乳食の持ち込み方針は[はま寿司の離乳食持ち込み](/article/hamasushi-rinyushoku-mochikomi)へ。
 - 各チェーン単独の攻略は[スシロー 子連れ攻略](/article/sushiro-kodzure-koryaku)・[くら寿司 子連れ攻略](/article/kura-sushi-kodzure-koryaku)・[はま寿司 子連れ攻略](/article/hama-sushi-kodzure-koryaku)・[かっぱ寿司 子連れ攻略](/article/kappa-sushi-kodzure-koryaku)に詳細あり。
 - 大手4社以外の攻略は[がってん寿司 子連れ攻略｜握りたて提供・座敷の有無・タッチパネル注文の段取り](/article/gatten-sushi-kodzure-koryaku)・[魚べい・元気寿司 子連れ攻略｜高速レーン注文が子連れにラク・回らない寿司の使い方](/article/uobei-kodzure-koryaku)・[すし銚子丸 子連れ攻略｜活気ある店内・お子様メニュー・座敷とベビーカー動線](/article/choushimaru-kodzure-koryaku)もどうぞ。
-- くら寿司のビッくらポン体験記は[くら寿司 ビッくらポン リアル](/article/kura-sushi-bikkurapon-real)。
+- くら寿司の[「ビッくらポン！」の仕組み](/article/kura-sushi-bikkurapon-real)。
 - “皿が回る”衛生面の理由は[大手で回ってるのはくら寿司だけ｜鮮度くんカバー](/article/kura-sushi-mawaru-eisei-kodomo)、全国の店舗探しは[くら寿司は全国47都道府県にある](/article/kura-sushi-zenkoku-47)。
 - 和食全体の比較は[子連れ和食チェーン10選](/article/kodzure-washoku-chain-10)。
 
