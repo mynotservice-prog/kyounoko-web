@@ -132,7 +132,7 @@ A. 宿に貸し出しがあるかを事前に確認してください。青山�
 
 ## 関連記事
 
-- [箱根の赤ちゃんOK温泉](/article/hakone-onsen-baby)
+- [箱根の温泉に赤ちゃんと](/article/hakone-onsen-baby)
 - [伊豆 赤ちゃん歓迎宿](/article/izu-akachan-yado)
 - [子連れの国内旅行はいつから？](/article/kodomo-kokunai-ryoko-itsukara)
 - [夏休み家族旅行 2026完全版](/article/natsuyasumi-kazoku-ryokou-kodzure-2026)
