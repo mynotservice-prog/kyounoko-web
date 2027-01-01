@@ -2578,6 +2578,15 @@ PR #256 で関連記事に内部リンクを1行追加してしまった。実�
   - `kurasi-taisaku-kodomo-jidou-jiko`・`sozai-kodomo-daibutsu-yobou` はどちらの群にも入っていない（どちらも noindex）
 - **判定での扱い**: 実験49 の判定の後に出す予定。先に出た場合は、2本を外した値も並べて読む。順位やクリックを動かす狙いは無い
 
+### 根拠の無い健康・発達の数字を、公的な資料に合わせて直した（8記事・変更案 2027-01-01・反映日は公開後に記入）— 実験48・49 の7本
+
+- **何を**: 「分娩は平均12〜18時間」「痛みを50〜70%カット」「反抗が半減」のような裏付けの無い数字を外し、帝王切開と無痛分娩の割合・くり返し味見する回数などは資料の値に直した。見出しと題は変えていない
+- **どの実験の・どの群に**（`lib/inarticle-ad-pilot.ts`・`lib/next-read-pilot.ts` と突き合わせた）:
+  - 実験49 対照: `19ji-shoutou-routine`・`attachment-toha`・`rinyuushoku-dekinai-kao-awanai-baby`。処置: `yasai-tabenai-3sai-taisaku`
+  - 実験48 処置: `teiousekkai-vs-shizen`。対照: `mutsuu-vs-shizen`。処置の記事から張る先: `19ji-shoutou-routine`・`attachment-toha`・`kosodate-tsukareta-jikan-no-tsukaikata-50`・`mutsuu-vs-shizen`
+  - `kurasi-taisaku-kodomo-jidou-jiko` はどちらの群にも入っていない
+- **判定での扱い**: 2つの実験の判定の後に出す。数字を動かす狙いは無い
+
 ### サイト全体のテンプレート変更（2026-08-24）— 全実験に一様に適用
 
 記事ページのレンダリング層に「同ジャンル他チェーン×同条件」への回遊モジュール
