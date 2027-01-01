@@ -2580,7 +2580,7 @@ PR #256 で関連記事に内部リンクを1行追加してしまった。実�
 
 ### 根拠の無い健康・発達の数字を、公的な資料に合わせて直した（8記事・変更案 2027-01-01・反映日は公開後に記入）— 実験48・49 の7本
 
-- **何を**: 「分娩は平均12〜18時間」「痛みを50〜70%カット」「反抗が半減」のような裏付けの無い数字を外し、帝王切開と無痛分娩の割合・くり返し味見する回数などは資料の値に直した。見出しと題は変えていない
+- **何を**: 「分娩は平均12〜18時間」「痛みを50〜70%カット」「反抗が半減」のような裏付けの無い数字を外し、帝王切開と無痛分娩の割合・くり返し味見する回数などは資料の値に直した。題と見出しの並びは変えていない（`teiousekkai-vs-shizen` の見出し1つと表の見出しで「経膣」を「経腟」に直した。`mutsuu-vs-shizen` の早見表の項目名「回復」を「産後の過ごし方」に変えた）
 - **どの実験の・どの群に**（`lib/inarticle-ad-pilot.ts`・`lib/next-read-pilot.ts` と突き合わせた）:
   - 実験49 対照: `19ji-shoutou-routine`・`attachment-toha`・`rinyuushoku-dekinai-kao-awanai-baby`。処置: `yasai-tabenai-3sai-taisaku`
   - 実験48 処置: `teiousekkai-vs-shizen`。対照: `mutsuu-vs-shizen`。処置の記事から張る先: `19ji-shoutou-routine`・`attachment-toha`・`kosodate-tsukareta-jikan-no-tsukaikata-50`・`mutsuu-vs-shizen`
