@@ -341,6 +341,12 @@
       "note": "2026-10-11 の検査の強化で検出（「年間N回」「N店舗を実地確認」「複数店舗を利用」／節の単位に狭めたことで当たった利用頻度）。便の案 K5/K6"
     },
     {
+      "slug": "koromogae-kodomofuku-shuunou-shobun",
+      "rule": "aggregate",
+      "until": "2027-03-04",
+      "note": "2026-10-11 の検査の強化で検出（集計の記録が見当たらない「約N件の声を分析／〜という声が約N%」）。便の案 未割当"
+    },
+    {
       "slug": "kosodate-amenohi-nagoya",
       "rule": "ratio",
       "until": "2027-03-04",
