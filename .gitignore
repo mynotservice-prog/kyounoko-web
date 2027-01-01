@@ -84,3 +84,10 @@ public/new_image/
 /reports/*
 !/reports/rinyushoku-official-2026-09-25/
 !/reports/chain-onboarding-2026-09-25/
+
+# 収益・戦略・営業・提携の文書は手元で管理し、リポジトリには入れない
+/docs/strategy-*
+/docs/sales-*
+/docs/outreach-*
+/docs/affiliate-*
+/docs/seo-expand-targets.md

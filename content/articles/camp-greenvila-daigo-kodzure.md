@@ -105,11 +105,11 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://www.greenvila.jp/（2026年8月23日確認）
+- 公式サイト: <https://www.greenvila.jp/>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://www.greenvila.jp/
   - https://www.greenvila.jp/ryokin/index.html
   - https://www.greenvila.jp/shisetsu/index.html
   - https://www.greenvila.jp/rental/index.html
   - https://www.greenvila.jp/access/index.html
-  - https://www.greenvila.jp/faq/index.html（取得時に文字化けで本文未確認）
+  - <https://www.greenvila.jp/faq/index.html>（取得時に文字化けで本文未確認）

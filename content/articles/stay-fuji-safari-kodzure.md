@@ -95,8 +95,8 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://www.fujisafari.co.jp/（2026年8月23日確認）
+- 公式サイト: <https://www.fujisafari.co.jp/>（2026年8月23日確認）
 - 取得した公式ページ:
-  - https://www.fujisafari.co.jp/map/around/（周辺情報）
-  - https://www.fujisafari.co.jp/news/campaign/484246/（裾野市宿泊キャンペーン）
-  - https://www.fujisafari.co.jp/ticket/tour/（旅行会社設定ツアー）
+  - <https://www.fujisafari.co.jp/map/around/>（周辺情報）
+  - <https://www.fujisafari.co.jp/news/campaign/484246/>（裾野市宿泊キャンペーン）
+  - <https://www.fujisafari.co.jp/ticket/tour/>（旅行会社設定ツアー）
