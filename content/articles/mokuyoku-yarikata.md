@@ -69,7 +69,7 @@ legacyHero: /hero/bath-01.webp
 ベビーバスに、赤ちゃんの胸がつかるくらいのお湯を張り（[長崎市の沐浴の資料](https://www.city.nagasaki.lg.jp/uploaded/attachment/55131.pdf)）、湯温計で温度を確かめます。**赤ちゃんが入ったまま、湯を足さないでください。** やけどの事故が報告されています（[消費者庁](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20240229/)）。洗面器にも、顔を拭くためのお湯と上がり湯を用意します。
 
 ### 2. 足からお湯に入れる
-服を脱がせて沐浴布をかけます。片手で首と頭を支え、もう一方の手で股の間からお尻を支えて、足からゆっくり入れます。お湯に入れたら、お尻を支えていた手をゆっくり放します（[墨田区の案内](https://www.city.sumida.lg.jp/kenko_fukushi/kenko/oyako_kenko/syussan_junbi_class/2020bogaku.files/akatyannyuuyoku.pdf)）。**首と頭を支えた手は最後まで離さず、もう一方の手で洗います。**
+服を脱がせて沐浴布をかけます。片手で首と頭を支え、もう一方の手で股の間からお尻を支えて、足からゆっくり入れます。お湯に入れたら、お尻を支えていた手をゆっくり放します（[墨田区の案内](https://www.city.sumida.lg.jp/kenko_fukushi/kenko/oyako_kenko/syussan_junbi_class/2020bogaku.files/akatyannyuuyoku.pdf)）。**首と頭は、支えなしにしないでください。** 仰向けで洗う間は、片手で支えたまま、もう一方の手で洗います。
 
 ### 3. 顔を拭く
 お湯でぬらしたガーゼで、目は目頭から目じりへ拭きます。次に額、頬、鼻の下、あごを拭きます。
@@ -84,7 +84,9 @@ legacyHero: /hero/bath-01.webp
 足を洗い、股のくびれた部分も洗います。
 
 ### 7. 背中とお尻を洗う
-赤ちゃんの脇の下に手を入れて体の向きを変え、背中とお尻を洗います。不安なときは、仰向けのまま背中を洗う方法もあります（[墨田区の案内](https://www.city.sumida.lg.jp/kenko_fukushi/kenko/oyako_kenko/syussan_junbi_class/2020bogaku.files/akatyannyuuyoku.pdf)）。
+慣れないうちは、仰向けのまま背中を洗ってもかまいません（[墨田区の案内](https://www.city.sumida.lg.jp/kenko_fukushi/kenko/oyako_kenko/syussan_junbi_class/2020bogaku.files/akatyannyuuyoku.pdf)）。
+
+向きを変えるときは、首を支えている手と反対の手を赤ちゃんの脇の下に入れ、両手で背中を上に向けます。片手で抱え、もう一方の手で背中とお尻を洗います（[文京区の案内](https://www.city.bunkyo.lg.jp/documents/1540/mokuyoku_1.pdf)）。**しっかり抱えて、顔がお湯につかないようにしてください。**
 
 ### 8. 上がり湯をかける
 かける前に湯温計で温度を確かめて、洗面器の湯を首から下にかけます。
