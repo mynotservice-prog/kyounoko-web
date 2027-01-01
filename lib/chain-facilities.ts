@@ -209,9 +209,9 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
       zashiki: V(false, '公式店舗検索で「座敷(大・小) あり／小上がり(畳席) あり」の表示 0/1203店（2026-09-11集計）', { sourceUrl: 'https://store-info.skylark.co.jp/', verifiedAt: '2026-09-11', stores: 0, storesTotal: 1203, method: 'official-store-search', scope: 'store-count' }),
       boxSeat: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       kidsChair: V('partial', '公式の家族向けページに「キッズチェアがある」（一部の店舗を除く）', { sourceUrl: 'https://www.skylark.co.jp/gusto/family/', verifiedAt: '2026-10-24', method: 'official-site', scope: 'some-stores' }),
-      kidsMenu: V(true, 'キッズメニュー7品（税込362〜824円・お子さまドリンクバー付き・小学生以下）', {
+      kidsMenu: V(true, 'キッズメニュー7品（税込384〜846円・お子さまドリンクバー付き・小学生以下）', {
         sourceUrl: 'https://www.skylark.co.jp/gusto/menu/menu_category.html?cid=270',
-        verifiedAt: '2026-10-02',
+        verifiedAt: '2026-12-24',
       }),
       kidsCutlery: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       diaperTable: V('partial', '公式店舗検索で「おむつ替え台あり」の表示 1086/1203店（2026-09-11集計）', { sourceUrl: 'https://store-info.skylark.co.jp/', verifiedAt: '2026-09-11', stores: 1086, storesTotal: 1203, method: 'official-store-search', scope: 'store-count' }),
@@ -389,7 +389,7 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
     },
     extras: [
       { label: '天然だしうどん', value: '250円' },
-      { label: 'ミニころチキン', value: '170円' },
+      { label: 'ミニころチキン', value: '160円' },
       { label: 'ビッくらポン！厳選6貫セット', value: '790円（まぐろ・ビントロ・サーモン・はまち・いか・えび／景品1個つき）' },
     ],
   },

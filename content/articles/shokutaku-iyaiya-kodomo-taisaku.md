@@ -320,7 +320,7 @@ area: all
 ## 関連データ・記事
 
 - [叱らない子育て10声かけ](/article/oshiri-kodomo-shitsuke-alternatives)
-- [野菜嫌い完食レシピ5選](/article/sukikirai-yasai-taisaku)
+- [野菜嫌いの工夫と混ぜ込みレシピ5つ](/article/sukikirai-yasai-taisaku)
 - [魚嫌い対策レシピ7選](/article/sakana-kodomo-tabete-kureru)
 - [集団行動が苦手な3歳](/article/shudan-koudou-nigate-3sai)
 
