@@ -9,6 +9,7 @@ import { KkIcon } from '@/components/kk/KkIcon';
 import { KkAddToHomeCard } from '@/components/kk/KkAddToHomeCard';
 import { KkLineCard } from '@/components/kk/KkLineCard';
 import { KkFooter } from '@/components/kk/KkFooter';
+import { displayTitle } from '@/lib/display-title';
 
 export const revalidate = 86400;
 
@@ -61,7 +62,7 @@ export default async function TagPage({ params }: Props) {
   const taggedItems: Array<{ url: string; name: string }> = [
     ...articles.slice(0, 15).map((a) => ({
       url: `https://kyounoko.jp/article/${a.slug}`,
-      name: a.title,
+      name: displayTitle(a.title, a.slug),
     })),
     ...plans.slice(0, 10).map((p) => ({
       url: `https://kyounoko.jp/plan/${p.id}`,
@@ -161,11 +162,11 @@ export default async function TagPage({ params }: Props) {
                   <Link key={a.slug} href={`/article/${a.slug}`} className="kk-row lv3-row">
                     {a.hero && (
                       <span className="kk-row-thumb">
-                        <V2Img src={a.hero} seed={a.slug} alt={a.title} />
+                        <V2Img src={a.hero} seed={a.slug} alt={displayTitle(a.title, a.slug)} />
                       </span>
                     )}
                     <span className="kk-row-body">
-                      <h3 className="kk-row-title">{a.title}</h3>
+                      <h3 className="kk-row-title">{displayTitle(a.title, a.slug)}</h3>
                     </span>
                     <span className="kk-row-arrow">
                       <KkIcon name="arrow-right" size={16} />

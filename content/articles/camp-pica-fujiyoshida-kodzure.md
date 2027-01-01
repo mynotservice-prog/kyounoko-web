@@ -91,7 +91,7 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://www.pica-resort.jp/yoshida/（2026年8月23日確認）
+- 公式サイト: <https://www.pica-resort.jp/yoshida/>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://www.pica-resort.jp/yoshida/faq/index.html
   - https://www.pica-resort.jp/yoshida/stay/site/index.html

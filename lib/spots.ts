@@ -145,17 +145,46 @@ export type Spot = {
   imageNote?: string;
   /** 「行く前に知っておきたいこと」の本文をスポット単位で差し替える（自動文が施設の実態に合わないとき） */
   preVisitNote?: string;
+  /** ページの見出しで、名称をこの文字列の後ろで改行する（1行に収まる幅では改行しない）。name の先頭と一致させる */
+  nameBreakAfter?: string;
   /** 「対象年齢」の表示をスポット単位で差し替える（例: '0歳〜12歳'）。絞り込みやタグは ages のまま */
   agesLabel?: string;
+  /** 施設ページの見出し・表示名をスポット単位で差し替える（施設の希望があるときだけ。未指定なら共通の表示） */
+  displayLabels?: {
+    /** 基本情報の「対象年齢」の行を出さない */
+    hideAges?: boolean;
+    /** 「運営者のひとこと」の見出し */
+    hiddenTip?: string;
+    /** 「運営者のひとこと」の段落の区切り（未指定なら2文ずつの自動の区切り）。つなげると hiddenTip と同じ文になること */
+    hiddenTipParagraphs?: string[];
+    /** 料金詳細の「小学生」「幼児」の見出し */
+    elementary?: string;
+    preschool?: string;
+    /** 公式サイトの表示（未指定ならURLのホスト名から www を外して出す） */
+    officialUrl?: string;
+  };
   /** 「料金の目安」の表示をスポット単位で差し替える（例: '〜1,500円'）。絞り込みは budget のまま */
   budgetLabel?: string;
+  /** 「最寄り駅」の表示の後ろに（ ）で添える注記（例: '土日祝のみ市営バス運行あり'） */
+  stationNote?: string;
   /**
    * 切り取り（16:9 の枠への cover）をしない画像の位置（images の添字・0始まり）。
    * 作品画像など、施設が「トリミング不可」と指定したものに使う。元の縦横比のまま全体を見せる。
    */
   imageNoCrop?: number[];
+  /**
+   * 写真ごとの説明と出典（images と同じ順）。写真に文字を重ねず、すぐ下に出す（その写真には imageCredit を重ねない）。
+   * 施設が「画像ごとに説明と出典を書く」「文字を重ねない」と指定した写真に使う。切り取りも不可なら imageNoCrop も指定する。
+   */
+  imageCaptions?: string[];
+  /** 施設の公式動画へのリンク（公式サイトのボタンの下に出す）。施設が掲載を希望したものだけ */
+  officialVideo?: { label: string; url: string };
   /** 「持ち物のおすすめ」から外す商品のラベル（施設のルールに合わないもの。例: 靴下必須の施設で室内シューズ） */
   excludeRecommendedItems?: string[];
+  /** 雨の日の表示を施設ごとに指定する（未指定は place から自動）。note は表示に補足として添える。 */
+  rainyOverride?: { label: string; note?: string };
+  /** 基本情報の「屋内/屋外」の表示を施設ごとに指定する（未指定なら place から決める）。 */
+  placeLabelOverride?: string;
   // ---- Instagram人気アカウントから学んだ情報密度UP項目 ----
   pricing?: {
     adult?: string;      // '2,300円'
@@ -956,20 +985,20 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       accessTips: '東京都練馬区大泉町1-58-48。収穫体験は予約制（直売は予約不要）。午後は営業していないので午前の予定に組むこと。',
     },
     {
-      name: '上野動物園', category: 'zoo', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: '台東区', note: 'ジャイアントパンダに会える、駅近', budget: 'low',
+      name: '上野動物園', category: 'zoo', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: '台東区', note: 'ゾウやキリンに会える、駅近', budget: 'low',
       nearestStation: 'ueno',
       walkMinutes: 5,
-      pricing: { adult: '600円', elementary: '無料（中学生以下）', preschool: '無料', infant: '無料' },
+      pricing: { adult: '600円', elementary: '無料（小学生以下）', preschool: '無料', infant: '無料' },
       reservation: 'none',
       crowdLevel: { weekday: 'mid', holiday: 'high' },
-      hiddenTip: '平日10時開園直後が狙い目。パンダ舎は整理券配布制のため公式サイトで当日の運用を確認',
+      hiddenTip: '平日は9時30分の開園直後が狙い目。休園は月曜（祝日などの場合は翌日）と年末年始',
       nearby: '上野公園の噴水広場・国立科学博物館と組み合わせて1日コース',
       popular: true,
       kidReport: {
         source: 'visited',
         visitAge: '1.5〜4歳ごろが特に反応が良い（0歳でも散歩需要あり）',
-        strollerNote: '貸出ベビーカーあり、基本は回れる。ただし坂、西園・東園の移動、パンダ周辺はかなり混む。ベビーカー置き場はパンダ列付近など一部にあるが、押したまま移動する人も多い。',
-        crowdNote: '土日はかなり並ぶので開園直後がおすすめ。パンダ目当ての日は特に混雑する。',
+        strollerNote: '貸出ベビーカーあり、基本は回れる。ただし坂と西園・東園の移動がある。',
+        crowdNote: '土日はかなり並ぶので開園直後がおすすめ。',
         diaperNote: '園内はかなり整備されていて、多目的トイレも多め。',
         stayNote: '2〜5時間。子によって差が大きい。',
         cautionNote: 'とにかく広く、坂で親が疲れる。子の目線だと動物が見えにくく抱っこが増えがち。夏はかなり暑い。',
@@ -983,7 +1012,7 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
     },
     {
       name: '多摩動物公園', category: 'zoo', place: 'outdoor', ages: ['2-3', '4-6'], city: '日野市', note: '広大で歩きがい、ライオンバスが名物', budget: 'low',
-      pricing: { adult: '600円', elementary: '無料（中学生以下）', preschool: '無料', infant: '無料' },
+      pricing: { adult: '600円', elementary: '無料（小学生以下）', preschool: '無料', infant: '無料' },
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'mid' },
       hiddenTip: 'ベビーカー貸出あり。園内は坂が多いため抱っこ紐併用推奨',
@@ -992,7 +1021,7 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       name: '葛西臨海水族園', category: 'aquarium', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '江戸川区', note: 'マグロの群泳大水槽、広い公園に併設', budget: 'low',
       nearestStation: 'kasai-rinkai-koen',
       walkMinutes: 5,
-      pricing: { adult: '700円', elementary: '無料（中学生以下）', preschool: '無料', infant: '無料' },
+      pricing: { adult: '700円', elementary: '無料（小学生以下）', preschool: '無料', infant: '無料' },
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'high' },
       hiddenTip: '雨の日の平日は空いていてのんびり回れる。ペンギン舎の裏側が穴場',
@@ -1300,15 +1329,6 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
       reservation: 'none',
       crowdLevel: { weekday: 'mid', holiday: 'high' },
       hiddenTip: 'アトレ吉祥寺東館にベビールーム、井の頭公園散歩前後に立ち寄りやすい',
-      summerCool: true,
-    },
-    {
-      name: 'マルイファミリー溝口', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '川崎市', note: '駅直結で「ファミリー」と名がつく通り子育て層向き', budget: 'low',
-      nearestStation: 'mizonokuchi',
-      walkMinutes: 1,
-      reservation: 'none',
-      crowdLevel: { weekday: 'low', holiday: 'mid' },
-      hiddenTip: '4階のキッズフロア、ベビーカー貸出と授乳室の場所が分かりやすい',
       summerCool: true,
     },
     {
@@ -1931,10 +1951,10 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
     },
     {
       name: '井の頭自然文化園', category: 'zoo', place: 'outdoor', ages: ['2-3', '4-6'], city: '武蔵野市', note: '井の頭公園内、リスの小径が人気', budget: 'low',
-      pricing: { adult: '400円', elementary: '無料（中学生以下）', preschool: '無料', infant: '無料' },
+      pricing: { adult: '400円', elementary: '無料（小学生以下）', preschool: '無料', infant: '無料' },
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'mid' },
-      hiddenTip: '中学生以下無料、リスの放し飼いコーナーが小さい子に大ヒット',
+      hiddenTip: '小学生以下は無料。リスの放し飼いコーナーがある',
       nearby: '井の頭恩賜公園',
     },
     {
@@ -2127,8 +2147,9 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
     {
       // 2026-08-13追加。設備は錦糸町マルイ公式のサービス・施設情報（0101.co.jp/054/facility/）から。
       name: '錦糸町マルイ', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], ward: '墨田区',
-      note: '錦糸町駅北口直結。4Fにベビールーム（授乳室）。ベビーキープ付きオムツ交換台はB1F・2F〜7Fに設置',
-      nearestStation: 'kinshicho', walkMinutes: 1,
+      note: '錦糸町駅南口から徒歩約3分。4Fにベビールーム（授乳室）。ベビーキープ付きオムツ交換台はB1F・2F〜7Fに設置',
+      budgetLabel: '入館無料（4階の遊び場「NICOPA & nico ground」は有料）', // 施設の回答（2026-12-28）
+      nearestStation: 'kinshicho', walkMinutes: 3,
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'mid' },
       hiddenTip: 'ベビーカーは1Fエレベーターホールで貸出、生後1ヵ月〜4才（48ヵ月）まで対応と対象月齢が広い。ベビーチェア付きトイレは3F〜7Fの女子トイレ内',
@@ -2355,7 +2376,7 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
     },
     {
       name: '小田原こどもの森公園わんぱくらんど', category: 'park', place: 'outdoor', ages: ['2-3', '4-6'], city: '小田原市', note: '無料の大型公園、SLや遊具豊富', budget: 'free',
-      pricing: { adult: '無料', elementary: '無料', preschool: '無料', infant: '無料' },
+      budgetLabel: '入園無料',
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'mid' },
       hiddenTip: '入園無料、列車・ロードトレイン（大人300円・小学生100円/片道、未就学児無料）と自然遊具で1日遊べる',
@@ -3248,12 +3269,12 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
   ],
   wakayama: [
     {
-      name: 'アドベンチャーワールド', category: 'zoo', place: 'mixed', ages: ['0-1', '2-3', '4-6'], city: '白浜町', note: 'パンダ・サファリ・遊園地の複合型', budget: 'high',
+      name: 'アドベンチャーワールド', category: 'zoo', place: 'mixed', ages: ['0-1', '2-3', '4-6'], city: '白浜町', note: 'サファリ・遊園地の複合型', budget: 'high',
       // 2026-10-02 公式で確認: 大人（18歳以上）5,300円・中人（12〜17歳）4,300円・小人（4〜11歳＝幼児・小学生）3,300円
       pricing: { adult: '5,300円', elementary: '3,300円', preschool: '3,300円（4歳以上）', infant: '無料（3歳以下）' },
       reservation: 'none',
       crowdLevel: { weekday: 'mid', holiday: 'high' },
-      hiddenTip: 'ジャイアントパンダ3頭飼育（全国最多）、動物園＋水族館＋サファリ＋遊園地の複合型',
+      hiddenTip: 'ジャイアントパンダは現在ご覧いただけません（公式FAQ）。動物園＋水族館＋サファリ＋遊園地の複合型',
       nearby: '白浜温泉と合わせて1-2泊プラン',
     },
   ],
@@ -3419,7 +3440,11 @@ export const SPOTS: Partial<Record<AreaSlug, Spot[]>> = {
     {
       name: 'のいち動物公園', category: 'zoo', place: 'outdoor', ages: ['2-3', '4-6'], city: '香南市', note: '展示のクオリティ高さで評価高い', budget: 'low',
       // 2026-10-02 公式で確認: 大人470円・18歳未満／高校生以下無料
-      pricing: { adult: '470円', elementary: '無料（18歳未満・高校生以下）', preschool: '無料', infant: '無料' },
+      pricing: { adult: '470円', elementary: '無料', preschool: '無料', infant: '無料' },
+      // 2026-12-24 施設の校正に合わせた表示
+      budgetLabel: '大人 470円（18歳未満・高校生以下は無料）',
+      placeLabelOverride: '屋外・屋内',
+      stationNote: '土日祝のみ市営バス運行あり',
       reservation: 'none',
       crowdLevel: { weekday: 'low', holiday: 'mid' },
       hiddenTip: '全国ランキング常連の動物園、展示の質が高く小規模でも見応え十分',
@@ -5161,6 +5186,7 @@ for (const { spot, slug } of allSpotsForMerge()) {
 const OFFICIAL_NAME_BY_SLUG: Readonly<Record<string, string>> = {
   '-z8ap': '栃木県なかがわ水遊園',
   '-jc4b': '江戸ワンダーランド日光江戸村',
+  '-wmsv': '高知県立のいち動物公園',
 };
 
 for (const { spot, slug } of allSpotsForMerge()) {

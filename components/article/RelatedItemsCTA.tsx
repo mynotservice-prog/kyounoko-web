@@ -37,7 +37,7 @@ export function RelatedItemsCTA({ items, label, placement, amazonAlt = true }: R
           ※本エリアは広告を含みます。リンク経由で購入があった場合、運営に収益が発生することがあります。
         </span>
       </p>
-      <h3 className="related-items-cta-title">{heading}</h3>
+      <div className="related-items-cta-title">{heading}</div>
       <div className="related-items-cta-grid">
         {items.map((item) => (
           <AffiliateLink key={item.href + item.title} {...item} placement={placement} amazonAlt={amazonAlt} />
