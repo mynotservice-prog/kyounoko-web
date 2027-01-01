@@ -151,7 +151,7 @@ A. ベビーカーで入れるかは公式に記載がありません。行く�
 ## 関連記事
 
 - [サイゼリヤ 子連れ攻略ガイド](/article/kodzure-saize-koryaku)
-- [サイゼリヤ ベビー連れの本音レビュー](/article/saizeriya-baby-real-voices)
+- [サイゼリヤに赤ちゃん・ベビーカーで行く前に](/article/saizeriya-baby-real-voices)
 - [サイゼリヤ モーニング 子連れ](/article/saize-morning-kosodate)
 - [やよい軒 vs サイゼリヤ 子連れどっち？](/article/yayoiken-vs-saize-kodzure-douchi)
 - [子連れファミレス15選](/article/kodzure-famires-15sen)
