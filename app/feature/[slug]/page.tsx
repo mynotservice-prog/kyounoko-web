@@ -14,6 +14,7 @@ import { getAllFileArticles } from '@/lib/articles';
 import { getAllSpotsWithSlug } from '@/lib/spots';
 import { spotToV2, articleToV2, featureToV2 } from '@/lib/v2-adapters';
 import { AdSlot } from '@/components/ads/AdSlot';
+import { displayTitle } from '@/lib/display-title';
 
 export const revalidate = 86400;
 
@@ -99,7 +100,7 @@ export default async function FeaturePage({ params }: Props) {
       '@type': 'ListItem',
       position: i + 1,
       url: `https://kyounoko.jp/article/${a.slug}`,
-      name: a.title,
+      name: displayTitle(a.title, a.slug),
     })),
     ...spots.map((x, i) => ({
       '@type': 'ListItem',
@@ -194,10 +195,10 @@ export default async function FeaturePage({ params }: Props) {
                 return (
                   <Link key={a.slug} href={`/article/${a.slug}`} className="kk-row">
                     <span className="kk-row-thumb">
-                      <V2Img src={v.img} seed={a.slug} alt={a.title} />
+                      <V2Img src={v.img} seed={a.slug} alt={displayTitle(a.title, a.slug)} />
                     </span>
                     <span className="kk-row-body">
-                      <span className="kk-row-title">{v.title}</span>
+                      <span className="kk-row-title">{displayTitle(a.title, a.slug)}</span>
                       {v.sub && <span className="kk-row-sub">{v.sub}</span>}
                       {v.tags && v.tags.length > 0 && (
                         <span className="fv3-row-tags">
