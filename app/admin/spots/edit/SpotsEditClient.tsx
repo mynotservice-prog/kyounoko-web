@@ -449,7 +449,7 @@ function SpotRow({
   ];
 
   // 年齢別の楽しみ方の「現在ページに表示中の文」を年齢ごとに取得（プレースホルダ用）。
-  // 未入力ならカテゴリ共通の自動文がそのまま placeholder に出る。
+  // 未入力の年齢はページに出ない（2026-12-18 からカテゴリ共通の自動文は出さない）。
   const ageDefaults: Partial<Record<AgeTag, string>> = Object.fromEntries(
     buildEnjoyByAgeBlocks(spot).map((b) => [b.age, b.text]),
   );

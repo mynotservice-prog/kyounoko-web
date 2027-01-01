@@ -64,6 +64,9 @@ export default function ItemsPage() {
       {/* Category tabs + catalog */}
       <section className="section" style={{ paddingTop: 8 }}>
         <div className="container">
+          <p style={{ fontSize: 12, color: 'var(--ink-sub)', lineHeight: 1.7, marginBottom: 12 }}>
+            Amazonのアソシエイトとして、きょうのこは適格販売により収入を得ています。
+          </p>
           <CategoryTabs items={CATALOG_ITEMS} currentMonth={currentMonth} />
         </div>
       </section>
