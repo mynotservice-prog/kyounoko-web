@@ -835,7 +835,7 @@ export default async function StationPage({ params }: Props) {
           {/* 有償PR枠（lib/pr-placements.ts）。近隣スポットの直前に1枠 */}
           {(() => {
             const pr = getStationPr(station.slug);
-            return pr ? <PrCard pr={pr} /> : null;
+            return pr ? <PrCard pr={pr} pageSlug={station.slug} placement="station-pr" /> : null;
           })()}
 
           {/* 近隣のおでかけスポット（公園・水族館・屋内遊び場等）
@@ -973,6 +973,7 @@ export default async function StationPage({ params }: Props) {
               <RelatedItemsCTA
                 label="外食のときに持っていくとラクなもの"
                 placement="station-items"
+                amazonAlt={false} /* 駅の面は実験42・47 の対象。Amazon は並べない */
                 items={outingItems.map((it) => ({
                   href: it.href,
                   title: it.name,

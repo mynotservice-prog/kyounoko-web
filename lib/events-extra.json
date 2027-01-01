@@ -29,7 +29,49 @@
       "diaperNote": "会場の公園にトイレと授乳室があった。",
       "stayNote": "約3時間（並んで約1時間、購入に約30分、買ったパンは公園で食べた）。",
       "cautionNote": "遅く行くとパンが売り切れていることがあるので注意。"
-    }
+    },
+    "pastRecords": [
+      {
+        "edition": "2026年",
+        "facts": [
+          {
+            "label": "入場料",
+            "text": "入場料はかからず、会場内は自由に入退場できました。",
+            "sourceUrl": "https://setagaya-panmatsuri.com/attention",
+            "sourceLabel": "世田谷パン祭り実行委員会（公式）",
+            "checkedAt": "2026-12-13"
+          },
+          {
+            "label": "入場制限",
+            "text": "パンマーケットの来場者が大きく増えた場合は、入場制限を行う場合があると案内されました。",
+            "sourceUrl": "https://setagaya-panmatsuri.com/attention",
+            "sourceLabel": "世田谷パン祭り実行委員会（公式）",
+            "checkedAt": "2026-12-13"
+          },
+          {
+            "label": "雨天",
+            "text": "雨天でも開催し、荒天の場合は中止と案内されました。",
+            "sourceUrl": "https://setagaya-panmatsuri.com/attention",
+            "sourceLabel": "世田谷パン祭り実行委員会（公式）",
+            "checkedAt": "2026-12-13"
+          },
+          {
+            "label": "駐車場",
+            "text": "会場に駐車場はなく、公共交通機関での来場が呼びかけられました。",
+            "sourceUrl": "https://setagaya-panmatsuri.com/attention",
+            "sourceLabel": "世田谷パン祭り実行委員会（公式）",
+            "checkedAt": "2026-12-13"
+          },
+          {
+            "label": "ベビーカーと授乳",
+            "text": "ベビーカーでの入場ができ、授乳スペースは公園内の平和資料館を使う案内でした。",
+            "sourceUrl": "https://setagaya-panmatsuri.com/attention",
+            "sourceLabel": "世田谷パン祭り実行委員会（公式）",
+            "checkedAt": "2026-12-13"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "hitsuji-festa-nakano-2027",
@@ -60,6 +102,55 @@
       "diaperNote": "トイレなど必要な設備は会場のまわりにそろっていた。",
       "stayNote": "約3時間。",
       "cautionNote": "風が強い日は羊肉を焼くのに時間がかかり、待ち時間が延びる。羊のジン君は人気で、写真を撮るのが大変だった。"
-    }
+    },
+    "pastRecords": [
+      {
+        "edition": "2026年",
+        "facts": [
+          {
+            "label": "会期",
+            "text": "2026年は11月7日が11時から17時、11月8日が10時から16時の開催でした。",
+            "sourceUrl": "https://hitsujifesta.com/%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9",
+            "sourceLabel": "羊フェスタ実行委員会（公式）",
+            "checkedAt": "2026-12-13"
+          },
+          {
+            "label": "入場料",
+            "text": "入場料は無料でした。",
+            "sourceUrl": "https://hitsujifesta.com/%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9",
+            "sourceLabel": "羊フェスタ実行委員会（公式）",
+            "checkedAt": "2026-12-13"
+          },
+          {
+            "label": "雨天",
+            "text": "雨天決行、荒天中止でした。",
+            "sourceUrl": "https://hitsujifesta.com/%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9",
+            "sourceLabel": "羊フェスタ実行委員会（公式）",
+            "checkedAt": "2026-12-13"
+          },
+          {
+            "label": "駐車場",
+            "text": "公園に駐車場はなく、公共交通機関での来場がすすめられました。",
+            "sourceUrl": "https://hitsujifesta.com/%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9",
+            "sourceLabel": "羊フェスタ実行委員会（公式）",
+            "checkedAt": "2026-12-13"
+          },
+          {
+            "label": "支払い",
+            "text": "支払い方法は各店舗に任されており、ほとんどが現金でした。",
+            "sourceUrl": "https://hitsujifesta.com/qa",
+            "sourceLabel": "羊フェスタ実行委員会（公式）",
+            "checkedAt": "2026-12-13"
+          },
+          {
+            "label": "来場者",
+            "text": "主催者は、速報値で過去最大の来場者だったと報告しました。",
+            "sourceUrl": "https://hitsujifesta.com/",
+            "sourceLabel": "羊フェスタ実行委員会（公式）",
+            "checkedAt": "2026-12-13"
+          }
+        ]
+      }
+    ]
   }
 ]

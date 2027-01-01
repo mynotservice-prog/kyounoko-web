@@ -163,7 +163,7 @@ A. にぎり長次郎69店はすべて、設備欄に「無料駐車場あり」
 - にぎり長次郎 公式「おしながき」（https://chojiro.com/pages/menu ）｜確認日 2026年11月11日 — チャイルドセット・わさび抜きA/B/Cセットの品名・価格・注記、税込表記の注記、メニューが異なる店舗の注記、飲み物・デザート
 - にぎり長次郎 公式 和歌山平井店・長浜店・岐阜城東通店のグランドメニュー（https://chojiro.com/cdn/shop/files/grand-menu_chojiro-P_20260331.pdf ・案内ページ https://chojiro.com/pages/express_lane ）｜確認日 2026年11月11日 — チャイルドセットの価格と中身
 - 廻転寿司CHOJIRO 法善寺店・京都アバンティ店のグランドメニュー（https://chojiro.com/cdn/shop/files/menu-grand-inbound-shop_20261020.pdf ）｜確認日 2026年11月11日 — チャイルドセットの価格
-- にぎり長次郎 公式「アレルゲン情報」（https://chojiro.com/pages/allergen 、「にぎり長次郎・CHOJIROメニュー」 https://chojiro.com/cdn/shop/files/chojiro-allergen_261020-2.pdf ）｜確認日 2026年11月11日 — チャイルドセットの行と注記
+- にぎり長次郎 公式「アレルゲン情報」（https://chojiro.com/pages/allergen 、「にぎり長次郎・CHOJIROメニュー」 https://chojiro.com/cdn/shop/files/chojiro-allergen_261222.pdf ）｜確認日 2026年11月11日（アレルゲン表は2026年12月22日 公式で確認） — チャイルドセットの行と注記
 - 株式会社フーズネット 公式「コーポレート」（https://chojiro.com/pages/corporate ）｜確認日 2026年11月11日 — 運営会社とブランド（にぎり長次郎・宅配にぎり長次郎・廻転寿司CHOJIRO）
 
 ## 関連記事

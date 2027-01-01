@@ -784,6 +784,7 @@ export default async function StationConditionPage({ params }: Props) {
             </p>
             <AffiliateLinkGroup
               placement="station-condition-items"
+              amazonAlt={false} /* 駅の面は実験42・47 の対象。Amazon は並べない */
               items={getCatalogItems('gaishoku').slice(0, 3).map((it) => ({
                 href: it.href,
                 title: it.name,
