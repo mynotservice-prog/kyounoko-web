@@ -26,6 +26,7 @@ legacyHero: /hero/bath-01.webp
 - 生後1か月頃まではベビーバスで入れるのが原則です（[東京都こども医療ガイド](https://www.guide.metro.tokyo.lg.jp/advice/mokuyoku/index.html)）
 - お湯の温度の目安は、夏は38〜39℃、冬は40℃前後（[文京区の案内](https://www.city.bunkyo.lg.jp/documents/1540/mokuyoku_1.pdf)は冬40〜41℃）。湯温計で確かめます
 - 時間は長くても10分まで
+- ベビーバスは平らで安定した場所に置き、**浴槽のふたの上では使わない**（[消費者庁](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20240229/)）
 - 赤ちゃんから**目を離さない**
 
 産院で指導された方法がある場合は、そちらに合わせてください。
@@ -49,7 +50,7 @@ legacyHero: /hero/bath-01.webp
 - **時間**：10分以内（[東京都こども医療ガイド](https://www.guide.metro.tokyo.lg.jp/advice/mokuyoku/index.html)）。[墨田区の案内](https://www.city.sumida.lg.jp/kenko_fukushi/kenko/oyako_kenko/syussan_junbi_class/2020bogaku.files/akatyannyuuyoku.pdf)と[八千代市の案内](https://www.city.yachiyo.lg.jp/uploaded/attachment/12678.pdf)は5〜10分を目安にしています
 - **室温**：[墨田区の案内](https://www.city.sumida.lg.jp/kenko_fukushi/kenko/oyako_kenko/syussan_junbi_class/2020bogaku.files/akatyannyuuyoku.pdf)と[八千代市の案内](https://www.city.yachiyo.lg.jp/uploaded/attachment/12678.pdf)は20℃以上、[文京区の案内](https://www.city.bunkyo.lg.jp/documents/1540/mokuyoku_1.pdf)は18〜23℃としています
 - **タイミング**：授乳の直後と空腹のときは避けます（[文京区の案内](https://www.city.bunkyo.lg.jp/documents/1540/mokuyoku_1.pdf)・[八千代市の案内](https://www.city.yachiyo.lg.jp/uploaded/attachment/12678.pdf)）
-- **場所**：床に置くより、シンクやテーブルの上のほうが入れる人の腰に負担がかかりません（[東京都こども医療ガイド](https://www.guide.metro.tokyo.lg.jp/advice/mokuyoku/index.html)）。
+- **場所**：ぐらつかない、平らで安定した場所に置きます。**浴槽のふたの上では使わないでください。** ふたがずれて転落するおそれがあります（[消費者庁](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20240229/)）。[東京都こども医療ガイド](https://www.guide.metro.tokyo.lg.jp/advice/mokuyoku/index.html)は、床よりシンクやテーブルの上のほうが腰に楽だとしています。ただし、テーブルの上からベビーバスごと落ちて大けがをした事故があります。高い所に置くときは、手を離さず、そばを離れないでください
 - **爪**：入れる人は爪を短く切ります（[墨田区の案内](https://www.city.sumida.lg.jp/kenko_fukushi/kenko/oyako_kenko/syussan_junbi_class/2020bogaku.files/akatyannyuuyoku.pdf)）
 
 ## 入浴を控えるとき
@@ -65,10 +66,10 @@ legacyHero: /hero/bath-01.webp
 [文京区の案内](https://www.city.bunkyo.lg.jp/documents/1540/mokuyoku_1.pdf)の手順をもとにしています。
 
 ### 1. 湯を用意して温度を確かめる
-ベビーバスにお湯を張り、湯温計で温度を確かめます。洗面器にも、顔を拭くためのお湯と上がり湯を用意します。
+ベビーバスに、赤ちゃんの胸がつかるくらいのお湯を張り（[長崎市の沐浴の資料](https://www.city.nagasaki.lg.jp/uploaded/attachment/55131.pdf)）、湯温計で温度を確かめます。**赤ちゃんが入ったまま、湯を足さないでください。** やけどの事故が報告されています（[消費者庁](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20240229/)）。洗面器にも、顔を拭くためのお湯と上がり湯を用意します。
 
 ### 2. 足からお湯に入れる
-服を脱がせて沐浴布をかけます。片手で首と頭を支え、もう一方の手で股の間からお尻を支えて、足からゆっくり入れます。
+服を脱がせて沐浴布をかけます。片手で首と頭を支え、もう一方の手で股の間からお尻を支えて、足からゆっくり入れます。お湯に入れたら、お尻を支えていた手をゆっくり放します（[墨田区の案内](https://www.city.sumida.lg.jp/kenko_fukushi/kenko/oyako_kenko/syussan_junbi_class/2020bogaku.files/akatyannyuuyoku.pdf)）。**首と頭を支えた手は最後まで離さず、もう一方の手で洗います。**
 
 ### 3. 顔を拭く
 お湯でぬらしたガーゼで、目は目頭から目じりへ拭きます。次に額、頬、鼻の下、あごを拭きます。
@@ -86,7 +87,7 @@ legacyHero: /hero/bath-01.webp
 赤ちゃんの脇の下に手を入れて体の向きを変え、背中とお尻を洗います。不安なときは、仰向けのまま背中を洗う方法もあります（[墨田区の案内](https://www.city.sumida.lg.jp/kenko_fukushi/kenko/oyako_kenko/syussan_junbi_class/2020bogaku.files/akatyannyuuyoku.pdf)）。
 
 ### 8. 上がり湯をかける
-洗面器の湯を首の下からかけます。
+かける前に湯温計で温度を確かめて、洗面器の湯を首から下にかけます。
 
 ### 9. 拭いて着替える
 バスタオルで水分を拭き取り、保湿して着替えます。おへそが乾いていなければ消毒します。消毒の方法は産院の指導に合わせてください（[墨田区の案内](https://www.city.sumida.lg.jp/kenko_fukushi/kenko/oyako_kenko/syussan_junbi_class/2020bogaku.files/akatyannyuuyoku.pdf)）。
@@ -95,7 +96,8 @@ legacyHero: /hero/bath-01.webp
 
 - こども家庭庁の[事故防止ハンドブック](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-2)は、こどもは音をたてず静かに溺れることがあるとして注意を呼びかけています
 - 浴槽用の浮き輪や首の浮き輪を使っていて赤ちゃんが溺れた報告があり、[東京都こども医療ガイド](https://www.guide.metro.tokyo.lg.jp/advice/mokuyoku/index.html)は浴槽内で使うのを控えるよう呼びかけています
-- 途中で離れなければならないときは、赤ちゃんをお湯から出してください
+- 少ない湯量でも溺れるおそれがあります。手の届く範囲で、目を離さないでください（[消費者庁](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20240229/)）
+- 途中で離れなければならないときは、赤ちゃんをお湯から出して、抱いて一緒に移動してください。離れずに済むよう、タオルと着替えを先に手元に置きます
 
 ## いつから大人と一緒に入れるか
 
@@ -105,6 +107,7 @@ legacyHero: /hero/bath-01.webp
 - 生後1か月頃まではベビーバス
 - お湯は湯温計で確かめ、10分以内
 - 熱があるときは入れずに体を拭く
+- 平らで安定した場所で。浴槽のふたの上では使わない
 - 赤ちゃんから目を離さない
 
 ## 関連記事
