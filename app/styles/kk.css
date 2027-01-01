@@ -627,3 +627,56 @@ a.kk-chip:hover { border-color: var(--kk-orange); color: var(--kk-orange-deep); 
   color: var(--kk-ink-mute);
 }
 .kk-facility-inquiry a { color: var(--kk-ink-soft); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- 読者の1タップ回答（StoreAnswerBox・実験59） ----------
+   ボタンと入力欄は .v2-root button の初期化より強くするため .v2-root を前に付ける。 */
+.store-answer {
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid var(--kk-rule);
+  border-radius: var(--kk-r-ui);
+  background: var(--kk-paper);
+}
+.store-answer-eyebrow { margin: 0 0 8px; font-size: 12px; color: var(--kk-ink-soft); }
+.store-answer-q { margin: 0 0 12px; font-size: 16px; font-weight: 700; line-height: 1.6; color: var(--kk-ink); }
+.store-answer-thanks { margin: 0 0 10px; font-size: 14px; line-height: 1.7; color: var(--kk-ink); }
+.store-answer-sub { margin: 10px 0 0; font-size: 12px; color: var(--kk-ink-soft); }
+.store-answer-choices { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.v2-root .store-answer-btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--kk-rule);
+  border-radius: var(--kk-r-pill);
+  background: var(--kk-paper);
+  color: var(--kk-ink);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .v2-root .store-answer-btn:hover { background: var(--kk-orange-tint); border-color: var(--kk-orange); }
+}
+.v2-root .store-answer-btn:disabled { cursor: default; }
+.v2-root .store-answer-link {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--kk-ink-soft);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.store-answer-store { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.v2-root .store-answer-input {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--kk-rule);
+  border-radius: var(--kk-r-ui);
+  background: var(--kk-paper);
+  color: var(--kk-ink);
+  font-size: 16px;
+  flex: 1 1 180px;
+  max-width: 100%;
+}
+

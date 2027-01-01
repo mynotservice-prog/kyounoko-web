@@ -575,6 +575,28 @@ URLを知っているがクロール順を待たせている状態。したが�
 - **他の実験との関係**: 5本は137本コホート・ほかの実験の処置・対照に含まれない。本文から137本のページ（東京の動物園・水族館ガイド7本ほか）と凍結面へリンクしない。
 - **関連記事欄**: 公開前後に本番で凍結面・137本・ガードレール2本の関連欄を取得し、入れ替わりを「汚染の記録」に残す。
 
+### 59. 読者の1タップ回答（チェーン別記事の結論の下に「行った店舗の設備」を はい／いいえ／分からない で答える部品）（2026-12-18 登録・社長指示 12/18「店単位の新しい面を作る」「作ってよい」（下書きの変更案まで）／**本番反映日 2027-01-13**（2026-12-19 社長承認）／**判定日 2027-02-10**（反映日 +28日。反映日がずれたら判定日も同じ日数ずらしてこの節に追記する））
+
+- **目的**: 店舗ごとの子連れ設備（公式にもまとまっていない「店舗による違い」）を、読者の回答から集められるかを確かめる。読むのは検索の順位やクリックではなく、**回答が集まる割合**。
+- **処置（描画の層・23本）**: `lib/store-answer-pilot.ts` の `STORE_ANSWER_ENTRIES` の記事だけに、結論の枠のすぐ下へ部品（`components/article/StoreAnswerBox.tsx`）を1つ出す。記事の md・題・説明文・見出し・本文のリンク・updatedAt・広告とアフィリの枠は変えない。部品はリンクを持たない。
+  - 流れ: 1問目（子ども椅子）を1タップ → どの店舗か（都道府県と店舗名・任意・飛ばせる）→ 残り3問（ベビーカーのまま席まで／座敷・小上がり・個室／離乳食の持ち込み。1問ずつ・途中でやめられる）。
+  - 会員登録・文章・写真・謝礼は無い。ほかの人の回答は部品に出さない（公式の事実と読者の回答を混ぜない。出し方は判定の後に決める）。
+  - 保存: `/api/store-answers` → KV の Hash `sa:v1:<chainKey>`。保存するのは、選んだ答え・任意の都道府県と店舗名・時刻・IP のハッシュ。店舗名は画面に出さない。同じ IP からの書き込みは1日40回まで。
+- **入口23本の選び方（選ぶ前に固定）**: 公開中のチェーン別記事（slug が `-kodzure-koryaku`・`-kids-menu`・`-kodomo-ryokin`・`-baby-chair`）を 2026-11-14〜12-11 のページビューの多い順に140本並べ、次を外した残り。①凍結中、②判定の終わっていない実験の処置・対照（この台帳の実験39以降の節、`lib/inarticle-ad-pilot.ts`・`FROZEN_TARGET_SLUGS`、開いている変更案の台帳の差分、横断の実験台帳の計画中）、③承認済みで未公開の変更案か開いている変更案が md・描画の層で触る記事（2026-12-18 時点）、④店内で食べる席のないチェーン（ほっともっと）。点検は 2026-12-18 に origin/main `79c8f9be` で行った。
+- **対照**: 置かない。この実験は部品の中の行動（表示→回答）の割合で読み、検索の指標では読まないため。
+- **計測（GA4 のイベント）**: `store_answer_view`（部品が画面に半分以上入った・1ページ表示につき1回）／`store_answer_tap`（問いに答えた。`order`=1 が1問目）／`store_answer_store`（店舗を答えた `given=yes`・飛ばした `given=no`）／`store_answer_done`（最後まで進んだ・途中でやめた）。KV の件数は答え合わせに使う。
+- **基準値（公開前の実測）**: スポットのページ末尾にある既存の「行ったよ」の報告（GA4 `spot_visited_open`）の 2026-09-20〜12-17 の実測と、入口23本の公開前のページビューは、リポジトリの外の設計書（2026-12-18 付）に置いた。
+- **合格の線（公開前に固定・判定日に動かさない）**: 反映日から28日の `store_answer_view` を分母、`store_answer_tap` の `order`=1 を分子にする。
+  - **合格**: 1問目の回答の割合が **1.0%以上**。
+  - **不合格**: **0.3%未満** → 部品を外す。店舗ごとのページは作らない。
+  - **保留**: その間 → 置き場所か問いの文を1回だけ変えて、もう28日（その時点でこの節に追記する）。
+  - **店舗ごとのページへ進む条件**: 合格し、かつ1問目に答えた人のうち `store_answer_store` が `given=yes` の割合が **30%以上**。
+  - **分母の下限**: 28日で `store_answer_view` が **5,000以上**。届かなければ期間を延ばさず、入口の記事を足して最初から数え直す（足す記事は同じ選び方で選ぶ）。
+- **凍結**: 反映日から判定日まで、入口23本の題・説明文・見出し・結論の枠と、部品の文言・位置・問いの順を変えない（事実の訂正は可。この台帳の「汚染の記録」に書く）。機械可読ブロック（`frozenSlugs`）には入れない（実験42・49と同じ扱い。検索の指標で読まない実験で、入れると自動リンクの扱いが変わるため）。凍結は人の確認で守る。
+- **ほかの実験への影響**: 入口23本はどれも、判定の終わっていない実験の処置・対照・比較の群の条件（「md の変更が無い」）に当たらない描画の層の変更。ただし実験51の比較の群（`-kids-menu`／`-kodzure-koryaku` で md の変更が無い記事全部）には入口の記事が含まれる。部品は結論の下に高さを足すだけでリンクを持たず、題・説明文・本文は同じなので、検索の指標への影響は小さい見立てだが、実験51の判定文に「比較の群のうち23本に 01/13 から回答の部品」と併記する。
+- **交絡**: 年始は流入が動く（分母が変わるだけで、割合で読むので合否には効きにくい）。回答の割合は記事ごとの読者の違いを受けるので、記事別の内訳も判定文に載せる。
+- **止める線**: 荒らし（同じ答えの大量の書き込み・店舗名の欄への宣伝）が出たら、部品を止めて原因を直してから再開する。再開したら数え直す。
+
 ### 54. K6 URL の直後の（確認日）までリンクに入っていた40か所の修正（31本・#530）— 害が無いことの確認（2026-12-18 登録・社長「3本の実験を台帳に登録して登録し直して」/ **反映日 案 2026-12-29**（効果測定あり・12/29 の1本目の測定の枠・2本目は実験53〔#569〕・pair_ok）／**判定日 = 反映日 +28日**（12/29 反映なら比較窓 12/30〜2027-01-26・GSC final が揃う 1/29 ごろに読む））対照なし（比較の群つき）
 
 - **処置（31本・40か所）**: 本文に裸で書いた URL の直後の全角の括弧・句読点までリンクに入って404になっていた箇所を `<URL>` で囲み、リンクを URL だけで止めた。「よくある質問」の2か所（小石川後楽園・六義園）は構造化データの回答文に山かっこを残さないよう `[URL](URL)` にした。表示される文字・確認日・出典・題・updatedAt は変えない。記事: `camp-akarupa-nasu-kodzure`・`camp-arinomien-sammu-kodzure`・`camp-bub-resort-chosei-kodzure`・`camp-campandcabins-nasu-kodzure`・`camp-deainomori-kanuma-kodzure`・`camp-doshinomori-kodzure`・`camp-greenvila-daigo-kodzure`・`camp-hikawa-okutama-kodzure`・`camp-kennys-hanno-kodzure`・`camp-muji-tsumagoi-kodzure`・`camp-naritayumebokujo-kodzure`・`camp-pica-chichibu-kodzure`・`camp-pica-fujiyoshida-kodzure`・`camp-rising-field-karuizawa-kodzure`・`camp-riverside-nagatoro-kodzure`・`camp-shimizukoen-noda-kodzure`・`camp-showanomori-forestvillage-kodzure`・`camp-soleil-no-oka-kodzure`・`camp-sweetgrass-kodzure`・`camp-thefarm-katori-kodzure`・`camp-togakushi-kodzure`・`camp-well-nishitanzawa-kodzure`・`camp-wildbeach-kisarazu-kodzure`・`koishikawa-korakuen-kodzure`・`rikugien-kodzure`・`stay-fuji-safari-kodzure`・`stay-izu-animal-kingdom-kodzure`・`stay-karuizawa-omocha-oukoku-kodzure`・`stay-mother-farm-kodzure`・`stay-reoma-kodzure`・`stay-yomiuriland-kodzure`
