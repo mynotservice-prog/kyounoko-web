@@ -45,6 +45,7 @@ import { AdSlot } from '@/components/ads/AdSlot';
 import { articleCategoryLabel } from '@/lib/article-categories';
 import { optimizedImgAttrs } from '@/lib/img-optimize';
 import { todayHref } from '@/lib/today-query';
+import { displayTitle } from '@/lib/display-title';
 
 export const revalidate = 3600;
 
@@ -344,13 +345,13 @@ function RelatedArticleCard({ article }: { article: FileArticleMeta }) {
         className="today-related-thumb"
         style={{ backgroundImage: article.hero ? `url(${article.hero})` : undefined }}
         role="img"
-        aria-label={article.title}
+        aria-label={displayTitle(article.title, article.slug)}
       />
       <div className="today-related-body">
         <span className="today-related-cat">
           {articleCategoryLabel(article.category, article.categoryName)}
         </span>
-        <h4 className="today-related-title">{article.title}</h4>
+        <h4 className="today-related-title">{displayTitle(article.title, article.slug)}</h4>
       </div>
     </Link>
   );
