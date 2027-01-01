@@ -375,7 +375,7 @@ export const SPOT_ACCESS: Record<string, SpotAccess> = {
   "滋賀農業公園ブルーメの丘": { nearestStation: "日野駅", accessNote: "近江鉄道・日野駅から近江バス約15分、「幅野町」下車徒歩10分" },
   "鹿児島ふれあいスポーツランド": { nearestStation: "谷山駅", accessNote: "JR谷山駅・市電谷山電停から約4.5kmで徒歩不可。天文館等から鹿児島交通バス8番系統「ふれあいスポーツランド」終点下車。" },
   "鹿児島市中央公園": { nearestStation: "天文館通駅", walkMinutes: 10, accessNote: "市電(鹿児島市電)「天文館通」電停から徒歩約10分" },
-  "鹿児島市立科学館": { nearestStation: "鴨池駅", accessNote: "市電「鴨池電停」「郡元電停」から徒歩約10分。JR鴨池駅からは約6分との情報もあるが要確認のためバス/市電利用が無難" },
+  "鹿児島市立科学館": { nearestStation: "鴨池駅", accessNote: "鹿児島市電「鴨池電停」「郡元電停」から徒歩約10分" },
   "手取フィッシュランド": { nearestStation: "美川駅", accessNote: "JR美川駅から数km。JR金沢駅から北陸鉄道バスで約1時間「手取川橋」下車。徒歩圏外。" },
   "酒々井プレミアム・アウトレット": { nearestStation: "南酒々井駅", accessNote: "最寄りのJR南酒々井駅でも徒歩約41分と遠く、酒々井駅・京成酒々井駅からのバス利用が一般的。徒歩圏外。" },
   "秋吉台サファリランド": { nearestStation: "新山口駅", accessNote: "JR山陽本線・新山口駅からバス約60分、「サファリランド前」下車徒歩2分" },
