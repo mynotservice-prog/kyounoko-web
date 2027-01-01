@@ -21,11 +21,11 @@
   --kk-paper-soft:  #FFFFFF;  /* 操作UIの面 */
   --kk-ink:         #25201B;  /* 墨 */
   --kk-ink-soft:    #5F5548;
-  --kk-ink-mute:    #91887A;
+  --kk-ink-mute:    #756E62;  /* 白・薄い地の上で 4.5:1 以上 */
   --kk-rule:        #D8D2C7;  /* 罫線・枠線 */
   --kk-rule-soft:   #E7E2DA;
   --kk-orange:      #EE7A2E;
-  --kk-orange-deep: #C6591A;
+  --kk-orange-deep: #B25010;  /* 文字に使う橙。白・薄い橙の地の上で 4.5:1 以上 */
   --kk-orange-tint: #FFF3E6;  /* 「あり」等の状態表示の下地。面の広い用途には使わない */
   --kk-grey:        #8E8A86;  /* 「なし」等の非該当状態 */
   --kk-grey-bg:     #F2F2F2;

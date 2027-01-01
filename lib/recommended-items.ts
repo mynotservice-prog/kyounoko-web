@@ -91,16 +91,18 @@ export const ALL_ITEMS: RecommendedItem[] = [
   // ===== 屋内系 =====
   {
     label: '子供用室内シューズ（軽量）',
-    why: '屋内遊戯施設・キッズスペースは靴を脱ぐところと履くところがある。軽量で持ち運びやすいもの。',
+    // 2026-12-18: 「靴を脱ぐところと履くところがある」と全施設に断定していたため、
+    // 屋内の遊び場だけに絞り、決まりは施設ごとに確かめる書き方にした。
+    why: '上履きが要る遊び場と、靴を脱いで靴下で遊ぶ遊び場があります。決まりは施設ごとに違うので、公式の案内で確かめてから。',
     url: RAKUTEN('子供 室内シューズ 軽量'),
-    categories: ['indoor', 'museum', 'amusement'],
+    categories: ['indoor'],
     priority: 7,
   },
 
   // ===== 水族館・水辺 =====
   {
     label: '子供用レインコート（コンパクト）',
-    why: '水族館のイルカショーで水しぶき。野外動物園での急な雨にも対応。',
+    why: 'ショーで水しぶきがかかる席がある施設や、屋外を歩くときの急な雨に。',
     url: RAKUTEN('子供 レインコート コンパクト'),
     categories: ['aquarium', 'zoo', 'amusement'],
     priority: 7,
@@ -109,7 +111,7 @@ export const ALL_ITEMS: RecommendedItem[] = [
   // ===== 水遊び =====
   {
     label: '水遊び用サンダル（滑らない）',
-    why: 'じゃぶじゃぶ池・プール・水族館タッチプール対応。脱げず滑らないもの。',
+    why: 'じゃぶじゃぶ池やタッチプールなど水に触れる場所がある施設で。脱げにくく滑りにくいもの。',
     url: RAKUTEN('子供 サンダル 水遊び 滑らない'),
     categories: ['park', 'seasonal', 'aquarium'],
     places: ['outdoor', 'mixed'],
@@ -120,7 +122,7 @@ export const ALL_ITEMS: RecommendedItem[] = [
   // ===== お弁当系 =====
   {
     label: '子供用お弁当箱・カトラリー',
-    why: '園内レストランは混雑＋高価格。お弁当持参が時短＆節約。',
+    why: '昼どきの飲食店の混雑を避けたいときに。持ち込みできる場所は施設の案内で確かめてから。',
     url: RAKUTEN('子供 お弁当箱 食洗機'),
     categories: ['park', 'zoo', 'farm', 'amusement', 'aquarium'],
     priority: 6,
