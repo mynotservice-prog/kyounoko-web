@@ -227,7 +227,7 @@ A. 母の日（5/10）はカーネーション・花束系が定番ですが、�
 
 ## 関連記事
 
-- [パパが本気で喜ぶ父の日手作り8選](/article/fathers-day-tezukuri-kodomo-2026)
+- [父の日の手作りプレゼント8選](/article/fathers-day-tezukuri-kodomo-2026)
 - [父の日プレゼント手作りアイデア](/article/chichinohi-purezento-kodomo-tedukuri)
 - [母の日の手作りプレゼント](/article/hahanohi-purezento-kodomo-tedukuri)
 - [ハサミの練習はいつから](/article/hasami-tsukaenai-itsukara-renshu)
