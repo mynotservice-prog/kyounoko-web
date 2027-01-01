@@ -2576,12 +2576,12 @@ PR #256 で関連記事に内部リンクを1行追加してしまった。実�
 群間比較は歪まない判断だが、判定時に絶対値の不連続（2026-08-24前後）が見えたら
 このテンプレ変更を原因候補に入れること。
 
-### 記録を確かめられない集計・票数・順位を外した（14記事・変更案 2027-01-01・反映日は公開後に記入）— 実験48・49 の10本
+### 記録を確かめられない集計・票数・順位を外した（15記事・変更案 2027-01-01・反映日は公開後に記入）— 実験48・49 の11本
 
-- **何を**: 「50人の声」「30店舗を実地確認」のような、記録の残っていない集計と点数・順位を外し、公式サイトの記載に差し替えた。4本は全文と題を書き直した（`saizeriya-baby-real-voices`・`jonathan-morning-real`・`kodomo-okiniiri-spot-mama-50-shounin`・`tokyo-park-ranking-mom50-vote`）。その4本へのリンクの文も替えた
+- **何を**: 「50人の声」「30店舗を実地確認」のような、記録の残っていない集計と点数・順位を外し、公式サイトの記載に差し替えた。4本は全文と題を書き直した（`saizeriya-baby-real-voices`・`jonathan-morning-real`・`kodomo-okiniiri-spot-mama-50-shounin`・`tokyo-park-ranking-mom50-vote`）。その4本へのリンクの文も、凍結中などの一部を除いて替えた
 - **どの実験の・どの群に**（`lib/inarticle-ad-pilot.ts`・`lib/next-read-pilot.ts` と突き合わせた）:
   - 実験49 処置: `kodomo-okiniiri-spot-mama-50-shounin`・`kodzure-saize-koryaku`・`shizen-spot-tokyo-youji`。対照: `rinyuushoku-mochikomi-ok-tokyo-15`・`saizeriya-baby-chair`・`storo-nomu-itsukara`
-  - 実験48 処置: `jonathan-morning-real`・`reitougyoza-plus-alpha-3pattern`・`saizeriya-baby-real-voices`。対照: `jonathan-kodzure-koryaku`
+  - 実験48 処置: `jonathan-morning-kosodate`・`jonathan-morning-real`・`reitougyoza-plus-alpha-3pattern`・`saizeriya-baby-real-voices`。対照: `jonathan-kodzure-koryaku`
 - **判定での扱い**: 2つの実験の判定の後に出す。題を替えた記事は、これ以後の前後比較に使わない
 
 ### イメージ画像の注記と alt の変更（作業 2026-12-25・反映日は承認後に記入）— サイト全体・進行中の全実験の処置と対照

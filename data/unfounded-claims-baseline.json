@@ -287,18 +287,6 @@
       "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
     },
     {
-      "slug": "kodomo-okiniiri-spot-mama-50-shounin",
-      "rule": "score",
-      "until": "2027-01-31",
-      "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
-    },
-    {
-      "slug": "kodomo-okiniiri-spot-mama-50-shounin",
-      "rule": "survey",
-      "until": "2027-01-31",
-      "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
-    },
-    {
       "slug": "kodzure-famires-15sen",
       "rule": "rank",
       "until": "2027-01-14",

@@ -40,7 +40,7 @@ lede: >-
 | 公園 | 区市 | 最寄り駅 | 子どもの見どころ |
 |---|---|---|---|
 | [砧公園](https://www.tokyo-park.or.jp/park/kinuta/) | 世田谷区 | 用賀駅 徒歩20分 | みんなのひろば（遊具広場） |
-| [葛西臨海公園](https://www.tokyo-park.or.jp/park/kasairinkai/) | 江戸川区 | 葛西臨海公園駅 徒歩1分 | 汽車型のパークトレイン（3歳以上200円） |
+| [葛西臨海公園](https://www.tokyo-park.or.jp/park/kasairinkai/) | 江戸川区 | 葛西臨海公園駅 徒歩1分 | 汽車型のパークトレイン（3歳〜小学生200円、中学生以上400円。水曜運休） |
 | [駒沢オリンピック公園](https://www.tokyo-park.or.jp/park/komazawa-olympic/) | 世田谷区・目黒区 | 駒沢大学駅 徒歩15分 | 幼児用の練習自転車（1時間100円） |
 | [国営昭和記念公園](https://www.showakinen-koen.jp/) | 立川市ほか | 西立川駅 約2分 | こどもの森、ふわふわドーム |
 | [水元公園](https://www.tokyo-park.or.jp/park/mizumoto/) | 葛飾区 | 金町駅からバス、下車後 徒歩7分 | 水辺の生きもの館 |
@@ -50,7 +50,7 @@ lede: >-
 | [林試の森公園](https://www.tokyo-park.or.jp/park/rinshinomori/) | 目黒区・品川区 | 武蔵小山駅 徒歩10分 | 幼児コーナー |
 | [善福寺川緑地](https://www.tokyo-park.or.jp/park/zempukujigawa-ryokuchi/) | 杉並区 | 西永福駅・浜田山駅 徒歩15分 | 川沿いの広場と桜 |
 
-- 昭和記念公園の入園料は高校生以上450円、中学生以下無料です。2027年2月からは、6〜9月と12〜2月の火曜日も休園になり、開園時間も変わります
+- 昭和記念公園の入園料は高校生以上450円、中学生以下無料です。1月の第3月曜から金曜も休園です。2027年2月からは、6〜9月と12〜2月の火曜日も休園になり、開園時間も変わります
 - 駒沢の練習自転車は身長75〜112cmが目安です。4〜6歳のコースは土日祝だけ開きます
 - 浮間公園のじゃぶじゃぶ池は、おむつが取れていない子は利用できません
 - 木場キッズリアムは月曜休みで、土日祝は予約が要ります
@@ -148,7 +148,7 @@ A. 2027年4月23日に再開する予定です（公式サイト・2027年1月1�
 
 ## 関連記事
 
-- [東京の子連れ公園30か所の一覧](/article/tokyo-park-ranking-mom50-vote)
+- [東京の子連れ公園29か所の一覧](/article/tokyo-park-ranking-mom50-vote)
 - [東京の区別データ](/data/wards)
 - [世田谷区の週末ファミリー記事](/article/tokyo-setagaya-weekend-family)
 - [中野区の雨の日子連れスポット](/article/tokyo-nakano-amenohi-kodzure)
