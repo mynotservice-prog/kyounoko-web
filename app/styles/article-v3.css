@@ -197,6 +197,10 @@
   font-size: 15px; margin: 1em 0 .4em; padding: 0; border: 0;
 }
 .article-v3 .tldr-box .tldr-text.prose h3::before { content: none; }
+.article-v3 .tldr-box .tldr-text.prose .tldr-sub {
+  font-family: var(--kk-display); font-weight: 700; font-size: 15px; line-height: 1.6;
+  color: var(--kk-ink); margin: 1em 0 .4em;
+}
 .article-v3 .tldr-box .tldr-text.prose ul,
 .article-v3 .tldr-box .tldr-text.prose ol { margin: .6em 0; padding-left: 0; }
 .article-v3 .tldr-box .tldr-text.prose li { margin-bottom: .35em; }
