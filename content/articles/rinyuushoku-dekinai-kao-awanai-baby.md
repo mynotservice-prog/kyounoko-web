@@ -24,7 +24,7 @@ area: all
 
 ## 結論（先に知りたい人へ）
 
-- 離乳食の悩みはよくあること。0〜2歳の保護者の約74%が何らかの困りごとを抱えています（[授乳・離乳の支援ガイド（2019年）](https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/6790a829-15c7-49d3-9156-9e40e8d9c20c/b0946e59/20230401_policies_boshihoken_junyuu_01.pdf)）
+- 離乳食の悩みはよくあること。2015年の調査では、0〜2歳の保護者の約74%が何らかの困りごとを抱えていました（[授乳・離乳の支援ガイド（2019年）](https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/6790a829-15c7-49d3-9156-9e40e8d9c20c/b0946e59/20230401_policies_boshihoken_junyuu_01.pdf)）
 - 原因は「味」「温度」「姿勢」「タイミング」「スプーン」「食感」「気分」の7つ
 - まず試すのは「母乳・ミルクの時間を離す」「スプーンをシリコン製に変える」「10倍がゆをさらにゆるく」の3つ
 - 1週間食べなくても体重が増えていれば問題なし。12時間以上おしっこが出ない、泣いても涙が出ない、ぐったりしている、のどれか1つでもあれば、時間外でも早めに受診（[厚生労働省の資料](https://kakarikata.mhlw.go.jp/assets/pdf/slide.pdf)）
