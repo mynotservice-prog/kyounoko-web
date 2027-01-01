@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { V2Frame } from '@/components/v2/V2Frame';
 import { getAllFileArticles } from '@/lib/articles';
+import { displayTitle } from '@/lib/display-title';
 
 export const revalidate = 86400;
 
@@ -83,8 +84,8 @@ export default async function RecipesIndexPage() {
     inLanguage: 'ja',
     hasPart: recipes.slice(0, 50).map((r) => ({
       '@type': 'Article',
-      headline: r.title,
-      name: r.title,
+      headline: displayTitle(r.title, r.slug),
+      name: displayTitle(r.title, r.slug),
       url: `https://kyounoko.jp/article/${r.slug}`,
     })),
   };
@@ -202,7 +203,7 @@ export default async function RecipesIndexPage() {
                             WebkitBoxOrient: 'vertical',
                           }}
                         >
-                          {r.title}
+                          {displayTitle(r.title, r.slug)}
                         </span>
                       </Link>
                     </li>

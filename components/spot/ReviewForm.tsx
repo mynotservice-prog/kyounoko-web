@@ -11,7 +11,19 @@ import { KkIcon } from '@/components/kk/KkIcon';
  */
 type AgeBand = '0-1' | '2-3' | '4-6';
 
-export function ReviewForm({ spotId, spotName, siteKey }: { spotId: string; spotName: string; siteKey?: string }) {
+export function ReviewForm({
+  spotId,
+  spotName,
+  siteKey,
+  kind = 'spot',
+}: {
+  spotId: string;
+  spotName: string;
+  siteKey?: string;
+  kind?: 'spot' | 'event';
+}) {
+  const isEvent = kind === 'event';
+  const writeLabel = isEvent ? '行った体験を書く' : '口コミを書く';
   const [open, setOpen] = React.useState(false);
   const [done, setDone] = React.useState(false);
   const [rating, setRating] = React.useState(0);
@@ -90,7 +102,7 @@ export function ReviewForm({ spotId, spotName, siteKey }: { spotId: string; spot
     return (
       <button type="button" onClick={() => setOpen(true)} style={writeBtn}>
         <KkIcon name="edit" size={15} sw={2} />
-        口コミを書く
+        {writeLabel}
       </button>
     );
   }
@@ -102,10 +114,10 @@ export function ReviewForm({ spotId, spotName, siteKey }: { spotId: string; spot
           <div style={{ display: 'flex', justifyContent: 'center', color: 'var(--kk-orange)' }}>
             <KkIcon name="check" size={34} sw={2} />
           </div>
-          <p style={{ fontWeight: 800, fontSize: 15, margin: '6px 0' }}>口コミありがとうございます！</p>
+          <p style={{ fontWeight: 800, fontSize: 15, margin: '6px 0' }}>{isEvent ? '体験の投稿ありがとうございます！' : '口コミありがとうございます！'}</p>
           <p style={{ fontSize: 13, color: 'var(--v2-ink-mute)' }}>内容を確認のうえ、1〜2日で公開します。</p>
           <button type="button" onClick={() => setOpen(false)} style={{ ...writeBtn, marginTop: 12 }}>
-            スポットに戻る
+            {isEvent ? 'イベントに戻る' : 'スポットに戻る'}
           </button>
         </div>
       </div>
@@ -116,7 +128,7 @@ export function ReviewForm({ spotId, spotName, siteKey }: { spotId: string; spot
     <div style={panel}>
       {siteKey && <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-        <strong style={{ fontSize: 15 }}>口コミを書く</strong>
+        <strong style={{ fontSize: 15 }}>{writeLabel}</strong>
         <button type="button" onClick={() => setOpen(false)} aria-label="閉じる" style={{ background: 'none', border: 'none', display: 'flex', cursor: 'pointer', color: 'var(--v2-ink-mute)' }}>
           <KkIcon name="plus" size={18} sw={2} style={{ transform: 'rotate(45deg)' }} />
         </button>
@@ -151,7 +163,7 @@ export function ReviewForm({ spotId, spotName, siteKey }: { spotId: string; spot
       </Field>
 
       <Field label="本文（必須・10〜500字）">
-        <textarea value={body} onChange={(e) => setBody(e.target.value)} maxLength={500} rows={4} placeholder="ベビーカーで回りやすかった、授乳室がきれいだった など" style={{ ...input, resize: 'vertical' }} />
+        <textarea value={body} onChange={(e) => setBody(e.target.value)} maxLength={500} rows={4} placeholder={isEvent ? '何歳の子と行ったか、ベビーカーで回れたか、授乳室・おむつ替え、混んでいた時間帯 など' : 'ベビーカーで回りやすかった、授乳室がきれいだった など'} style={{ ...input, resize: 'vertical' }} />
         <div style={{ fontSize: 11, color: 'var(--v2-ink-mute)', textAlign: 'right' }}>{body.length}/500</div>
       </Field>
 
@@ -182,7 +194,7 @@ export function ReviewForm({ spotId, spotName, siteKey }: { spotId: string; spot
         {files.length > 0 && (
           <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 12.5, marginTop: 8, color: 'var(--v2-ink-soft)', lineHeight: 1.6 }}>
             <input type="checkbox" checked={license} onChange={(e) => setLicense(e.target.checked)} style={{ marginTop: 2 }} />
-            <span>投稿写真を、本サイトがこのスポットの紹介画像等に利用することに同意します（<a href="/terms" target="_blank" rel="noopener" style={{ color: 'var(--v2-orange-deep)' }}>規約</a>）。</span>
+            <span>投稿写真を、本サイトがこの{isEvent ? 'イベント' : 'スポット'}の紹介画像等に利用することに同意します（<a href="/terms" target="_blank" rel="noopener" style={{ color: 'var(--v2-orange-deep)' }}>規約</a>）。</span>
           </label>
         )}
       </Field>

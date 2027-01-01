@@ -104,7 +104,7 @@ legacyHero: /hero/baby-03.webp
 9. **「ぎゅっと抱っこしよう」**：物理的安心感
 10. **「気分を変えようか、外行く？」**：気分転換
 
-詳しくは [2歳児癇癪 声かけTOP10](/article/2sai-kanshaku-koekake-top10) で。
+詳しくは [2歳のかんしゃくと声かけ](/article/2sai-kanshaku-koekake-top10) で。
 
 ## 親の心構え
 
@@ -192,7 +192,7 @@ legacyHero: /hero/baby-03.webp
 
 ## 関連記事
 
-- [2歳児癇癪 声かけTOP10](/article/2sai-kanshaku-koekake-top10)
+- [2歳のかんしゃくと声かけ](/article/2sai-kanshaku-koekake-top10)
 - [兄妹喧嘩 仲直りのテクニック](/article/kyoudai-kenka-naka-naoshi-natsuyasumi)
 - [1〜2歳の育児 完全マップ](/article/1-2sai-ikuji-kanzen-map)
 - [人見知り・後追いはいつまで？](/article/hitomishiri-atooi-itsumade)

@@ -12,6 +12,7 @@ import { KkSectionTitle } from '@/components/kk/KkSectionTitle';
 import { KkAddToHomeCard } from '@/components/kk/KkAddToHomeCard';
 import { KkLineCard } from '@/components/kk/KkLineCard';
 import { KkFooter } from '@/components/kk/KkFooter';
+import { displayTitle } from '@/lib/display-title';
 
 export const revalidate = 3600;
 
@@ -55,14 +56,14 @@ function ArticleRow({ a, rank }: { a: FileArticleMeta; rank?: number }) {
   const v = articleToV2(a);
   const thumb = (
     <span className="kk-row-thumb">
-      <V2Img src={v.img} seed={a.slug} alt={a.title} />
+      <V2Img src={v.img} seed={a.slug} alt={displayTitle(a.title, a.slug)} />
     </span>
   );
   return (
     <Link href={`/article/${a.slug}`} className="kk-row lv3-row">
       {rank !== undefined ? <span className="kk-row-num">{rank}</span> : thumb}
       <span className="kk-row-body">
-        <span className="kk-row-title">{a.title}</span>
+        <span className="kk-row-title">{displayTitle(a.title, a.slug)}</span>
         {v.sub && <span className="kk-row-sub">{v.sub}</span>}
         {v.tags && v.tags.length > 0 && (
           <span className="lv3-tags">
