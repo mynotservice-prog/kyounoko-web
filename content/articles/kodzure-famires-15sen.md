@@ -33,9 +33,9 @@ hero: "https://nwzch5rk8bhdnraw.public.blob.vercel-storage.com/articles/kodzure-
 
 **お子様ランチ（キッズメニュー）は何歳から頼める？**の答え：ファミレス各社のキッズメニューは「小学生以下」が対象の上限で、下限年齢の公式記載は今回確認した各社メニューページでは見当たりませんでした（ステーキガストは「小学生以下・3歳以下無料」、デニーズは「おこさまドリンクバー3才以下無料」と公式明記・2026年9月4日確認）。量の目安は、ガストの**キッズミニうどん（税込384円）**なら1歳半頃から、プレート系は2〜3歳からが現実的です。チェーン別の詳細は[ガスト子連れ完全攻略](/article/gusto-kodzure-koryaku)・[デニーズのキッズメニュー](/article/dennys-kids-menu)へ。
 
-## 著者と更新メモ｜ながみー（編集長）の体験ベース
+## 出典と更新メモ
 
-この記事は、**きょうのこ編集長のながみー**が、首都圏の主要ファミレスチェーン10ブランド・複数店舗を子連れで利用してきた記録をもとに整理した保存版です。価格とキッズメニューの内容は、各社公式サイト（[ガスト公式メニュー](https://www.skylark.co.jp/gusto/menu/)／[サイゼリヤ公式メニュー](https://www.saizeriya.co.jp/menu/)／[ジョナサン公式](https://www.skylark.co.jp/jonathan/)／[ロイヤルホスト公式](https://www.royalhost.jp/)／[ココス公式](https://www.cocos-jpn.co.jp/)）の情報を確認して整理しています（確認した日は本文の各所に記載）。離乳食の取り分け量と安全配慮は、「[授乳・離乳の支援ガイド](https://www.cfa.go.jp/policies/boshihoken/junyuu/)」（2019年改定版・こども家庭庁掲載）と消費者庁「[食物アレルギー表示について](https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/)」「[ミニトマトや大粒のブドウは4等分しましょう](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210408/)」の公式情報をベースにしました。店舗判断で運用が変わる項目（電子レンジ加熱・離乳食持込・誕生日サービス）は**店舗で要確認**の姿勢でご利用ください。
+この記事は、各社の公式サイトの情報を確かめて作っています。価格とキッズメニューの内容は、各社公式サイト（[ガスト公式メニュー](https://www.skylark.co.jp/gusto/menu/)／[サイゼリヤ公式メニュー](https://www.saizeriya.co.jp/menu/)／[ジョナサン公式](https://www.skylark.co.jp/jonathan/)／[ロイヤルホスト公式](https://www.royalhost.jp/)／[ココス公式](https://www.cocos-jpn.co.jp/)）の情報を確認して整理しています（確認した日は本文の各所に記載）。離乳食の取り分け量と安全配慮は、「[授乳・離乳の支援ガイド](https://www.cfa.go.jp/policies/boshihoken/junyuu/)」（2019年改定版・こども家庭庁掲載）と消費者庁「[食物アレルギー表示について](https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/)」「[ミニトマトや大粒のブドウは4等分しましょう](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210408/)」の公式情報をベースにしました。店舗判断で運用が変わる項目（電子レンジ加熱・離乳食持込・誕生日サービス）は**店舗で要確認**の姿勢でご利用ください。
 
 ## 30秒でわかる答え｜子連れファミレス選び
 
