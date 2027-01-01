@@ -366,7 +366,6 @@
     {"slug":"tokyo-ikebukuro-kodzure-lunch","proposed":"remove","batch":"K3/K4","until":"2027-01-07","n":{"exp-section":1},"audit":"N"},
     {"slug":"tokyo-kichijoji-kodzure-lunch","proposed":"remove","batch":"K3/K4","until":"2027-01-07","n":{"exp-section":1},"audit":"N"},
     {"slug":"tokyo-omotesando-kodzure-lunch","proposed":"remove","batch":"K3/K4","until":"2027-01-07","n":{"exp-section":1},"audit":"N"},
-    {"slug":"tokyo-roppongi-kodzure-lunch","proposed":"revise","batch":"K3/K4","until":"2027-01-07","n":{"exp-section":1},"audit":"D"},
     {"slug":"tokyo-shinagawa-kodzure-lunch","proposed":"remove","batch":"K4/K5","until":"2027-02-04","n":{"exp-section":1},"audit":"N"},
     {"slug":"tokyo-ueno-kodzure-lunch","proposed":"remove","batch":"K3/K4","until":"2027-01-07","n":{"exp-section":1},"audit":"N"},
     {"slug":"tomobataraki-kaji-bunkatsu","proposed":"remove","batch":"K2","until":"2026-11-10","n":{"exp-section":1},"audit":"N"},
