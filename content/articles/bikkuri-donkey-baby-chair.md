@@ -119,7 +119,7 @@ A. **ハイチェアは使えません**。抱っこか、ベビーカーごと�
 
 ## 関連記事
 
-- [びっくりドンキーのモーニングは何時まで？未実施24店の全リスト](/article/bikkuri-donkey-morning-kosodate)
+- [びっくりドンキーのモーニングは何時から何時まで？県別の開始時刻と、やっていない17店](/article/bikkuri-donkey-morning-kosodate)
 - [びっくりドンキーに離乳食は持ち込める？](/article/bikkuri-donkey-rinyushoku-mochikomi)
 - [びっくりドンキーのキッズメニューは何歳から？](/article/bikkuri-donkey-kids-menu)
 - [外食チェーンのベビーチェアまとめ](/article/gaishoku-baby-chair-matome)
