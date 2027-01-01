@@ -229,9 +229,17 @@ function spotStation(s: Spot): string {
   return s.city || s.ward || '';
 }
 
+/** 施設ページで使う、その施設の1枚目の画像（無ければカテゴリの画像）。 */
+export function spotMainImage(s: Spot): string {
+  return s.images?.[0] || s.image || pickHero(s.category, s.name);
+}
+
 /**
  * Spot を V2Spot へ変換。
  * spotIdMap: 同名スポット重複対策。同じ name のものに連番を振る。
+ *
+ * img は一覧のカード用。カードは画像の端を切り取り、順位や保存ボタンを重ねるので、
+ * 施設が「切り取り・重ね不可」と指定した画像（imageNoCrop に 0）は使わず、カテゴリの画像を出す。
  */
 export function spotToV2(s: Spot, idx?: number): V2Spot {
   return {
@@ -246,7 +254,7 @@ export function spotToV2(s: Spot, idx?: number): V2Spot {
         : s.ages?.includes('2-3')
         ? '2〜6歳'
         : '4〜6歳',
-    img: s.images?.[0] || s.image || pickHero(s.category, s.name),
+    img: s.imageNoCrop?.includes(0) ? pickHero(s.category, s.name) : spotMainImage(s),
     price: spotPriceLabel(s) ?? undefined,
     tags: buildSpotTags(s),
     desc: s.note,
