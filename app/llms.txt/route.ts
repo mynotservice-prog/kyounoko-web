@@ -44,6 +44,7 @@ import { SPOT_FACILITIES } from '@/lib/spot-facilities';
 import { SPOT_VERIFICATION } from '@/lib/spot-verification-data';
 import { getAllEvents, isEventEnded } from '@/lib/events';
 import { ARTICLE_CATEGORY_NAME } from '@/lib/article-categories';
+import { displayTitle } from '@/lib/display-title';
 
 export const revalidate = 3600;
 
@@ -133,7 +134,7 @@ export async function GET() {
     .join('\n');
 
   const articleLines = articles
-    .map((a) => `- [${a.title}](https://kyounoko.jp/article/${a.slug}): ${a.metaDescription || a.lede}`)
+    .map((a) => `- [${displayTitle(a.title, a.slug)}](https://kyounoko.jp/article/${a.slug}): ${a.metaDescription || a.lede}`)
     .join('\n');
 
   const body = `# きょうのこ (kyounoko.jp)

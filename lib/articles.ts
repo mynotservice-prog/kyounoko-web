@@ -721,6 +721,30 @@ function extractTldr(markdown: string): TldrExtract {
 //   A) "## 1位：..." "## 2位：..."（最優先）
 //   B) "## 1. ..." "## 2. ..." 数字開始の H2
 // 3件以上抽出できない場合は null。
+/** 本文から抜いた文を文字だけで出すために、リンク・太字・HTML の記法を外す。 */
+function stripInlineMarkup(text: string): string {
+  return text
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/<[^>]+>/g, '');
+}
+
+/** 長い文は、上限より前の最後の「。」で切る（無ければ上限で切る）。 */
+function cutAtSentence(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const head = text.slice(0, max);
+  // かっこの中の「。」では切らない
+  let depth = 0;
+  let end = -1;
+  for (let i = 0; i < head.length; i++) {
+    if ('（(「『'.includes(head[i])) depth++;
+    else if ('）)」』'.includes(head[i])) depth = Math.max(0, depth - 1);
+    else if (head[i] === '。' && depth === 0) end = i;
+  }
+  return end >= 40 ? head.slice(0, end + 1) : head;
+}
+
 function extractItemList(
   title: string,
   markdown: string,
@@ -765,8 +789,8 @@ function extractItemList(
         String.fromCharCode(c.charCodeAt(0) - 0xfee0),
       ),
     );
-    const name = m[2]
-      .replace(/\*\*([^*]+)\*\*/g, '$1')
+    const name = stripInlineMarkup(m[2])
+      .replace(/^[｜|\s]+/, '')
       .replace(/\s+/g, ' ')
       .trim();
 
@@ -781,15 +805,12 @@ function extractItemList(
       const t = lines[j].trim();
       if (!t) continue;
       if (t.startsWith('-') || t.startsWith('*')) continue;
-      descLines.push(t);
+      const plain = stripInlineMarkup(t).trim();
+      if (!plain) continue;
+      descLines.push(plain);
       if (descLines.join(' ').length >= 120) break;
     }
-    const description = descLines
-      .join(' ')
-      .replace(/\*\*([^*]+)\*\*/g, '$1')
-      .replace(/\s+/g, ' ')
-      .trim()
-      .slice(0, 160);
+    const description = cutAtSentence(descLines.join(' ').replace(/\s+/g, ' ').trim(), 160);
 
     if (Number.isFinite(position) && position > 0 && name) {
       items.push({

@@ -25,6 +25,7 @@
  * 条件未達の記事には Recipe スキーマを付与せず、通常の Article スキーマのみに留める。
  */
 
+import { displayTitle } from './display-title';
 import { ldImage } from './image-provenance';
 import type { FileArticle } from './articles';
 
@@ -124,7 +125,7 @@ function buildRecipe(article: FileArticle, url: string, imageUrl: string): Schem
   const recipe: Schema = {
     '@context': 'https://schema.org',
     '@type': 'Recipe',
-    name: article.title,
+    name: displayTitle(article.title, article.slug),
     description: article.tldr ?? article.metaDescription,
     image: ldImage(imageUrl),
     author: { '@type': 'Person', name: 'ながみー' },
@@ -159,7 +160,7 @@ function buildCourse(article: FileArticle, url: string, imageUrl: string): Schem
   return {
     '@context': 'https://schema.org',
     '@type': 'Course',
-    name: article.title,
+    name: displayTitle(article.title, article.slug),
     description: article.tldr ?? article.metaDescription,
     image: ldImage(imageUrl),
     provider: {

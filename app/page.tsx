@@ -29,6 +29,7 @@ import { POPULAR_ARTICLE_SLUGS } from '@/lib/popular-articles';
 import { pickTopPlan } from '@/lib/plans';
 import { getTopPr } from '@/lib/pr-placements';
 import { spotToV2, featureToV2, articleToV2 } from '@/lib/v2-adapters';
+import { displayTitle } from '@/lib/display-title';
 
 export const revalidate = 3600;
 
@@ -128,7 +129,7 @@ export default async function HomePage() {
       allArticles
         .filter((a) => !a.noindex && (a.quickInfo?.ageRanges ?? []).includes(range))
         .slice(0, 24)
-        .map((a) => ({ slug: a.slug, title: a.title })),
+        .map((a) => ({ slug: a.slug, title: displayTitle(a.title, a.slug) })),
     ]),
   );
 
@@ -138,11 +139,11 @@ export default async function HomePage() {
   // 実績上位5件（社長指示 2026-09-08: 6件目以降は出さない）。
   const popularRows: KkRowItem[] = popularArticles.slice(0, 5).map((a) => {
     const v = articleToV2(a);
-    return { href: `/article/${a.slug}`, title: a.title, sub: v.tags?.join('・') || undefined, img: v.img, seed: a.slug };
+    return { href: `/article/${a.slug}`, title: displayTitle(a.title, a.slug), sub: v.tags?.join('・') || undefined, img: v.img, seed: a.slug };
   });
   const latestRows: KkRowItem[] = latestArticles.map((a) => {
     const v = articleToV2(a);
-    return { href: `/article/${a.slug}`, title: a.title, sub: v.tags?.slice(0, 2).join('・') || undefined, date: fmtDate(a.publishedAt), img: v.img, seed: a.slug };
+    return { href: `/article/${a.slug}`, title: displayTitle(a.title, a.slug), sub: v.tags?.slice(0, 2).join('・') || undefined, date: fmtDate(a.publishedAt), img: v.img, seed: a.slug };
   });
 
   // 今週のイベント（編集部キュレーション）。0件なら表示しない。
@@ -155,7 +156,7 @@ export default async function HomePage() {
     .slice(0, 6)
     .map((a) => {
       const v = articleToV2(a);
-      return { href: `/article/${a.slug}`, title: a.title, sub: v.tags?.slice(0, 2).join('・') || undefined, date: fmtDate(a.publishedAt), img: v.img, seed: a.slug };
+      return { href: `/article/${a.slug}`, title: displayTitle(a.title, a.slug), sub: v.tags?.slice(0, 2).join('・') || undefined, date: fmtDate(a.publishedAt), img: v.img, seed: a.slug };
     });
 
   // 飲食店ハブ記事タイル（記事自身の hero を使う）
