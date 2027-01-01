@@ -52,7 +52,7 @@ export const SPOTS_EXTRA_4: Partial<Record<AreaSlug, Spot[]>> = {
       waterPlay: true, },
   ],
   wakayama: [
-    { name: 'アドベンチャーワールド', category: 'zoo', place: 'mixed', ages: ['0-1', '2-3', '4-6'], city: '白浜町', note: 'サファリ・水族館・遊園地が一体のテーマパーク。パンダが見られイルカのライブも大迫力。', budget: 'high' },
+    { name: 'アドベンチャーワールド', category: 'zoo', place: 'mixed', ages: ['0-1', '2-3', '4-6'], city: '白浜町', note: 'サファリ・水族館・遊園地が一体のテーマパーク。イルカのライブも大迫力。', budget: 'high' },
     { name: '和歌山城', category: 'park', place: 'outdoor', ages: ['2-3', '4-6'], city: '和歌山市', note: '広い公園に囲まれた城跡。敷地内に無料の動物園があり、のんびり散策しながら楽しめる。', budget: 'free' },
     { name: '串本海中公園', category: 'aquarium', place: 'mixed', ages: ['2-3', '4-6'], city: '串本町', note: '水族館・海中展望塔・海中観光船でサンゴの海を体感。本物の海の生きものを間近に見られる。', budget: 'mid',
       summerCool: true,
