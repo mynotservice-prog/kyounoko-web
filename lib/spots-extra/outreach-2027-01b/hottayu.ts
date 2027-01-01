@@ -58,6 +58,7 @@ export const HOTTAYU: Partial<Record<AreaSlug, Spot[]>> = {
           { slot: '午後', icon: 'toy', title: '堀田湯 上目黒で入浴', note: '平日は15:00から、土・日・祝日は8:00から営業します。木曜は休みです。' },
         ],
       },
+      imageNote: '画像は開業前のイメージです。実際の施設とは異なる場合があります。',
       verification: {
         verifiedAt: '2026-12-30',
         method: 'official',
