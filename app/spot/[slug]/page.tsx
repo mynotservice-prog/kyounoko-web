@@ -37,7 +37,7 @@ import {
   buildPreVisitNotes,
   buildSpotFaqs,
 } from '@/lib/spot-narratives';
-import { spotMainImage, articleToV2 } from '@/lib/v2-adapters';
+import { spotMainImage, spotToV2, articleToV2 } from '@/lib/v2-adapters';
 import { AdSlot } from '@/components/ads/AdSlot';
 import { V2RememberSpot } from '@/components/v2/V2RememberSpot';
 import { VisitedReport } from '@/components/spot/VisitedReport';
@@ -616,7 +616,7 @@ export default async function SpotPage({ params }: Props) {
         <V2RememberSpot
           slug={slug}
           name={spot.name}
-          img={heroImg}
+          img={ugc?.url ?? spotToV2(spot).img}
           area={spot.ward || spot.city}
         />
 
