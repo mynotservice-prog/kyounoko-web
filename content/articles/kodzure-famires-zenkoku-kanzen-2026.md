@@ -686,7 +686,7 @@ A. 10チェーンとも、ベビーカー置き場の有無は公式に記載を
 - [子連れOKファミレス王道15選](/article/kodzure-famires-15sen)
 - [子連れOKチェーン店のキッズメニュー比較15選](/article/kids-menu-chain-15-hikaku)
 - [ガストのベビーチェア完全ガイド](/article/gusto-kodzure-koryaku)
-- [サイゼリヤ 0-1歳ママのリアルレビュー](/article/saizeriya-baby-real-voices)
+- [サイゼリヤに赤ちゃん・ベビーカーで行く前に](/article/saizeriya-baby-real-voices)
 - [ジョナサン 子連れ攻略](/article/jonathan-kodzure-koryaku)
 - [デニーズ 子連れ攻略](/article/denny-s-kodzure-koryaku)
 - [ココス 子連れ攻略](/article/cocos-kodzure-koryaku)

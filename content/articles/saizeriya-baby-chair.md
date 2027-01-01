@@ -116,7 +116,7 @@ A. おむつ替え台・授乳室は公式に記載なし（店舗へ確認）�
 
 - [サイゼリヤ キッズメニュー完全ガイド](/article/saizeriya-kids-menu)
 - [サイゼリヤ 子連れ攻略ガイド](/article/kodzure-saize-koryaku)
-- [サイゼリヤ ベビー連れの本音レビュー](/article/saizeriya-baby-real-voices)
+- [サイゼリヤに赤ちゃん・ベビーカーで行く前に](/article/saizeriya-baby-real-voices)
 - [ベビーチェア おすすめランキング](/article/baby-chair-ranking)
 - [子連れファミレス15選](/article/kodzure-famires-15sen)
 
