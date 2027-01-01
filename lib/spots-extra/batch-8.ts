@@ -19,7 +19,7 @@ export const SPOTS_EXTRA_8: Partial<Record<AreaSlug, Spot[]>> = {
     { name: '青森県立三沢航空科学館', category: 'museum', place: 'mixed', ages: ['2-3', '4-6'], city: '三沢市', budget: 'low', note: '航空・宇宙・科学を体感できる科学館。屋外の大空ひろばには大型遊具もあり晴れでも雨でも遊べる。' },
     { name: 'ねぶたの家 ワ・ラッセ', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '青森市', budget: 'low', note: '本物の大型ねぶたを間近で見られる文化施設。お囃子やハネト体験で青森の夏を一年中味わえる。' },
     { name: 'モヤヒルズ', category: 'park', place: 'outdoor', ages: ['2-3', '4-6'], city: '青森市', budget: 'free', note: '八甲田の麓に広がる高原リゾート。夏はチューブそりや芝生広場で体を思いきり動かせる。' },
-    { name: 'カクヒログループスーパーアリーナ キッズルーム', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '青森市', budget: 'low', note: '広々とした室内遊び場。天候に左右されず乳幼児から小学生までのびのび遊べる。' },
+    { name: 'カクヒログループスーパーアリーナ キッズルーム', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], agesLabel: '0〜12歳（小学6年生まで）', mapQuery: '青森市浦町字橋本335-17', city: '青森市', budget: 'low', note: '広々とした室内遊び場。天候に左右されず乳幼児から小学生までのびのび遊べる。' },
     { name: '青森県観光物産館アスパム', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '青森市', budget: 'low', note: '三角形が目印の青森の顔。展望台やパノラマ映画館で海を眺めながら郷土の魅力にふれられる。' },
   ],
   iwate: [
@@ -116,7 +116,7 @@ export const SPOTS_EXTRA_8: Partial<Record<AreaSlug, Spot[]>> = {
     { name: 'おやつタウン', category: 'amusement', place: 'indoor', ages: ['2-3', '4-6'], city: '津市', budget: 'mid', note: 'ベビースターの工場一体型テーマパーク。巨大アスレチックや味づくり体験が雨でも楽しめる。' },
     { name: 'そらんぽ四日市（四日市市立博物館・プラネタリウム）', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '四日市市', budget: 'low', note: '1億4千万個の星が瞬くプラネタリウムと、昔の町並みを再現した体感展示で親子で学べる。' },
     { name: 'ミキモト真珠島', category: 'museum', place: 'mixed', ages: ['4-6'], city: '鳥羽市', budget: 'mid', note: '真珠養殖発祥の島。白い磯着の海女が潜る実演は迫力満点で、海と真珠の物語に触れられる。' },
-    { name: '三重県総合博物館 MieMu', category: 'museum', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '津市', budget: 'free', note: '高校生以下無料。三重の自然と歴史の展示に加え、未就学児が遊べる体験室が嬉しい。' },
+    { name: '三重県総合博物館 MieMu', category: 'museum', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '津市', budget: 'free', budgetLabel: '無料（展示エリアは有料 ※高校生以下無料）', imageCaptions: ['ミエゾウ全身骨格復元標本（写真提供：三重県総合博物館（MieMu））', 'こども体験展示室（写真提供：三重県総合博物館（MieMu））', '基本展示室（大杉谷）（写真提供：三重県総合博物館（MieMu））'], note: '高校生以下無料。三重の自然と歴史・文化の展示に加え、未就学児も楽しく三重を感じられるこども体験展示室が嬉しい。' },
     { name: 'ラウンドワンスタジアム みえ・川越IC店', category: 'indoor', place: 'indoor', ages: ['2-3', '4-6'], city: '川越町', budget: 'mid', note: 'エアポリンやボールプール、スライダーがそろう全天候型。きょうだいで思い切り体を動かせる。' },
   ],
   shiga: [
@@ -209,7 +209,7 @@ export const SPOTS_EXTRA_8: Partial<Record<AreaSlug, Spot[]>> = {
   kagawa: [
     { name: '沙弥島', category: 'park', place: 'outdoor', ages: ['2-3', '4-6'], city: '坂出市', budget: 'free', note: '瀬戸大橋を望む海辺の景勝地。潮干狩りや磯遊びができ橋の眺めとともに海の自然を満喫できる。' },
     { name: '亀鶴公園', category: 'park', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: 'さぬき市', budget: 'free', note: '池に浮かぶ島と桜・花菖蒲が美しい憩いの公園。遊具と広場があり四季の散策が親子に人気。' },
-    { name: '香川県立ミュージアム', category: 'museum', place: 'indoor', ages: ['4-6'], city: '高松市', budget: 'low', note: '高松城跡そばの歴史美術館。よろい着付けなど体験コーナーがあり遊びながら昔の暮らしを学べる。' },
+    { name: '香川県立ミュージアム', category: 'museum', place: 'indoor', ages: ['4-6'], city: '高松市', budget: 'low', note: '高松城跡そばの歴史美術館。よろい着付けなど体験コーナーがあり遊びながら昔の暮らしを学べる。', excludeRecommendedItems: ['子供用室内シューズ（軽量）'] },
     { name: '高松市こども未来館', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '高松市', budget: 'low', note: 'プラネタリウムや科学体験室を備えた複合施設。雨の日も多彩な展示で一日中知的な遊びが楽しめる。' },
   ],
   ehime: [
