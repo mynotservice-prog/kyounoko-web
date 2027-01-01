@@ -1,7 +1,7 @@
 ---
 noindex: true
 slug: kawaguchiko-akachan-yado
-title: 河口湖の赤ちゃん歓迎宿｜0歳OK・富士山ビュー・離乳食完全ガイド【2026年版】
+title: 河口湖の赤ちゃん連れの宿｜添い寝の料金と赤ちゃんのお風呂を公式で確認
 metaDescription: >-
   河口湖で赤ちゃんと泊まる宿を選ぶ前に確かめたいことをまとめました。公的な資料の注意点と、添い寝、大浴場、ベビー用品など、宿の公式で確認できた条件を紹介します。
 category: today-doko
