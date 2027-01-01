@@ -397,7 +397,7 @@ const PRODUCTS: AffiliateProduct[] = [
     id: 'cseat-aprica-cururila-lite',
     slug: 'child-seat-shinseiji-osusume-5sen-2026',
     provider: 'rakuten',
-    href: 'https://item.rakuten.co.jp/natural-living/u311260/',
+    href: 'https://search.rakuten.co.jp/search/mall/%E3%82%A2%E3%83%83%E3%83%97%E3%83%AA%E3%82%AB%20%E3%82%AF%E3%83%AB%E3%83%AA%E3%83%A9%20%E3%83%97%E3%83%A9%E3%82%B9%20%E3%83%A9%E3%82%A4%E3%83%88/',
     title: 'アップリカ クルリラ プラス ライト',
     subtitle: 'R129適合・360°回転。シートカバーが洗濯機で洗える現行モデル',
     price: '¥57,200前後',

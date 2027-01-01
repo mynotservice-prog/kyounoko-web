@@ -1,4 +1,5 @@
 import { getAllFileArticles } from '@/lib/articles';
+import { displayTitle } from '@/lib/display-title';
 
 /**
  * RSS 2.0 フィード `/feed.xml`
@@ -49,7 +50,7 @@ export async function GET() {
       const url = `${SITE}/article/${a.slug}`;
       const desc = a.metaDescription || a.lede || '';
       return `    <item>
-      <title>${escapeXml(a.title)}</title>
+      <title>${escapeXml(displayTitle(a.title, a.slug))}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${toRfc822(a.publishedAt)}</pubDate>

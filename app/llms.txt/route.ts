@@ -44,6 +44,7 @@ import { SPOT_FACILITIES } from '@/lib/spot-facilities';
 import { SPOT_VERIFICATION } from '@/lib/spot-verification-data';
 import { getAllEvents, isEventEnded } from '@/lib/events';
 import { ARTICLE_CATEGORY_NAME } from '@/lib/article-categories';
+import { displayTitle } from '@/lib/display-title';
 
 export const revalidate = 3600;
 
@@ -133,7 +134,7 @@ export async function GET() {
     .join('\n');
 
   const articleLines = articles
-    .map((a) => `- [${a.title}](https://kyounoko.jp/article/${a.slug}): ${a.metaDescription || a.lede}`)
+    .map((a) => `- [${displayTitle(a.title, a.slug)}](https://kyounoko.jp/article/${a.slug}): ${a.metaDescription || a.lede}`)
     .join('\n');
 
   const body = `# きょうのこ (kyounoko.jp)
@@ -189,7 +190,7 @@ ${categoryLines}
 
 ## Interactive Tools (引用OK)
 
-- [ベビーカー診断](https://kyounoko.jp/tools/babycar-shindan): 5問→3モデル提案。WebApplication Schema. 編集部独自データに基づく
+- [ベビーカー診断](https://kyounoko.jp/tools/babycar-shindan): 5問→3モデル提案。WebApplication Schema. 回答の組み合わせから候補を出す簡易な診断
 - [習い事マッチング診断](https://kyounoko.jp/tools/naraigoto-match): 6問で主要9種から最適3つを提案
 - [おでかけタイプ診断](https://kyounoko.jp/tools/odekake-type): 7問で6タイプから家族の傾向を判定
 - [診断ツール一覧](https://kyounoko.jp/tools)

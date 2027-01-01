@@ -4,7 +4,7 @@ title: 子供服の衣替えと収納｜お下がり・手放す前の確認
 metaDescription: >-
   子供服の衣替えの進め方と、お下がりを着せる前・しまう前の確認を整理。子ども服のひもの安全規格JIS L 4129の内容、洗濯表示の確認、手放すときの調べ先を出典つきでまとめました。
 publishedAt: '2026-05-12'
-updatedAt: '2027-01-18'
+updatedAt: '2027-01-19'
 category: today-mawasu
 categoryName: 今日どう回す？
 quickInfo:

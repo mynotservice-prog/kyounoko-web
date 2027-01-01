@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-doko
 categoryName: 今日どこ行く
 publishedAt: '2026-05-09'
-updatedAt: '2027-01-18'
+updatedAt: '2027-01-19'
 hero: "https://nwzch5rk8bhdnraw.public.blob.vercel-storage.com/articles/kura-sushi-bikkurapon-real-mrn396vo.jpg"
 lede: >-
   くら寿司の「ビッくらポン！」は、何皿で始まり、必ず当たる方法はあるのか。子どもと行く前に知っておきたい仕組みと注意点を、くら寿司の公式発表をもとに整理しました。
@@ -34,7 +34,7 @@ area: tokyo
 | 通常 | 皿回収ポケットに5皿入れるとゲームが始まる |
 | ビッくらポン！プラス | 食事の前にタッチパネルで選ぶと、対象の皿の価格が10円高くなる代わりに、3回に1回景品が必ず当たる |
 | スマホで注文 | 皿回収ポケットに入らないサイドメニューも含め、550円ごとに1回挑戦できる |
-| ビッくらポン！セット | 対象のセットを注文すると、景品が1つ必ずついてくる |
+| ビッくらポン！セット | 対象のセットを注文すると、景品が1つ必ずついてくる（販売がない時期もある） |
 
 ## 子どもと行く前に知っておきたいこと
 
@@ -61,9 +61,9 @@ area: tokyo
 
 ## 出典
 
-- くら寿司「ビッくらポン！」（https://www.kurasushi.co.jp/bikkurapon/）｜確認日 2026年12月25日
-- くら寿司プレスリリース「ビッくらポン！プラス」（https://www.kurasushi.co.jp/author/005014.html）｜確認日 2026年12月25日
-- くら寿司プレスリリース「ビッくらポン！」誕生25周年（https://www.kurasushi.co.jp/author/007468.html）｜確認日 2026年12月25日
+- くら寿司「ビッくらポン！」（https://www.kurasushi.co.jp/bikkurapon/）｜確認日 2027年1月2日
+- くら寿司プレスリリース「ビッくらポン！プラス」（https://www.kurasushi.co.jp/author/005014.html）｜確認日 2027年1月2日
+- くら寿司プレスリリース「ビッくらポン！」誕生25周年（https://www.kurasushi.co.jp/author/007468.html）｜確認日 2027年1月2日
 - 消費者庁「小さいおもちゃの誤嚥・窒息事故に注意！」（https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/consumer_safety_release_171120_0001.pdf）｜確認日 2026年12月25日
 
 ## 関連記事
