@@ -17,6 +17,9 @@ import { hotpepperShopHref } from '@/lib/reservation-cta';
 import { affiliateClickAttrs } from '@/lib/affiliate-placement';
 import {
   getIndieRestaurantsByStation,
+  hotpepperNetCheckedAt,
+  isHotpepperNetReservable,
+  netReservableFirst,
   isHotpepperStation,
   HOTPEPPER_GENERATED_AT,
   INDIE_GENRE_LABEL,
@@ -319,7 +322,7 @@ export default async function StationConditionPage({ params }: Props) {
 
   // 個人店をジャンル別にグルーピング
   const indiesByGenre = new Map<IndieGenre, IndieRestaurant[]>();
-  for (const r of indies) {
+  for (const r of netReservableFirst(slug, indies)) {
     if (!indiesByGenre.has(r.genre)) indiesByGenre.set(r.genre, []);
     indiesByGenre.get(r.genre)!.push(r);
   }
@@ -631,6 +634,8 @@ export default async function StationConditionPage({ params }: Props) {
                     ? `ホットペッパーグルメの店舗情報で「お子様連れOK・歓迎」かつランチ営業ありと掲載されている、${station.name}駅から近いお店のうち、${cond.label}条件に合う店舗です。`
                     : `雑誌・TV・SNSで取り上げられた${station.name}エリアの実力店から、${cond.label}条件に合う店舗を厳選。`}
                   <small style={{ display: 'block', marginTop: 6, fontSize: 12, color: 'var(--ink-mute)' }}>
+                    {hotpepperNetCheckedAt(slug) && `ジャンルごとに、ネット予約できるお店を先に並べています（予約の可否は${hotpepperNetCheckedAt(slug)}確認）。`}
+                    {isHotpepperStation(slug) && 'お店へのリンクには広告を含みます。'}
                     {isHotpepperStation(slug)
                       ? `※ ホットペッパーグルメの店舗掲載情報（${HOTPEPPER_GENERATED_AT}取得）。ベビーカーでの入店可否やキッズメニューは掲載がないため、店舗へ事前確認をおすすめします。`
                       : '※ 設備情報は公式・取材情報ベース。お子様連れ利用は店舗への事前確認をおすすめします。'}
@@ -668,6 +673,7 @@ export default async function StationConditionPage({ params }: Props) {
                         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', fontSize: 11.5 }}>
                           {r.strollerOk && <span style={{ background: '#E8F5E9', color: '#2E7D32', padding: '3px 9px', borderRadius: 999 }}>ベビーカー◎</span>}
                           {r.kidsMenu && <span style={{ background: '#E3F2FD', color: '#1565C0', padding: '3px 9px', borderRadius: 999 }}>キッズメニュー</span>}
+                          {hotpepperNetCheckedAt(slug) && isHotpepperNetReservable(r) && <span style={{ background: '#E8F5E9', color: '#2E7D32', padding: '3px 9px', borderRadius: 999 }}>ネット予約可</span>}
                           {r.childNote && <span style={{ background: '#E8F5E9', color: '#2E7D32', padding: '3px 9px', borderRadius: 999 }}>{r.childNote}</span>}
                           {r.privateRoom && <span style={{ background: '#FFF3E0', color: '#E65100', padding: '3px 9px', borderRadius: 999 }}>{r.source === 'hotpepper' ? '個室あり' : '個室・座敷'}</span>}
                           {r.barrierFree && <span style={{ background: '#F3E5F5', color: '#6A1B9A', padding: '3px 9px', borderRadius: 999 }}>バリアフリー</span>}

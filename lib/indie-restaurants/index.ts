@@ -49,6 +49,7 @@ import { CHUNK_41 } from './chunk-41';
 import { CHUNK_42 } from './chunk-42';
 import { CHUNK_43 } from './chunk-43';
 import HOTPEPPER from './hotpepper.json';
+import HOTPEPPER_STATUS from './hotpepper-status.json';
 import type { StationIndieMap, IndieRestaurant, IndieGenre } from './types';
 
 export type { IndieRestaurant, IndieGenre, StationIndieMap } from './types';
@@ -122,7 +123,31 @@ export const STATION_INDIE_MAP: StationIndieMap = mergeIndieMaps(
  * この駅のデータがあれば、出典のない旧AI生成データ（chunk-*.ts）を駅単位で丸ごと置き換える。
  * 取れなかった駅の旧データは出さない（2026-09-24 社長決定）。
  */
-const HOTPEPPER_STATIONS = (HOTPEPPER as { stations: Record<string, IndieRestaurant[]> }).stations;
+const HOTPEPPER_GONE = new Set<string>(HOTPEPPER_STATUS.gone);
+/** ホットペッパーの掲載が終わった店か（scripts/hotpepper-status.mjs が店の番号で照会した結果） */
+export function isHotpepperGone(hpId: string | undefined): boolean {
+  return hpId !== undefined && HOTPEPPER_GONE.has(hpId);
+}
+const HOTPEPPER_STATIONS: Record<string, IndieRestaurant[]> = Object.fromEntries(
+  Object.entries((HOTPEPPER as { stations: Record<string, IndieRestaurant[]> }).stations).map(([slug, list]) => [
+    slug,
+    list.filter((r) => !isHotpepperGone(r.hpId)),
+  ]),
+);
+const HOTPEPPER_NET = HOTPEPPER_STATUS.net as Record<string, boolean>;
+const HOTPEPPER_NET_CHECKED = HOTPEPPER_STATUS.netCheckedAt as Record<string, string>;
+/** ネット予約の可否を確かめた日（確かめていない駅は undefined） */
+export function hotpepperNetCheckedAt(slug: string): string | undefined {
+  return HOTPEPPER_NET_CHECKED[slug];
+}
+export function isHotpepperNetReservable(r: IndieRestaurant): boolean {
+  return r.hpId !== undefined && HOTPEPPER_NET[r.hpId] === true;
+}
+/** 可否を確かめた駅だけ、ネット予約できる店を先に並べる（同じ組の中は元の順＝駅に近い順） */
+export function netReservableFirst(slug: string, list: IndieRestaurant[]): IndieRestaurant[] {
+  if (!hotpepperNetCheckedAt(slug)) return list;
+  return [...list.filter(isHotpepperNetReservable), ...list.filter((r) => !isHotpepperNetReservable(r))];
+}
 export const HOTPEPPER_GENERATED_AT: string = (HOTPEPPER as { generatedAt: string }).generatedAt;
 /**
  * 旧 chunk-*.ts のうち、各館の公式ショップリストで1店ずつ確認した駅（station-overrides の indieLabels を持つ）。
