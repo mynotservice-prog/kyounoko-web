@@ -23,7 +23,8 @@ import { getSpotReservationOffer } from '@/lib/reservation-cta';
 import { KkIcon, type KkIconName } from '@/components/kk/KkIcon';
 import { SavePlanButton } from './SavePlanButton';
 import { optimizedImgAttrs } from '@/lib/img-optimize';
-import { nextTodayVariant, todayHref } from '@/lib/today-query';
+import { todayHref } from '@/lib/today-query';
+import { VariantButton } from './VariantButton';
 
 function spotFacets(s: Spot): string[] {
   const f: string[] = [];
@@ -108,7 +109,7 @@ function FacilityTiles({ spot }: { spot?: Spot }) {
 }
 
 /** スロットkey → variantを表すクエリparam名 */
-const VARIANT_PARAM: Record<OutingSlot['key'], string> = {
+const VARIANT_PARAM: Record<OutingSlot['key'], 'vm' | 'vl' | 'va'> = {
   morning: 'vm',
   lunch: 'vl',
   afternoon: 'va',
@@ -387,14 +388,6 @@ export function OutingPlanView({
   const reservationOffer = lunch ? getSpotReservationOffer('restaurant') : null;
   const saveLabel = `${anchorLabel}の1日プラン${ageLabel ? `（${ageLabel}）` : ''}`;
 
-  // 「別の流れを見る」= 全スロットの variant を +1（周期5で最初の候補に戻る。lib/today-query.ts）
-  const bump = (k: string) => nextTodayVariant(params[k]);
-  const rerollHref = buildHref(params, {
-    vm: bump('vm'),
-    vl: bump('vl'),
-    va: bump('va'),
-  });
-
   const lead =
     coverage === 'ideal'
       ? `${anchorLabel}まわりで、移動少なめに回れる1日にしました。`
@@ -430,8 +423,6 @@ export function OutingPlanView({
       {/* 一本の縦タイムライン（左にオレンジの細い縦線と時刻、間に移動、各スロットに小さな別候補） */}
       <ol className="td3-tl">
         {slots.map((slot, i) => {
-          const vp = VARIANT_PARAM[slot.key];
-          const swapHref = buildHref(params, { [vp]: bump(vp) });
           const canSwap = slot.kind !== 'homeplan';
           return (
             <li key={slot.key} className={'td3-tl-item ' + slot.key}>
@@ -446,10 +437,10 @@ export function OutingPlanView({
                   {(canSwap || slot.key === 'lunch') && (
                     <div className="td3-acts">
                       {canSwap && (
-                        <Link href={swapHref} prefetch={false} scroll={false} className="td3-act" data-ev="today_swap" data-ev-slot={slot.key}>
+                        <VariantButton params={params} bump={[VARIANT_PARAM[slot.key]]} className="td3-act" ev="today_swap" evSlot={slot.key}>
                           <KkIcon name="swap" size={14} />
                           別の候補に変える
-                        </Link>
+                        </VariantButton>
                       )}
                       {slot.key === 'lunch' && (
                         <Link href={buildHref(params, { slot: 'lunch' })} prefetch={false} className="td3-act" data-ev="today_lunch_list">
@@ -509,10 +500,11 @@ export function OutingPlanView({
             .filter(Boolean)
             .join(' → ')}
         />
-        <Link href={rerollHref} prefetch={false} scroll={false} className="kk-btn outline td3-reroll" data-ev="today_reroll">
+        {/* 全スロットを1つ進める（周期5で最初の候補に戻る。lib/today-query.ts） */}
+        <VariantButton params={params} bump={['vm', 'vl', 'va']} className="kk-btn outline td3-reroll" ev="today_reroll">
           <KkIcon name="refresh" size={16} />
           別の流れを見る
-        </Link>
+        </VariantButton>
       </div>
 
       {/* 雨ならこっち（残すが強くしない：雨アイコン＋短い説明＋矢印） */}

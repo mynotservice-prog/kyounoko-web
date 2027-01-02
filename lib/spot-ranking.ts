@@ -56,22 +56,6 @@ export async function getSpotRanking(opts: SpotRankOptions = {}): Promise<SpotRa
   const items: Array<{ slug: string; area: string; spot: Spot; views?: number }> = [];
   const used = new Set<string>();
 
-  // 0) 施設から提供された公式写真があるスポットを最優先（画像が綺麗なので先頭に並べる）。
-  //    写真が無い環境(KV未設定/未提供)では0件→従来のランキングにそのままフォールバック。
-  const photoSpots = all
-    .filter((x) => hasOfficialPhoto(x.spot) && !used.has(x.slug))
-    .filter((x) => matchesFilter(x.spot, opts, x.area))
-    .sort((a, b) => {
-      if (a.spot.popular && !b.spot.popular) return -1;
-      if (!a.spot.popular && b.spot.popular) return 1;
-      return a.spot.name.localeCompare(b.spot.name, 'ja');
-    });
-  for (const p of photoSpots) {
-    items.push({ slug: p.slug, area: p.area, spot: p.spot });
-    used.add(p.slug);
-    if (items.length >= limit) break;
-  }
-
   // 1) GA4 実データ（/spot/ 配下のPVランキング）
   const ga4 = await getGa4TopPagesByPrefix('/spot/', 7, 200).catch(() => null);
   if (ga4) {
@@ -89,7 +73,23 @@ export async function getSpotRanking(opts: SpotRankOptions = {}): Promise<SpotRa
     }
   }
 
-  // 2) 不足分は popular フラグのスポットで補完（GA4未連携でもここで埋まる）
+  // 2) GA4 の実数が無いときだけ、施設から提供された公式写真があるスポットを先に並べる。
+  //    実数があるときに混ぜると、「直近1週間の閲覧数」と書いた順位が名前順になる（2026-12-25 に修正）。
+  const photoSpots = items.length > 0 ? [] : all
+    .filter((x) => hasOfficialPhoto(x.spot) && !used.has(x.slug))
+    .filter((x) => matchesFilter(x.spot, opts, x.area))
+    .sort((a, b) => {
+      if (a.spot.popular && !b.spot.popular) return -1;
+      if (!a.spot.popular && b.spot.popular) return 1;
+      return a.spot.name.localeCompare(b.spot.name, 'ja');
+    });
+  for (const p of photoSpots) {
+    items.push({ slug: p.slug, area: p.area, spot: p.spot });
+    used.add(p.slug);
+    if (items.length >= limit) break;
+  }
+
+  // 3) 不足分は popular フラグのスポットで補完（GA4未連携でもここで埋まる）
   if (items.length < limit) {
     const curated = all
       .filter((x) => x.spot.popular && !used.has(x.slug))

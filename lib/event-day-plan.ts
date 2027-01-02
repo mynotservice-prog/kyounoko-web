@@ -11,6 +11,7 @@
  * - 移動の近さも断定しない。市区町村一致なら「○○区内」、それ以外は「エリア内・移動あり」と明示する。
  */
 
+import { spotHref } from './spot-href';
 import type { EventEntry } from './events';
 import {
   getAllSpotsWithSlug,
@@ -236,7 +237,7 @@ export function buildEventDayPlan(ev: EventEntry): EventDayPlan | null {
       kind: 'restaurant',
       title: lunch.spot.name,
       note: lunch.spot.note,
-      href: `/spot/${lunch.slug}`,
+      href: spotHref(lunch.slug),
       facets: facetsOf(lunch.spot).slice(0, 3),
       move: localLunch ? `${ev.city}内` : '周辺のファミリー向けチェーン（店舗は公式で検索）',
     });
@@ -265,7 +266,7 @@ export function buildEventDayPlan(ev: EventEntry): EventDayPlan | null {
       kind: 'spot',
       title: play.spot.name,
       note: play.spot.note,
-      href: `/spot/${play.slug}`,
+      href: spotHref(play.slug),
       move: localPlay ? `${ev.city}内` : `${areaName}内・移動あり`,
     });
   }

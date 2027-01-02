@@ -95,7 +95,7 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://doshinomori.jp/（2026年8月23日確認）
+- 公式サイト: <https://doshinomori.jp/>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://doshinomori.jp/camp.html
   - https://doshinomori.jp/bungalow.html
