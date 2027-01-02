@@ -9,6 +9,7 @@
  * 完全な店舗マッピングは別途駅ページが担うので、ここは軽量な「駅検出」のみ。
  */
 
+import { isStationConditionWithoutFacts } from './station-cond-noindex';
 import { TOKYO_STATIONS, type TokyoStation } from './tokyo-stations';
 import { getStationWithChains } from './station-restaurants';
 import { getIndieRestaurantsByStation } from './indie-restaurants';
@@ -96,7 +97,11 @@ export function buildStationLinkForArticle(args: {
     const matched =
       filterChainsByCondition(chains, condition).length +
       filterIndiesByCondition(indies, condition).length;
-    if (!isStationConditionIndexable(station.slug, condition, matched, 'restaurant', station.scale)) {
+    // 店が0で索引から外したページへも飛ばさない
+    if (
+      !isStationConditionIndexable(station.slug, condition, matched, 'restaurant', station.scale) ||
+      isStationConditionWithoutFacts(station.slug, condition)
+    ) {
       condition = undefined;
     }
   }
