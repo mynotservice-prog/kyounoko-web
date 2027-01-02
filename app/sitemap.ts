@@ -30,6 +30,8 @@ import { getIndieRestaurantsByStation } from '@/lib/indie-restaurants';
 import { STATION_CONDITIONS, hasMatchingItems, getConditionKind, filterChainsByCondition, filterIndiesByCondition } from '@/lib/station-conditions';
 import { getSpotsForStation, hasMatchingSpots, filterSpotsByCondition, getSpotConditionCanonicalSlug } from '@/lib/station-spots';
 import { isStationConditionIndexable } from '@/lib/station-cond-index';
+import { stationTopLastmod, stationConditionLastmod } from '@/lib/station-lastmod';
+import { stationDuplicateTarget } from '@/lib/station-duplicates';
 import { isStationAsobibaLive, getStationAsobiba } from '@/lib/station-asobiba';
 import { getConditionStores } from '@/lib/station-cond-stores';
 import { FEATURE_PAGES } from '@/lib/feature-pages';
@@ -271,7 +273,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }];
   const stationPages: MetadataRoute.Sitemap = TOKYO_STATIONS.map((s) => ({
     url: `${BASE}/station/${s.slug}`,
-    lastModified: STATION_LASTMOD,
+    lastModified: stationTopLastmod(s.slug, STATION_LASTMOD),
     changeFrequency: 'monthly' as const,
     priority: s.scale === 'terminal' ? 0.7 : s.scale === 'major' ? 0.6 : 0.5,
   }));
@@ -286,7 +288,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     stationHasContent(s.slug),
   ).map((s) => ({
     url: `${BASE}/station/${s.slug}`,
-    lastModified: STATION_LASTMOD,
+    lastModified: stationTopLastmod(s.slug, STATION_LASTMOD),
     changeFrequency: 'monthly' as const,
     priority: s.scale === 'terminal' ? 0.7 : s.scale === 'major' ? 0.6 : 0.5,
   }));
@@ -295,14 +297,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     stationHasContent(s.slug),
   ).map((s) => ({
     url: `${BASE}/station/${s.slug}`,
-    lastModified: s.addedAt ? new Date(s.addedAt) : STATION_LASTMOD,
+    lastModified: stationTopLastmod(s.slug, s.addedAt ? new Date(s.addedAt) : STATION_LASTMOD),
     changeFrequency: 'monthly' as const,
     priority: s.scale === 'terminal' ? 0.7 : s.scale === 'major' ? 0.6 : 0.5,
   }));
   // 埼玉・千葉駅ページ（東京通勤圏）
   const saichiStationPages: MetadataRoute.Sitemap = SAICHI_STATIONS.map((s) => ({
     url: `${BASE}/station/${s.slug}`,
-    lastModified: s.addedAt ? new Date(s.addedAt) : STATION_LASTMOD,
+    lastModified: stationTopLastmod(s.slug, s.addedAt ? new Date(s.addedAt) : STATION_LASTMOD),
     changeFrequency: 'monthly' as const,
     priority: s.scale === 'terminal' ? 0.7 : s.scale === 'major' ? 0.6 : 0.5,
   }));
@@ -311,7 +313,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     stationHasContent(s.slug),
   ).map((s) => ({
     url: `${BASE}/station/${s.slug}`,
-    lastModified: new Date(s.addedAt),
+    lastModified: stationTopLastmod(s.slug, new Date(s.addedAt)),
     changeFrequency: 'monthly' as const,
     priority: s.scale === 'terminal' ? 0.7 : s.scale === 'major' ? 0.6 : 0.5,
   }));
@@ -329,6 +331,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: 'monthly' as const,
     priority: 0.55,
   }));
+
+  // 同じ駅を別名で載せた組は、寄せ先だけを載せる（lib/station-duplicates.ts）
+  const notDuplicate = (p: MetadataRoute.Sitemap[number]) => !stationDuplicateTarget(p.url.slice(`${BASE}/station/`.length));
 
   // 駅×条件ロングテールページ（restaurant 系のみ。spot 系は下で除外）
   // index/noindex 判定は page.tsx と共通の二段ゲート（lib/station-cond-index.ts）を使う。
@@ -362,9 +367,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         if (getSpotConditionCanonicalSlug(s.slug, cond.slug) !== s.slug) continue;
       }
       if (!isStationConditionIndexable(s.slug, cond.slug, matchedCount, k, s.scale)) continue;
+      if (stationDuplicateTarget(`${s.slug}/${cond.slug}`)) continue;
       stationConditionPages.push({
         url: `${BASE}/station/${s.slug}/${cond.slug}`,
-        lastModified: STATION_LASTMOD,
+        lastModified: stationConditionLastmod(s.slug, cond.slug, STATION_LASTMOD),
         changeFrequency: 'monthly' as const,
         priority: 0.5, // restaurant系のみ（spot系は上で除外済み）
       });
@@ -456,5 +462,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
-  return [...staticPages, ...categoryPages, ...articlePages, ...stationIndex, ...stationPages, ...kansaiStationPages, ...kanagawaStationPages, ...saichiStationPages, ...regionalStationPages, ...lineIndex, ...linePages, ...stationConditionPages, ...dataPages, ...spotCategoryPages, ...spotPages, ...eventPages, ...featurePages];
+  return [...staticPages, ...categoryPages, ...articlePages, ...stationIndex, ...stationPages.filter(notDuplicate), ...kansaiStationPages.filter(notDuplicate), ...kanagawaStationPages.filter(notDuplicate), ...saichiStationPages.filter(notDuplicate), ...regionalStationPages.filter(notDuplicate), ...lineIndex, ...linePages, ...stationConditionPages, ...dataPages, ...spotCategoryPages, ...spotPages, ...eventPages, ...featurePages];
 }

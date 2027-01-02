@@ -38,6 +38,7 @@ import {
 } from '@/lib/station-spots';
 import { findStationBySlug } from '@/lib/all-stations';
 import { isStationConditionIndexable } from '@/lib/station-cond-index';
+import { stationDuplicateTarget } from '@/lib/station-duplicates';
 import { AffiliateLinkGroup } from '@/components/affiliate/AffiliateLinkGroup';
 import { AffiliateLink } from '@/components/affiliate/AffiliateLink';
 import { getCatalogItems } from '@/lib/items-catalog';
@@ -211,7 +212,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: `/station/${canonicalSlug}/${condition}` },
+    alternates: { canonical: `/station/${stationDuplicateTarget(`${slug}/${condition}`) ?? `${canonicalSlug}/${condition}`}` },
     robots: shouldNoindex ? { index: false, follow: true } : INDEXABLE_ROBOTS,
     openGraph: {
       title,
