@@ -83,7 +83,7 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://forestvillage.jp/（2026年8月23日確認）
+- 公式サイト: <https://forestvillage.jp/>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://forestvillage.jp/camp/
   - https://forestvillage.jp/price/

@@ -7,6 +7,8 @@ import { getRuntimeSpotOverrides } from '@/lib/spot-overrides';
 import { spotToV2 } from '@/lib/v2-adapters';
 import { FavoritesClient } from './FavoritesClient';
 import { articleCategoryLabel } from '@/lib/article-categories';
+import { plainLede } from '@/lib/plain-lede';
+import { displayTitle } from '@/lib/display-title';
 
 export const revalidate = 3600;
 
@@ -29,8 +31,8 @@ export default async function FavoritesPage() {
   }));
   const allArticles = getAllFileArticles().map((a) => ({
     slug: a.slug,
-    title: a.title,
-    lede: a.lede,
+    title: displayTitle(a.title, a.slug),
+    lede: plainLede(a.lede),
     hero: a.hero,
     categoryName: articleCategoryLabel(a.category, a.categoryName),
   }));

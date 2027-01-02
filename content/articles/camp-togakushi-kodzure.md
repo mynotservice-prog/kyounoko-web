@@ -84,7 +84,7 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://www.togakusi.com/camp/（2026年8月23日確認）
+- 公式サイト: <https://www.togakusi.com/camp/>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://www.togakusi.com/camp/
   - https://www.togakusi.com/camp/site/

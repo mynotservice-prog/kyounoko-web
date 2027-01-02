@@ -163,7 +163,7 @@ export const SPOT_FACILITIES: Record<string, Facilities> = {
   '足立区生物園': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', strollerRental: 'yes', note: '公式サイトに2階のおむつ替え室・授乳室、GO TOKYOにバリアフリートイレ・おむつ交換台・授乳室・ベビーカー貸出の記載。' },
   '国立科学博物館': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', strollerRental: 'yes', note: '公式バリアフリー情報および「だれでも東京」に車椅子対応トイレ・おむつ交換台・授乳室・ベビーカー貸出（2台）の記載。' },
   '東京おもちゃ美術館': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', note: '公式FAQにエントランス横「だれでもトイレ」・館内おむつ替えコーナー・赤ちゃん木育ひろば内の授乳スペースの記載。ベビーカーは館内持込不可。' },
-  '科学技術館（北の丸公園）': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', note: '公式ご利用案内に多機能トイレ・ベビーシート（1/3/4階）・5階授乳スペースの記載。ベビーカーは1階で預かり。' },
+  '科学技術館（北の丸公園）': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', note: '公式ご利用案内に多機能トイレ・5階授乳スペースの記載。ベビーシートは3/4階（施設の回答・2026-12-26）。ベビーカーは1階で預かり。' },
   '日本科学未来館': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', kidsSpace: 'yes', strollerRental: 'yes', note: '公式バリアフリー/FAQに多目的トイレ・各階おむつ替え台・5階授乳室・1階ベビーカー貸出・キッズスペース「“おや？”っこひろば」の記載。' },
   '東京都現代美術館 こどもアトリエ': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', kidsSpace: 'yes', strollerRental: 'yes', note: '公式バリアフリーページにバリアフリートイレ・おむつ交換台・授乳室（B1F/1F）・こどもとしょしつ・ベビーカー貸出6台の記載。' },
   '東京消防庁 消防博物館': { bathroom: 'yes', diaperChange: 'yes', nursingRoom: 'yes', note: 'GO TOKYO（東京都公式観光サイト）の施設情報にバリアフリートイレ・おむつ交換台・授乳室の記載。' },
@@ -743,8 +743,5 @@ export const SPOT_FACILITIES: Record<string, Facilities> = {
   // キーは重複整理後に残した側の名前（スペースあり）に合わせている
   '岩手県立児童館 いわて子どもの森': {
     note: '**入館無料**、9:00〜17:00。**休館日は火曜**（火曜が祝日の場合は翌日）、年末年始（12/29〜1/3）、ほかに年4回の整備休館がある。一戸町奥中山字西田子1468-2。2026-08-19確認。',
-  },
-  'マルイファミリー溝口': {
-    note: '丸井公式（0101.co.jp）の店舗ページ・サービス案内をあたったが、ベビー休憩室や授乳室のフロア・内容の記載を見つけられず、**設備は未確認のまま**とする。二次情報では8階にベビー休憩室があるとされるが、公式で裏が取れていないため断定しない。2026-08-19確認。',
   },
 };
