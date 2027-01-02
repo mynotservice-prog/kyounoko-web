@@ -9,6 +9,7 @@ import { unstable_cache } from 'next/cache';
 import { injectInternalLinks } from './auto-internal-links';
 import { isKvConfigured, kvGetForCache, kvGetStrict, kvSet } from './kv-store';
 import HERO_MANIFEST from './hero-manifest.json';
+import CONTENT_DATES from './content-dates.json';
 import { pickHeroForSlug } from './hero-photos';
 import type { AgeRange, Budget, PlaceType, Weather } from './types';
 import { plainLede } from './plain-lede';
@@ -37,6 +38,13 @@ export type FileArticleMeta = {
   categoryName?: string;
   publishedAt: string;
   updatedAt: string;
+  /**
+   * 画面の「更新」・構造化データの dateModified・サイトマップの lastmod に出す日付。
+   * 本文へ実際に書き足した最後の日（lib/content-dates.json・git の履歴から出したもの）が
+   * updatedAt より新しければそれを、無ければ updatedAt を使う。
+   * updatedAt は関連記事の採点と並びにも使われるので、表示のためだけに動かさない。
+   */
+  contentUpdatedAt: string;
   hero?: string;
   lede: string;
   quickInfo?: FileArticleQuickInfo;
@@ -199,6 +207,10 @@ function parseFrontmatter(raw: string, fallbackSlug: string): { meta: FileArticl
     categoryName: typeof d.categoryName === 'string' ? d.categoryName : undefined,
     publishedAt: toIsoDate(d.publishedAt) ?? new Date().toISOString(),
     updatedAt: toIsoDate(d.updatedAt) ?? toIsoDate(d.publishedAt) ?? new Date().toISOString(),
+    contentUpdatedAt: resolveContentUpdatedAt(
+      typeof d.slug === 'string' ? d.slug : fallbackSlug,
+      toIsoDate(d.updatedAt) ?? toIsoDate(d.publishedAt) ?? new Date().toISOString(),
+    ),
     verifiedAt: toIsoDate(d.verifiedAt) ?? undefined,
     chainComparison: typeof d.chainComparison === 'string' ? d.chainComparison : undefined,
     hideRankingDisclosure: d.hideRankingDisclosure === true ? true : undefined,
@@ -299,6 +311,12 @@ function parseYouTubeId(v: unknown): string | undefined {
   // 素のIDか
   if (/^[A-Za-z0-9_-]{6,20}$/.test(raw)) return raw;
   return undefined;
+}
+
+/** 本文へ書き足した最後の日（content-dates.json）と updatedAt の新しい方。updatedAt を後から上げれば自然に updatedAt が勝つ。 */
+function resolveContentUpdatedAt(slug: string, updatedAt: string): string {
+  const edited = toIsoDate((CONTENT_DATES as Record<string, string>)[slug]);
+  return edited && edited > updatedAt ? edited : updatedAt;
 }
 
 function toIsoDate(v: unknown): string | null {
