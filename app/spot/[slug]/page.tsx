@@ -37,7 +37,7 @@ import {
   buildPreVisitNotes,
   buildSpotFaqs,
 } from '@/lib/spot-narratives';
-import { spotToV2, articleToV2 } from '@/lib/v2-adapters';
+import { spotMainImage, spotToV2, articleToV2 } from '@/lib/v2-adapters';
 import { AdSlot } from '@/components/ads/AdSlot';
 import { V2RememberSpot } from '@/components/v2/V2RememberSpot';
 import { VisitedReport } from '@/components/spot/VisitedReport';
@@ -374,8 +374,6 @@ export default async function SpotPage({ params }: Props) {
     : [...(spot.faq ?? []), ...autoFaqs.filter((f) => !manualQuestions.has(f.q))];
   const jsonLdFaq = buildFaqJsonLd(faqs);
 
-  const v2Spot = spotToV2(spot);
-
   // 差し替え画像（最大3枚）。[0]=hero、[1]=中段、[2]=下段に分散表示。
   const galleryImages = (spot.images ?? (spot.image ? [spot.image] : [])).slice(0, 3);
 
@@ -438,7 +436,7 @@ export default async function SpotPage({ params }: Props) {
 
   // P1-8b: 承認済みUGC写真が代表画像に昇格されていれば、ヒーローに使う（imageKind=UGC）。
   const ugc = await getUgcImage(slug);
-  const heroImg = ugc?.url ?? v2Spot.img;
+  const heroImg = ugc?.url ?? spotMainImage(spot);
   // 写真ごとの説明と出典（spot.imageCaptions）。ある写真は、文字を重ねずに写真のすぐ下へ出す。
   const imageCaption = (i: number) => (galleryImages[i] ? spot.imageCaptions?.[i] : undefined);
   const heroCaption = ugc ? undefined : imageCaption(0);
@@ -624,7 +622,7 @@ export default async function SpotPage({ params }: Props) {
         <V2RememberSpot
           slug={slug}
           name={spot.name}
-          img={heroImg}
+          img={ugc?.url ?? spotToV2(spot).img}
           area={spot.ward || spot.city}
         />
 
@@ -1120,12 +1118,11 @@ export default async function SpotPage({ params }: Props) {
           <div className="kk-sec sv3-sec">
             <KkSectionTitle as="div" title="近くのスポット" moreHref="/spots" more="もっと見る" />
             <div className="sv3-nearby">
-              {nearbySpots.map((x, i) => {
-                const v = spotToV2(x.spot, i);
+              {nearbySpots.map((x) => {
                 return (
                   <Link key={x.slug} href={`/spot/${x.slug}`} className="sv3-nb">
                     <span className={x.spot.imageNoCrop?.includes(0) ? 'sv3-nb-img sv3-nb-img--nocrop' : 'sv3-nb-img'}>
-                      <V2Img src={v.img} seed={x.slug} alt={x.spot.name} />
+                      <V2Img src={spotMainImage(x.spot)} seed={x.slug} alt={x.spot.name} />
                     </span>
                     <span className="sv3-nb-name">{x.spot.name}</span>
                     <span className="sv3-nb-loc">{x.spot.ward || x.spot.city}</span>
