@@ -90,6 +90,8 @@
 .spot-v3 .sv3-hero-note {
   margin: 7px 2px 0; font-size: 11.5px; line-height: 1.6; color: var(--kk-ink-mute);
 }
+/* 説明を写真の下に出すとき（imageCaptions）は、出典の表記のための余白がいらない */
+.spot-v3 .sv3-hero-img.sv3-hero-img--nocrop:not(:has(.sv3-hero-credit)) { padding-bottom: 0; }
 
 /* ---------- タグ・リード ---------- */
 .spot-v3 .sv3-tags { margin-top: 18px; }
