@@ -129,6 +129,15 @@ function childNoteSupports(condition: string, note: string | undefined): boolean
   });
 }
 
+/** 個室の欄に「個室はない」と書いている店（掲載の項目は「あり」でも、本文が否定）。半個室だけの但し書きは除かない */
+const NO_PRIVATE_ROOM =
+  /^あり\s*:\s*(申し訳ありませんが、)?((ご用意|準備)(は|が)?)?(ございません|ありません|なし)|(?<!完全|その他)個室(の(ご用意|準備))?(は|が)?(ございません|ありません)/;
+const NO_PRIVATE_ROOM_IDS = new Set(
+  Object.values(HP_COND).flatMap((c) =>
+    (c['private-room'] ?? []).filter((s) => NO_PRIVATE_ROOM.test(s.evidence ?? '')).map((s) => s.hpId),
+  ),
+);
+
 const cache = new Map<string, ConditionStores | null>();
 
 /** 作り直しの対象（照合済みの駅×6条件）なら店の一覧。対象外は null（従来の判定・画面のまま） */
@@ -199,6 +208,7 @@ export function getConditionStores(stationSlug: string, condition: string): Cond
   const pushIndie = (s: { name: string; hpId?: string; url?: string; address?: string; distanceM?: number; genre?: string }, evidence?: string, source: CondStoreSource = 'listing') => {
     const id = s.hpId ?? s.name;
     if (seen.has(id)) return;
+    if (condition === 'private-room' && NO_PRIVATE_ROOM_IDS.has(id)) return;
     if (s.distanceM !== undefined && s.distanceM > 1000) return;
     seen.add(id);
     stores.push({

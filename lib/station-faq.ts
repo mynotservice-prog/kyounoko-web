@@ -11,6 +11,7 @@
  * 注意: ここで返す answer は plain text（markdown 記号なし）。FAQPage JSON-LD に
  * そのまま使えるよう、Google の無効判定を避ける（question>=5字 / answer>=20字）。
  */
+import { RAINY_NOT_SURVEYED_TEXT } from './station-rainy-surveyed';
 import type { Chain } from './station-restaurants';
 import type { IndieRestaurant } from './indie-restaurants';
 import type { Spot } from './spots';
@@ -189,6 +190,8 @@ export function buildConditionStoresFaq(
   conditionLabel: string,
   cs: ConditionStores,
   others?: { stores: OtherStore[]; total: number },
+  /** 雨の日で、この駅の直結の建物をまだ調べていない */
+  notSurveyed = false,
 ): FaqItem[] {
   const faq: FaqItem[] = [];
   const near = cs.stores.filter((s) => s.band !== '少し歩く');
@@ -197,11 +200,13 @@ export function buildConditionStoresFaq(
     question: `${stationName}駅の近くで「${conditionLabel}」に当てはまる子連れOKの店は何店ありますか？`,
     answer:
       cs.within1000 === 0
-        ? `駅から直線1km以内で、${conditionLabel}に当てはまると公式の店舗検索・チェーン公式・ホットペッパーの店の掲載で確かめられた店はありませんでした。` +
+        ? (notSurveyed
+            ? `${stationName}駅の${RAINY_NOT_SURVEYED_TEXT}。`
+            : `駅から直線1km以内で、${conditionLabel}に当てはまると公式の店舗検索・チェーン公式・ホットペッパーの店の掲載で確かめられた店はありませんでした。`) +
           (others && others.total > 0
             ? `${conditionLabel}以外では、${listNames(others.stores.slice(0, 4).map((o) => o.name), 4)}など${others.total}店を駅から直線1km以内で公式に確認しています。`
             : '近くの駅や、同じ駅のほかの条件のページもご覧ください。')
-        : `駅から直線1km以内に${cs.within1000}店あります（うち800m以内が${cs.within800}店）。チェーン店は公式の店舗検索で実在を確認した店、個人店はホットペッパーグルメでお子様連れ歓迎と掲載されている店です。`,
+        : `駅から直線1km以内で確かめた店は${cs.within1000}店です（うち800m以内が${cs.within800}店）。チェーン店は公式の店舗検索で実在を確認した店、個人店はホットペッパーグルメでお子様連れ歓迎と掲載されている店です。`,
   });
   if (near.length > 0) {
     faq.push({
