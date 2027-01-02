@@ -116,24 +116,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   //   そこで、その面が実際に持っている設備語をタイトルへ出す。
   //   出典は **spot.note（＝公開済みの meta description 本文）と facilities フラグ** に限る。
   //   note に書いていない設備をタイトルで主張しないこと（新しい事実主張を作らないため）。
+  // 「授乳室はない」のように無いと書いた設備や、フラグが no の設備は題名に出さない（2026-12-26）。
+  const noteSays = (re: RegExp, key: 'nursingRoom' | 'strollerRental' | 'kidsSpace' | 'diaperChange'): boolean => {
+    const note = spot.note ?? '';
+    if (spot.facilities?.[key] === 'no' || !re.test(note)) return false;
+    return !new RegExp(`(?:${re.source})[^。]{0,12}(?:ない|なし|ありません|ございません)`).test(note);
+  };
   const facilityHints: [boolean, string][] = [
     [
-      /授乳室|ベビールーム|ベビー休憩|赤ちゃん休憩/.test(spot.note ?? '') ||
+      noteSays(/授乳室|ベビールーム|ベビー休憩|赤ちゃん休憩/, 'nursingRoom') ||
         spot.facilities?.nursingRoom === 'yes',
       '授乳室',
     ],
     [
-      /ベビーカー貸出|ベビーカーレンタル|ベビーカー貸し出し/.test(spot.note ?? '') ||
+      noteSays(/ベビーカー貸出|ベビーカーレンタル|ベビーカー貸し出し/, 'strollerRental') ||
         spot.facilities?.strollerRental === 'yes',
       'ベビーカー貸出',
     ],
     [
-      /キッズスペース|キッズコーナー|キッズエリア/.test(spot.note ?? '') ||
+      noteSays(/キッズスペース|キッズコーナー|キッズエリア/, 'kidsSpace') ||
         spot.facilities?.kidsSpace === 'yes',
       'キッズスペース',
     ],
     [
-      /おむつ替え|おむつ交換/.test(spot.note ?? '') || spot.facilities?.diaperChange === 'yes',
+      noteSays(/おむつ替え|おむつ交換/, 'diaperChange') || spot.facilities?.diaperChange === 'yes',
       'おむつ替え',
     ],
   ];
@@ -312,7 +318,7 @@ export default async function SpotPage({ params }: Props) {
 
   // この会場で毎年ひらかれるイベント。終了イベントを「毎年◯月ごろ」という未来向きの
   // 情報に変換して、永続資産であるこのページに畳み込む（過去アーカイブpage は作らない）。
-  const venueAnnualEvents = getVenueAnnualEvents(spot.name, 4);
+  const venueAnnualEvents = getVenueAnnualEvents(spot.name, entry.area, 4);
   const venueEventSlugs = new Set(venueAnnualEvents.map((e) => e.slug));
 
   // 近くで開催中・これからのイベント（会期切れは自動で消える鮮度部品）
