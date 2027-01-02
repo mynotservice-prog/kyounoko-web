@@ -39,7 +39,8 @@ area: tokyo
 - [ジョナサン公式サイト（すかいらーくグループ）](https://www.skylark.co.jp/jonathan/)
 - [すかいらーく公式アプリ（クーポン／アレルゲン情報／店舗検索）](https://www.skylark.co.jp/app/)
 - [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)
-- [消費者庁「食品による子供の窒息事故」](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/210127_1.pdf)
+- [消費者庁「みんなの消費安全ナビ Vol.549 ミニトマトや大粒のブドウは4等分しましょう!」](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210408/)
+- [消費者庁「みんなの消費安全ナビ Vol.617 硬い豆やナッツ類は5歳以下の子どもには食べさせないで!」](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20230124/)
 
 **最終更新日**：2026年5月20日（メニュー価格・モーニング提供時間は2026年4月時点で確認）。なお、本ページは家族の利用体験を中心にまとめており、医療や栄養の最終判断は**かかりつけ医・管理栄養士・保健師**にご相談ください。
 
@@ -211,7 +212,7 @@ area: tokyo
 
 ### 3. 誤嚥・窒息リスクのある食材
 
-消費者庁「[食品による子供の窒息事故](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/210127_1.pdf)」では、**ぶどう・ミニトマト・ナッツ類・餅・うどんなどの長い麺類**が0-3歳の窒息事故食材として明示されています。ジョナサンのキッズうどんは**麺カット依頼**で対応、デザートのフルーツは**4等分以下にカット**してから与えてください。
+消費者庁は、乳幼児には[ミニトマトやブドウを4等分する](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210408/)こと、[硬い豆やナッツ類は5歳以下の子どもに食べさせない](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20230124/)ことを呼びかけています。ジョナサンのキッズうどんは**麺カット依頼**で対応、デザートの丸いフルーツは**4等分にカット**してから与えてください。
 
 ### 4. ベビーカー横付け時の動線
 
