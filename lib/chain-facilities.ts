@@ -721,7 +721,7 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
       zashiki: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       kidsChair: V('partial', '公式FAQ「一部の店舗では、こども用のイスをご用意」', { sourceUrl: 'https://www.mos.jp/faq/shop/service/', verifiedAt: '2026-10-24', method: 'official-site', scope: 'some-stores' }),
       kidsMenu: V(true, 'モスワイワイセット（おまけ付・一部店舗を除く）', { sourceUrl: 'https://www.mos.jp/faq/shop/service/', verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
-      kidsCutlery: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
+      kidsCutlery: V('partial', '公式「こどモス」の実施店に、お子さま用の食器セット（形やサイズは店舗により異なる）', { sourceUrl: 'https://www.mos.jp/oc/kodomos/', verifiedAt: '2026-12-25', method: 'official-site', scope: 'some-stores' }),
       diaperTable: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       nursingRoom: V('unknown', undefined, { verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
       allergenInfo: V(true, '28品目の一覧（PDF）を公開', { sourceUrl: 'https://www.mos.jp/faq/menu/information/', verifiedAt: '2026-10-24', method: 'official-site', scope: 'brand' }),
