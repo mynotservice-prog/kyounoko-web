@@ -15,6 +15,7 @@
  *
  * 更新コマンド:
  *   アクセス数        : node scripts/ga4-report.mjs --property=533628127（前月1日〜末日の確定値）
+ *                       自動的なアクセスとみられる訪問を除いて取る（2026年12月分から）
  *   検索クリック等    : node scripts/gsc-report.mjs（日付単位の集計を使う。クエリ単位は上位打ち切りで総数にならない）
  *   記事・スポット・駅: 本番 https://kyounoko.jp/sitemap.xml の /article/・/spot/・/station/<slug>（line除く）の件数
  *   公開記事数        : grep -L "noindex: true" content/articles/* | wc -l
@@ -68,7 +69,7 @@ export const SITE_FACTS = {
 } as const;
 
 /**
- * サイト表示用の丸め（切り捨て）。「13万」「170万」を返し、表示側で「13万PV超」のように単位＋「超」を付ける。
+ * サイト表示用の丸め（切り捨て）。「10万」「130万」を返し、表示側で「10万PV超」のように単位＋「超」を付ける。
  * unit は 10000（万）か 100000（十万）。切り捨てなので「超」が常に成り立つ。
  */
 export function approxOver(n: number, unit: 10000 | 100000 = 10000): string {

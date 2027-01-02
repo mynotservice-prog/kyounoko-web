@@ -30,8 +30,8 @@ export const metadata: Metadata = {
    =========================================================== */
 
 /** このページの文面の最終更新日（媒体データの更新日 SITE_FACTS.updatedAtLabel とは別に持つ） */
-const PAGE_UPDATED_LABEL = '2026年12月28日';
-const PAGE_UPDATED_ISO = '2026-12-28';
+const PAGE_UPDATED_LABEL = '2027年1月2日';
+const PAGE_UPDATED_ISO = '2027-01-02';
 
 const CARD: React.CSSProperties = {
   background: 'var(--paper-card)',
@@ -311,7 +311,7 @@ export default function AboutPage() {
             <ul>
               <li>
                 <strong>駅 × 子連れランチ</strong>：
-                首都圏・関西の駅周辺で、子連れで入れる店を駅単位で整理しています（
+                首都圏・関西と名古屋・福岡・仙台の駅周辺で、子連れで入れる店を駅単位で整理しています（
                 <Link href="/station">駅別ランチ</Link>）。
               </li>
               <li>
