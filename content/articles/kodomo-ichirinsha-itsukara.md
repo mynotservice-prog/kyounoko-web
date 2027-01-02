@@ -98,6 +98,8 @@ legacyHero: /hero/park-02.webp
 
 [楽天で「子供 一輪車」を探す](https://search.rakuten.co.jp/search/mall/%E5%AD%90%E4%BE%9B+%E4%B8%80%E8%BC%AA%E8%BB%8A/)
 
+[Amazonで「子供 一輪車」を探す](https://www.amazon.co.jp/s?k=%E5%AD%90%E4%BE%9B+%E4%B8%80%E8%BC%AA%E8%BB%8A)
+
 ## 5ステップ練習法
 
 ### ステップ1：サドルにまたがる
