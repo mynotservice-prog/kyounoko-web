@@ -304,7 +304,7 @@ A. **デリ・お惣菜系**は離乳食を家で食べる前提なら問題な�
 
 - [やよい軒の子連れ攻略](/article/yayoiken-kodzure-koryaku)
 - [子連れOKファミレス15選](/article/kodzure-famires-15sen)
-- [サイゼリヤにベビーカーで行った人の声](/article/saizeriya-baby-real-voices)
+- [サイゼリヤに赤ちゃん・ベビーカーで行く前に](/article/saizeriya-baby-real-voices)
 - [子連れデリ・テイクアウト10選](/article/kodzure-deli-takeout-10)
 - [離乳食持ち込みOKのチェーン店15社まとめ（全国）](/article/rinyuushoku-mochikomi-chain-15)
 - [ガストの離乳食持ち込み（公式明記）](/article/gusto-rinyushoku-mochikomi)

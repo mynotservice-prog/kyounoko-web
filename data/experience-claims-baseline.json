@@ -115,7 +115,6 @@
     {"slug":"cocos-kids-menu","proposed":"revise","batch":"保留","until":"2027-03-04","n":{"exp-section":1},"audit":"C","hold":"凍結（KY-E2-1021(treated)・〜2026-10-21）"},
     {"slug":"cocos-koshitsu","proposed":"revise","batch":"K3/K4","until":"2027-01-07","n":{"exp-section":1,"first-person":1},"audit":"C"},
     {"slug":"costco-kodzure-koryaku","proposed":"remove","batch":"保留","until":"2027-03-04","n":{"exp-section":1},"audit":"N","hold":"R1（10/27案）の母集団に当たる可能性（判定 11/25）"},
-    {"slug":"dakkohimo-itsukara-shinseiji","proposed":"remove","batch":"K1","until":"2026-10-30","n":{"exp-section":1,"first-person":1},"audit":"N"},
     {"slug":"dakkohimo-ranking-2026","proposed":"remove","batch":"K1","until":"2026-10-30","n":{"exp-section":1},"audit":"N"},
     {"slug":"dakkohimo-souchaku","proposed":"remove","batch":"K2","until":"2026-11-10","n":{"exp-section":1},"audit":"N"},
     {"slug":"dennys-baby-chair","proposed":"verify","batch":"確認待ち","until":null,"n":{"first-person":8},"audit":"G2","note":"節の外にある文。節は 2026-10-11 に社長が実体験と確認（records）。節の外の文が同じ確認の範囲に入るかは未確認"},

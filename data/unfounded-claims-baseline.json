@@ -239,12 +239,6 @@
       "note": "2026-10-11 の検査の強化で検出（集計の記録が見当たらない「約N件の声を分析／〜という声が約N%」）。便の案 K2"
     },
     {
-      "slug": "jonathan-morning-real",
-      "rule": "aggregate",
-      "until": "2027-03-04",
-      "note": "2026-10-11 の検査の強化で検出（集計の記録が見当たらない「約N件の声を分析／〜という声が約N%」）。便の案 未割当"
-    },
-    {
       "slug": "kagonoya-kodzure-koryaku",
       "rule": "rank",
       "until": "2026-12-10",
@@ -293,18 +287,6 @@
       "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
     },
     {
-      "slug": "kodomo-okiniiri-spot-mama-50-shounin",
-      "rule": "score",
-      "until": "2027-01-31",
-      "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
-    },
-    {
-      "slug": "kodomo-okiniiri-spot-mama-50-shounin",
-      "rule": "survey",
-      "until": "2027-01-31",
-      "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
-    },
-    {
       "slug": "kodzure-famires-15sen",
       "rule": "rank",
       "until": "2027-01-14",
@@ -333,12 +315,6 @@
       "rule": "ratio",
       "until": "2027-03-31",
       "note": "2026-10-10 の全記事スキャンで検出（noindex）。noindex を解く前に必ず直す"
-    },
-    {
-      "slug": "kodzure-saize-koryaku",
-      "rule": "ratio",
-      "until": "2027-03-04",
-      "note": "2026-10-11 の検査の強化で検出（「年間N回」「N店舗を実地確認」「複数店舗を利用」／節の単位に狭めたことで当たった利用頻度）。便の案 K5/K6"
     },
     {
       "slug": "koromogae-kodomofuku-shuunou-shobun",
@@ -467,12 +443,6 @@
       "note": "2026-10-10 の全記事スキャンで検出。個別の監査は未実施"
     },
     {
-      "slug": "saizeriya-baby-real-voices",
-      "rule": "aggregate",
-      "until": "2027-03-04",
-      "note": "2026-10-11 の検査の強化で検出（集計の記録が見当たらない「約N件の声を分析／〜という声が約N%」）。便の案 未割当"
-    },
-    {
       "slug": "sango-haircare",
       "rule": "anon-voice",
       "until": "2026-11-10",
@@ -551,12 +521,6 @@
       "note": "2026-10-10 の全記事スキャンで検出（noindex）。noindex を解く前に必ず直す"
     },
     {
-      "slug": "shizen-spot-tokyo-youji",
-      "rule": "ratio",
-      "until": "2027-03-04",
-      "note": "2026-10-11 の検査の強化で検出（「年間N回」「N店舗を実地確認」「複数店舗を利用」／節の単位に狭めたことで当たった利用頻度）。便の案 未割当"
-    },
-    {
       "slug": "shokumotsu-allergy-toha-kanzen-guide",
       "rule": "rank",
       "until": "2027-03-31",
@@ -623,18 +587,6 @@
       "note": "2026-10-10 の全記事スキャンで検出（noindex）。noindex を解く前に必ず直す"
     },
     {
-      "slug": "tokyo-park-ranking-mom50-vote",
-      "rule": "score",
-      "until": "2027-03-31",
-      "note": "2026-10-10 の全記事スキャンで検出（noindex）。noindex を解く前に必ず直す"
-    },
-    {
-      "slug": "tokyo-park-ranking-mom50-vote",
-      "rule": "survey",
-      "until": "2027-03-31",
-      "note": "2026-10-10 の全記事スキャンで検出（noindex）。noindex を解く前に必ず直す"
-    },
-    {
       "slug": "tokyo-rainy-strong-station-data",
       "rule": "rank",
       "until": "2027-03-31",
@@ -693,12 +645,6 @@
       "rule": "score",
       "until": "2026-12-03",
       "note": "便3・カフェの採点の順位と点数を1文で引用（noindex）"
-    },
-    {
-      "slug": "yakiniku-5chain-kodomo-2026",
-      "rule": "rank",
-      "until": "2027-01-31",
-      "note": "「総合1位」の理由（公式の案内の有無）は本文に書いてある。順位の表現を残すかは未判断。2026-10-02 に事実訂正済み"
     },
     {
       "slug": "yayoiken-kodzure-koryaku",
