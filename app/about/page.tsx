@@ -286,7 +286,8 @@ export default function AboutPage() {
                     {SITE_FACTS.stations} 駅
                     <span style={{ fontSize: 13, color: 'var(--ink-sub)' }}>
                       （東京23区 {SITE_FACTS.stationsTokyo} / 神奈川 {SITE_FACTS.stationsKanagawa} / 埼玉・千葉{' '}
-                      {SITE_FACTS.stationsSaitamaChiba} / 関西 {SITE_FACTS.stationsKansai}）
+                      {SITE_FACTS.stationsSaitamaChiba} / 関西 {SITE_FACTS.stationsKansai} / 名古屋・福岡・仙台{' '}
+                      {SITE_FACTS.stationsRegional}）
                     </span>
                   </td>
                 </tr>

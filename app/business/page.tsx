@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   // layout の title.template が「%s｜きょうのこ」を付けるので、ここでは媒体名を重ねない
   title: 'タイアップ・広告掲載のご案内（媒体資料）',
   // PV は lib/site-facts.ts の正本から組み立てる（数字の直書きをしない）
-  description: `子育て家庭向けおでかけメディア「きょうのこ」のタイアップ・広告掲載窓口。月間${SITE_FACTS_APPROX.monthlyPv}PV超（${SITE_FACTS.monthlyPvLabel}）・読者の9割以上がスマホの子育て世帯。取材なしでも制作できるPR記事、トップページや関連記事のPR枠、商品モニターに対応します。PR表記・編集権の方針、お受けできないご依頼、進め方も明記しています。`,
+  description: `子育て家庭向けおでかけメディア「きょうのこ」のタイアップ・広告掲載窓口。月間${SITE_FACTS_APPROX.monthlyPv}PV超（${SITE_FACTS.monthlyPvLabel}）・検索から訪れる子育て世帯が中心。取材なしでも制作できるPR記事、トップページや関連記事のPR枠、商品モニターに対応します。PR表記・編集権の方針、お受けできないご依頼、進め方も明記しています。`,
   alternates: { canonical: '/business' },
   openGraph: {
     title: 'タイアップ・広告掲載のご案内（媒体資料）｜きょうのこ',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
    =========================================================== */
 
 /** このページの文面の最終更新日（媒体データの更新日 SITE_FACTS.updatedAtLabel とは別に持つ） */
-const PAGE_UPDATED_LABEL = '2026年11月14日';
+const PAGE_UPDATED_LABEL = '2027年1月2日';
 
 const MAIL_SUBJECT = encodeURIComponent('【タイアップ・広告のご相談】会社名：');
 const MAIL_BODY = encodeURIComponent(
@@ -168,7 +168,7 @@ export default function BusinessPage() {
             <h2 id="media-data">媒体データ</h2>
             <p>
               {SITE_FACTS.asOfLabel}時点で確定している{SITE_FACTS.monthlyPvLabel}実績です
-              （アクセス数は Google アナリティクス4、検索の数字は Google Search Console）。
+              （アクセス数は Google アナリティクス4で、自動的なアクセスとみられる分を除いた値。検索の数字は Google Search Console）。
               このページでは切り捨てで丸めた値を載せています。正確な実測値と内訳は媒体資料でお送りしますので、お問い合わせください。
             </p>
             <table className="table-wrap">
@@ -184,10 +184,6 @@ export default function BusinessPage() {
                   <td>
                     <strong>{SITE_FACTS_APPROX.monthlyPv}PV超</strong>（
                     {SITE_FACTS.monthlyPvLabel}実績）
-                    <br />
-                    <span style={{ fontSize: 13, color: 'var(--ink-sub)' }}>
-                      前月（{SITE_FACTS.prevMonthlyPvLabel}）比 +{SITE_FACTS_APPROX.pvGrowthPct}%
-                    </span>
                   </td>
                 </tr>
                 <tr>
@@ -283,8 +279,8 @@ export default function BusinessPage() {
             {/* ============ 強み ============ */}
             <h2 id="strengths">検索で強いところ</h2>
             <p>
-              「チェーン名 × 子連れ設備」のように、保護者が出かける直前に調べる具体的な検索で上位に表示されています。
-              {SITE_FACTS.monthlyPvLabel}の Google Search Console の平均掲載順位です。
+              「チェーン名 × 子連れ設備」のように、保護者が出かける前に調べる具体的な検索で読まれています。
+              {SITE_FACTS.monthlyPvLabel}にサイト名以外でクリックの多かった6つの検索の、Google Search Console の平均掲載順位です。
             </p>
             <table className="table-wrap">
               <thead>
@@ -295,28 +291,28 @@ export default function BusinessPage() {
               </thead>
               <tbody>
                 <tr>
-                  <td>くら寿司 ベビーカー</td>
-                  <td>1.2 位</td>
+                  <td>サイゼリヤ キッズメニュー</td>
+                  <td>3.8 位</td>
                 </tr>
                 <tr>
-                  <td>くら寿司 キッズメニュー</td>
-                  <td>2.0 位</td>
+                  <td>ドトール キッズメニュー</td>
+                  <td>2.6 位</td>
                 </tr>
                 <tr>
                   <td>餃子の王将 キッズメニュー</td>
-                  <td>2.0 位</td>
+                  <td>4.3 位</td>
                 </tr>
                 <tr>
                   <td>スシロー キッズメニュー</td>
-                  <td>2.1 位</td>
+                  <td>3.3 位</td>
                 </tr>
                 <tr>
-                  <td>はま寿司 子供メニュー</td>
-                  <td>2.3 位</td>
+                  <td>魚民 キッズスペース付き個室</td>
+                  <td>4.1 位</td>
                 </tr>
                 <tr>
-                  <td>資さんうどん キッズメニュー</td>
-                  <td>2.6 位</td>
+                  <td>くら寿司 子供メニュー</td>
+                  <td>4.4 位</td>
                 </tr>
               </tbody>
             </table>
