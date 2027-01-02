@@ -77,6 +77,12 @@ export function isStationConditionIndexable(
 }
 
 /**
+ * ホットペッパーの掲載が終わった店を外して（2026-12-31）配信の線を下回った、それまで配信していた面。
+ * 404 にせず駅トップへ301する。
+ */
+const REDIRECT_AFTER_GONE = new Set(['higashi-nakano/yakiniku', 'higashi-nakano/private-room']);
+
+/**
  * 配信しない外食系の面のうち、GSC 直近90日で表示実績のあるものは駅トップへ301する（2026-09-26）。
  *
  * PR#261 で個人店をホットペッパー実店舗へ置き換えた際、旧データの推測フラグ（privateRoom 等）が消え、
@@ -95,7 +101,7 @@ export function shouldRedirectStationCondition(
   if (kind === 'spot' && condition === 'asobiba' && isStationAsobibaLive(slug)) return false;
   if (kind !== 'spot') {
     const mode = stationConditionServeMode(slug, condition, scale);
-    if (mode !== undefined) return !mode && STATION_COND_DEMAND.has(`${slug}/${condition}`);
+    if (mode !== undefined) return !mode && (STATION_COND_DEMAND.has(`${slug}/${condition}`) || REDIRECT_AFTER_GONE.has(`${slug}/${condition}`));
   }
   if (kind !== 'spot' && matchedCount > 0 && isStationConditionIndexable(slug, condition, matchedCount, kind, scale)) return false;
   return STATION_COND_DEMAND.has(`${slug}/${condition}`);

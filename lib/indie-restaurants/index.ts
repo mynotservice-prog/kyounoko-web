@@ -49,6 +49,7 @@ import { CHUNK_41 } from './chunk-41';
 import { CHUNK_42 } from './chunk-42';
 import { CHUNK_43 } from './chunk-43';
 import HOTPEPPER from './hotpepper.json';
+import HOTPEPPER_STATUS from './hotpepper-status.json';
 import type { StationIndieMap, IndieRestaurant, IndieGenre } from './types';
 
 export type { IndieRestaurant, IndieGenre, StationIndieMap } from './types';
@@ -122,7 +123,17 @@ export const STATION_INDIE_MAP: StationIndieMap = mergeIndieMaps(
  * この駅のデータがあれば、出典のない旧AI生成データ（chunk-*.ts）を駅単位で丸ごと置き換える。
  * 取れなかった駅の旧データは出さない（2026-09-24 社長決定）。
  */
-const HOTPEPPER_STATIONS = (HOTPEPPER as { stations: Record<string, IndieRestaurant[]> }).stations;
+const HOTPEPPER_GONE = new Set<string>(HOTPEPPER_STATUS.gone);
+/** ホットペッパーの掲載が終わった店か（scripts/hotpepper-status.mjs が店の番号で照会した結果） */
+export function isHotpepperGone(hpId: string | undefined): boolean {
+  return hpId !== undefined && HOTPEPPER_GONE.has(hpId);
+}
+const HOTPEPPER_STATIONS: Record<string, IndieRestaurant[]> = Object.fromEntries(
+  Object.entries((HOTPEPPER as { stations: Record<string, IndieRestaurant[]> }).stations).map(([slug, list]) => [
+    slug,
+    list.filter((r) => !isHotpepperGone(r.hpId)),
+  ]),
+);
 export const HOTPEPPER_GENERATED_AT: string = (HOTPEPPER as { generatedAt: string }).generatedAt;
 /**
  * 旧 chunk-*.ts のうち、各館の公式ショップリストで1店ずつ確認した駅（station-overrides の indieLabels を持つ）。
