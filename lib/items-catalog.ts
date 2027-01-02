@@ -297,8 +297,9 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     provider: 'moshimo',
     href: 'https://af.moshimo.com/af/c/click?a_id=5497168&p_id=3329&pc_id=7908&pl_id=47419',
     name: 'Cha Cha Cha（チャチャチャ）',
-    subtitle: '初月¥0キャンペーン・学研ステイフル監修プラン有',
-    price: '月額 ¥3,630〜',
+    // 2027-01-02 公式 https://chachacha-toy.com/ で照合
+    subtitle: '学研ステイフル監修プランあり',
+    price: '月額3,910円〜（税込）',
     articleSlug: 'chiiku-subsc-hikaku-4sha',
   },
   {
@@ -317,8 +318,9 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     provider: 'moshimo',
     href: 'https://af.moshimo.com/af/c/click?a_id=5497170&p_id=2450&pc_id=5374&pl_id=32293',
     name: 'キッズ・ラボラトリー',
-    subtitle: '隔月プランあり・初月980円のお試しが可能',
-    price: '月額 ¥2,574〜',
+    // 2027-01-02 公式 https://kids-laboratory.co.jp/ で照合
+    subtitle: '隔月コースと毎月コース',
+    price: '月額3,520円〜（税込・隔月）',
     articleSlug: 'chiiku-subsc-hikaku-4sha',
   },
 
