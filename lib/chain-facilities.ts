@@ -1798,7 +1798,7 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
       stepFree: V('partial', '車いすで利用できるテーブル席・カウンター席と多機能トイレあり（一部店舗除く・グループ共通FAQ）', { sourceUrl: 'https://faq.genki-gdc.co.jp/%E8%BB%8A%E3%81%84%E3%81%99%E3%81%AE%E5%88%A9%E7%94%A8-677ce1f7ebcdc3f8c9b40b25', verifiedAt: '2026-09-11' }),
       kidsChair: V(true, 'お子様用の椅子を用意（グループ共通FAQ）', { sourceUrl: 'https://faq.genki-gdc.co.jp/%E5%AD%90%E4%BE%9B%E7%94%A8%E3%81%AE%E6%A4%85%E5%AD%90%E3%81%AF%E3%81%82%E3%82%8A%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F-677ce1f7ebcdc3f8c9b40b28', verifiedAt: '2026-09-11' }),
       kidsMenu: V(true, 'キッズセットあり（グループ共通FAQ）', { sourceUrl: 'https://faq.genki-gdc.co.jp/%E5%AD%90%E4%BE%9B%E7%94%A8%E3%81%AE%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%81%AF%E3%81%82%E3%82%8A%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F-677ce1f72f98ffb6a7a44432', verifiedAt: '2026-09-11' }),
-      babyFoodBringIn: V(true, '一般の飲食物は持ち込み不可だが乳幼児のミルク・離乳食は持ち込み可（グループ共通FAQ）', { sourceUrl: 'https://faq.genki-gdc.co.jp/%E9%A3%B2%E9%A3%9F%E7%89%A9%E3%81%AE%E6%8C%81%E3%81%A1%E8%BE%BC%E3%81%BF%E3%81%AF%E5%8F%AF%E8%83%BD%E3%81%A7%E3%81%99%E3%81%8B%EF%BC%9F-677ce1f7ebcdc3f8c9b40b2e', verifiedAt: '2026-09-11' }),
+      babyFoodBringIn: V(true, '公式FAQ「乳幼児のミルクや離乳食についてはお持ち込みいただけます」（それ以外の飲食物の持ち込みは不可）', { sourceUrl: 'https://faq.genki-gdc.co.jp/%E9%A3%B2%E9%A3%9F%E7%89%A9%E3%81%AE%E6%8C%81%E3%81%A1%E8%BE%BC%E3%81%BF%E3%81%AF%E5%8F%AF%E8%83%BD%E3%81%A7%E3%81%99%E3%81%8B%EF%BC%9F-677ce1f7ebcdc3f8c9b40b2e', verifiedAt: '2026-12-27' }),
       allergenInfo: V(true, '魚べい・元気寿司共通のカロリー・アレルゲン・原産地一覧PDF', { sourceUrl: 'https://www.genki-gdc.co.jp/sustainability/safety/', verifiedAt: '2026-09-11' }),
     },
     extras: [
