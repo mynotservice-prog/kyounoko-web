@@ -103,7 +103,7 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://www.deainomori-ac.com/（2026年8月23日確認）
+- 公式サイト: <https://www.deainomori-ac.com/>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://www.deainomori-ac.com/
   - https://www.deainomori-ac.com/ご予約案内/

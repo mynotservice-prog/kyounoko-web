@@ -80,7 +80,7 @@ lede: >-
 
 ## 公式情報
 
-- 公式サイト: https://wildbeach.jp/kisarazu/（2026年8月23日確認）
+- 公式サイト: <https://wildbeach.jp/kisarazu/>（2026年8月23日確認）
 - 取得した公式ページ:
   - https://wildbeach.jp/kisarazu/faq/
   - https://wildbeach.jp/kisarazu/zone
