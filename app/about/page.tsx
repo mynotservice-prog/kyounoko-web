@@ -30,8 +30,8 @@ export const metadata: Metadata = {
    =========================================================== */
 
 /** このページの文面の最終更新日（媒体データの更新日 SITE_FACTS.updatedAtLabel とは別に持つ） */
-const PAGE_UPDATED_LABEL = '2026年12月28日';
-const PAGE_UPDATED_ISO = '2026-12-28';
+const PAGE_UPDATED_LABEL = '2027年1月2日';
+const PAGE_UPDATED_ISO = '2027-01-02';
 
 const CARD: React.CSSProperties = {
   background: 'var(--paper-card)',
@@ -286,7 +286,8 @@ export default function AboutPage() {
                     {SITE_FACTS.stations} 駅
                     <span style={{ fontSize: 13, color: 'var(--ink-sub)' }}>
                       （東京23区 {SITE_FACTS.stationsTokyo} / 神奈川 {SITE_FACTS.stationsKanagawa} / 埼玉・千葉{' '}
-                      {SITE_FACTS.stationsSaitamaChiba} / 関西 {SITE_FACTS.stationsKansai}）
+                      {SITE_FACTS.stationsSaitamaChiba} / 関西 {SITE_FACTS.stationsKansai} / 名古屋・福岡・仙台{' '}
+                      {SITE_FACTS.stationsRegional}）
                     </span>
                   </td>
                 </tr>
@@ -310,7 +311,7 @@ export default function AboutPage() {
             <ul>
               <li>
                 <strong>駅 × 子連れランチ</strong>：
-                首都圏・関西の駅周辺で、子連れで入れる店を駅単位で整理しています（
+                首都圏・関西と名古屋・福岡・仙台の駅周辺で、子連れで入れる店を駅単位で整理しています（
                 <Link href="/station">駅別ランチ</Link>）。
               </li>
               <li>
