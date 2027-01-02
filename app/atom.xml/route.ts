@@ -35,10 +35,10 @@ function toIso(iso: string): string {
 export async function GET() {
   const articles = getAllFileArticles()
     .filter((a) => !a.noindex)
-    .sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1))
+    .sort((a, b) => (a.contentUpdatedAt < b.contentUpdatedAt ? 1 : -1))
     .slice(0, 50);
 
-  const updated = articles.length > 0 ? toIso(articles[0].updatedAt) : new Date().toISOString();
+  const updated = articles.length > 0 ? toIso(articles[0].contentUpdatedAt) : new Date().toISOString();
 
   const entries = articles
     .map((a) => {
@@ -48,7 +48,7 @@ export async function GET() {
     <title>${escapeXml(displayTitle(a.title, a.slug))}</title>
     <link href="${url}" />
     <id>${url}</id>
-    <updated>${toIso(a.updatedAt)}</updated>
+    <updated>${toIso(a.contentUpdatedAt)}</updated>
     <published>${toIso(a.publishedAt)}</published>
     <summary>${escapeXml(summary)}</summary>
   </entry>`;

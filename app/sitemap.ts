@@ -235,7 +235,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (articleUrlMap.has(article.slug)) continue;
     articleUrlMap.set(article.slug, {
       url: `${BASE}/article/${article.slug}`,
-      lastModified: new Date(article.updatedAt ?? STATIC_LASTMOD),
+      lastModified: new Date(article.contentUpdatedAt ?? STATIC_LASTMOD),
       changeFrequency: getArticleChangeFreq(article.slug),
       priority: getArticlePriority(article.slug),
     });
@@ -249,7 +249,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       if (article.noindex || articleUrlMap.has(article.slug)) continue;
       articleUrlMap.set(article.slug, {
         url: `${BASE}/article/${article.slug}`,
-        lastModified: new Date(article.updatedAt ?? STATIC_LASTMOD),
+        lastModified: new Date(article.contentUpdatedAt ?? STATIC_LASTMOD),
         changeFrequency: getArticleChangeFreq(article.slug),
         priority: getArticlePriority(article.slug),
       });

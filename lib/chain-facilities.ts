@@ -1231,6 +1231,7 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
     verifiedMethod: '公式サイト（FAQ・キッズ/メニュー/アレルギーのページ）と公式店舗検索の照合。公式に記載のない項目は「公式に記載なし（店舗へ確認）」として示す',
     checkedSources: [
       'https://www.hanamaruudon.com/faq/',
+      'https://www.hanamaruudon.com/order/',
       'https://stores.hanamaruudon.com/hanamaru/',
     ],
     items: {
@@ -1241,7 +1242,7 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
       { label: '提供スタイル', value: 'セルフ式（注文→受け取り→着席→食器返却を自分で）' },
       { label: '席のタイプ', value: '公式に記載なし（店舗へ確認）' },
       { label: 'ベビーカー', value: '公式に記載なし（店舗へ確認）' },
-      { label: 'キッズチェア', value: '公式に記載なし（店舗へ確認）' },
+      { label: 'キッズチェア', value: '公式「注文スタイル」にチャイルドチェア・お子様用食器の用意あり。一部店舗ではない場合も（2026年12月28日確認）' },
       { label: 'アレルギー情報', value: '公式サイトにカロリー・アレルギー・原産地情報を掲載' },
       { label: 'おむつ替え・授乳', value: '公式に記載なし（店舗へ確認）。モール内なら館内設備も確認を' },
       { label: '予算感', value: '低（かけ小なら数百円から取り分け可）' },
