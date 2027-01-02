@@ -247,7 +247,7 @@ lede: 週末90分の仕込みで、平日の幼児食が10分で出せる。2〜
 
 ### Q: 冷凍した野菜は本当に栄養があるの？
 
-はい。野菜を収穫後すぐに冷凍した場合、栄養価は生の野菜とほぼ同じという研究結果があります。家庭で茹でてから冷凍する場合も、多少ビタミンCは減りますが、総量として十分な栄養があります。
+はい、栄養はとれます。ただし、ゆでるとビタミンCは減ります。ほうれんそうのビタミンCは100gあたり、生35mg、ゆで19mg、市販の冷凍品19mg、冷凍品をゆでたもの5mgです（日本食品標準成分表の[生](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=6_06267_7)、[ゆで](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=6_06268_7)、[冷凍](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=6_06269_7)、[冷凍をゆでたもの](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=6_06372_7)）。ほかの野菜や果物と合わせてとりましょう。
 
 ### Q: 冷凍期間を過ぎるとどうなる？
 
