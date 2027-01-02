@@ -1,4 +1,5 @@
 import { getAllFileArticles } from '@/lib/articles';
+import { displayTitle } from '@/lib/display-title';
 
 /**
  * Atom 1.0 フィード `/atom.xml`
@@ -44,7 +45,7 @@ export async function GET() {
       const url = `${SITE}/article/${a.slug}`;
       const summary = a.metaDescription || a.lede || '';
       return `  <entry>
-    <title>${escapeXml(a.title)}</title>
+    <title>${escapeXml(displayTitle(a.title, a.slug))}</title>
     <link href="${url}" />
     <id>${url}</id>
     <updated>${toIso(a.updatedAt)}</updated>

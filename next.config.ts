@@ -188,6 +188,12 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // ===== メールの自動リンクが閉じかっこ以降まで取り込んだURL → トップへ =====
+      // 「（https://kyounoko.jp/）を…」と書いたメールで、受け手側のリンクが
+      // /）を… まで伸びて404になる型の救済。符号化された形とされない形の両方を拾う。
+      { source: '/:rest(%EF%BC%89.*|%29.*|\\).*)', destination: '/', permanent: true },
+      { source: '/:rest(）.*)', destination: '/', permanent: true },
+
       // ===== スポット監査(2026-06-18)に伴う旧slug→新slugの301 =====
       // 市区町村修正・改称・都道府県修正・重複統合で slug が変わった分の救済。
       // ⚠️ 2段リダイレクト（308→308）を潰す（2026-08-31）。

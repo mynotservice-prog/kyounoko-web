@@ -23,7 +23,7 @@
  */
 
 import { isRestaurantContext } from '@/lib/article-product-hints';
-import { getAsoviewFacilityLanding } from '@/lib/asoview-facilities';
+import { ASOVIEW_ARTICLE_FACILITIES, getAsoviewFacilityLanding } from '@/lib/asoview-facilities';
 import {
   asoviewGenreForSpotCategory,
   buildAsoviewLanding,
@@ -383,6 +383,27 @@ export function getKidsMenuLeisureOffer(slug: string): ReservationOffer | null {
   return allowsKidsMenuLeisureOffer(slug) ? getLeisureBridgeOffer(slug) : null;
 }
 
+/**
+ * 1施設だけを扱う記事の末尾に出す、その施設の販売ページ（アソビュー！/VC）への導線。
+ * 一覧（ASOVIEW_ARTICLE_FACILITIES）に無い記事・env 未設定なら null。
+ * 末尾の枠は増やさず、この記事では宿予約などの代わりに出す（app/article/[slug]/page.tsx の endOffer）。
+ */
+export function getArticleFacilityTicketOffer(slug: string): ReservationOffer | null {
+  const facility = ASOVIEW_ARTICLE_FACILITIES[slug];
+  if (!facility) return null;
+  const landing = getAsoviewFacilityLanding(facility.spot);
+  const base = process.env.NEXT_PUBLIC_VC_ASOVIEW_URL?.trim();
+  if (!landing || !isValidUrl(base)) return null;
+  return {
+    href: buildVcDeepLink(base, landing),
+    eyebrow: 'チケットの購入',
+    heading: `${facility.name}のチケット`,
+    note: 'アソビュー！に、この施設のチケットの販売ページがあります。料金・販売期間・使える日は販売ページで確認してください。',
+    cta: 'アソビュー！でこの施設のチケットを見る →',
+    itemId: 'asoview-ticket-article-facility',
+  };
+}
+
 /** スポット詳細ページ向けの宿予約オファー（park/restaurant 以外のレジャー全般）。 */
 export function getSpotTravelOffer(category: string): ReservationOffer | null {
   if (category === 'park' || category === 'restaurant') return null;
@@ -548,6 +569,11 @@ export function getSpotOwnReservation(reservationUrl: string | undefined): SpotO
   return { kind: 'direct', href: url };
 }
 
+/** オンラインの前売り券が無いと公式が案内している施設。「前売り券を見る」の案内を出さない。 */
+const NO_ADVANCE_TICKET_SLUGS: ReadonlySet<string> = new Set([
+  '-ufp8', // 科学技術館（施設の回答・2026-12-26）
+]);
+
 export function getSpotReservationOffer(
   category: string,
   facility?: { slug: string; name: string },
@@ -565,6 +591,7 @@ export function getSpotReservationOffer(
     };
   }
   if (ASOVIEW_CATEGORIES.has(category)) {
+    if (facility && NO_ADVANCE_TICKET_SLUGS.has(facility.slug)) return null;
     const base = process.env.NEXT_PUBLIC_VC_ASOVIEW_URL?.trim();
     if (!isValidUrl(base)) return null;
     // スポットのカテゴリに一致するアソビューのジャンル一覧へ深リンク（トップ着地をやめる）。
