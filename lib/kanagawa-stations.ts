@@ -224,7 +224,7 @@ export const KANAGAWA_STATIONS: KanagawaStation[] = [
     lines: ['東急田園都市線', '東急大井町線', 'JR南武線（武蔵溝ノ口）'],
     scale: 'major',
     familyFriendly: true,
-    description: 'マルイファミリー溝口・ノクティプラザがあり、田園都市線・南武線の乗換ターミナル。',
+    description: 'ノクティプラザがあり、田園都市線・南武線の乗換ターミナル。',
   },
   {
     slug: 'futako-shinchi',
