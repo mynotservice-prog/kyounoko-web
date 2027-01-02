@@ -23,7 +23,9 @@ export const SPOTS_EXTRA_3: Partial<Record<AreaSlug, Spot[]>> = {
       waterPlay: true,
       playgroundFeatures: ['bbq'], },
     { name: 'ぎふ清流里山公園', category: 'park', place: 'outdoor', ages: ['2-3', '4-6'], city: '美濃加茂市', note: '里山を再現した入園無料の体験型公園。芝すべりやゴーカート、牧場でのふれあいも', budget: 'free' },
-    { name: '岐阜県こどもの国', category: 'park', place: 'mixed', ages: ['0-1', '2-3', '4-6'], city: '養老町', note: '養老公園内にある児童遊園地。地形を生かした遊具で1歳から小学生まで遊べる', budget: 'free' },
+    { name: '岐阜県こどもの国', category: 'park', place: 'mixed', ages: ['0-1', '2-3', '4-6'], city: '養老町', note: '養老公園内にある児童の遊び場。地形を生かした遊具で1歳から小学生まで遊べる', budget: 'free',
+      placeLabelOverride: '屋外', // 施設の希望（基本的に屋外の施設）
+      rainyOverride: { label: '○', note: '屋内のキッズスペースで遊べます。屋外の遊具は雨で滑りやすくなります' } },
     { name: '木曽三川公園センター', category: 'park', place: 'outdoor', ages: ['0-1', '2-3', '4-6'], city: '海津市', note: '木曽三川にはさまれた自然豊かな大型公園。展望タワーや遊具で一日たっぷり遊べる', budget: 'free' },
     { name: 'ピュアハートキッズランド大垣', category: 'indoor', place: 'indoor', ages: ['0-1', '2-3', '4-6'], city: '大垣市', note: '東海最大級の屋内遊び場。ボールプールや砂場、大型遊具で天候を気にせず遊べる', budget: 'low',
       summerCool: true,
