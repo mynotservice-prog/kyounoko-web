@@ -25,6 +25,7 @@ export const SPOTS_EXTRA_6: Partial<Record<AreaSlug, Spot[]>> = {
       waterPlay: true,
       playgroundFeatures: ['athletic'], },
     { name: '長崎市科学館', category: 'museum', place: 'indoor', ages: ['2-3', '4-6'], city: '長崎市', note: '体験展示やプラネタリウムが揃う科学館。雨の日でも科学を楽しく学べる。', budget: 'low',
+      stationNote: '路面電車の「大橋」電停から徒歩15〜20分', // 公式のアクセス案内（2026-12-28 確認）
       summerCool: true, },
     { name: 'あぐりの丘', category: 'park', place: 'mixed', ages: ['0-1', '2-3', '4-6'], city: '長崎市', note: '広い芝生や動物とのふれあい、全天候型のあぐりドームもある丘の公園。', budget: 'free' },
   ],

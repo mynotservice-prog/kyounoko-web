@@ -569,6 +569,18 @@ export function getSpotOwnReservation(reservationUrl: string | undefined): SpotO
   return { kind: 'direct', href: url };
 }
 
+/** オンラインの前売り券が無いと公式が案内している施設。「前売り券を見る」の案内を出さない。 */
+const NO_ADVANCE_TICKET_SLUGS: ReadonlySet<string> = new Set([
+  '-ufp8', // 科学技術館（施設の回答・2026-12-26）
+  '-e352', // 長崎市科学館（施設の回答・2026-12-28。ネットの予約・販売なし）
+  '-ecfr', // 阿南市科学センター（公式：プラネタリウムの券は当日の窓口で先着順・予約不可。入館は無料）
+  '-3g4d', // 日光霧降高原大笹牧場（公式：入場料は無料。体験の受付は当日1階の売店・予約は10名以上から）
+  '-vuc8', // 直方谷尾美術館（公式：入館料の支払いは現金のみ。前売り券の案内なし・2026-12-30）
+  '-z7vb', // 山形県郷土館「文翔館」（公式：入館料は無料）
+  '-k0f3', // 栃木県防災館（公式：入館は無料）
+  '-88e5', // 沖縄アウトレットモール あしびなー（商業施設で、入場券そのものが無い）
+]);
+
 export function getSpotReservationOffer(
   category: string,
   facility?: { slug: string; name: string },
@@ -586,6 +598,7 @@ export function getSpotReservationOffer(
     };
   }
   if (ASOVIEW_CATEGORIES.has(category)) {
+    if (facility && NO_ADVANCE_TICKET_SLUGS.has(facility.slug)) return null;
     const base = process.env.NEXT_PUBLIC_VC_ASOVIEW_URL?.trim();
     if (!isValidUrl(base)) return null;
     // スポットのカテゴリに一致するアソビューのジャンル一覧へ深リンク（トップ着地をやめる）。
