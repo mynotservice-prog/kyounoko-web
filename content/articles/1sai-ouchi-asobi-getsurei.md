@@ -6,7 +6,7 @@ metaDescription: >-
 category: today-nani
 categoryName: 今日何する？
 publishedAt: '2026-09-18T00:00:00.000Z'
-updatedAt: '2026-09-18'
+updatedAt: '2027-01-03'
 hero: /img/scenes/toy-02.webp
 area: all
 homePlays:
@@ -98,11 +98,11 @@ lede: >-
 
 この記事の遊びに関係する公式の注意だけを挙げます。詳しくは各カードの公式リンクからご確認ください。1歳は口に入れることを前提に用意します。
 
-1. **直径4cmより小さい物は使わない。** 消費者庁は「子どもの口の大きさは直径約4cm。これより小さいものは子どもの口の中に入り、誤飲の原因になる可能性があります」としています。ペットボトルのキャップは1個だと入るので、2個を貼り合わせます（[消費者庁 子ども安全メール Vol.544](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210225/)）。
+1. **直径4cmより小さい物は使わない。** 消費者庁は「3歳児の口の大きさは直径約4cmであり、これより小さいものは子どもの口の中に入り、誤飲や窒息の危険があります。」としています。ペットボトルのキャップは1個だと入るので、2個を貼り合わせます（[消費者庁 子ども安全メール Vol.642](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231206/)）。
 2. **紙・春雨・プチプチは親の目の前だけで。** 東京消防庁は、窒息や誤飲等での救急搬送は「9か月が最も多く」と報告しています。1歳前半はまだ紙を口に入れる時期なので、口に入れたらその場で取り出します（[東京消防庁](https://www.tfd.metro.tokyo.lg.jp/lfe/nichijo/children_tissoku.html)）。
 3. **袋やテープの切れ端はすぐ回収する。** こども家庭庁は、包装フィルムをかじって破片を誤飲・誤えんし窒息することがあると注意喚起しています。センサリーバッグは二重にしてテープで留め、剥がしたテープは端から拾います（[こども家庭庁 事故防止ハンドブック](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-1)）。
 4. **段ボールの上には登らせない。** 転落・転倒はこども家庭庁が事故防止ハンドブックで注意している項目です。箱がつぶれて転ぶので、トンネルは通るだけにします（[こども家庭庁 事故防止ハンドブック](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-4)）。
-5. **懐中電灯のボタン電池は触らせない。** 消費者庁は「未使用又は使用済みのボタン電池は、子どもの手の届かない場所に保管」と呼びかけています。子に分解させません（[消費者庁 子ども安全メール Vol.547](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210318/)）。
+5. **懐中電灯のボタン電池は触らせない。** 消費者庁のハンドブックは「ボタン電池の誤飲は、食道に詰まったり胃の中にとどまったりすると重症事故につながります。ボタン電池を利用している器具は、電池が取り出せないようカバーを固定しましょう」と呼びかけています。子に分解させません（[消費者庁 事故防止ハンドブック](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_002/assets/consumer_safety_cms205_230131_01.pdf)）。
 
 万一「声を出せない、苦しそうな呼吸、顔色が急に青くなる」変化があれば、すぐに背部叩打法などの応急処置を（[消費者庁 Vol.566](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210928/)）。
 
@@ -125,11 +125,11 @@ A. Q&Aサイトの回答では「1歳前半の一人遊びは10分が限界」�
 
 ## 出典
 
-- 出典：[消費者庁 子ども安全メール Vol.544（子どもの口の大きさ）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210225/)
+- 出典：[消費者庁 子ども安全メール Vol.642（子どもの口の大きさ）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231206/)
 - 出典：[東京消防庁「乳幼児の窒息や誤飲に注意！」](https://www.tfd.metro.tokyo.lg.jp/lfe/nichijo/children_tissoku.html)
 - 出典：[こども家庭庁 事故防止ハンドブック（窒息・誤飲）](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-1)
 - 出典：[こども家庭庁 事故防止ハンドブック（転落・転倒）](https://www.cfa.go.jp/policies/child-safety-actions/handbook/content-4)
-- 出典：[消費者庁 子ども安全メール Vol.547（ボタン電池）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210318/)
+- 出典：[消費者庁 子どもを事故から守る！事故防止ハンドブック（ボタン電池）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_002/assets/consumer_safety_cms205_230131_01.pdf)
 - 出典：[消費者庁 子ども安全メール Vol.566（窒息時の応急処置）](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210928/)
 - 出典：[厚生労働省「平成22年乳幼児身体発育調査」（首すわり・寝返り・ひとりすわり・はいはい・つかまり立ち・ひとり歩きの90%通過月齢）](https://www.mhlw.go.jp/toukei/list/dl/73-22-01.pdf)
 - 出典：[こども家庭庁 母子健康手帳 府令様式（令和8年4月施行）](https://www.cfa.go.jp/policies/boshihoken/techou)

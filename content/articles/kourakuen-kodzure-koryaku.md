@@ -44,10 +44,10 @@ youtubeSearch: 幸楽苑 子連れ お子様セット 中華そば 何歳から 
 - [幸楽苑 グランドメニュー（公式）](https://stores.kourakuen.co.jp/grandmenu)
 - [幸楽苑 メニューについて（公式FAQ・栄養成分／アレルギー情報の案内）](https://www.kourakuen.co.jp/faq/about-menu)
 - [株式会社幸楽苑ホールディングス 企業情報・会社概要](https://hd.kourakuen.co.jp/company)
-- [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)
+- [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.cfa.go.jp/policies/boshihoken/junyuu/)
 - [日本小児科学会「食品による窒息 子どもを守るためにできること」](https://www.jpeds.or.jp/uploads/files/20201030chissoku.pdf)
 - [消費者庁「食品による子供の窒息事故」](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/170315kouhyou_1.pdf)
-- [厚生労働省「日本人の食事摂取基準（2020年版）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou/eiyou/syokuji_kijyun.html)
+- [厚生労働省「日本人の食事摂取基準（2025年版）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/eiyou/syokuji_kijyun.html)
 
 **最終更新日**：2026年5月22日。本ページは家族の利用体験と公開情報の要約を中心にまとめており、医療や栄養の最終判断は**かかりつけ医・管理栄養士・保健師**にご相談ください。なお運営は株式会社幸楽苑ホールディングス（本社：福島県郡山市）で、郊外ロードサイドや商業施設・フードコートを中心に全国展開しています。
 
@@ -126,7 +126,7 @@ youtubeSearch: 幸楽苑 子連れ お子様セット 中華そば 何歳から 
 
 - **必ず取り分けて冷ます。** 子どもの器に少量を移し、ふーふーして人肌くらいまで冷ましてから。器ごと熱いままだと、こぼして**やけど**する危険があります。器は子どもの手の届かない位置に置きましょう。
 - **スープはお湯で薄める。** 取り分けたスープに白湯（お湯）を足して薄めると、塩分も熱さもやわらぎます。お湯の提供は公式に記載がないので、入店時にひと声かけて確認してください。
-- **スープは飲み干さない。** ラーメン1杯のスープには塩分が多く含まれます。子どもには「麺と具中心、スープはごく少量」が基本。厚生労働省「[日本人の食事摂取基準](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou/eiyou/syokuji_kijyun.html)」でも、乳幼児の食塩摂取量は控えめが望ましいとされています。
+- **スープは飲み干さない。** ラーメン1杯のスープには塩分が多く含まれます。子どもには「麺と具中心、スープはごく少量」が基本。厚生労働省「[日本人の食事摂取基準](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/eiyou/syokuji_kijyun.html)」でも、乳幼児の食塩摂取量は控えめが望ましいとされています。
 - **油分・トッピングも控えめに。** チャーシューの脂身、メンマ、味の濃いトッピングは少量に。シンプルな中華そばがいちばん取り分け向きです。
 
 ながみー家では、子どもに取り分けるときは必ず**「お湯で薄める→しっかり冷ます→スープは少しだけ」**の順番を守っています。熱いスープのやけどは一瞬で起きるので、器の置き場所にもいつも気をつけています。
@@ -181,7 +181,7 @@ youtubeSearch: 幸楽苑 子連れ お子様セット 中華そば 何歳から 
 
 大人のラーメンから取り分けるなら、**麺を短く切り、スープを入れず麺だけを取り分ける**か、**お湯で薄めてから**にします。お子様らーめんも塩分は決して低くないので、小さい子には**スープを飲ませすぎない**ようにしましょう。
 
-離乳の進め方は厚生労働省「[授乳・離乳の支援ガイド](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)」も参考にしてください。離乳食の持ち込みがしやすいチェーンを横断で知りたい方は[離乳食の持ち込みOKなチェーン15選](/article/rinyuushoku-mochikomi-chain-15)、おうちの取り分け麺は[卵とじうどん（離乳食後）](/article/kodomo-asa-udon-tamagotoji-rinyuushoku-go)もどうぞ。
+離乳の進め方は厚生労働省「[授乳・離乳の支援ガイド](https://www.cfa.go.jp/policies/boshihoken/junyuu/)」も参考にしてください。離乳食の持ち込みがしやすいチェーンを横断で知りたい方は[離乳食の持ち込みOKなチェーン15選](/article/rinyuushoku-mochikomi-chain-15)、おうちの取り分け麺は[卵とじうどん（離乳食後）](/article/kodomo-asa-udon-tamagotoji-rinyuushoku-go)もどうぞ。
 
 ## 安全と医師相談｜0-2歳のラーメンで気をつけること
 
@@ -189,7 +189,7 @@ youtubeSearch: 幸楽苑 子連れ お子様セット 中華そば 何歳から 
 
 **1. 熱さによるやけどに注意。** ラーメンのスープ・麺は提供直後はとても熱く、こぼすとやけどの危険があります。**子どもには必ず取り分けて、人肌まで冷ましてから**。熱い器は子どもの手の届かない位置に置いてください。
 
-**2. 塩分は控えめに。** ラーメンのスープは塩分が高めです。**スープは飲み干さず、お湯で薄めて、麺と具中心**に。乳幼児の食塩摂取は控えめが望ましいとされています（厚生労働省「[日本人の食事摂取基準](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou/eiyou/syokuji_kijyun.html)」）。
+**2. 塩分は控えめに。** ラーメンのスープは塩分が高めです。**スープは飲み干さず、お湯で薄めて、麺と具中心**に。乳幼児の食塩摂取は控えめが望ましいとされています（厚生労働省「[日本人の食事摂取基準](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/eiyou/syokuji_kijyun.html)」）。
 
 **3. 長い麺・餃子の窒息・誤嚥に注意。** 長い麺はそのまますすると気管に入る危険があり、餃子もつるっと丸飲みしやすい食品です。**麺は2〜3cmに切る、餃子は小さく切る、すすらせない、座って・見守りながら少量ずつ**与えてください。日本小児科学会「[食品による窒息 子どもを守るためにできること](https://www.jpeds.or.jp/uploads/files/20201030chissoku.pdf)」、消費者庁「[食品による子供の窒息事故](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/170315kouhyou_1.pdf)」も参考に。
 

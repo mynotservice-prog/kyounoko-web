@@ -82,8 +82,8 @@ export type HomePlay = {
 // ── 公的根拠（lib/ouchi-safety.ts と重複しないよう最小限の定数） ──
 const SRC = {
   caaMouth: {
-    sourceName: '消費者庁 子ども安全メール Vol.544',
-    sourceUrl: 'https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210225/',
+    sourceName: '消費者庁 子ども安全メール Vol.642',
+    sourceUrl: 'https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20231206/',
   },
   jpedsBalloon: {
     sourceName: '日本小児科学会 Injury Alert No.48',
@@ -127,8 +127,8 @@ const SRC = {
     sourceUrl: 'https://toys.or.jp/st/pdf/2018/st_guide_tuika_20181003.pdf',
   },
   caaBattery: {
-    sourceName: '消費者庁 子ども安全メール Vol.547',
-    sourceUrl: 'https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210318/',
+    sourceName: '消費者庁「子どもを事故から守る！事故防止ハンドブック」',
+    sourceUrl: 'https://www.caa.go.jp/policies/policy/consumer_safety/child/project_002/assets/consumer_safety_cms205_230131_01.pdf',
   },
   jpaMedia: {
     sourceName: '日本小児科医会「子どもとメディア」提言',

@@ -42,7 +42,7 @@ youtubeSearch: 子連れ カフェ 何歳から カフェイン はちみつ フ
 - [厚生労働省「ハチミツを与えるのは１歳を過ぎてから」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000161461.html)
 - [消費者庁「ハチミツによる乳児のボツリヌス症」](https://www.caa.go.jp/policies/policy/consumer_safety/food_safety/food_safety_portal/microorganism_virus/contents_001/)
 - [農林水産省「カフェインの過剰摂取について」](https://www.maff.go.jp/j/syouan/seisaku/risk_analysis/priority/hazard_chem/caffeine.html)
-- [消費者庁「食品による子どもの窒息・誤嚥事故に注意」](https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_047/)
+- [消費者庁 子ども安全メール Vol.644「硬い豆やナッツ類をはじめとする食品での窒息や誤嚥に注意」](https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20240122/)
 - [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.mhlw.go.jp/)
 
 **最終更新**：2026年5月24日。本記事は特定チェーンの宣伝ではなく、子連れカフェ全般を安全に楽しむための実践ガイドです（公式・公開情報の要約。メニュー・料金・設備は店舗や時期で変わります）。

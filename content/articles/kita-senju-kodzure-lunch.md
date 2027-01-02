@@ -105,7 +105,7 @@ JR東日本の北千住駅ページには、**シニアカー（ハンドル形�
 
 **季節限定**：屋上広場【12F】11:00〜16:00。**3月初旬〜11月末のみ開放**です。
 
-> 出典：北千住マルイ 施設情報（https://www.0101.co.jp/contents2/facilityinfo/084/facility.json ）／店舗情報（https://www.0101.co.jp/084/info/ ）／足立区「赤ちゃん休憩室登録施設一覧」（https://www.city.adachi.tokyo.jp/documents/2949/akachan202608.csv ・令和8年8月現在）｜確認日 2026年9月1日
+> 出典：北千住マルイ 施設情報（https://www.0101.co.jp/contents2/facilityinfo/084/facility.json ）／店舗情報（https://www.0101.co.jp/084/info/ ）／足立区「赤ちゃん休憩室登録施設一覧」（https://www.city.adachi.tokyo.jp/kodomokate/k-kyoiku/kosodate/shien-akachan.html ・令和8年8月現在）｜確認日 2026年9月1日
 
 - ★ ベビーカー入店 ◎（駅直結・優先エレベーターあり）
 - ★ ベビーチェア ○（店による）
@@ -217,7 +217,7 @@ JR東日本の北千住駅ページには、**シニアカー（ハンドル形�
 
 **ルミネ北千住はこの区の一覧には登録されていません**（ルミネ自社サイトには授乳室の記載があります）。
 
-> 出典：足立区「赤ちゃん休憩室登録施設一覧」（https://www.city.adachi.tokyo.jp/documents/2949/akachan202608.csv ・令和8年8月現在）｜確認日 2026年9月1日
+> 出典：足立区「赤ちゃん休憩室登録施設一覧」（https://www.city.adachi.tokyo.jp/kodomokate/k-kyoiku/kosodate/shien-akachan.html ・令和8年8月現在）｜確認日 2026年9月1日
 
 ## 全施設比較表
 

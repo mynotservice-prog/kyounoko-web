@@ -1040,7 +1040,7 @@ export const CHAIN_FACILITIES: ChainFacilities[] = [
   {
     key: 'shabuyou',
     name: 'しゃぶ葉',
-    officialUrl: 'https://www.skylark.co.jp/shabu-you/',
+    officialUrl: 'https://www.skylark.co.jp/syabuyo/',
     koryakuSlug: 'shabuyou-kodzure-koryaku',
     verifiedAt: '2026-10-24',
     verifiedMethod: '公式サイト（FAQ・キッズ/メニュー/アレルギーのページ）と公式店舗検索の照合。公式に記載のない項目は「公式に記載なし（店舗へ確認）」として示す',

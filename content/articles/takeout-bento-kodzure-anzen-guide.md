@@ -48,8 +48,8 @@ youtubeSearch: テイクアウト 弁当 子連れ 食中毒 保冷 持ち歩き
 
 - [農林水産省「家庭でできる食中毒予防の6つのポイント」](https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/f_encyclopedia/foodpoisoning_prevent.html)
 - [厚生労働省「食中毒」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/index.html)
-- [厚生労働省「日本人の食事摂取基準（2020年版）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou/eiyou/syokuji_kijyun.html)
-- [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/kodomo_kosodate/boshi-hoken/jyunyu/index.html)
+- [厚生労働省「日本人の食事摂取基準（2025年版）」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/eiyou/syokuji_kijyun.html)
+- [厚生労働省「授乳・離乳の支援ガイド（2019年改定版）」](https://www.cfa.go.jp/policies/boshihoken/junyuu/)
 - [日本小児科学会「食品による窒息 子どもを守るためにできること」](https://www.jpeds.or.jp/uploads/files/20201030chissoku.pdf)
 - [消費者庁「食品による子供の窒息事故」](https://www.caa.go.jp/policies/policy/consumer_safety/release/pdf/170315kouhyou_1.pdf)
 

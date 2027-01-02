@@ -191,7 +191,7 @@ A. 公式の店舗検索の一覧に「券売機設置店舗」と表示され�
 - 株式会社ウエスト 公式「店舗を探す」（https://www.shop-west.jp/store/ ）｜確認日 2026年9月27日 — 絞り込みの条件（ブランド・メニュー・提供サービス・支払い方法・券売機）
 - 株式会社ウエスト 公式「店舗検索結果一覧｜うどんウエスト」（https://www.shop-west.jp/store/list.php?gid%5B0%5D=1 ）と券売機で絞り込んだ一覧（https://www.shop-west.jp/store/list.php?gid%5B0%5D=1&payment%5B%5D=ticket ）｜確認日 2026年9月27日 — 79店の店名・住所・営業時間、「券売機設置店舗」の表示
 - 株式会社ウエスト 公式 各店舗ページ（例：うどんウエスト 佐賀光法店 https://www.shop-west.jp/store/164.html ）｜確認日 2026年9月27日 — メニュー・お持ち帰り・居酒屋・カロリー表・アレルゲン情報のPDF
-- うどんウエスト メニュー（佐賀光法店ほか32店共通のPDF）（https://www.shop-west.jp/data/seasonal/140/69c4732358a4f.pdf ）｜確認日 2026年9月27日 — ミニ・ミニ丼セット・ごはんものの税込価格
+- うどんウエスト 佐賀光法店のメニューPDF（https://www.shop-west.jp/data/seasonal/140/6acd9065a4056.pdf ）｜確認日 2026年12月25日 — ミニ・ミニ丼セット・ごはんものの税込価格
 - うどんウエストメニューカロリー一覧（作成日2026年3月26日）（https://www.shop-west.jp/data/seasonal/178/additional_menu_1.pdf ）｜確認日 2026年9月27日
 - うどんウエスト 特定原材料8品目アレルゲン表（2026年3月作成）（https://www.shop-west.jp/data/seasonal/4/additional_menu_1.pdf ）｜確認日 2026年9月27日 — アレルゲンと注意書き
 - 株式会社ウエスト 公式「メニュー」（https://www.shop-west.jp/menu/ ）｜確認日 2026年9月27日 — メニューは各店舗の詳細ページで確認する旨
