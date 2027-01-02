@@ -569,6 +569,13 @@ export function getSpotOwnReservation(reservationUrl: string | undefined): SpotO
   return { kind: 'direct', href: url };
 }
 
+/** オンラインの前売り券が無いと公式が案内している施設。「前売り券を見る」の案内を出さない。 */
+const NO_ADVANCE_TICKET_SLUGS: ReadonlySet<string> = new Set([
+  '-ufp8', // 科学技術館（施設の回答・2026-12-26）
+  '-e352', // 長崎市科学館（施設の回答・2026-12-28。ネットの予約・販売なし）
+  '-ecfr', // 阿南市科学センター（公式：プラネタリウムの券は当日の窓口で先着順・予約不可。入館は無料）
+]);
+
 export function getSpotReservationOffer(
   category: string,
   facility?: { slug: string; name: string },
@@ -586,6 +593,7 @@ export function getSpotReservationOffer(
     };
   }
   if (ASOVIEW_CATEGORIES.has(category)) {
+    if (facility && NO_ADVANCE_TICKET_SLUGS.has(facility.slug)) return null;
     const base = process.env.NEXT_PUBLIC_VC_ASOVIEW_URL?.trim();
     if (!isValidUrl(base)) return null;
     // スポットのカテゴリに一致するアソビューのジャンル一覧へ深リンク（トップ着地をやめる）。
